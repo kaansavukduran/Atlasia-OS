@@ -77,7 +77,23 @@ export function restore(s: Save) {
     width: Math.max(320, Math.min(640, s.width)),
   });
 }
+// A reload can cancel an in-flight IndexedDB transaction. Hold a short-lived
+// copy until the browser confirms that the matching write has committed.
+const pendingKey = "atlasia-os:pending:v1";
 export async function load() {
+  let pending: string | null = null;
+  try {
+    pending = localStorage.getItem(pendingKey);
+  } catch {}
+  if (pending) {
+    try {
+      restore(JSON.parse(pending));
+      await save();
+      return;
+    } catch {
+      warning();
+    }
+  }
   const d = await db;
   const value = await new Promise<Save | undefined>((ok, fail) => {
     const req = d.transaction("projects").objectStore("projects").get("work");
@@ -87,11 +103,23 @@ export async function load() {
   if (value) restore(value);
 }
 export async function save() {
+  let pending = "";
+  try {
+    pending = JSON.stringify(state);
+    localStorage.setItem(pendingKey, pending);
+  } catch {
+    pending = "";
+  }
   try {
     const d = await db;
     const tx = d.transaction("projects", "readwrite");
     tx.objectStore("projects").put(state, "work");
-    tx.onabort = warning;
+    await new Promise<void>((ok, fail) => {
+      tx.oncomplete = () => ok();
+      tx.onabort = () => fail(tx.error);
+    });
+    if (pending && localStorage.getItem(pendingKey) === pending)
+      localStorage.removeItem(pendingKey);
   } catch {
     warning();
   }
