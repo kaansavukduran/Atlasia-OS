@@ -24,3 +24,7 @@ Node 24 üzerinde `npm test` ile 45 test geçti. `npm run build` ve üretim derl
 ## Yayın denetimi
 
 `main` gönderimi Actions içinde derleme ve Chromium testinden sonra Pages paketini yükler. Yayın sonrasında yeni bir tarayıcıda Pascaline’i, 388 ders bağlantısını, son projenin iki çıktısını, Atlas-32 terminalini ve çevrimdışı yenilemeyi tekrar kontrol et. Gelecek değişikliklerde de aynı kontrolleri kullan.
+
+## İlk yayının ardından
+
+[İlk yayın](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49353649128) başarılı oldu. Canlı Pages adresinde 2.0.0 sürümünü, 388 bağlantıyı, Pascaline işlemini, iki bit genişliğinde çıktıyı, terminali ve çevrimdışı Jacquard deneyini doğruladık. İlk açılışta Ayarlar hemen açılırsa tarayıcı çevrimdışı kaydı başlatmadan önce hata mesajı gösterebiliyordu. `src/main.ts` artık kayıt sürerken hazırlık durumunu gösterir. `tests/upgrade.mjs` içinde servis çalışanının yanıtını bekleten deneme, önceki derlemede hatayı üretti ve düzeltmeden sonra hazır mesajına otomatik geçişi doğruladı.

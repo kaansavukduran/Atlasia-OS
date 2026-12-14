@@ -287,21 +287,33 @@ async function resource(a: string, year = "") {
     field.dispatchEvent(new Event("input"));
   }
 }
+const registration =
+  import.meta.env.PROD && "serviceWorker" in navigator
+    ? navigator.serviceWorker
+        .register(import.meta.env.BASE_URL + "sw.js", {
+          updateViaCache: "none",
+        })
+        .catch(() => undefined)
+    : undefined;
 async function reportOfflineStatus(target: HTMLElement) {
-  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) {
+  if (!registration) {
     target.textContent = "Bu oturumda çevrimdışı kayıt etkin değil.";
     return;
   }
   try {
-    const reg = await navigator.serviceWorker.getRegistration();
-    target.textContent = reg?.waiting
-      ? "Yeni sürüm hazır. Tüm Atlasia sekmelerini kapatıp yeniden aç."
-      : reg?.active
-        ? "Dersler çevrimdışı kullanıma hazır. Dış kaynaklar için internet gerekir."
-        : reg?.installing
-          ? "Dersler bu cihaza indiriliyor."
-          : "Çevrimdışı kayıt yapılamadı. İnternete bağlanıp sayfayı yenile.";
-    reg?.installing?.addEventListener(
+    target.textContent = "Çevrimdışı kullanım hazırlanıyor.";
+    const reg =
+      (await registration) ?? (await navigator.serviceWorker.getRegistration());
+    if (!target.isConnected) return;
+    target.textContent =
+      reg?.waiting && reg.active
+        ? "Yeni sürüm hazır. Tüm Atlasia sekmelerini kapatıp yeniden aç."
+        : reg?.active
+          ? "Dersler çevrimdışı kullanıma hazır. Dış kaynaklar için internet gerekir."
+          : reg?.installing || reg?.waiting
+            ? "Dersler bu cihaza indiriliyor."
+            : "Çevrimdışı kayıt yapılamadı. İnternete bağlanıp sayfayı yenile.";
+    (reg?.installing ?? reg?.waiting)?.addEventListener(
       "statechange",
       () => {
         if (target.isConnected) void reportOfflineStatus(target);
@@ -591,10 +603,3 @@ load()
     window.onhashchange = render;
     render();
   });
-if (import.meta.env.PROD && "serviceWorker" in navigator)
-  navigator.serviceWorker
-    .register(import.meta.env.BASE_URL + "sw.js", { updateViaCache: "none" })
-    .catch(() => {
-      const status = q("#offline-state");
-      if (status) void reportOfflineStatus(status);
-    });

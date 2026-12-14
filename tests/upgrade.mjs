@@ -5,12 +5,14 @@ import { extname } from "node:path";
 import assert from "node:assert/strict";
 let root = process.env.LEGACY_DIST;
 assert.ok(root, "LEGACY_DIST must point to the built 0.5.0 dist folder");
+let holdWorker;
 const server = createServer(async (req, res) => {
   let path =
     new URL(req.url, "http://127.0.0.1").pathname.replace(
       /^\/Atlasia-OS\//,
       "",
     ) || "index.html";
+  if (path === "sw.js" && holdWorker) await holdWorker;
   try {
     if (!/^[\w.\/-]+$/.test(path) || path.includes("..")) throw Error();
     let data = await readFile(root + "/" + path);
@@ -40,6 +42,29 @@ const browser = await chromium.launch({
 });
 const ctx = await browser.newContext();
 try {
+  // Settings may open before the browser even receives the worker script.
+  const legacyRoot = root;
+  root = "dist";
+  const slow = await browser.newPage();
+  let release;
+  holdWorker = new Promise((resolve) => (release = resolve));
+  try {
+    await slow.goto(url);
+    await slow.locator("header [data-a=settings]").click();
+    const status = slow.locator("#offline-state");
+    assert.match(await status.innerText(), /indiriliyor|hazırlanıyor/);
+    release();
+    await slow.waitForSelector(
+      '#offline-state:text("çevrimdışı kullanıma hazır")',
+      { timeout: 10000 },
+    );
+    console.log("slow initial registration: pending to ready");
+  } finally {
+    release();
+    holdWorker = undefined;
+    await slow.close();
+    root = legacyRoot;
+  }
   let p = await ctx.newPage();
   p.setDefaultTimeout(15000);
   await p.goto(url);
