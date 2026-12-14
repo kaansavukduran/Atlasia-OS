@@ -2,6 +2,7 @@ import { validCircuit } from "./circuit";
 import { AtlasFS, seed } from "./kernel";
 import { lessons } from "./lessons";
 export type Save = {
+  technical: boolean;
   circuit: number[];
   modes: Record<number, string>;
   disk: Record<string, string>;
@@ -15,6 +16,7 @@ export type Save = {
   width: number;
 };
 export const state: Save = {
+  technical: false,
   circuit: [0, 1],
   modes: {},
   disk: { ...seed },
@@ -23,7 +25,7 @@ export const state: Save = {
   notes: {},
   programs: {},
   values: {},
-  last: 0,
+  last: 2,
   size: 16,
   width: 390,
 };
@@ -64,6 +66,7 @@ export function restore(s: Save) {
   )
     throw Error("Uyumlu bir Atlasia proje dosyası seç.");
   Object.assign(state, {
+    technical: s.technical === true,
     circuit: s.circuit ?? [0, 1],
     modes: s.modes ?? {},
     disk: Object.fromEntries(new AtlasFS(s.disk).files),

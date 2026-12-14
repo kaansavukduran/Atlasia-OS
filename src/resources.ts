@@ -1,6 +1,15 @@
 export const history =
-  `1936|Alan Turing|Kâğıt üstündeki bant modeli, algoritmayla hesaplanabilen işlerin sınırlarını incelemeyi sağladı.|2
+  `1642|Pascaline|Blaise Pascal, dişlilerin bir basamaktan diğerine elde taşıdığı bir hesap makinesi geliştirdi. Aynı taşıma problemini ikili toplayıcıda izle.|8
+1804|Jacquard tezgâhı|Delikli kartlar bir dokuma desenini tekrar tekrar kurmayı sağlıyordu. Delik ve dolu yüzey iki farklı durumu temsil edebilir.|0
+1837|Analitik Makine|Charles Babbage hesap yapan bölümle verinin saklandığı bölümü ayıran programlanabilir bir makine tasarladı. Tasarımın tamamı o dönemde kurulmadı.|36
+1843|Ada Lovelace|Lovelace, Analitik Makine üzerine notlarında Bernoulli sayılarının hesaplanması için bir işlem tablosu yayımladı.|59
+1854|George Boole|Mantıksal çıkarımları cebirsel işlemlerle ifade etmek, daha sonra anahtarlama devrelerinin çözümüne temel oldu.|16
+1890|Herman Hollerith|ABD nüfus sayımında kartlardaki veriler elektrikli makinelerle sayıldı. Her kayıtta aynı konumun aynı anlamı taşıması önemliydi.|86
+1936|Alan Turing|Kâğıt üstündeki bant modeli, algoritmayla hesaplanabilen işlerin sınırlarını incelemeyi sağladı.|2
+1937|Claude Shannon|Shannon, rölelerin açık ve kapalı durumlarını Boole cebiriyle ilişkilendirerek anahtarlama devrelerinin tasarımına bir yöntem kazandırdı.|17
+1941|Z3|Konrad Zuse’nin röleli makinesi programını delikli filmden okudu.|45
 1945|EDVAC raporu|John von Neumann’ın dolaşıma giren raporu komutlarla verilerin bellekte tutulduğu bir mimariyi anlattı.|45
+1946|ENIAC|ENIAC kamuya tanıtıldığında programlama için anahtarlar ve kablo bağlantıları kullanılıyordu. Programlama ekibinde Jean Bartik ve Betty Holberton da yer aldı.|44
 1947|Transistör|Bell Labs’te Bardeen ve Brattain’in nokta temaslı aygıtı yarı iletken elektroniğine yeni bir yol açtı.|14
 1948|Manchester Baby|Williams, Kilburn ve Tootill’in ekibi 21 Haziran’da bellekte tutulan bir programı çalıştırdı.|44
 1949|EDSAC|Maurice Wilkes önderliğinde Cambridge’de geliştirilen makinenin ilk komutları, kâğıt şeritten program yüklemeyi sağladı.|70
@@ -12,6 +21,7 @@ export const history =
 1964|Multics|Zaman paylaşımı, birden fazla kullanıcının programlarını ve dosyalarını birbirinden ayırmayı gerektirdi.|80
 1967|BCPL|Martin Richards’ın dili sistem yazılımlarının farklı makinelere taşınmasına yardımcı oldu.|51
 1969|UNIX ve Space Travel|Ken Thompson’ın Space Travel oyununu PDP-7’ye taşıması, o makine için araçlar geliştirmesine vesile oldu. Aynı dönemde UNIX’in ilk dosya sistemi şekillendi.|80
+1970|İlişkisel model|Edgar F. Codd tablolar arasındaki ilişkileri matematiksel olarak tanımladı.|296
 1972|C|Dennis Ritchie, B dilini PDP-11 üzerinde geliştirirken tür sistemini genişletti. 1973’te UNIX çekirdeğinin büyük kısmı C ile yeniden yazıldı.|72
 1976|Make|Stuart Feldman, bir dosya değişince bağımlı hedefleri yeniden derlemeyi otomatikleştirdi.|97
 1978|BSD|Berkeley’deki ilk dağıtım UNIX için ek araçlar sundu. 1983’te 4.2BSD ile soket arayüzü yaygınlaştı.|104

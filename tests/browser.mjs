@@ -14,7 +14,9 @@ p.on("pageerror", (e) => {
   console.error(e);
 });
 await p.goto(process.env.URL || "http://127.0.0.1:5173/Atlasia-OS/");
-await p.waitForSelector(".switches", { timeout: 7000 });
+await p.waitForSelector(".cells", { timeout: 7000 });
+assert.equal(await p.locator("h1").textContent(), "Turing’in kâğıt makinesi");
+assert.equal(await p.locator("[data-a=prev]").isDisabled(), true);
 await p.evaluate(() => document.fonts.ready);
 await p.screenshot({ path: "/tmp/desktop.png" });
 await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
@@ -31,6 +33,20 @@ const click = (a) =>
     .locator('[data-a="' + a + '"]')
     .first()
     .click({ timeout: 3500 });
+await click("next");
+await p.waitForSelector('h1:text("Durum ve algoritma")');
+await click("next");
+await p.waitForSelector(".switches");
+await click("lessons");
+await click("technical");
+await click("close");
+assert.equal(await p.locator("[data-a=prev]").isDisabled(), true);
+await p.reload();
+await p.waitForSelector(".switches");
+assert.equal(await p.locator("[data-a=prev]").isDisabled(), true);
+await click("lessons");
+await click("historical");
+await click("close");
 await click("flip:0");
 assert.equal(await p.locator(".readout b").nth(1).innerText(), "43");
 await p.reload();

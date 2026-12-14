@@ -1,3 +1,4 @@
+import { eras, chronology } from "./chronology";
 import { checkpoint, versions, recover } from "./storage";
 import { projects, snippets } from "./projects";
 import { dictionary, normalize } from "./dictionary";
@@ -17,8 +18,9 @@ const route = (i: number) => {
     [l.stage + 1, Math.floor(l.j / 4) + 1, (l.j % 4) + 1].map(pad).join("/")
   );
 };
+const sequence = () => (state.technical ? order : chronology);
 const link = (i: number) =>
-  `<a class="row ${current === i ? "selected" : ""}" href="${route(i)}"><code>${pad(lessons[i].j + 1)}</code>${lessons[i].title}${icon("ChevronRight")}</a>`;
+  `<a class="row ${current === i ? "selected" : ""}" href="${route(i)}"><code>${pad(state.technical ? lessons[i].j + 1 : chronology.indexOf(i) + 1)}</code>${lessons[i].title}${icon("ChevronRight")}</a>`;
 const fmt = (s: string) =>
   esc(s).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
 function settings() {
@@ -46,7 +48,14 @@ function render() {
     void save();
   }
   const l = lessons[i];
-  const count = lessons.filter((x) => x.stage === l.stage).length;
+  const era = eras.find((e) => (e[3] as readonly number[]).includes(i))!;
+  const count = state.technical
+    ? lessons.filter((x) => x.stage === l.stage).length
+    : chronology.length;
+  const step = state.technical ? l.j + 1 : chronology.indexOf(i) + 1;
+  const chapter = state.technical
+    ? pad(l.stage + 1) + " · " + stages[l.stage]
+    : era[0] + " · " + era[1];
   document.title = l.title + " · Atlasia OS";
   settings();
   q("#app").innerHTML =
@@ -54,16 +63,16 @@ function render() {
  <aside id="warn">Kalıcı kayıt kullanılamıyor. Projelerim menüsünden yedek alabilirsin.</aside>
  <main class="${labOnly ? "solo" : ""}">
  <aside id="lesson">
- <div class="chapter"><button class="mobilelab" data-a="jump">Laboratuvara geç ↓</button><button data-a="lessons">${icon("List")}${pad(l.stage + 1)} · ${stages[l.stage]} ${icon("ChevronDown")}</button>
+ <div class="chapter"><button class="mobilelab" data-a="jump">Laboratuvara geç ↓</button><button data-a="lessons">${icon("List")}<span>${chapter}</span> ${icon("ChevronDown")}</button>
  ${btn("mark", "Bookmark", "Yer imi", false, state.bookmarks.includes(i) ? "marked" : "")}</div>
- <div class="article"><div class="progress"><span>Ders ${pad(l.j + 1)} <em>/ ${count}</em></span><div><i style="width:${((l.j + 1) * 100) / count}%"></i></div></div>
- <h1>${l.title}</h1><p>${fmt(l.intro)}</p>
+ <div class="article"><div class="progress"><span>Ders ${pad(step)} <em>/ ${count}</em></span><div><i style="width:${(step * 100) / count}%"></i></div></div>
+ ${state.technical ? "" : `<details class="context" ${era[3][0] === i ? "open" : ""}><summary>${era[0]} · Dönemin sorusu</summary><p>${era[2]}</p></details>`}<h1>${l.title}</h1><p>${fmt(l.intro)}</p>
  ${l.head ? `<h2>${l.head}</h2><p>${fmt(l.detail)}</p><p>${fmt(l.extra)}</p>` : `<h2>${l.module}</h2><p>${l.lab === "cpu" ? "Adım ile tek komut yürüt. PC sıradaki adresi, IR son işlem kodunu gösterir. Değişen yazmaçları komutla birlikte oku." : names[l.lab] + " bölümünde bir seferde tek değeri değiştir. İşlem günlüğünde önceki ve yeni durumları karşılaştır."}</p>`}
  <div class="try"><h3>${icon("MousePointerClick")}Şimdi sen dene</h3>${l.task}</div>
  <div class="extra">${btn("notes", "StickyNote", state.notes[i] ? "Notlarım" : "Not ekle", true)}${btn("sources", "ExternalLink", "Kaynaklar", true)}</div></div>
- <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === order.at(-1) ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer"></div>
+ <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === sequence().at(-1) ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer"></div>
  </aside><section id="workspace" aria-label="Etkileşimli laboratuvar"></section></main>`;
-  q('[data-a="prev"]').toggleAttribute("disabled", !i);
+  q('[data-a="prev"]').toggleAttribute("disabled", i === sequence()[0]);
   q("#resizer").onpointerdown = (e) => {
     e.preventDefault();
     const target = q("#resizer");
@@ -201,16 +210,37 @@ function command(a: string) {
     case "close":
       modal.close();
       break;
+    case "technical":
+    case "historical":
+      if (state.technical !== (a === "technical")) {
+        state.technical = a === "technical";
+        void save();
+        render();
+      }
+      command("lessons");
+      break;
+    case "first":
+      modal.close();
+      location.hash = route(sequence()[0]);
+      break;
     case "lessons":
       show(
         "Ders planı",
-        stages
-          .map((s, j) =>
-            lessons.some((l) => l.stage === j)
-              ? `<details ${lessons[current].stage === j ? "open" : ""}><summary>${pad(j + 1)} · ${s}</summary>${lessons.map((l, k) => (l.stage === j ? (l.j % 4 === 0 ? "<h3>" + l.module + "</h3>" : "") + link(k) : "")).join("")}</details>`
-              : `<div class="row muted">${pad(j + 1)} · ${s}<small>Planlandı</small></div>`,
-          )
-          .join(""),
+        `<div class="choices"><button data-a="historical" aria-pressed="${!state.technical}">Kronolojik</button><button data-a="technical" aria-pressed="${state.technical}">Teknik sıra</button></div><p class="path-intro">${state.technical ? "Konular teknik ön koşullara göre sıralanır." : "Tarihler dönüm noktalarını gösterir. Aynı dönemin derslerinde günümüzden örnekler de kullanılır."}</p><button data-a="first">İlk derse git →</button>` +
+          (!state.technical
+            ? eras
+                .map(
+                  ([year, title, , ids]) =>
+                    `<details ${(ids as readonly number[]).includes(current) ? "open" : ""}><summary>${year} · ${title}</summary>${ids.map(link).join("")}</details>`,
+                )
+                .join("")
+            : stages
+                .map((s, j) =>
+                  lessons.some((l) => l.stage === j)
+                    ? `<details ${lessons[current].stage === j ? "open" : ""}><summary>${pad(j + 1)} · ${s}</summary>${lessons.map((l, k) => (l.stage === j ? (l.j % 4 === 0 ? "<h3>" + l.module + "</h3>" : "") + link(k) : "")).join("")}</details>`
+                    : `<div class="row muted">${pad(j + 1)} · ${s}<small>Planlandı</small></div>`,
+                )
+                .join("")),
       );
       break;
     case "labs":
@@ -258,10 +288,10 @@ function command(a: string) {
       break;
     case "prev":
     case "next":
-      if (current === order.at(-1) && a === "next") command("lessons");
+      if (current === sequence().at(-1) && a === "next") command("lessons");
       else
         location.hash = route(
-          order[order.indexOf(current) + (a === "prev" ? -1 : 1)],
+          sequence()[sequence().indexOf(current) + (a === "prev" ? -1 : 1)],
         );
       break;
     case "settings":

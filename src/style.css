@@ -1277,7 +1277,150 @@ textarea {
   border-color: var(--orange);
   margin-bottom: 15px;
 }
-.open-lesson{font-size:12px;color:var(--orange);white-space:nowrap}
-.orbit{display:block;width:min(100%,390px);background:#111419;margin:14px auto;border-radius:10px}
-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--mono);color:#ffba97}
-.dialogbody details p{margin-top:10px}
+.open-lesson {
+  font-size: 12px;
+  color: var(--orange);
+  white-space: nowrap;
+}
+.orbit {
+  display: block;
+  width: min(100%, 390px);
+  background: #111419;
+  margin: 14px auto;
+  border-radius: 10px;
+}
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 15px/1.6 var(--mono);
+  color: #ffba97;
+}
+.dialogbody details p {
+  margin-top: 10px;
+}
+.chapter button:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+}
+.chapter button:nth-child(2) span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.article .context {
+  margin-top: 15px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.article .context summary {
+  padding: 4px 0;
+  font-weight: 550;
+  color: var(--orange);
+  border: none;
+}
+.article .context p,
+.path-intro {
+  font-size: 0.92em;
+  color: #c8cbd5;
+  margin: 10px 0;
+}
+.dialogbody .path-intro {
+  margin: 16px 0 4px;
+}
+.reader {
+  max-width: 740px;
+  margin: auto;
+}
+.readerLabel,
+.rules,
+.reading,
+.rules div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.readerLabel {
+  color: var(--dim);
+  font-weight: 500;
+}
+.rail {
+  margin: 24px 0 36px;
+  height: 10px;
+  border: 1px solid #454a58;
+  background: #242731;
+  border-radius: 5px;
+  position: relative;
+}
+.rail i {
+  width: 8%;
+  height: 26px;
+  position: absolute;
+  top: -9px;
+  left: calc(2.25% + var(--slot) * 12.5%);
+  background: linear-gradient(#ff9259, #e45926);
+  border-radius: 5px;
+  box-shadow: 0 0 18px #fa652744;
+  transition: left 0.18s;
+}
+.rail i:after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 9px);
+  top: 25px;
+  border: 9px solid transparent;
+  border-top: 13px solid #e45926;
+}
+.reader .cells {
+  background: #20232b;
+  padding: 10px 0;
+  border-block: 2px dashed #53596a;
+  gap: 0;
+}
+.reader .cells button {
+  margin: 0 4%;
+  border-radius: 6px;
+  padding: clamp(10px, 2cqw, 20px) 0;
+  font: clamp(24px, 5cqw, 42px) var(--mono);
+  color: #e6e8ef;
+}
+.reader .cells button.lit {
+  background: #512c21;
+  color: #ffab74;
+  box-shadow: 0 0 16px #fd6b1933;
+}
+.reading {
+  font: clamp(15px, 2.4cqw, 20px) var(--mono);
+  margin: 28px 0;
+  flex-wrap: wrap;
+}
+.reading b {
+  color: var(--orange);
+}
+.rules {
+  background: #1f222a;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 0;
+}
+.rules div {
+  width: 50%;
+  padding: 18px 4px;
+  font-size: clamp(12px, 2cqw, 16px);
+  gap: 7px;
+}
+.rules div + div {
+  border-left: 1px solid var(--line);
+}
+.rules code {
+  border: 1px solid #474a54;
+  border-radius: 5px;
+  padding: 5px 8px;
+  color: #ff915f;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail i {
+    transition: none;
+  }
+}

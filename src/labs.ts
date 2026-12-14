@@ -165,15 +165,15 @@ function content() {
   if (lab === "bits") return bitBoard(a);
   if (lab === "cpu") return renderCPU();
   if (lab === "tape")
-    return `<h2>${v[9] ? "Durdu" : "Tarama"}</h2><div class="cells">${v
+    return `<div class="reader"><div class="readerLabel">${icon("Cpu")} Okuma kafası</div><div class="rail" style="--slot:${Math.min(v[8], 7)}"><i></i></div><div class="cells">${v
       .slice(0, 8)
       .map(
         (x, j) =>
-          `<button data-a="cell:${j}" class="${j === v[8] ? "lit" : ""}">${x}</button>`,
+          `<button data-a="cell:${j}" aria-label="${j + 1}. kare, değer ${x}" class="${j === v[8] ? "lit" : ""}">${x}</button>`,
       )
       .join(
         "",
-      )}</div><p>${desc()}</p><p>1 → sağa ilerle　 0 → 1 yaz ve dur</p>`;
+      )}</div><div class="reading"><b>${v[9] ? "Durdu" : "Tarama"}</b> ${desc()}</div><div class="rules"><div><code>1</code> Sağa ilerle →</div><div><code>0</code> 1 yaz ve dur</div></div></div>`;
   if (lab === "reg")
     return `${choices(["Yükle", "Tut", "Artır"], gate)}<p>${numberInput("D", a, 0)}</p><div class="binary">${bin(b)}</div><h2>Q = ${b}</h2><p>Yükselen kenar sayısı · ${v[2]}</p>`;
   if (lab === "ram")

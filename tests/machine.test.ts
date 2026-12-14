@@ -140,3 +140,15 @@ it("Atlas fonksiyonları iç içe çağrılarda parametreyi korur", () => {
   k.shell("atlasc fn.at");
   expect(k.shell("./fn")).toBe("19 ");
 });
+import { chronology, eras } from "../src/chronology";
+it("kronolojik yol her derse bir kere uğrar", () => {
+  expect([...chronology].sort((a, b) => a - b)).toEqual(
+    lessons.map((_, i) => i),
+  );
+  const years = eras.slice(0, -1).map((e) => parseInt(e[0]));
+  expect(years).toEqual([...years].sort((a, b) => a - b));
+  const milestones = [
+    2, 44, 84, 86, 171, 72, 96, 98, 100, 102, 108, 103, 115, 359,
+  ];
+  expect(chronology.filter((x) => milestones.includes(x))).toEqual(milestones);
+});

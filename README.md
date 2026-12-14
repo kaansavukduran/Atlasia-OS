@@ -2,7 +2,9 @@
 
 [Türkçe atölyeyi aç](https://kaansavukduran.github.io/Atlasia-OS/)
 
-İlk üç aşamada dijital mantık, mimari ve Assembly üzerine 72 kısa ders yer alıyor. Dersler serbest sırada okunabilir. Bitleri değiştir, taşıma zincirini izle, bir Atlas-8 programı yaz. Projelerim menüsünden notlarını ve deneylerini JSON olarak yedekleyebilirsin.
+Varsayılan rota 1936’daki Turing modelinden başlayarak 30 tarihsel dönemde ilerler. Dönemler birer tarihsel bağlamdır. Kullanılan modern eğitim modelleri ve ilgili kavramların tamamı aynı yılda ortaya çıkmamıştır. Dersler menüsünden teknik sıraya geçebilir, mevcut kayıtlarını koruyarak ilk derse dönebilirsin. Tarih bölümünde 1642’den başlayan ek bir zaman çizelgesi var.
+
+Teknik rotanın ilk üç aşamasında dijital mantık, mimari ve Assembly üzerine 72 kısa ders yer alıyor. Dersler serbest sırada okunabilir. Bitleri değiştir, taşıma zincirini izle, bir Atlas-8 programı yaz. Projelerim menüsünden notlarını ve deneylerini JSON olarak yedekleyebilirsin.
 
 ## Geliştirme
 
