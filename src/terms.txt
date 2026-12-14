@@ -1,477 +1,515 @@
-Algoritma|Bir problemi çözmek için tanımlanmış işlem adımları.
-Hesaplanabilirlik|Bir işlevin algoritmayla hesaplanıp hesaplanamayacağını inceleyen alan.
-Durma problemi|Verilen programın verilen girdide sonlanıp sonlanmayacağı sorusu.
-Turing makinesi|Bant üzerinde kurallara göre okuyan ve yazan soyut hesaplama modeli.
-Bant|Turing makinesinin simgeleri sakladığı kareler dizisi.
-Okuma kafası|Bantta o anda işlem gören kareyi seçen düzenek.
-Alfabe|Bir modelin kullanabildiği simgeler kümesi.
-Durum|Bir sistemin sonraki davranışını belirlemeye yarayan mevcut bilgi.
-Durum geçişi|Bir olay üzerine sistemin başka bir duruma geçmesi.
-Sonlu otomat|Sonlu sayıda durum arasında girdiye göre geçiş yapan model.
-Deterministik|Aynı durum ve girdide aynı kararı veren.
-Önerme|Doğru ya da yanlış olabilen ifade.
-Boolean cebiri|Mantıksal değerler ve işlemler üzerinden kurulan cebir.
-Doğruluk tablosu|Her giriş birleşimi için mantık sonucunu gösteren tablo.
-Mantık kapısı|İki düzeyli sinyaller üzerinde bir mantık işlemi yapan devre.
-AND|Bütün girişleri 1 iken 1 verir.
-OR|En az bir girişi 1 iken 1 verir.
-NOT|Girişin mantıksal tersini üretir.
-XOR|İki giriş farklıysa 1 verir.
-NAND|AND sonucunun tersini üretir.
-NOR|Tüm girişler 0 ise 1 verir.
-XNOR|İki giriş eşitse 1 verir.
-De Morgan kuralları|Tersleme altında VE ile VEYA işlemlerinin nasıl yer değiştirdiğini gösterir.
-Özdeşlik|İzin verilen tüm değerlerde doğru kalan eşitlik.
-Küme|Birbirinden farklı öğeler topluluğu.
-Birleşim|Kümelerin en az birinde bulunan öğelerin bütünü.
-Kesişim|İki kümede ortak olan öğelerin bütünü.
-Alt küme|Bütün üyeleri başka bir kümede bulunan küme.
-Boş küme|Hiç öğesi olmayan küme.
-Kartezyen çarpım|Kümelerden sırayla birer öğe seçerek oluşan bütün sıralı gruplar.
-İkili ilişki|İki kümenin elemanları arasındaki sıralı eşleşmeler kümesi.
-Taban|Konumsal sayı sisteminde basamak ağırlıklarını belirleyen sayı.
-İkili sistem|0 ve 1 rakamlarını kullanan iki tabanlı gösterim.
-Sekizlik sistem|Üç bitlik grupları 0–7 ile ifade eden gösterim.
-Onaltılık sistem|Dört bitlik grupları 0–9 ve A–F ile ifade eden gösterim.
-Nibble|Dört bitlik yarım bayt.
-MSB|Bir sayıdaki en yüksek ağırlıklı bit.
-LSB|Bir sayıdaki en düşük ağırlıklı bit.
-İkinin tümleyeni|Negatif değerleri sabit genişlikte tersleme ve bir ekleme yoluyla gösteren sistem.
-İşaret biti|İşaretli sayıdaki negatiflik bilgisini taşıyan bit.
-İşaret genişletme|Daha geniş gösterimde üst bitleri işaret bitiyle doldurma.
-Sıfır genişletme|Daha geniş gösterimde üst bitleri sıfırla doldurma.
-Bit maskesi|Seçilen bitler üzerinde işlem yapmaya yarayan desen.
-Mantıksal kaydırma|Boşalan basamaklara sıfır koyarak bitleri taşıma.
-Aritmetik sağa kaydırma|Sağa kaydırırken üst basamaklarda işaret bitini koruma.
-Döndürme|Dışarı çıkan bitin diğer uçtan geri girdiği kaydırma.
-Modüler aritmetik|Sayıları belirli bir sayıya bölümden kalanlarına göre işleme.
-KiB|1024 baytlık birim.
-MiB|1024 KiB büyüklüğünde birim.
-GiB|1024 MiB büyüklüğünde birim.
-kB|1000 baytlık birim.
-ASCII|128 denetim ve metin karakterine sayı atayan kodlama.
-Unicode|Karakterleri kod noktalarıyla tanımlayan uluslararası standart.
-UTF-8|Unicode skaler değerlerini bir ile dört bayt arasında kodlayan biçim.
-Kod noktası|Unicode uzayındaki sayısal konum.
-Gerilim|İki nokta arasındaki elektriksel potansiyel farkı.
-Akım|Birim zamanda taşınan elektrik yükü.
-Direnç|Gerilim ile akım arasındaki oranla ölçülen elektriksel özellik.
-Röle|Elektrik sinyaliyle başka bir devreyi açıp kapatan anahtar.
-Yarı iletken|İletkenliği malzeme ve çalışma koşullarıyla ayarlanabilen madde.
-Transistör|Elektriksel sinyali anahtarlayabilen veya yükseltebilen bileşen.
-MOSFET|Kapı gerilimiyle bir kanalın iletimini denetleyen transistör.
-CMOS|Tamamlayıcı MOS transistörlerini birlikte kullanan devre teknolojisi.
-Mantık seviyesi|Devrenin 0 veya 1 kabul ettiği sinyal aralığı.
-Eşik|Sinyalin yorumunun değiştiği sınır.
-Gürültü payı|Sinyalin yanlış okunmadan tolere edebildiği bozulma miktarı.
-Yayılma gecikmesi|Girişteki değişimin çıkışta görülmesine kadar geçen süre.
-Saat sinyali|Sıralı devrelerin işlem anlarını belirleyen düzenli işaret.
-Yükselen kenar|Sinyalin düşük düzeyden yükseğe geçişi.
-Düşen kenar|Sinyalin yüksek düzeyden düşüğe geçişi.
-Frekans|Birim zamanda gerçekleşen çevrim sayısı.
-Periyot|Bir çevrimin tamamlanma süresi.
-Hertz|Saniyede bir çevrime eşit frekans birimi.
-Latch|Etkinlik düzeyine bağlı olarak veri geçiren veya saklayan devre.
-Setup süresi|Saat kenarından önce girişin kararlı kalması gereken süre.
-Hold süresi|Saat kenarından sonra girişin kararlı kalması gereken süre.
-Birleşimsel devre|Çıkışı yalnız mevcut giriş değerlerine bağlı devre.
-Sıralı devre|Çıkışı saklanan duruma da bağlı olan devre.
-Çoklayıcı|Seçim girişine göre birden çok kaynaktan birini çıkışa bağlar.
-Çözücü|İkili bir kodu karşılık gelen seçme sinyaline dönüştürür.
-Yarım toplayıcı|İki bitin toplamını ve eldeyi hesaplar.
-Tam toplayıcı|İki giriş bitiyle önceki basamağın taşımasını toplar.
-Dalgalı taşıma|Eldenin basamaklar arasında sırayla yayıldığı toplama düzeni.
-Veri yolu|Bileşenler arasında veri taşıyan bağlantılar.
-Adres yolu|Okunacak veya yazılacak konumu seçen hatlar.
-Denetim yolu|Okuma ve yazma gibi işlemleri bildiren sinyal hatları.
-İşlemci|Bir komut setine göre program yürüten birim.
-Kontrol birimi|Komutları gerekli veri yolu ve işlem sinyallerine dönüştüren bölüm.
-Yazmaç bankası|Birlikte adreslenebilen yazmaçlar grubu.
-Sayaç|Olay veya saat darbelerine göre değer değiştiren devre.
-Akümülatör|Bazı işlemcilerde aritmetik sonuçların varsayılan yazmacı.
-Makine sözcüğü|Bir mimarinin doğal işlem genişliğindeki veri parçası.
-ISA|Yazılımın kullanabildiği komut ve işlemci durumu sözleşmesi.
-RISC|Genellikle sade işlemleri ayrı komutlarla ifade eden mimari yaklaşım.
-CISC|Daha karmaşık işleri tek komutta ifade edebilen komut seti yaklaşımı.
-RISC-V|Açık standartlı, uzantılarla genişletilebilen bir komut seti ailesi.
-x86|8086 ile başlayan işlemci komut seti ailesi.
-PDP-7|İlk UNIX çalışmalarında kullanılan DEC bilgisayarı.
-PDP-11|C ve UNIX’in erken gelişiminde kullanılan 16 bitlik bilgisayar ailesi.
-Manchester Baby|1948’de elektronik bellekteki programı çalıştıran deneysel bilgisayar.
-Saklı program|Komutların bellekte saklanıp oradan alınması ilkesi.
-Harvard mimarisi|Veri ve komutlar için ayrı depolama yolları kullanan düzen.
-Von Neumann mimarisi|Komutlar ve verilerin ortak bellekte tutulabildiği bilgisayar modeli.
-Big-endian|En yüksek anlamlı baytı en düşük adrese koyan düzen.
-Fetch|Sıradaki komutun bellekten alınması.
-Decode|İşlem kodu ve işlenenlerin yorumlanması.
-Execute|Komutun tanımladığı işlemin yürütülmesi.
-Boru hattı|Farklı komutların farklı evrelerini aynı anda işleyen düzen.
-Veri bağımlılığı|Bir işlemin önceki bir işlemin değerine ihtiyaç duyması.
-İleri besleme|Yeni sonucu yazmaç güncellemesini beklemeden sonraki evreye iletme.
-Dallanma tahmini|Koşul çözülmeden olası sonraki komut yolunu seçme.
-Önbellek satırı|Önbellekle alt düzey bellek arasında birlikte aktarılan bayt grubu.
-Zamansal yerellik|Yakın geçmişte kullanılan veriye yeniden erişme eğilimi.
-Mekânsal yerellik|Bir adrese yakın konumlara da erişme eğilimi.
-SRAM|Güç varken periyodik yenileme istemeyen statik bellek.
-DRAM|Veriyi korumak için düzenli yenileme gerektiren dinamik bellek.
-Flash bellek|Enerji kesildiğinde bilgiyi koruyan elektronik depolama türü.
-MMIO|Aygıt yazmaçlarını bellek adresleri üzerinden kullanma yöntemi.
-DMA|Bir aygıtın her bayt için işlemci komutu gerektirmeden bellekle veri alışverişi yapması.
-Assembly|Makine komutlarını simgesel adlarla yazma dili.
-Makine kodu|İşlemcinin doğrudan çözdüğü kodlanmış komutlar.
-Etiket|Bir konuma başvurmak için kullanılan simgesel ad.
-Immediate|Sayısal değerin doğrudan komut içinde taşındığı işlenen biçimi.
-Dolaylı adresleme|Veri konumunu başka bir yerde tutulan adresle seçme.
-Ofset|Bir başlangıç konumuna göre uzaklık.
-Dallanma|Yürütmenin başka bir komut adresinden sürmesi.
-Koşullu atlama|Bir koşul sağlandığında program sayacını başka adrese yöneltme.
-Alt program|Birden fazla noktadan çağrılabilen komut grubu.
-Dönüş adresi|Bir yordam bittiğinde yürütmenin devam edeceği adres.
-PUSH|Yığının üstüne yeni değer koyma işlemi.
-POP|Yığının üstündeki değeri çıkarma işlemi.
-CALL|Dönüş konumunu saklayarak alt programa geçiş.
-RET|Saklanmış dönüş adresinden yürütmeye devam etme komutu.
-MOV|Atlas-8’de sabit değeri yazmaca yükler.
-COPY|Atlas-8’de bir yazmaç değerini diğerine kopyalar.
-LOAD|Bellekten yazmaca okuma komutu.
-STORE|Yazmaçtan belleğe yazma komutu.
-CMP|Değerleri karşılaştırıp durum bayraklarını güncelleyen komut.
-JMP|Koşul aramadan hedef adrese atlayan komut.
-JZ|Sıfır bayrağı açıkken dallanan komut.
-JNZ|Sıfır bayrağı kapalıyken dallanan komut.
-HALT|Atlas işlemcisinde yürütmeyi durduran komut.
-NOP|Yürütme sırasını ilerletirken başka işlem yapmayan komut.
-ABI|Derlenmiş bileşenlerin veri düzeni ve çağrı kurallarını belirleyen ikili arayüz.
-Çağrı sözleşmesi|Parametre, sonuç ve yazmaçların nasıl paylaşılacağını tarif eder.
-Stack frame|Bir fonksiyon çağrısına ayrılmış yığın bölümü.
-Bağlayıcı|Nesne dosyalarındaki başvuruları çözerek program veya kütüphane oluşturan araç.
-Yükleyici|Yürütülebilir görüntüyü belleğe yerleştirip programı başlatan bileşen.
-Nesne dosyası|Makine koduyla bağlama bilgilerini taşıyan ara dosya.
-Yeniden konumlandırma|Kod yerleştiğinde adres başvurularını uygun konuma göre düzeltme.
-Statik bağlama|Gerekli kütüphane kodunu derleme zincirinde çıktıya katma.
-Dinamik bağlama|Paylaşılan kütüphane başvurularını yükleme veya yürütme sırasında çözme.
-ELF|Birçok UNIX benzeri sistemde kullanılan nesne ve program biçimi.
-Kaynak kodu|Bir programın geliştiricinin düzenlediği dildeki metni.
-Çeviri birimi|C’de önişleme sonrasında birlikte derlenen kaynak bütünü.
-Önişlemci|C kaynaklarında ekleme ve makro yönergelerini işleyen araç.
-Makro|Önişleme sırasında belirteçlerle genişletilen tanım.
-Başlık dosyası|Ortak bildirimlerin kaynaklara eklenmesini sağlayan dosya.
-Bildirim|Bir adın varlığını ve özelliklerini derleyiciye duyuran ifade.
-Tanım|Bir nesneyi oluşturan veya fonksiyonun gövdesini veren bildirim.
-Değişken|Programın değerle ilişkilendirdiği adlandırılmış öğe.
-Sabit|Değişmeden kullanılan değer.
-Veri türü|Olası değerleri ve geçerli işlemleri tanımlayan sınıf.
-Tamsayı|Kesir bölümü olmayan sayı.
-Kayan nokta|Sayıyı anlamlı basamaklar ve üs yardımıyla temsil eden biçim.
-Sabit nokta|Kesir basamaklarının konumu önceden belirlenmiş sayı biçimi.
-Yuvarlama|Tam gösterilemeyen değeri temsil edilebilir bir değere dönüştürme.
-Hassasiyet|Bir gösterimde ayırt edilebilen anlamlı basamak kapasitesi.
-IEEE 754|Kayan noktalı aritmetik biçimlerini ve işlem kurallarını tanımlayan standart.
-NaN|Kayan noktalı hesapta sayı olmayan sonucu belirten özel değer.
-İşaretçi|Bir nesnenin veya fonksiyonun adresini temsil edebilen değer.
-NULL|C’de boş işaretçi sabiti için kullanılan makro.
-Dereference|İşaretçinin gösterdiği nesneye erişme işlemi.
-İşaretçi aritmetiği|Adresi gösterilen türün eleman boyuna göre ilerletme veya geri alma.
-Dizi|Aynı türden öğelerin ardışık saklandığı yapı.
-İndis|Bir dizideki elemanın sıra konumu.
-Dizgi|Metni temsil eden karakter veya kod birimleri dizisi.
-Sonlandırıcı|Bir veri dizisinin sonunu işaretleyen özel değer.
-Struct|Adlandırılmış alanları tek kayıtta birleştiren tür.
-Union|Üyelerin aynı bellek alanını paylaştığı tür.
-Enum|Adlandırılmış seçenekleri bir araya getiren tür.
-Hizalama|Veri adresini mimarinin beklediği katlara yerleştirme kuralı.
-Dolgu|Alanları hizalamak için araya bırakılan kullanılmayan baytlar.
-sizeof|C’de bir türün veya ifadenin nesne boyutunu bayt cinsinden veren işleç.
-Heap alanı|Dinamik olarak ayrılan nesneler için kullanılan bellek bölgesi.
-malloc|C’de belirtilen bayt sayısı kadar başlatılmamış alan isteyen fonksiyon.
-calloc|Öğe dizisi için sıfır bitleriyle başlatılmış alan isteyen C fonksiyonu.
-realloc|Önceden ayrılmış alanın boyunu değiştirmeye çalışan C fonksiyonu.
-free|Dinamik ayrılan alanın kullanımını sonlandıran C fonksiyonu.
-Yaşam süresi|Bir nesnenin geçerli olduğu çalışma aralığı.
-Kapsam|Bir adın erişilebilir olduğu program bölgesi.
-Bellek sızıntısı|İhtiyaç kalmadığı halde kullanılabilir havuza dönmeyen bellek.
-Sarkan işaretçi|Yaşam süresi bitmiş bir nesneyi gösteren işaretçi.
-Tanımsız davranış|Dil standardının sonuç için şart koymadığı işlem.
-volatile|C’de belirli nesne erişimlerinin gözlemlenebilir olmasını sağlayan niteleyici.
-Fonksiyon işaretçisi|Belirli imzalı bir fonksiyonu seçen adres değeri.
-Parametre|Bir yordamın girdi almak için tanımladığı yerel ad.
-Argüman|Çağrı sırasında parametreye verilen değer veya ifade.
-Özyineleme|Bir işlemin çözümünde aynı işlemi daha küçük bir örnek için çağırması.
-Taban durum|Özyinelemenin yeni çağrı yapmadan sonuç verdiği durum.
-Döngü|Koşula veya sayaca bağlı tekrarlanan kod.
-Değişmez|Tanımlı adımlarda korunması gereken özellik.
-Kısa devre değerlendirmesi|Sonuç belli olduğunda kalan mantık ifadesini değerlendirmeme.
-İfade|Hesaplanan bir değer veya yan etki üreten program parçası.
-Deyim|Bir eylemi veya kontrol akışını belirten dil birimi.
-Gramer|Bir dilde geçerli yapıların kuruluş kuralları.
-Sözcük çözümleme|Kaynak karakterlerini anlamlı belirteçlere ayırma.
-Token|Tarayıcının ürettiği ad, sayı veya işleç gibi birim.
-Lexeme|Kaynakta bir belirtece karşılık gelen gerçek karakter dizisi.
-Ayrıştırıcı|Belirteçlerden dilbilgisi kurallarına göre yapı çıkaran bileşen.
-AST|Gereksiz yazım ayrıntılarını çıkartan soyut sözdizimi ağacı.
-Öncelik|Bir ifadede hangi işlemin daha sıkı bağlandığını belirleyen kural.
-Birleşme yönü|Eşit öncelikli işlemlerin nasıl gruplanacağını belirleyen kural.
-Sembol tablosu|Program adlarını tür, konum ve kapsam bilgileriyle eşleyen kayıtlar.
-Anlam analizi|Geçerli biçimdeki kodun dilin anlam kurallarına uyup uymadığını inceleme.
-Tür denetimi|Bir işlemin verilen veri türleri için geçerli olup olmadığını inceleme.
-Yorumlayıcı|Kaynak veya ara gösterimdeki bir programı doğrudan değerlendiren yazılım.
-Ara gösterim|Derleyicinin kaynakla hedef arasında işlediği program biçimi.
-Ön uç|Dili okuyup iç gösterime çeviren derleyici bölümü.
-Arka uç|Hedef mimariye uygun komutları üreten derleyici bölümü.
-Sabit katlama|Bilinen girdili ifadeyi derleme aşamasında hesaplama.
-Ölü kod|Yürütülmeyen veya gözlemlenebilir sonuca katkı sağlamayan kod.
-Yazmaç tahsisi|Geçici değerlerin işlemci yazmaçlarına dağıtılması.
-Bayt kodu|Genellikle bir sanal makine için tasarlanan komut gösterimi.
-JIT|Kodun yürütme sırasında hedef makine komutlarına çevrilmesi.
-Lex|Kurallardan sözcük çözümleyici üreten geleneksel UNIX aracı.
-YACC|Gramer tanımından sözdizimi ayrıştırıcısı üreten araç.
-Make|Hedefleri bağımlılıklarına göre güncelleyen derleme aracı.
-Makefile|Make için hedefler, gereksinimler ve tarifleri içeren dosya.
-Çapraz derleme|Bir sistemde çalışıp başka bir hedef için program üretme.
-Self-hosting|Bir sistemin kendi geliştirme araçlarını kendi üzerinde çalıştırabilmesi.
-GCC|Birden fazla kaynak dili ve işlemciyi destekleyen GNU derleyici koleksiyonu.
-LLVM|Ara gösterim, iyileştirme ve kod üretimi bileşenleri sunan derleyici altyapısı.
-ACK (derleyici)|Amsterdam Compiler Kit adlı taşınabilir derleyici araçları bütünü.
-BCPL|B ve C dillerinin gelişimini etkileyen sistem programlama dili.
-FORTRAN|Bilimsel ve sayısal hesaplama için geliştirilen programlama dili.
-COBOL|İş kayıtlarını ve ticari veriyi işlemeye yönelik programlama dili.
-PIC|COBOL alanının biçimini tanımlayan PICTURE ifadesinin kısa adı.
-FLOW-MATIC|İngilizceye yakın ticari veri işleme dili ve COBOL öncüllerinden biri.
-Veri yapısı|Verilerin belirli işlemleri kolaylaştıracak biçimde düzenlenmesi.
-Karmaşıklık|Girdi boyutuna göre gereken kaynakların değişimi.
-Büyük O|Bir işlevin büyüme hızına asimptotik üst sınır veren gösterim.
-Sabit zaman|Girdi boyutuyla artmayan işlem maliyeti.
-Doğrusal zaman|İş yükünün girdi boyuyla doğru orantılı büyüdüğü durum.
-Logaritmik zaman|Her adımda kalan aralığı sabit oranda küçülten aramalarda görülen büyüme.
-Amortize maliyet|Bir işlem dizisinin toplam maliyetini işlemler arasında paylaştıran ölçü.
-Dinamik dizi|Gerektiğinde daha geniş bir depoya taşınabilen dizi.
-Bağlı liste|Öğelerin birbirine bağlantılarla ulaştığı doğrusal yapı.
-Düğüm|Liste, ağaç veya graf içindeki bir öğe.
-Kuyruk|Tipik olarak ilk eklenen öğeyi önce veren yapı.
-FIFO|İlk girenin ilk çıktığı hizmet sırası.
-LIFO|Son girenin ilk çıktığı hizmet sırası.
-Deque|Her iki uçtan ekleme ve çıkarma yapılabilen kuyruk.
-Halka tamponu|Son konumdan sonra başa dönerek sabit alan kullanan yapı.
-Öncelik kuyruğu|En yüksek öncelikli öğeyi önce erişilebilir tutan yapı.
-Ağaç|Döngü içermeyen bağlantılı graf.
-Kök|Köklü ağacın başlangıç düğümü.
-Yaprak|Köklü ağaçta çocuğu olmayan düğüm.
-İkili ağaç|Her düğümün en çok iki çocuğunun olduğu ağaç.
-İkili arama ağacı|Alt ağaçları anahtar sırasına göre düzenleyen ikili ağaç.
-İkili yığın|Ebeveyn ile çocuklar arasında belirli bir öncelik sırası bulunan tamlığa yakın ikili ağaç.
-Graf|Düğümler ve onları birbirine bağlayan kenarlar kümesi.
-Kenar|İki graf düğümü arasındaki bağlantı.
-DAG|Yönlü döngü içermeyen graf.
-Topolojik sıralama|Her ön koşulu ona bağlı öğeden önce yerleştiren sıra.
-BFS|Önce başlangıca en yakın katmanı ziyaret eden gezinme.
-DFS|Bir dalı derinlemesine izleyip sonra geri dönen gezinme.
-İkili arama|Sıralı alanda ortadaki değere göre aralığı yarıya indirme.
-Kabarcık sıralaması|Komşu öğeleri karşılaştırıp ters sıradakileri değiştiren algoritma.
-Kararlı sıralama|Eşit anahtarların eski göreli sırasını koruyan sıralama.
-Hash fonksiyonu|Değişken büyüklükte veriyi belirli aralıkta bir özete eşler.
-Hash tablosu|Anahtarı bir özet üzerinden kayıt konumuna eşleyen veri yapısı.
-Kova|Hash tablosunda belirli bir özete atanmış saklama konumu.
-Çakışma|Farklı anahtarların aynı özet veya konuma eşlenmesi.
-Zincirleme|Aynı kovaya düşen kayıtları ek bir yapıda birlikte tutma.
-Doğrusal yoklama|Dolu kova sonrasında sıradaki konumları tek tek arama.
-Yük faktörü|Hash tablosundaki kayıt sayısının kova sayısına oranı.
-Bitmap|Her konum için bir bit kullanarak durum saklayan harita.
-İşletim sistemi|Donanım kaynaklarını yöneten ve programlara ortak hizmetler sunan yazılım.
-Firmware|Donanıma yakın, çoğunlukla kalıcı bellekte saklanan yazılım.
-BIOS|Klasik PC donanımını başlatıp yükleyiciye denetim veren ürün yazılımı.
-UEFI|Ürün yazılımı ile açılış yazılımları arasındaki standart arayüz.
-Bootloader|Çekirdeği uygun konuma yükleyip yürütmeyi ona devreden program.
-Önyükleme|Makinenin ilk komuttan kullanılabilir sisteme ulaşma süreci.
-Kullanıcı alanı|Uygulama kodunun sınırlı ayrıcalıkla çalıştığı ortam.
-Çekirdek alanı|İşletim sistemi çekirdeğine ayrılmış korumalı alan.
-Sistem çağrısı|Bir uygulamanın çekirdekten hizmet isteme arayüzü.
-Trap|Yürütme denetiminin işlemci tarafından bir işleyiciye aktarılması.
-İstisna|Komut yürütülürken ortaya çıkan ve özel işlem gerektiren olay.
-Kesme işleyicisi|Bir kesme geldiğinde çalışan yordam.
-Kesme vektörü|Kesmenin hangi işleyiciye yönleneceğini belirleyen giriş veya numara.
-Aygıt sürücüsü|İşletim sistemi işlemlerini belirli aygıtın komutlarına uyarlayan yazılım.
-Yoklama|Bir aygıtın durumunu düzenli okuyarak olay bekleme.
-Seri iletişim|Bitlerin aynı iletim yolu üzerinde art arda taşınması.
-UART|Paralel veriyi eşzamansız seri iletişime ve tersine dönüştüren birim.
-Süreç|Adres alanı ve kaynaklarıyla yürütülen program örneği.
-PID|İşletim sisteminin sürece verdiği sayısal kimlik.
-İş parçacığı|Bir süreç içinde kendi yürütme durumuna sahip akış.
-Bağlam|Yürütmenin kaldığı yerden sürebilmesi için korunan işlemci durumu.
-Bağlam değişimi|Bir işin durumunu saklayıp başka bir işin durumunu yükleme.
-Süreç tablosu|Çekirdeğin süreç durumlarını ve kaynak ilişkilerini tuttuğu kayıtlar.
-Hazır kuyruk|Çalışabilir durumda olup işlemci bekleyen görevlerin koleksiyonu.
-Bloklanma|Bir olay veya kaynak beklenirken görevin yürütülememesi.
-Zamanlayıcı|İşlemcide sırada hangi görevin çalışacağını seçen bileşen.
-Zaman dilimi|Bir göreve tek sırada ayrılan yürütme bütçesi.
-Zaman paylaşımı|İşlemci süresinin farklı işler veya kullanıcılar arasında bölünmesi.
-Ön alım|Görev kendisi bırakmadan yürütme hakkının geri alınması.
-Round Robin|Hazır görevleri sınırlı dilimlerle döngüsel sırada çalıştırma.
-FCFS|İşlerin geliş sırasına göre hizmet aldığı zamanlama.
-SJF|Tahmini çalışma süresi en kısa işi önce seçen zamanlama.
-MLFQ|Davranışa göre görevleri farklı öncelik kuyrukları arasında taşıyan zamanlama.
-Bekleme süresi|Bir işin hazır olduğu halde işlemciye ulaşamadığı toplam zaman.
-Yanıt süresi|İstek ile ilk yanıt arasında geçen zaman.
-Dönüş süresi|Bir işin gelişinden tamamlanmasına kadar geçen süre.
-İş hacmi|Birim sürede tamamlanan iş miktarı.
-Gecikme|Bir işlemin beklenen etkisinin görülmesine kadar geçen zaman.
-Aç kalma|Hazır bir görevin sürekli ertelenmesi.
-Yaşlandırma|Uzun bekleyen görevin önceliğini giderek artırma yöntemi.
-Eşzamanlılık|Birden fazla işin örtüşen zaman aralıklarında ilerleyebilmesi.
-Paralellik|Birden fazla işlemin aynı anda gerçekten yürütülmesi.
-Yarış durumu|Sonucun olayların zamanlamasına bağlı olarak değişmesi.
-Kritik bölüm|Paylaşılan kaynağa erişimi düzenlenmesi gereken kod.
-Mutex|Aynı anda yalnız bir yürütücünün sahip olabildiği kilit.
-Semafor|Kaynak izinlerini bir sayaçla yöneten eşzamanlama aracı.
-Kilitlenme|Görevlerin birbirlerinden bekledikleri kaynaklar nedeniyle ilerleyememesi.
-Atomik işlem|Diğer gözlemcilere bölünemez tek adım gibi görünen işlem.
-Koşul değişkeni|İş parçacıklarının bir koşul değişikliğini beklemesini sağlayan araç.
-Spinlock|Serbest bırakılana kadar etkin olarak denenen kilit.
-Bariyer|Katılımcılar belirli aşamaya ulaşana kadar ilerlemeyi bekleten eşzamanlama noktası.
-IPC|Süreçler arasında veri paylaşma ve haberleşme yöntemleri.
-Mesaj kuyruğu|Alıcı işleyene kadar iletileri tutan mekanizma.
-Paylaşılan bellek|Birden fazla sürecin erişimine eşlenen ortak bellek bölümü.
-Monolitik çekirdek|Temel işletim sistemi hizmetlerinin çoğunu çekirdek alanında yürüten tasarım.
-Mikroçekirdek|Birçok hizmeti ayrı süreçlere çıkaran küçük çekirdek tasarımı.
-Hata yalıtımı|Bir bileşendeki arızanın diğerlerine yayılmasını sınırlama.
-Sanal bellek|Program adreslerini fiziksel konumlardan ayıran yönetim yaklaşımı.
-Sanal adres|Programın kendi adres alanında kullandığı konum.
-Fiziksel adres|Bellek sisteminde karşılık gelen donanım adresi.
-Adres alanı|Bir programın veya sistemin adresleyebildiği konumlar bütünü.
-Sayfa|Sanal belleğin sabit boyutlu yönetim birimi.
-Çerçeve|Fiziksel bellekte bir sayfayı alabilen bölüm.
-Sayfa tablosu|Sanal sayfa eşlemeleriyle erişim izinlerini tutan yapı.
-MMU|Adres çevirisi ve erişim denetimini gerçekleştiren donanım.
-TLB|Son kullanılan adres çevirilerini saklayan hızlı önbellek.
-Sayfa hatası|Bir erişimin mevcut sayfa eşlemesiyle tamamlanamaması olayı.
-Talep üzerine sayfalama|Sayfaları ilk kullanım sırasında belleğe getirme yöntemi.
-LRU|En uzun süredir kullanılmayan kaydı çıkaran değiştirme ilkesi.
-Belady anomalisi|Bazı yöntemlerde kapasite artarken sayfa hatalarının da artabilmesi.
-İç parçalanma|Ayrılmış alanın içinde kullanılamadan kalan bölüm.
-Dış parçalanma|Boş alanın ayrı küçük parçalar halinde dağılması.
-Swap|Bellekteki verileri gerektiğinde ikincil depolamaya taşıma alanı veya işlemi.
-Copy-on-write|Ortak verinin özel kopyasını ilk yazmada üretme tekniği.
-Çalışma kümesi|Bir işin yakın zamanda etkin kullandığı sayfalar.
-Bellek koruması|Erişimleri izin verilen adres ve işlem türleriyle sınırlama.
-Sanal makine|Yazılım tarafından sağlanan programlanabilir bilgisayar ortamı.
-Emülatör|Başka bir makinenin davranışını taklit eden yazılım.
-Hipervizör|Sanal makinelerin donanım kaynaklarını paylaşmasını yöneten katman.
-QEMU|İşlemcileri ve aygıtları modelleyebilen açık kaynaklı sanallaştırma aracı.
-KVM|Linux çekirdeğinin donanım destekli sanallaştırma altyapısı.
-UNIX|Bell Labs’te gelişen, çok kullanıcılı işletim sistemi ailesinin öncüsü.
-Multics|Zaman paylaşımı ve koruma üzerine etkili bir işletim sistemi projesi.
-CTSS|MIT’de geliştirilen erken zaman paylaşımı sistemlerinden biri.
-COHERENT|Mark Williams Company tarafından geliştirilen UNIX uyumlu sistem.
-MINIX|Andrew Tanenbaum’un eğitim için başlattığı mikroçekirdekli sistem.
-Linux|Linus Torvalds’ın 1991’de başlattığı açık kaynaklı çekirdek.
-BSD|Berkeley’deki UNIX çalışmalarından doğan dağıtımlar ailesi.
-FreeBSD|BSD geleneğini sürdüren açık kaynaklı işletim sistemi.
-GNU|Özgür bir UNIX uyumlu işletim sistemi geliştirme projesi.
-xv6|MIT’nin işletim sistemleri eğitimi için geliştirdiği küçük çekirdek.
-Kabuk|Kullanıcı komutlarını yorumlayıp programları başlatan yazılım.
-Terminal|Metin girdisi ve çıktısı üzerinden etkileşimi sağlayan uç.
-Terminal emülatörü|Bir metin terminalinin davranışını yazılımla sağlayan uygulama.
-Komut satırı|Komut ve argümanların metin olarak girildiği arayüz.
-Pipe|Bir sürecin çıktısını diğerinin girdisine taşıyan kanal.
-Standart giriş|UNIX’te varsayılan okuma akışı, dosya tanımlayıcısı 0.
-Standart çıkış|UNIX’te olağan sonuçların yazıldığı akış, dosya tanımlayıcısı 1.
-Standart hata|Tanı iletilerine ayrılmış akış, dosya tanımlayıcısı 2.
-Yönlendirme|Bir akışı başka bir dosyaya veya kanala bağlama.
-Dosya tanımlayıcısı|Süreç içinde açık bir kaynağa başvurmak için kullanılan tamsayı.
-fork|Çağıran süreçten yeni bir çocuk süreç oluşturan UNIX çağrısı.
-exec|Geçerli süreç görüntüsünü yeni bir programla değiştiren çağrı ailesi.
-wait|Çocuk sürecin durum değişikliğini beklemeye yarayan çağrı ailesi.
-exit|Sürecin bir durum değeriyle sonlanmasını sağlayan işlem.
-init|UNIX benzeri sistemlerde kullanıcı alanının ilk süreci.
-cat|Dosya içeriklerini sırayla standart çıkışa yazan araç.
-grep|Verilen desene uyan metin satırlarını seçen araç.
-wc|Satır, sözcük ve bayt gibi birimleri sayan araç.
-ls|Dizin içeriğini veya dosya bilgilerini listeleyen araç.
-sort|Metin satırlarını seçilen düzene göre sıralayan araç.
-Dosya sistemi|Kalıcı veriyi adlar ve depolama alanlarıyla düzenleyen sistem.
-Dizin|Dosya adlarını dosya kayıtlarıyla eşleyen yapı.
-Yol|Bir dosya veya dizinin konumunu tarif eden adlar dizisi.
-Inode|UNIX ailesinde dosya bilgilerini ve veri konumlarını tutabilen kayıt.
-Blok|Depolamanın birlikte yönetilen veri birimi.
-Sektör|Bir blok aygıtının adreslenebilir veri birimlerinden biri.
-Günlükleme|Değişiklikleri kurtarmada kullanılacak bir günlükte kaydetme yöntemi.
-Erişim izni|Bir kullanıcının kaynak üzerinde hangi işlemleri yapabileceğini belirten kural.
-Bağlama noktası|Bir dosya sisteminin dizin ağacına eklendiği konum.
-Soket|İki yazılımın haberleşmesi için kullanılan uç nokta.
-Protokol|Haberleşen tarafların uyduğu biçim ve işlem kuralları.
-Ethernet|Yerel ağlarda çerçeve iletimini tanımlayan standartlar ailesi.
-MAC adresi|Bağlantı katmanında ağ arayüzünü tanımlamak için kullanılan adres.
-IP|Paketlerin ağlar arasında adreslenmesi ve iletilmesi için protokol.
-IPv4|32 bit adresler kullanan internet protokolü sürümü.
-IPv6|128 bit adresler kullanan internet protokolü sürümü.
-Alt ağ maskesi|IPv4 adresinin ağ bölümünü seçen bit deseni.
-Yönlendirici|Paketleri hedefe göre ağlar arasında aktaran cihaz veya yazılım.
-Paket|Ağda başlıklarla birlikte taşınan veri birimi.
-Datagram|Bağımsız olarak iletilebilen ileti birimi.
-Port|Taşıma katmanında hizmet uçlarını ayırt eden numara.
-TCP|Sıralı ve güvenilir bayt akışı sağlayan taşıma protokolü.
-UDP|Teslim ve sıralama garantisi vermeden datagram ileten protokol.
-ACK (ağ)|Verinin alındığına ilişkin onay iletisi veya alanı.
-Zaman aşımı|Beklenen yanıt gelmeden belirlenen sürenin dolması.
-Yeniden iletim|Kaybolduğu varsayılan verinin tekrar gönderilmesi.
-DNS|Alan adlarını çeşitli kaynak kayıtlarıyla ilişkilendiren dağıtık ad sistemi.
-HTTP|Web kaynakları için istek ve yanıt kurallarını tanımlayan protokol.
-İstemci|Bir hizmete istek gönderen taraf.
-Sunucu|İstekleri karşılayıp hizmet sağlayan taraf.
-Bant genişliği|İletişim kanalının veri taşıma kapasitesi.
-Dağıtık sistem|Birden fazla bilgisayarın ortak iş için haberleştiği sistem.
-Çoğaltma|Aynı verinin kopyalarını farklı yerlerde tutma yöntemi.
-Veritabanı|Sorgulanmak ve güncellenmek üzere düzenlenmiş veri koleksiyonu.
-SQL|İlişkisel veriyi tanımlamak ve sorgulamak için kullanılan dil.
-Şema|Tablo, alan ve kısıtları belirleyen veri modeli tanımı.
-Sütun|Tabloda aynı niteliğe ait değerleri taşıyan alan.
-Satır|İlişkisel tabloda tek bir kaydı temsil eden öğe.
-Birincil anahtar|Her kaydı benzersiz ve boş olmayan değerlerle belirleyen alanlar.
-Yabancı anahtar|Başka bir anahtarın değerleriyle referans ilişkisi kuran alanlar.
-İndeks|Kayıtlara anahtar üzerinden erişimi hızlandıran yardımcı yapı.
-B-tree|Bir düğümde birçok sıralı anahtar tutabilen dengeli arama ağacı.
-B+ tree|Veri başvurularını yapraklarda tutan dengeli ağaç türü.
-JOIN|İlişkileri belirtilen koşula göre bir araya getiren işlem.
-Transaction|Tek bir mantıksal iş olarak yürütülen veritabanı işlemleri grubu.
-ACID|Atomiklik, tutarlılık, izolasyon ve kalıcılık özellikleri.
-Tutarlılık|İşlemler sonrasında tanımlı veri kurallarının korunması.
-İzolasyon|Eşzamanlı işlemlerin birbirinin ara sonuçlarını görme biçimini sınırlayan özellik.
-Kalıcılık|Onaylanmış değişikliklerin öngörülen arızalardan sonra da korunması.
-WAL|Değişen sayfadan önce ilgili günlük kaydını kalıcılaştırma yöntemi.
-Rollback|Bir işlemin yaptığı değişiklikleri geri alma.
-SQLite|Uygulama içinde çalışan gömülü ilişkisel veritabanı motoru.
-PostgreSQL|Sunucu olarak çalışan açık kaynaklı ilişkisel veritabanı sistemi.
-Git|Geçmişi yerel depolarda tutabilen dağıtık sürüm kontrol sistemi.
-Depo|Sürüm kayıtlarını, nesneleri ve başvuruları saklayan alan.
-Blob|Git’te dosya içeriğini adından bağımsız tutan nesne.
-Tree|Git’te dosya ve alt dizin adlarını nesne kimliklerine bağlayan kayıt.
-Commit|Git’te proje ağacı ve geçmiş bilgilerini birleştiren sürüm kaydı.
-Branch|Bir geliştirme çizgisinin ucuna işaret eden hareketli referans.
-HEAD|Git’te geçerli dalı veya doğrudan geçerli kaydı gösteren başvuru.
-Merge|Birden fazla geliştirme geçmişini birleştirme işlemi.
-Diff|İki sürüm arasındaki değişiklikleri ifade eden karşılaştırma.
-Fetch işlemi|Git’te uzak depodan nesneleri ve referans güncellemelerini alma.
-Push|Git’te yerel kayıtlarla uzak referansları güncelleme işlemi.
-İçerik adresleme|Veriyi içeriğinden hesaplanan kimlikle bulma yöntemi.
-Sıkıştırma|Verinin saklanması veya iletilmesi için gereken alanı azaltma.
-Rust|Sahiplik ve ödünç alma kurallarını derleme aşamasında denetleyen dil.
-Sahiplik|Bir değerin yönetiminden sorumlu bağın belirlenmesi.
-Ödünç alma|Bir değerin sahipliğini almadan referansla kullanılması.
-Paylaşılan referans|Rust’ta aynı anda başka ortak başvurularla bulunabilen referans.
-Değişebilir referans|Rust’ta ödünç süresince benzersiz erişim sağlayan referans.
-Option|Rust’ta bir değerin varlığını veya yokluğunu modelleyen tür.
-Result|Rust’ta başarı veya hata değerini taşıyan tür.
-Pattern matching|Bir değerin yapısına göre uygun kod dalını seçme.
-Konteyner|Süreçlerin ortak çekirdekte yalıtılmış kaynak görünümleriyle çalıştığı ortam.
-Docker|Konteyner görüntüleri hazırlamak ve çalıştırmak için kullanılan araçlar.
-GPU|Çok sayıda benzer işlemi paralel gerçekleştirebilen işlemci.
-Profilleme|Bir programın zaman ve kaynak kullanımını ölçme.
-GDB|Programı durdurup yazmaçları, belleği ve çağrıları inceleyebilen hata ayıklayıcı.
-Kesme noktası|Hata ayıklayıcıda yürütmenin durması istenen konum.
-Watchpoint|Bir bellek erişimi veya değer değişiminde yürütmeyi durduran izleme noktası.
-Matris|Sayıları veya simgeleri satır ve sütunlarda düzenleyen yapı.
-Vektör|Bileşenlerle gösterilebilen yön ve büyüklük taşıyan nicelik.
-Zaman adımı|Sayısal modelde ardışık iki hesaplama anı arasındaki süre.
-Sayısal integrasyon|Sürekli değişimi ayrık hesaplamalarla yaklaşık olarak bulma.
-AtlasFS|Atlas-32’de metin dosyaları için 256 baytlık blok bütçesi kullanan eğitim modeli.
-Atlas-8|Sekiz bitlik yazmaçlarla program yürüten Atlasia öğretim işlemcisi.
-Atlas-32|Atlas komutlarını 32 bit yazmaçlarla ve ayrı süreç alanlarıyla yürüten sanal sistem.
+Adres|Adres|Address|Bir bellek konumunu seçen sayı.|8192 numaralı hücreye iki kez yazarsan adres aynı kalır.|32
+ALU|Aritmetik mantık birimi|Arithmetic logic unit|Arithmetic Logic Unit. Yazmaçlardan gelen girdilerle hesap yapan ve mantık işlemlerini yürüten birim.|Toplamayı seçince 3 ve 1’den 4, VE işlemini seçince 1 çıkar.|23
+Assembler|Çevirici|Assembler|Etiketleri çözüp sembolik komutları makine koduna dönüştüren araç.|MOV R0, 7 satırını Atlas için üç bayta çevirir.|68
+Bayrak|Bayrak|Flag|Son işlemin sıfır veya taşma gibi bir özelliğini saklayan bit.|7’den 7 çıkınca sıfır bayrağı yanar.|39
+Bayt|Bayt|Byte|Atlas-8 üzerinde sekiz bitlik veri birimi.|01000001 deseni tek baytta saklanır.|0
+Bit|Bit|Bit|İki olası durumdan birini tutan bilgi birimi.|Bir anahtarın açık olduğunu 1 ile kaydet.|0
+Çekirdek|Çekirdek|Kernel|Programlara işlemci zamanı ve bellek gibi kaynakları dağıtan sistem yazılımı.|İki iş yazıcı isteyince erişim sırasını düzenler.|253
+Derleyici|Derleyici|Compiler|Bir kaynak dildeki programı hedef dile çeviren yazılım.|print(2+3) için toplama ve çıktı komutları üretir.|88
+Flip-flop|İki kararlı devre|Flip-flop|Saat kenarında bir bit yakalayıp saklayan devre.|Saat yükselirken giriş 1 ise çıkış 1’i tutar.|26
+Geri besleme|Geri besleme|Feedback|Bir devrenin çıkışını yeniden girişinde kullanması.|Sayaçta önceki değer toplayıcıya geri döner.|25
+IR|Komut yazmacı|Instruction register|Instruction Register. Yürütülen komutun işlem kodunu tutar.|Atlas’ta MOV okununca işlem kodu 1 olur.|41
+Kesme|Kesme|Interrupt|Bir olayı işlemek için normal yürütme akışının geçici olarak değişmesi.|Saat uyarısı gelince sayaç güncellenir.|262
+Little-endian|Düşük bayt önce|Little-endian|Çok baytlı değerin en düşük anlamlı baytının en küçük adrese yerleştirilmesi.|0x1234 sayısı belleğe 34, ardından 12 olarak yazılır.|35
+Opcode|İşlem kodu|Opcode|İşlemcinin hangi işlemi yapacağını bildiren kod.|Atlas’ta HALT komutunun ilk baytı sıfırdır.|49
+Operand|İşlenen|Operand|Komutun üzerinde çalıştığı değer veya yer bilgisi.|MOV R2, 12 için hedef R2, değer 12’dir.|49
+Önbellek|Önbellek|Cache|Yakın zamanda veya sık kullanılan verilerin hızlı kopyalarını saklayan alan.|Bir sonraki okumada aynı satır hazır olabilir.|46
+PC|Program sayacı|Program counter|Program Counter. Sırada okunacak komutun adresi.|Üç baytlık MOV sonrasında 0’dan 3’e geçer.|38
+RAM|Rastgele erişimli bellek|Random access memory|Konumlar arasında sırayla ilerlemeden seçilen adrese erişilebilen bellek.|0x2000 adresine 7 yazıp geri okuyabilirsin.|32
+ROM|Salt okunur bellek|Read-only memory|Normal kullanım sırasında yazmaya kapalı bellek.|Bir cihaz açılış komutlarını burada saklayabilir.|33
+SP|Yığın işaretçisi|Stack pointer|Stack Pointer. Yığındaki konumu gösteren yazmaç.|Atlas-8’de PUSH sonrası 0xFFFE, 0xFFFD olur.|31
+Taşıma|Taşıma|Carry|Bir sütunun kapasitesini aşan toplamdan soldaki sütuna aktarılan bit.|9 ile 1 toplanınca birler sıfırlanır, onlar bir artar.|361
+Taşma|Taşma|Overflow|İşaretli işlemin matematiksel sonucu gösterilebilir aralığın dışına çıktığında oluşur.|8 bit işaretli 127’ye 1 ekleyince sonuç −128 olarak okunur.|11
+Yazmaç|Yazmaç|Register|Register. İşlemcinin hızlı erişebildiği küçük veri deposu.|R0’a aldığın sayıyı R1’e kopyalayabilirsin.|28
+Yığın|Yığın|Stack|Stack. Son eklenenin önce çıkarıldığı veri yapısı.|Önce 3, sonra 5 koyarsan ilk 5 çıkar.|76
+Algoritma|Algoritma|Algorithm|Bir problemi çözmek için tanımlanmış işlem adımları.|İlk boş kareye kadar ilerle, bir çizgi koy ve dur.|3
+Hesaplanabilirlik|Hesaplanabilirlik|Computability|Bir işlevin algoritmayla hesaplanıp hesaplanamayacağını inceleyen alan.|İki sayıyı toplamak için her girdide biten bir yöntem var.|2
+Durma problemi|Durma problemi|Halting problem|Verilen programın verilen girdide sonlanıp sonlanmayacağı sorusu.|Sıfırdan uzaklaşan bir sayaç hep sürebilir. Her programı karara bağlayan tek yöntem yoktur.|3
+Turing makinesi|Turing makinesi|Turing machine|Bant üzerinde kurallara göre okuyan ve yazan soyut hesaplama modeli.|1110 bandını sağa tarayarak 1111 yap.|2
+Bant|Bant|Tape|Turing makinesinin simgeleri sakladığı kareler dizisi.|1110 dizisinde dört kare kullanılıyor.|2
+Okuma kafası|Okuma kafası|Read head|Bantta o anda işlem gören kareyi seçen düzenek.|İkinci kareyi seçince üçüncü simge henüz okunmaz.|2
+Alfabe|Alfabe|Alphabet|Bir modelin kullanabildiği simgeler kümesi.|Bant yalnız 0 ve 1 kabul edebilir.|2
+Durum|Durum|State|Bir sistemin sonraki davranışını belirlemeye yarayan mevcut bilgi.|Tarama sürüyor veya yazma bitti.|27
+Durum geçişi|Durum geçişi|State transition|Bir olay üzerine sistemin başka bir duruma geçmesi.|İlk boşluk, tara durumundan dur durumuna geçirir.|27
+Sonlu otomat|Sonlu otomat|Finite automaton|Sonlu sayıda durum arasında girdiye göre geçiş yapan model.|Turnike kilitli ve açık durumları arasında geçer.|27
+Deterministik|Belirlenimci|Deterministic|Aynı durum ve girdide aynı kararı veren.|Aynı kare ve tarama kuralı her denemede aynı yönü seçer.|27
+Önerme|Önerme|Proposition|Doğru ya da yanlış olabilen ifade.|“4 çifttir” doğru bir önermedir.|368
+Boolean cebiri|Boole cebiri|Boolean algebra|Mantıksal değerler ve işlemler üzerinden kurulan cebir.|Bir izin ile kendi tersinin aynı anda sağlanması mümkün değildir.|16
+Doğruluk tablosu|Doğruluk tablosu|Truth table|Her giriş birleşimi için mantık sonucunu gösteren tablo.|İki anahtar için 00, 01, 10 ve 11 satırlarını yaz.|17
+Mantık kapısı|Mantık kapısı|Logic gate|İki düzeyli sinyaller üzerinde bir mantık işlemi yapan devre.|İki sensör de açıksa lamba yansın.|17
+AND|VE|AND|Bütün girişleri 1 iken 1 verir.|1 ve 0 birlikte 0 verir.|17
+OR|VEYA|OR|En az bir girişi 1 iken 1 verir.|1 veya 0 sonucu 1’dir.|17
+NOT|DEĞİL|NOT|Girişin mantıksal tersini üretir.|Kapalı giriş 0, çıkış 1 olur.|17
+XOR|Özel VEYA|XOR|İki giriş farklıysa 1 verir.|İki giriş de 1 olursa çıkış 0’dır.|18
+NAND|VE değil|NAND|AND sonucunun tersini üretir.|1 ile 1 bağlandığında 0 alırsın.|19
+NOR|VEYA değil|NOR|Tüm girişler 0 ise 1 verir.|İki giriş de 0 ise 1 üretir.|18
+XNOR|Eşdeğerlik|XNOR|İki giriş eşitse 1 verir.|00 ve 11 aynı çıkışı, 1’i verir.|18
+De Morgan kuralları|De Morgan kuralları|De Morgan’s laws|Tersleme altında VE ile VEYA işlemlerinin nasıl yer değiştirdiğini gösterir.|İki anahtarın birlikte açık olmaması, en az birinin kapalı olması demektir.|19
+Özdeşlik|Özdeşlik|Identity|İzin verilen tüm değerlerde doğru kalan eşitlik.|A VE 1 her zaman A’dır.|17
+Küme|Küme|Set|Birbirinden farklı öğeler topluluğu.|{2, 3, 3} içinde iki ayrı sayı var.|148
+Birleşim|Birleşim|Union|Kümelerin en az birinde bulunan öğelerin bütünü.|{1,2} ile {2,3} birleşirse {1,2,3} olur.|149
+Kesişim|Kesişim|Intersection|İki kümede ortak olan öğelerin bütünü.|{1,2} ve {2,3} yalnız 2’yi paylaşır.|150
+Alt küme|Alt küme|Subset|Bütün üyeleri başka bir kümede bulunan küme.|{1} kümesinin her üyesi {1,2} içinde bulunur.|148
+Boş küme|Boş küme|Empty set|Hiç öğesi olmayan küme.|Çift ve tek sayıların kesişimi boştur.|150
+Kartezyen çarpım|Kartezyen çarpım|Cartesian product|Kümelerden sırayla birer öğe seçerek oluşan bütün sıralı gruplar.|İki beden ve üç renkten altı çift oluşur.|299
+İkili ilişki|İkili ilişki|Binary relation|İki kümenin elemanları arasındaki sıralı eşleşmeler kümesi.|Bir kitap numarasıyla yazar numarasını eşleştir.|299
+Taban|Taban|Base|Konumsal sayı sisteminde basamak ağırlıklarını belirleyen sayı.|10 yazımı ikilikte iki, onlukta on demektir.|4
+İkili sistem|İkili sistem|Binary system|0 ve 1 rakamlarını kullanan iki tabanlı gösterim.|101, bir dörtlük ve bir birliktir.|5
+Sekizlik sistem|Sekizlik sistem|Octal system|Üç bitlik grupları 0–7 ile ifade eden gösterim.|Sekizlik 17, onluk 15 eder.|7
+Onaltılık sistem|Onaltılık sistem|Hexadecimal system|Dört bitlik grupları 0–9 ve A–F ile ifade eden gösterim.|0xFF, 15 × 16 + 15’tir.|7
+Nibble|Yarım bayt|Nibble|Dört bitlik yarım bayt.|0xAF değerinin alt dört biti F’dir.|7
+MSB|En anlamlı bit|Most significant bit|Bir sayıdaki en yüksek ağırlıklı bit.|Bir baytın solundaki 1 işaretsiz değere 128 katar.|9
+LSB|En az anlamlı bit|Least significant bit|Bir sayıdaki en düşük ağırlıklı bit.|Son bit 1 ise tam sayı tektir.|5
+İkinin tümleyeni|İkinin tümleyeni|Two’s complement|Negatif değerleri sabit genişlikte tersleme ve bir ekleme yoluyla gösteren sistem.|Sekiz tane 1 işaretli bir baytta −1 anlamına gelir.|10
+İşaret biti|İşaret biti|Sign bit|İşaretli sayıdaki negatiflik bilgisini taşıyan bit.|10000000 deseni 8 bit ikinin tümleyeninde negatiftir.|9
+İşaret genişletme|İşaret genişletme|Sign extension|Daha geniş gösterimde üst bitleri işaret bitiyle doldurma.|8 bitlik −1’i 16 bite taşırken sola sekiz tane 1 koy.|9
+Sıfır genişletme|Sıfır genişletme|Zero extension|Daha geniş gösterimde üst bitleri sıfırla doldurma.|255’i 16 bit işaretsiz yazarken üst bayt 00 olur.|6
+Bit maskesi|Bit maskesi|Bit mask|Seçilen bitler üzerinde işlem yapmaya yarayan desen.|13 VE 4 sonucu 4’tür. İlgili bit açık.|142
+Mantıksal kaydırma|Mantıksal kaydırma|Logical shift|Boşalan basamaklara sıfır koyarak bitleri taşıma.|00000100 mantıksal sağa kayınca 00000010 olur.|29
+Aritmetik sağa kaydırma|Aritmetik sağa kaydırma|Arithmetic right shift|Sağa kaydırırken üst basamaklarda işaret bitini koruma.|İkinin tümleyeninde −4 sağa bir kayınca −2 verir.|29
+Döndürme|Döndürme|Rotation|Dışarı çıkan bitin diğer uçtan geri girdiği kaydırma.|10000000 sola bir döndürülürse 00000001 olur.|29
+Modüler aritmetik|Modüler aritmetik|Modular arithmetic|Sayıları belirli bir sayıya bölümden kalanlarına göre işleme.|Sekiz bitlik sayaç 256 yerine 0 gösterir.|30
+KiB|Kibibayt|Kibibyte|1024 baytlık birim.|64 KiB, 65.536 bayt eder.|6
+MiB|Mebibayt|Mebibyte|1024 KiB büyüklüğünde birim.|16 MiB içinde 256 tane 64 KiB bölüm sığar.|339
+GiB|Gibibayt|Gibibyte|1024 MiB büyüklüğünde birim.|2 GiB, 2.048 MiB eder.|339
+kB|Kilobayt|Kilobyte|1000 baytlık birim.|2 kB, 2.000 bayt eder.|6
+ASCII|Amerikan standart bilgi değişim kodu|ASCII|128 denetim ve metin karakterine sayı atayan kodlama.|65 kodu A harfidir.|1
+Unicode|Evrensel karakter standardı|Unicode|Karakterleri kod noktalarıyla tanımlayan uluslararası standart.|Ğ harfinin kodu U+011E’dir.|1
+UTF-8|8 bitlik Unicode dönüşüm biçimi|UTF-8|Unicode skaler değerlerini bir ile dört bayt arasında kodlayan biçim.|A bir bayt, Ğ iki bayt tutar.|1
+Kod noktası|Kod noktası|Code point|Unicode uzayındaki sayısal konum.|Ç için U+00C7 kullanılır.|1
+Gerilim|Gerilim|Voltage|İki nokta arasındaki elektriksel potansiyel farkı.|İki uç arasındaki fark 3,3 volt olabilir.|12
+Akım|Akım|Current|Birim zamanda taşınan elektrik yükü.|Bir devreden saniyede bir kulon geçerse akım bir amperdir.|12
+Direnç|Direnç|Resistance|Gerilim ile akım arasındaki oranla ölçülen elektriksel özellik.|Bir kiloohm dirençte bir volt fark bir miliamper akım oluşturur.|12
+Röle|Röle|Relay|Elektrik sinyaliyle başka bir devreyi açıp kapatan anahtar.|Bobin etkinleştiğinde lamba devresindeki kontak kapanır.|13
+Yarı iletken|Yarı iletken|Semiconductor|İletkenliği malzeme ve çalışma koşullarıyla ayarlanabilen madde.|Silisyumdan bir anahtar üretilebilir.|14
+Transistör|Transistör|Transistor|Elektriksel sinyali anahtarlayabilen veya yükseltebilen bileşen.|Kapı gerilimi değişince akım yolu açılabilir.|14
+MOSFET|Yalıtılmış kapılı alan etkili transistör|MOSFET|Kapı gerilimiyle bir kanalın iletimini denetleyen transistör.|Bir n kanallı anahtar çıkışı toprağa çekebilir.|14
+CMOS|Tamamlayıcı metal oksit yarı iletken|CMOS|Tamamlayıcı MOS transistörlerini birlikte kullanan devre teknolojisi.|Tersleyicide biri yukarı, diğeri aşağı çeken iki anahtar vardır.|14
+Mantık seviyesi|Mantık seviyesi|Logic level|Devrenin 0 veya 1 kabul ettiği sinyal aralığı.|Yüksek kabul edilen iki farklı gerilim de 1 okunabilir.|12
+Eşik|Eşik|Threshold|Sinyalin yorumunun değiştiği sınır.|Bir alıcı girişin hangi değerin üzerinde yüksek sayıldığını belirtir.|12
+Gürültü payı|Gürültü payı|Noise margin|Sinyalin yanlış okunmadan tolere edebildiği bozulma miktarı.|En az 3 V üreten çıkış ile 2 V isteyen giriş arasında 1 V pay vardır.|12
+Yayılma gecikmesi|Yayılma gecikmesi|Propagation delay|Girişteki değişimin çıkışta görülmesine kadar geçen süre.|Elde sinyalinin sekiz kapıdan geçmesi zaman alır.|22
+Saat sinyali|Saat sinyali|Clock signal|Sıralı devrelerin işlem anlarını belirleyen düzenli işaret.|Her düzenli darbede sayacı bir artır.|15
+Yükselen kenar|Yükselen kenar|Rising edge|Sinyalin düşük düzeyden yükseğe geçişi.|0’dan 1’e geçerken 12’yi yakala.|15
+Düşen kenar|Düşen kenar|Falling edge|Sinyalin yüksek düzeyden düşüğe geçişi.|1’den 0’a geçiş bir başka devreyi tetikleyebilir.|15
+Frekans|Frekans|Frequency|Birim zamanda gerçekleşen çevrim sayısı.|Saniyede bir milyon çevrim 1 MHz eder.|15
+Periyot|Periyot|Period|Bir çevrimin tamamlanma süresi.|1 MHz saatin bir çevrimi bir mikrosaniye sürer.|15
+Hertz|Hertz|Hertz|Saniyede bir çevrime eşit frekans birimi.|50 Hz, her saniyede 50 tekrar demektir.|15
+Latch|Mandal|Latch|Etkinlik düzeyine bağlı olarak veri geçiren veya saklayan devre.|İzin kapandığı anda son giriş değeri tutulur.|25
+Setup süresi|Kurulum süresi|Setup time|Saat kenarından önce girişin kararlı kalması gereken süre.|Veri saat kenarından bir süre önce hazır olmalıdır.|26
+Hold süresi|Tutma süresi|Hold time|Saat kenarından sonra girişin kararlı kalması gereken süre.|Veriyi kenardan hemen sonra değiştirmek kaydı bozabilir.|26
+Birleşimsel devre|Birleşimsel devre|Combinational circuit|Çıkışı yalnız mevcut giriş değerlerine bağlı devre.|Yarım toplayıcı önceki toplamı hatırlamaz.|20
+Sıralı devre|Sıralı devre|Sequential circuit|Çıkışı saklanan duruma da bağlı olan devre.|Sayaçta sonraki sayı öncekine bağlıdır.|30
+Çoklayıcı|Çoklayıcı|Multiplexer|Seçim girişine göre birden çok kaynaktan birini çıkışa bağlar.|Bir seçim biti iki sonuçtan birini çıkışa bağlar.|23
+Çözücü|Çözücü|Decoder|İkili bir kodu karşılık gelen seçme sinyaline dönüştürür.|İki bitlik 10 girişi dört hattan üçüncüsünü seçer.|41
+Yarım toplayıcı|Yarım toplayıcı|Half adder|İki bitin toplamını ve eldeyi hesaplar.|1 ve 1 için toplam 0, elde 1 olur.|20
+Tam toplayıcı|Tam toplayıcı|Full adder|İki giriş bitiyle önceki basamağın taşımasını toplar.|İki 1 ile gelen elde 1 toplanınca hem sonuç hem elde 1 olur.|21
+Dalgalı taşıma|Dalgalı taşıma|Ripple carry|Eldenin basamaklar arasında sırayla yayıldığı toplama düzeni.|0111 + 1 sonucunda üç sütun sıfırlanır.|22
+Veri yolu|Veri yolu|Data bus|Bileşenler arasında veri taşıyan bağlantılar.|Okunan 42 değeri bu hatlardan geçer.|34
+Adres yolu|Adres yolu|Address bus|Okunacak veya yazılacak konumu seçen hatlar.|16 hatla 65.536 farklı konum seçilir.|34
+Denetim yolu|Denetim yolu|Control bus|Okuma ve yazma gibi işlemleri bildiren sinyal hatları.|Yazma sinyali aktifken bellek veriyi kaydeder.|37
+İşlemci|İşlemci|Processor|Bir komut setine göre program yürüten birim.|R0’ı artırmak için komutu alır, çözer ve yürütür.|36
+Kontrol birimi|Kontrol birimi|Control unit|Komutları gerekli veri yolu ve işlem sinyallerine dönüştüren bölüm.|LOAD için belleğe okuma sinyali gönderir.|37
+Yazmaç bankası|Yazmaç bankası|Register file|Birlikte adreslenebilen yazmaçlar grubu.|Atlas-8, R0 ile R7 arasında sekiz yer sunar.|28
+Sayaç|Sayaç|Counter|Olay veya saat darbelerine göre değer değiştiren devre.|Üç darbe 7’yi 10’a taşır.|30
+Akümülatör|Akümülatör|Accumulator|Bazı işlemcilerde aritmetik sonuçların varsayılan yazmacı.|1, 2 ve 3 sırayla eklenince ara toplamlar 1, 3 ve 6 olur.|59
+Makine sözcüğü|Makine sözcüğü|Machine word|Bir mimarinin doğal işlem genişliğindeki veri parçası.|Baby bir konumda 32 bit tutar.|44
+ISA|Komut seti mimarisi|Instruction set architecture|Yazılımın kullanabildiği komut ve işlemci durumu sözleşmesi.|Atlas-8 bir MOV komutunda hangi değerlerin yazılabileceğini tanımlar.|50
+RISC|Azaltılmış komut kümesi|Reduced instruction set computer|Genellikle sade işlemleri ayrı komutlarla ifade eden mimari yaklaşım.|Bir yükleme ve bir toplama ayrı komutlarla yapılabilir.|272
+CISC|Karmaşık komut kümesi|Complex instruction set computer|Daha karmaşık işleri tek komutta ifade edebilen komut seti yaklaşımı.|x86’da bir toplama bellekten de veri okuyabilir.|272
+RISC-V|Açık komut kümesi|RISC-V|Açık standartlı, uzantılarla genişletilebilen bir komut seti ailesi.|RV32I içindeki ADD iki yazmacı toplar.|272
+x86|Intel 8086 kökenli mimari|x86|8086 ile başlayan işlemci komut seti ailesi.|8088, 8086 ile aynı temel programları çalıştırabilir.|378
+PDP-7|DEC’in 18 bitlik bilgisayarı|PDP-7|İlk UNIX çalışmalarında kullanılan DEC bilgisayarı.|Thompson, Space Travel’ı bu makineye taşıdı.|171
+PDP-11|DEC’in 16 bitlik bilgisayarı|PDP-11|C ve UNIX’in erken gelişiminde kullanılan 16 bitlik bilgisayar ailesi.|Bayt adresleyebilmesi C’de karakterleri işlemeyi kolaylaştırdı.|120
+Manchester Baby|Manchester küçük ölçekli deney makinesi|Manchester Baby|1948’de elektronik bellekteki programı çalıştıran deneysel bilgisayar.|32 sözcük × 32 bit toplam 128 bayt eder.|44
+Saklı program|Saklı program|Stored program|Komutların bellekte saklanıp oradan alınması ilkesi.|Komutu değiştirmek için belleğe yeni bir değer yazılır.|45
+Harvard mimarisi|Harvard mimarisi|Harvard architecture|Veri ve komutlar için ayrı depolama yolları kullanan düzen.|Bir yoldan komut gelirken ayrı yoldan veri gelebilir.|45
+Von Neumann mimarisi|Von Neumann mimarisi|Von Neumann architecture|Komutlar ve verilerin ortak bellekte tutulabildiği bilgisayar modeli.|Atlas’ta komutlarla veriler aynı adreste buluşabilir.|45
+Big-endian|Yüksek bayt önce|Big-endian|En yüksek anlamlı baytı en düşük adrese koyan düzen.|0x1234 sayısı 12 ve 34 sırasıyla saklanır.|35
+Fetch|Komutu getir|Fetch|Sıradaki komutun bellekten alınması.|Sayaç 3 ise sıradaki komut 3 adresinden alınır.|40
+Decode|Komutu çöz|Decode|İşlem kodu ve işlenenlerin yorumlanması.|İşlem kodu hangi yazmaç alanlarının okunacağını belirler.|41
+Execute|Yürüt|Execute|Komutun tanımladığı işlemin yürütülmesi.|INC uygulanınca R0 bir artar.|42
+Boru hattı|Boru hattı|Pipeline|Farklı komutların farklı evrelerini aynı anda işleyen düzen.|Önceki komut yürürken sonraki alınabilir.|47
+Veri bağımlılığı|Veri bağımlılığı|Data dependency|Bir işlemin önceki bir işlemin değerine ihtiyaç duyması.|Bir komutun yazacağı R1’i hemen sonraki komut okur.|47
+İleri besleme|İleri besleme|Forwarding|Yeni sonucu yazmaç güncellemesini beklemeden sonraki evreye iletme.|Sonuç yazmaca dönmeden sonraki toplayıcıya verilir.|47
+Dallanma tahmini|Dallanma tahmini|Branch prediction|Koşul çözülmeden olası sonraki komut yolunu seçme.|Sık dönen bir döngüde bir tur daha varsayılabilir.|47
+Önbellek satırı|Önbellek satırı|Cache line|Önbellekle alt düzey bellek arasında birlikte aktarılan bayt grubu.|64 baytlık satır dolunca komşu baytlar da hazırdır.|46
+Zamansal yerellik|Zamansal yerellik|Temporal locality|Yakın geçmişte kullanılan veriye yeniden erişme eğilimi.|Aynı sayacı tekrar tekrar okumak.|46
+Mekânsal yerellik|Mekânsal yerellik|Spatial locality|Bir adrese yakın konumlara da erişme eğilimi.|Dizide 5. öğeden sonra 6. öğeyi okumak.|46
+SRAM|Statik bellek|Static RAM|Güç varken periyodik yenileme istemeyen statik bellek.|Önbelleğin küçük ve hızlı hücrelerinde kullanılabilir.|46
+DRAM|Dinamik bellek|Dynamic RAM|Veriyi korumak için düzenli yenileme gerektiren dinamik bellek.|Hücredeki yükü korumak için yenileme gerekir.|33
+Flash bellek|Flaş bellek|Flash memory|Enerji kesildiğinde bilgiyi koruyan elektronik depolama türü.|Elektrik kesilse de telefondaki fotoğraf kalır.|33
+MMIO|Bellek eşlemeli giriş çıkış|Memory-mapped I/O|Aygıt yazmaçlarını bellek adresleri üzerinden kullanma yöntemi.|Atlas’ta 65535 adresine 65 yazınca A görünür.|65
+DMA|Doğrudan bellek erişimi|Direct memory access|Bir aygıtın her bayt için işlemci komutu gerektirmeden bellekle veri alışverişi yapması.|Bir denetleyici disk bloğunu RAM’e taşıyabilir.|267
+Assembly|Sembolik makine dili|Assembly|Makine komutlarını simgesel adlarla yazma dili.|MOV R0, 2 satırında kod yerine bir ad okursun.|48
+Makine kodu|Makine kodu|Machine code|İşlemcinin doğrudan çözdüğü kodlanmış komutlar.|Atlas’ta MOV R0, 7 için baytlar 01 00 07’dir.|48
+Etiket|Etiket|Label|Bir konuma başvurmak için kullanılan simgesel ad.|son adı durma komutunun yerini gösterebilir.|57
+Immediate|Komuta gömülü değer|Immediate|Sayısal değerin doğrudan komut içinde taşındığı işlenen biçimi.|MOV R0, 9 içinde 9 doğrudan komuttadır.|52
+Dolaylı adresleme|Dolaylı adresleme|Indirect addressing|Veri konumunu başka bir yerde tutulan adresle seçme.|Önce p’nin tuttuğu adresi bul, sonra oradaki sayıyı oku.|72
+Ofset|Uzaklık|Offset|Bir başlangıç konumuna göre uzaklık.|Başlangıç 100 ise 4 bayt ilerideki adres 104’tür.|236
+Dallanma|Dallanma|Branch|Yürütmenin başka bir komut adresinden sürmesi.|Döngünün başına atlayınca sıradaki satır değişir.|57
+Koşullu atlama|Koşullu atlama|Conditional jump|Bir koşul sağlandığında program sayacını başka adrese yöneltme.|JZ yalnız sıfır bayrağı açıkken atlar.|57
+Alt program|Alt program|Subroutine|Birden fazla noktadan çağrılabilen komut grubu.|İki farklı hesap aynı ikiyle çarpma yordamını çağırır.|61
+Dönüş adresi|Dönüş adresi|Return address|Bir yordam bittiğinde yürütmenin devam edeceği adres.|Çağrı 3 baytsa 10’dan başlayan çağrı 13’e döner.|61
+PUSH|Yığına koy|Push|Yığının üstüne yeni değer koyma işlemi.|PUSH R0, R0’ın kopyasını saklar.|60
+POP|Yığından al|Pop|Yığının üstündeki değeri çıkarma işlemi.|POP R1, son saklanan baytı R1’e getirir.|60
+CALL|Yordam çağır|Call|Dönüş konumunu saklayarak alt programa geçiş.|CALL iki dönüş yerini saklar ve iki etiketine gider.|61
+RET|Yordamdan dön|Return|Saklanmış dönüş adresinden yürütmeye devam etme komutu.|RET yığındaki adresi sayaca alır.|61
+MOV|Değer yükle|Move immediate|Atlas-8’de sabit değeri yazmaca yükler.|MOV R0, 42 ile R0 artık 42’dir.|52
+COPY|Yazmaç kopyala|Copy|Atlas-8’de bir yazmaç değerini diğerine kopyalar.|COPY R1, R0 kaynak R0’ı korur.|53
+LOAD|Bellekten yükle|Load|Bellekten yazmaca okuma komutu.|LOAD R0, [8192] hücredeki değeri silmeden okur.|55
+STORE|Belleğe yaz|Store|Yazmaçtan belleğe yazma komutu.|STORE [8192], R0 ile hücreye R0’ın kopyası gider.|54
+CMP|Karşılaştır|Compare|Değerleri karşılaştırıp durum bayraklarını güncelleyen komut.|İki 8’i karşılaştırınca Z etkinleşir.|56
+JMP|Atla|Jump|Koşul aramadan hedef adrese atlayan komut.|JMP son, aradaki satırları geçer.|68
+JZ|Sıfırsa atla|Jump if zero|Sıfır bayrağı açıkken dallanan komut.|7 ve 7 eşitse JZ son atlar.|57
+JNZ|Sıfır değilse atla|Jump if not zero|Sıfır bayrağı kapalıyken dallanan komut.|Sayaç 2’den 1’e inince döngü sürer.|58
+HALT|Dur|Halt|Atlas işlemcisinde yürütmeyi durduran komut.|HALT sonrası OUT komutu kendiliğinden çalışmaz.|43
+NOP|İşlem yapma|No operation|Yürütme sırasını ilerletirken başka işlem yapmayan komut.|NOP, Atlas’ta yalnızca sıradaki komuta geçer.|40
+ABI|Uygulama ikili arabirimi|Application binary interface|Derlenmiş bileşenlerin veri düzeni ve çağrı kurallarını belirleyen ikili arayüz.|İki dosyanın dönüş değerini aynı yazmaçta araması gerekir.|245
+Çağrı sözleşmesi|Çağrı sözleşmesi|Calling convention|Parametre, sonuç ve yazmaçların nasıl paylaşılacağını tarif eder.|İlk sayı R0’da verilir ve sonuç oradan alınır.|128
+Stack frame|Yığın çerçevesi|Stack frame|Bir fonksiyon çağrısına ayrılmış yığın bölümü.|İç içe iki çağrı farklı dönüş adresleri saklar.|63
+Bağlayıcı|Bağlayıcı|Linker|Nesne dosyalarındaki başvuruları çözerek program veya kütüphane oluşturan araç.|Bir dosyanın beklediği yaz yordamını diğerinde bulur.|69
+Yükleyici|Yükleyici|Loader|Yürütülebilir görüntüyü belleğe yerleştirip programı başlatan bileşen.|Program baytlarını başlangıç adresine yerleştirir.|70
+Nesne dosyası|Nesne dosyası|Object file|Makine koduyla bağlama bilgilerini taşıyan ara dosya.|Bir C dosyasından üretilen .o dosyası dış yordam bekleyebilir.|69
+Yeniden konumlandırma|Yeniden konumlandırma|Relocation|Kod yerleştiğinde adres başvurularını uygun konuma göre düzeltme.|Kod başka adrese taşınınca içindeki adresler düzeltilir.|69
+Statik bağlama|Statik bağlama|Static linking|Gerekli kütüphane kodunu derleme zincirinde çıktıya katma.|Gereken yordamın kodu yürütülebilir dosyaya eklenir.|69
+Dinamik bağlama|Dinamik bağlama|Dynamic linking|Paylaşılan kütüphane başvurularını yükleme veya yürütme sırasında çözme.|Çalışma sırasında ortak bir kütüphane yüklenebilir.|69
+ELF|Yürütülebilir ve bağlanabilir biçim|Executable and Linkable Format|Birçok UNIX benzeri sistemde kullanılan nesne ve program biçimi.|Linux’ta program başlığı hangi bölümlerin yükleneceğini tarif eder.|277
+Kaynak kodu|Kaynak kodu|Source code|Bir programın geliştiricinin düzenlediği dildeki metni.|print(5) derlenmeden önce okunabilir metindir.|117
+Çeviri birimi|Çeviri birimi|Translation unit|C’de önişleme sonrasında birlikte derlenen kaynak bütünü.|Bir C dosyası eklediği başlıklarla birlikte çevrilir.|97
+Önişlemci|Önişlemci|Preprocessor|C kaynaklarında ekleme ve makro yönergelerini işleyen araç.|#include ile başlık metnini ekler.|97
+Makro|Makro|Macro|Önişleme sırasında belirteçlerle genişletilen tanım.|#define N 4 ile N yerine 4 konabilir.|97
+Başlık dosyası|Başlık dosyası|Header file|Ortak bildirimlerin kaynaklara eklenmesini sağlayan dosya.|math.h değişirse onu kullanan iki kaynak da yeniden çevrilebilir.|97
+Bildirim|Bildirim|Declaration|Bir adın varlığını ve özelliklerini derleyiciye duyuran ifade.|int toplam(int, int) derleyiciye çağrı biçimini söyler.|204
+Tanım|Tanım|Definition|Bir nesneyi oluşturan veya fonksiyonun gövdesini veren bildirim.|Fonksiyona gövde ekleyince ne yapacağı da belirlenir.|204
+Değişken|Değişken|Variable|Programın değerle ilişkilendirdiği adlandırılmış öğe.|n önce 3, bir adım sonra 2 olabilir.|205
+Sabit|Sabit|Constant|Değişmeden kullanılan değer.|2 + 3 ifadesinde iki değer de derlerken bilinir.|212
+Veri türü|Veri türü|Data type|Olası değerleri ve geçerli işlemleri tanımlayan sınıf.|Bir karakter ve bir sayı farklı biçimde işlenebilir.|207
+Tamsayı|Tamsayı|Integer|Kesir bölümü olmayan sayı.|−3 tamdır, 2,5 kesirlidir.|9
+Kayan nokta|Kayan nokta|Floating point|Sayıyı anlamlı basamaklar ve üs yardımıyla temsil eden biçim.|1,25 × 10³ örneğinde üs ölçeği değiştirir.|85
+Sabit nokta|Sabit nokta|Fixed point|Kesir basamaklarının konumu önceden belirlenmiş sayı biçimi.|Kuruşla tutulan 123, 1 lira 23 kuruştur.|188
+Yuvarlama|Yuvarlama|Rounding|Tam gösterilemeyen değeri temsil edilebilir bir değere dönüştürme.|En yakın tam sayıya geçerken 3,7 değeri 4 olur.|85
+Hassasiyet|Hassasiyet|Precision|Bir gösterimde ayırt edilebilen anlamlı basamak kapasitesi.|Üç anlamlı basamakla π yaklaşık 3,14 yazılır.|85
+IEEE 754|Kayan nokta standardı|IEEE 754|Kayan noktalı aritmetik biçimlerini ve işlem kurallarını tanımlayan standart.|binary32 gösteriminde 1 işaret, 8 üs ve 23 kesir biti vardır.|85
+NaN|Sayı olmayan sonuç|Not a number|Kayan noktalı hesapta sayı olmayan sonucu belirten özel değer.|IEEE kayan noktada 0 bölü 0 için varsayılan sonuç NaN olur.|85
+İşaretçi|İşaretçi|Pointer|Bir nesnenin veya fonksiyonun adresini temsil edebilen değer.|p, sayının kendisi yerine 8192 adresini tutabilir.|72
+NULL|Boş işaretçi|Null pointer|C’de boş işaretçi sabiti için kullanılan makro.|Yer ayrılamazsa malloc bu değeri döndürür.|139
+Dereference|İşaretçinin gösterdiği yere erişme|Dereference|İşaretçinin gösterdiği nesneye erişme işlemi.|*p = 7 ile hedef hücre değişir.|74
+İşaretçi aritmetiği|İşaretçi aritmetiği|Pointer arithmetic|Adresi gösterilen türün eleman boyuna göre ilerletme veya geri alma.|Dört baytlık int dizisinde p + 1 adresi dört bayt ilerletir.|73
+Dizi|Dizi|Array|Aynı türden öğelerin ardışık saklandığı yapı.|Üç sayıyı a[0], a[1], a[2] olarak yan yana tut.|132
+İndis|İndis|Index|Bir dizideki elemanın sıra konumu.|İlk öğenin indisi 0 olduğu için üçüncüye 2 ile ulaşırsın.|132
+Dizgi|Dizgi|String|Metni temsil eden karakter veya kod birimleri dizisi.|C’de A harfi ve sıfır baytı bir dizgi oluşturur.|133
+Sonlandırıcı|Sonlandırıcı|Terminator|Bir veri dizisinin sonunu işaretleyen özel değer.|65, 0, 66 dizisinde ilk sıfırda okumayı bırakırsın.|134
+Struct|Yapı|Structure|Adlandırılmış alanları tek kayıtta birleştiren tür.|Bir ürünün kodu ve fiyatı aynı kayıtta durur.|140
+Union|Ortak bellekli birleşim|Union|Üyelerin aynı bellek alanını paylaştığı tür.|İki üye aynı başlangıç adresini paylaşır.|141
+Enum|Numaralandırma|Enumeration|Adlandırılmış seçenekleri bir araya getiren tür.|Kırmızı, sarı ve yeşile farklı adlandırılmış değerler ver.|207
+Hizalama|Hizalama|Alignment|Veri adresini mimarinin beklediği katlara yerleştirme kuralı.|Dörde hizalı bir adres 4’e kalansız bölünür.|140
+Dolgu|Dolgu|Padding|Alanları hizalamak için araya bırakılan kullanılmayan baytlar.|Bir bayttan sonra üç boş bayt bırakınca sonraki alan 4’ten başlar.|140
+sizeof|Boyut işleci|Sizeof|C’de bir türün veya ifadenin nesne boyutunu bayt cinsinden veren işleç.|C’de sizeof(char) her zaman 1’dir.|121
+Heap alanı|Dinamik bellek alanı|Heap|Dinamik olarak ayrılan nesneler için kullanılan bellek bölgesi.|Boyunu ancak çalışırken öğrendiğin bir tablo için yer ayır.|136
+malloc|Bellek ayırma|Memory allocation|C’de belirtilen bayt sayısı kadar başlatılmamış alan isteyen fonksiyon.|malloc(12) başarılıysa 12 bayt kullanılabilir.|136
+calloc|Sıfırlayarak ayırma|Contiguous allocation|Öğe dizisi için sıfır bitleriyle başlatılmış alan isteyen C fonksiyonu.|calloc(3, 4) başarılıysa 12 baytın bitleri sıfırlanır.|137
+realloc|Yeniden ayırma|Reallocation|Önceden ayrılmış alanın boyunu değiştirmeye çalışan C fonksiyonu.|Alan 8’den 16 bayta büyürken adres değişebilir.|138
+free|Alanı bırakma|Deallocation|Dinamik ayrılan alanın kullanımını sonlandıran C fonksiyonu.|free(p) sonrası eski alanı kullanmayı bırak.|136
+Yaşam süresi|Yaşam süresi|Lifetime|Bir nesnenin geçerli olduğu çalışma aralığı.|Yerel sayaç fonksiyon dönünce ömrünü tamamlar.|129
+Kapsam|Kapsam|Scope|Bir adın erişilebilir olduğu program bölgesi.|İç bloktaki x, dıştaki x adını örtebilir.|206
+Bellek sızıntısı|Bellek sızıntısı|Memory leak|İhtiyaç kalmadığı halde kullanılabilir havuza dönmeyen bellek.|Alanı bırakmadan son adresini kaybedersen tekrar ulaşamazsın.|136
+Sarkan işaretçi|Sarkan işaretçi|Dangling pointer|Yaşam süresi bitmiş bir nesneyi gösteren işaretçi.|Serbest bırakılmış bir dizinin eski adresi hâlâ elde durur.|75
+Tanımsız davranış|Tanımsız davranış|Undefined behavior|Dil standardının sonuç için şart koymadığı işlem.|C’de dört öğeli dizinin beşinci öğesini okumaya güvenemezsin.|75
+volatile|Dışarıdan değişebilen değer|Volatile|C’de belirli nesne erişimlerinin gözlemlenebilir olmasını sağlayan niteleyici.|Bir aygıt yazmacının ikinci okuması farklı olabilir.|327
+Fonksiyon işaretçisi|Fonksiyon işaretçisi|Function pointer|Belirli imzalı bir fonksiyonu seçen adres değeri.|Aynı çağrıdan seçime göre iki ayrı yordam çalışabilir.|131
+Parametre|Parametre|Parameter|Bir yordamın girdi almak için tanımladığı yerel ad.|kare(x) tanımında x gelecek değere verilen addır.|128
+Argüman|Argüman|Argument|Çağrı sırasında parametreye verilen değer veya ifade.|kare(5) çağrısında verilen değer 5’tir.|128
+Özyineleme|Özyineleme|Recursion|Bir işlemin çözümünde aynı işlemi daha küçük bir örnek için çağırması.|say(3) işi bitmeden say(2) çağrılır.|130
+Taban durum|Taban durum|Base case|Özyinelemenin yeni çağrı yapmadan sonuç verdiği durum.|Sayaç sıfıra indiğinde yeni çağrı yapılmaz.|130
+Döngü|Döngü|Loop|Koşula veya sayaca bağlı tekrarlanan kod.|Sayaç 3, 2, 1 değerlerinden geçer.|58
+Değişmez|Değişmez|Invariant|Tanımlı adımlarda korunması gereken özellik.|Her turda birikmiş toplam ve kalan sayıların toplamı sabittir.|59
+Kısa devre değerlendirmesi|Kısa devre değerlendirmesi|Short-circuit evaluation|Sonuç belli olduğunda kalan mantık ifadesini değerlendirmeme.|İlk koşul yanlışsa VE işleminde ikinciye bakılmaz.|126
+İfade|İfade|Expression|Hesaplanan bir değer veya yan etki üreten program parçası.|3 + 4 tek bir değer üretir.|88
+Deyim|Deyim|Statement|Bir eylemi veya kontrol akışını belirten dil birimi.|n = 3 satırı programın durumunu değiştirir.|205
+Gramer|Gramer|Grammar|Bir dilde geçerli yapıların kuruluş kuralları.|Açılan bir parantezin nerede kapanabileceğini belirler.|203
+Sözcük çözümleme|Sözcük çözümleme|Lexical analysis|Kaynak karakterlerini anlamlı belirteçlere ayırma.|a+12 yazısını a, + ve 12 olarak ayır.|196
+Token|Belirteç|Token|Tarayıcının ürettiği ad, sayı veya işleç gibi birim.|12 ve 345 aynı sayı sınıfına girer.|196
+Lexeme|Metin parçası|Lexeme|Kaynakta bir belirtece karşılık gelen gerçek karakter dizisi.|007 metni tek sayı olarak okunabilir.|196
+Ayrıştırıcı|Ayrıştırıcı|Parser|Belirteçlerden dilbilgisi kurallarına göre yapı çıkaran bileşen.|Parantezleri izleyip hangi işlemin hangisini içerdiğini çıkarır.|201
+AST|Soyut sözdizim ağacı|Abstract syntax tree|Gereksiz yazım ayrıntılarını çıkartan soyut sözdizimi ağacı.|2+3×4 ifadesinin kökünde toplama, sağ dalında çarpma vardır.|88
+Öncelik|Öncelik|Precedence|Bir ifadede hangi işlemin daha sıkı bağlandığını belirleyen kural.|2 + 3 × 4 ifadesinde önce çarpılır.|88
+Birleşme yönü|Birleşme yönü|Associativity|Eşit öncelikli işlemlerin nasıl gruplanacağını belirleyen kural.|8 − 3 − 2 soldan gruplanırsa 3 eder.|200
+Sembol tablosu|Sembol tablosu|Symbol table|Program adlarını tür, konum ve kapsam bilgileriyle eşleyen kayıtlar.|a adının hangi konuma ayrıldığı burada bulunur.|89
+Anlam analizi|Anlam analizi|Semantic analysis|Geçerli biçimdeki kodun dilin anlam kurallarına uyup uymadığını inceleme.|Yazımı düzgün bir ifade tanımsız bir ad kullanabilir.|204
+Tür denetimi|Tür denetimi|Type checking|Bir işlemin verilen veri türleri için geçerli olup olmadığını inceleme.|Sayı beklenen yerde metin verilmesi yakalanabilir.|207
+Yorumlayıcı|Yorumlayıcı|Interpreter|Kaynak veya ara gösterimdeki bir programı doğrudan değerlendiren yazılım.|Bir komut satırını okuyup karşılığını hemen uygular.|219
+Ara gösterim|Ara gösterim|Intermediate representation|Derleyicinin kaynakla hedef arasında işlediği program biçimi.|Bir hesap farklı işlemcilere çevrilmeden önce ortak adımlara ayrılır.|216
+Ön uç|Ön uç|Front end|Dili okuyup iç gösterime çeviren derleyici bölümü.|Kaynak satırlarını okuyup bir ağaç çıkarır.|216
+Arka uç|Arka uç|Back end|Hedef mimariye uygun komutları üreten derleyici bölümü.|Aynı ağacı hedef işlemcinin komutlarına çevirir.|218
+Sabit katlama|Sabit katlama|Constant folding|Bilinen girdili ifadeyi derleme aşamasında hesaplama.|60 + 10 derleme sırasında 70’e dönüşür.|123
+Ölü kod|Ölü kod|Dead code|Yürütülmeyen veya gözlemlenebilir sonuca katkı sağlamayan kod.|Koşulsuz dönüşten sonra ulaşılamayan satır kaldırılabilir.|214
+Yazmaç tahsisi|Yazmaç tahsisi|Register allocation|Geçici değerlerin işlemci yazmaçlarına dağıtılması.|Sık okunan sayacı R0’da tut.|122
+Bayt kodu|Bayt kodu|Bytecode|Genellikle bir sanal makine için tasarlanan komut gösterimi.|Bir sanal makine kısa işlem numaralarını yorumlayabilir.|219
+JIT|Tam zamanında derleme|Just-in-time compilation|Kodun yürütme sırasında hedef makine komutlarına çevrilmesi.|Sık çalışan bir döngü çalışırken makine koduna çevrilir.|280
+Lex|Sözcük tarayıcı üreticisi|Lex|Kurallardan sözcük çözümleyici üreten geleneksel UNIX aracı.|Rakam dizisini tanıyan bir kuraldan tarayıcı üretir.|196
+YACC|Ayrıştırıcı üreticisi|Yet Another Compiler Compiler|Gramer tanımından sözdizimi ayrıştırıcısı üreten araç.|İfade kurallarından parantezleri çözen kod üretir.|203
+Make|Derleme aracı|Make|Hedefleri bağımlılıklarına göre güncelleyen derleme aracı.|Başlık değişince ona bağlı nesneler yeniden oluşturulur.|97
+Makefile|Derleme kuralları dosyası|Makefile|Make için hedefler, gereksinimler ve tarifleri içeren dosya.|Uygulama hedefi iki nesne dosyasına bağlı olabilir.|248
+Çapraz derleme|Çapraz derleme|Cross-compilation|Bir sistemde çalışıp başka bir hedef için program üretme.|Bir masaüstü makinede ARM kartı için program üret.|244
+Self-hosting|Kendi kendini derleme|Self-hosting|Bir sistemin kendi geliştirme araçlarını kendi üzerinde çalıştırabilmesi.|Derleyicinin yeni sürümünü çalışan eski sürümle üret.|99
+GCC|GNU derleyici koleksiyonu|GNU Compiler Collection|Birden fazla kaynak dili ve işlemciyi destekleyen GNU derleyici koleksiyonu.|gcc -c dene.c ile nesne dosyası üret.|217
+LLVM|Derleyici altyapısı|LLVM|Ara gösterim, iyileştirme ve kod üretimi bileşenleri sunan derleyici altyapısı.|Aynı ara gösterimden farklı makineler için kod üretilebilir.|218
+ACK (derleyici)|Amsterdam derleyici kiti|Amsterdam Compiler Kit|Amsterdam Compiler Kit adlı taşınabilir derleyici araçları bütünü.|Kaynak dille hedef makine arasına ortak biçim koyar.|216
+BCPL|Temel birleşik programlama dili|Basic Combined Programming Language|B ve C dillerinin gelişimini etkileyen sistem programlama dili.|Bir değeri makine sözcüğü olarak işler.|120
+FORTRAN|Formül çeviri dili|Formula Translation|Bilimsel ve sayısal hesaplama için geliştirilen programlama dili.|Her küçük adımda yeni bir konum hesapla.|84
+COBOL|İş odaklı ortak dil|Common Business-Oriented Language|İş kayıtlarını ve ticari veriyi işlemeye yönelik programlama dili.|Yedi basamaklı tutarın son ikisini kuruş olarak yorumla.|86
+PIC|Alan biçimi|Picture clause|COBOL alanının biçimini tanımlayan PICTURE ifadesinin kısa adı.|9(5)V99 beş tam ve iki kesir basamağı belirtir.|86
+FLOW-MATIC|Ticari veri işleme dili|FLOW-MATIC|İngilizceye yakın ticari veri işleme dili ve COBOL öncüllerinden biri.|Kayıt işleme adımlarını İngilizceye yakın ifadelerle yazar.|86
+Veri yapısı|Veri yapısı|Data structure|Verilerin belirli işlemleri kolaylaştıracak biçimde düzenlenmesi.|Sırayla işlenecek istekleri kuyrukta tut.|77
+Karmaşıklık|Karmaşıklık|Complexity|Girdi boyutuna göre gereken kaynakların değişimi.|Liste iki kat büyüyünce gereken karşılaştırmalar nasıl değişiyor?|79
+Büyük O|Büyük O|Big O|Bir işlevin büyüme hızına asimptotik üst sınır veren gösterim.|Tek geçişte her öğeye bir kez bakmak O(n) alır.|79
+Sabit zaman|Sabit zaman|Constant time|Girdi boyutuyla artmayan işlem maliyeti.|Dizide bilinen indise tek hesapla ulaşılır.|152
+Doğrusal zaman|Doğrusal zaman|Linear time|İş yükünün girdi boyuyla doğru orantılı büyüdüğü durum.|En büyük sayıyı bulmak için bütün listeyi tara.|79
+Logaritmik zaman|Logaritmik zaman|Logarithmic time|Her adımda kalan aralığı sabit oranda küçülten aramalarda görülen büyüme.|Her karşılaştırma kalan seçenekleri yarıya indirir.|106
+Amortize maliyet|Amortize maliyet|Amortized cost|Bir işlem dizisinin toplam maliyetini işlemler arasında paylaştıran ölçü.|Diziyi ara sıra ikiye büyütmenin maliyetini tüm eklemelere paylaştır.|79
+Dinamik dizi|Dinamik dizi|Dynamic array|Gerektiğinde daha geniş bir depoya taşınabilen dizi.|Dört yer dolduğunda sekiz yer iste.|138
+Bağlı liste|Bağlı liste|Linked list|Öğelerin birbirine bağlantılarla ulaştığı doğrusal yapı.|Bir kayıttan diğerine adres izleyerek git.|153
+Düğüm|Düğüm|Node|Liste, ağaç veya graf içindeki bir öğe.|Yeni öğeyi araya koymak için iki bağlantıyı güncelle.|154
+Kuyruk|Kuyruk|Queue|Tipik olarak ilk eklenen öğeyi önce veren yapı.|İlk gelen yazdırma isteği önce çıkar.|77
+FIFO|İlk giren ilk çıkar|First in, first out|İlk girenin ilk çıktığı hizmet sırası.|A, B, C girerse A çıkar.|77
+LIFO|Son giren ilk çıkar|Last in, first out|Son girenin ilk çıktığı hizmet sırası.|A, B, C girerse C çıkar.|76
+Deque|Çift uçlu kuyruk|Double-ended queue|Her iki uçtan ekleme ve çıkarma yapılabilen kuyruk.|Bir işi başa, diğerini sona ekleyebilirsin.|77
+Halka tamponu|Halka tamponu|Circular buffer|Son konumdan sonra başa dönerek sabit alan kullanan yapı.|Dört gözde 3 numaralı gözden sonra yeniden 0 gelir.|155
+Öncelik kuyruğu|Öncelik kuyruğu|Priority queue|En yüksek öncelikli öğeyi önce erişilebilir tutan yapı.|Acil görev daha önce gelen sıradan görevin önüne geçebilir.|230
+Ağaç|Ağaç|Tree|Döngü içermeyen bağlantılı graf.|Bir klasör iki alt klasöre ayrılır.|156
+Kök|Kök|Root|Köklü ağacın başlangıç düğümü.|Soy ağacını çizmeye başladığın en üst düğüm.|156
+Yaprak|Yaprak|Leaf|Köklü ağaçta çocuğu olmayan düğüm.|Alt öğesi olmayan bir dosya.|156
+İkili ağaç|İkili ağaç|Binary tree|Her düğümün en çok iki çocuğunun olduğu ağaç.|Her düğümün sol ve sağ olmak üzere en çok iki çocuğu var.|156
+İkili arama ağacı|İkili arama ağacı|Binary search tree|Alt ağaçları anahtar sırasına göre düzenleyen ikili ağaç.|Kök 7 ise 4’ü solda ara.|158
+İkili yığın|İkili yığın|Binary heap|Ebeveyn ile çocuklar arasında belirli bir öncelik sırası bulunan tamlığa yakın ikili ağaç.|En büyük öncelik kökte tutulabilir.|157
+Graf|Graf|Graph|Düğümler ve onları birbirine bağlayan kenarlar kümesi.|Durakları noktalar, otobüs hatlarını bağlantılar olarak çiz.|164
+Kenar|Kenar|Edge|İki graf düğümü arasındaki bağlantı.|A’dan B’ye bir yol iki düğümü bağlar.|164
+DAG|Yönlü döngüsüz graf|Directed acyclic graph|Yönlü döngü içermeyen graf.|Başlık, nesne ve program yönünde ilerleyen derleme ilişkileri.|167
+Topolojik sıralama|Topolojik sıralama|Topological ordering|Her ön koşulu ona bağlı öğeden önce yerleştiren sıra.|Nesneleri üretmeden önce gereken başlıkları hazırla.|167
+BFS|Genişlik öncelikli arama|Breadth-first search|Önce başlangıca en yakın katmanı ziyaret eden gezinme.|Önce tek durak, sonra iki durak uzaktaki yerleri gez.|164
+DFS|Derinlik öncelikli arama|Depth-first search|Bir dalı derinlemesine izleyip sonra geri dönen gezinme.|Bir dalın sonuna kadar git, sonra geri dön.|165
+İkili arama|İkili arama|Binary search|Sıralı alanda ortadaki değere göre aralığı yarıya indirme.|Sıralı 3, 7, 11 içinde 11’i ararken 7’den sağa geç.|106
+Kabarcık sıralaması|Kabarcık sıralaması|Bubble sort|Komşu öğeleri karşılaştırıp ters sıradakileri değiştiren algoritma.|3 ve 1 komşuysa yerlerini değiştir.|78
+Kararlı sıralama|Kararlı sıralama|Stable sort|Eşit anahtarların eski göreli sırasını koruyan sıralama.|Eşit ücretli kayıtlarda eski kayıt sırasını koru.|78
+Hash fonksiyonu|Özet işlevi|Hash function|Değişken büyüklükte veriyi belirli aralıkta bir özete eşler.|Basit bir örnek için sayıyı dörde bölüp kalanı kullan.|160
+Hash tablosu|Karma tablo|Hash table|Anahtarı bir özet üzerinden kayıt konumuna eşleyen veri yapısı.|7 anahtarını dört kovadan 3 numaralıya yerleştir.|160
+Kova|Kova|Bucket|Hash tablosunda belirli bir özete atanmış saklama konumu.|Kalanı sıfır olanları aynı bölmeye koy.|160
+Çakışma|Çakışma|Collision|Farklı anahtarların aynı özet veya konuma eşlenmesi.|4 ve 8 dörde bölündüğünde aynı kalanı verir.|161
+Zincirleme|Zincirleme|Chaining|Aynı kovaya düşen kayıtları ek bir yapıda birlikte tutma.|Aynı kovaya düşen iki kaydı bir listede tut.|162
+Doğrusal yoklama|Doğrusal yoklama|Linear probing|Dolu kova sonrasında sıradaki konumları tek tek arama.|3 doluysa bir sonraki yere, gerekirse başa bak.|163
+Yük faktörü|Yük faktörü|Load factor|Hash tablosundaki kayıt sayısının kova sayısına oranı.|Sekiz gözün altısı doluysa oran 0,75’tir.|163
+Bitmap|Bit eşlemi|Bitmap|Her konum için bir bit kullanarak durum saklayan harita.|0010 deseni tek bloğu dolu gösterebilir.|241
+İşletim sistemi|İşletim sistemi|Operating system|Donanım kaynaklarını yöneten ve programlara ortak hizmetler sunan yazılım.|Kabuktan açılan program için bellek ve zaman ayırır.|116
+Firmware|Aygıt yazılımı|Firmware|Donanıma yakın, çoğunlukla kalıcı bellekte saklanan yazılım.|Anakart açılınca donanımı hazırlayan ilk kod çalışır.|220
+BIOS|Temel giriş çıkış sistemi|Basic input output system|Klasik PC donanımını başlatıp yükleyiciye denetim veren ürün yazılımı.|Klasik PC’de açılış sektörünü belleğe getirir.|220
+UEFI|Birleşik genişletilebilir aygıt yazılımı arabirimi|Unified Extensible Firmware Interface|Ürün yazılımı ile açılış yazılımları arasındaki standart arayüz.|Bir EFI bölümünden başlangıç dosyası seçebilir.|220
+Bootloader|Önyükleyici|Bootloader|Çekirdeği uygun konuma yükleyip yürütmeyi ona devreden program.|Çekirdek görüntüsünü belleğe alıp ona atlar.|252
+Önyükleme|Önyükleme|Boot|Makinenin ilk komuttan kullanılabilir sisteme ulaşma süreci.|Enerji verildikten sonra ilk programa uzanan sıra.|220
+Kullanıcı alanı|Kullanıcı alanı|User space|Uygulama kodunun sınırlı ayrıcalıkla çalıştığı ortam.|Metin düzenleyici diskten okumayı sistemden ister.|273
+Çekirdek alanı|Çekirdek alanı|Kernel space|İşletim sistemi çekirdeğine ayrılmış korumalı alan.|Sayfa eşlemelerini değiştiren ayrıcalıklı kod burada çalışabilir.|260
+Sistem çağrısı|Sistem çağrısı|System call|Bir uygulamanın çekirdekten hizmet isteme arayüzü.|read ile dosyadan sekiz bayt iste.|273
+Trap|Denetimin çekirdeğe aktarımı|Trap|Yürütme denetiminin işlemci tarafından bir işleyiciye aktarılması.|xv6’da ecall yürüyünce çekirdek devreye girer.|274
+İstisna|İstisna|Exception|Komut yürütülürken ortaya çıkan ve özel işlem gerektiren olay.|Geçersiz komut, yürütmeyi hata yordamına yöneltebilir.|274
+Kesme işleyicisi|Kesme işleyicisi|Interrupt handler|Bir kesme geldiğinde çalışan yordam.|Saat uyarısında geçen süreyi günceller.|262
+Kesme vektörü|Kesme vektörü|Interrupt vector|Kesmenin hangi işleyiciye yönleneceğini belirleyen giriş veya numara.|Bir kesme numarası ilgili yordamın bulunmasını sağlar.|262
+Aygıt sürücüsü|Aygıt sürücüsü|Device driver|İşletim sistemi işlemlerini belirli aygıtın komutlarına uyarlayan yazılım.|Disk okuma isteğini denetleyicinin diline çevirir.|267
+Yoklama|Yoklama|Polling|Bir aygıtın durumunu düzenli okuyarak olay bekleme.|Hazır biti değişene kadar tekrar oku.|67
+Seri iletişim|Seri iletişim|Serial communication|Bitlerin aynı iletim yolu üzerinde art arda taşınması.|Bir baytın bitleri aynı hattan sırayla geçer.|261
+UART|Evrensel eşzamansız alıcı verici|Universal asynchronous receiver transmitter|Paralel veriyi eşzamansız seri iletişime ve tersine dönüştüren birim.|Bir baytı başlangıç ve dur bitleriyle seri olarak iletir.|261
+Süreç|Süreç|Process|Adres alanı ve kaynaklarıyla yürütülen program örneği.|Aynı programı iki kez açarsan iki görev oluşabilir.|176
+PID|Süreç kimliği|Process ID|İşletim sisteminin sürece verdiği sayısal kimlik.|ps çıktısındaki numara çalışan işi ayırt eder.|254
+İş parçacığı|İş parçacığı|Thread|Bir süreç içinde kendi yürütme durumuna sahip akış.|Aynı uygulamada bir akış yazıyı gösterirken diğeri kayıt yapabilir.|226
+Bağlam|Bağlam|Context|Yürütmenin kaldığı yerden sürebilmesi için korunan işlemci durumu.|Kaldığın komutun adresi ile yazmaç değerlerini birlikte sakla.|227
+Bağlam değişimi|Bağlam değişimi|Context switch|Bir işin durumunu saklayıp başka bir işin durumunu yükleme.|A’nın sayacını kaydet, B’ninkini geri al.|101
+Süreç tablosu|Süreç tablosu|Process table|Çekirdeğin süreç durumlarını ve kaynak ilişkilerini tuttuğu kayıtlar.|Her satır bir görevin kimliğini ve durumunu tutabilir.|254
+Hazır kuyruk|Hazır kuyruk|Ready queue|Çalışabilir durumda olup işlemci bekleyen görevlerin koleksiyonu.|İşlemci boşalırsa sıradaki B seçilir.|224
+Bloklanma|Bloklanma|Blocking|Bir olay veya kaynak beklenirken görevin yürütülememesi.|Disk yanıtı bekleyen iş işlemciyi bırakır.|225
+Zamanlayıcı|Zamanlayıcı|Scheduler|İşlemcide sırada hangi görevin çalışacağını seçen bileşen.|A’nın süresi dolunca çalışacak işi seçer.|92
+Zaman dilimi|Zaman dilimi|Time slice|Bir göreve tek sırada ayrılan yürütme bütçesi.|Dilim 2 ise iş iki komuttan sonra sırayı bırakabilir.|349
+Zaman paylaşımı|Zaman paylaşımı|Time sharing|İşlemci süresinin farklı işler veya kullanıcılar arasında bölünmesi.|İki terminal tek işlemciyi dönüşümlü kullanır.|169
+Ön alım|Ön alım|Preemption|Görev kendisi bırakmadan yürütme hakkının geri alınması.|Saat uyarısı çalışan görevi süresi sonunda durdurabilir.|262
+Round Robin|Dönüşümlü zamanlama|Round robin|Hazır görevleri sınırlı dilimlerle döngüsel sırada çalıştırma.|Birer birimle sıra A, B, A, B olur.|92
+FCFS|İlk gelen ilk çalışır|First come first served|İşlerin geliş sırasına göre hizmet aldığı zamanlama.|Uzun A bitmeden kısa B’ye sıra gelmez.|228
+SJF|En kısa iş önce|Shortest job first|Tahmini çalışma süresi en kısa işi önce seçen zamanlama.|Hazır 8 ve 2 birimlik işlerden 2 olanı seç.|229
+MLFQ|Çok seviyeli geri besleme kuyruğu|Multilevel feedback queue|Davranışa göre görevleri farklı öncelik kuyrukları arasında taşıyan zamanlama.|Dilimlerini hep tüketen iş daha alt sıraya inebilir.|231
+Bekleme süresi|Bekleme süresi|Waiting time|Bir işin hazır olduğu halde işlemciye ulaşamadığı toplam zaman.|Hazır olduğu halde 3 birim çalışmayan iş 3 bekler.|93
+Yanıt süresi|Yanıt süresi|Response time|İstek ile ilk yanıt arasında geçen zaman.|0’da gelen iş ilk kez 4’te çalışırsa yanıt süresi 4’tür.|270
+Dönüş süresi|Dönüş süresi|Turnaround time|Bir işin gelişinden tamamlanmasına kadar geçen süre.|2’de gelip 9’da biten işin toplam süresi 7’dir.|93
+İş hacmi|İş hacmi|Throughput|Birim sürede tamamlanan iş miktarı.|On saniyede yirmi iş bitiyorsa saniyede iki iş.|190
+Gecikme|Gecikme|Latency|Bir işlemin beklenen etkisinin görülmesine kadar geçen zaman.|Bir tuşa basma ile harfin görünmesi arasındaki süre.|270
+Aç kalma|Aç kalma|Starvation|Hazır bir görevin sürekli ertelenmesi.|Hep yeni acil işler gelirse düşük öncelikli iş bekleyebilir.|230
+Yaşlandırma|Yaşlandırma|Aging|Uzun bekleyen görevin önceliğini giderek artırma yöntemi.|Uzun bekleyen bir görevin önceliğini adım adım yükselt.|230
+Eşzamanlılık|Eşzamanlılık|Concurrency|Birden fazla işin örtüşen zaman aralıklarında ilerleyebilmesi.|Tek işlemcide iki iş sırayla ilerleyebilir.|271
+Paralellik|Paralellik|Parallelism|Birden fazla işlemin aynı anda gerçekten yürütülmesi.|İki çekirdek aynı anda iki bölümü hesaplayabilir.|271
+Yarış durumu|Yarış durumu|Race condition|Sonucun olayların zamanlamasına bağlı olarak değişmesi.|İki iş aynı 5’i okur, ikisi de 6 yazar. Bir artış kaybolur.|232
+Kritik bölüm|Kritik bölüm|Critical section|Paylaşılan kaynağa erişimi düzenlenmesi gereken kod.|Ortak bakiyeyi okuma ve güncelleme birlikte korunur.|233
+Mutex|Karşılıklı dışlama kilidi|Mutex|Aynı anda yalnız bir yürütücünün sahip olabildiği kilit.|A kilidi tutuyorken B aynı kilidi alamaz.|233
+Semafor|Semafor|Semaphore|Kaynak izinlerini bir sayaçla yöneten eşzamanlama aracı.|İki boş yer varsa iki kullanıcı içeri girebilir.|234
+Kilitlenme|Kilitlenme|Deadlock|Görevlerin birbirlerinden bekledikleri kaynaklar nedeniyle ilerleyememesi.|A, B’nin kilidini beklerken B de A’nınkini bekler.|235
+Atomik işlem|Atomik işlem|Atomic operation|Diğer gözlemcilere bölünemez tek adım gibi görünen işlem.|Bölünmeden artan sayaç iki artış sonunda 5’ten 7’ye gelir.|232
+Koşul değişkeni|Koşul değişkeni|Condition variable|İş parçacıklarının bir koşul değişikliğini beklemesini sağlayan araç.|Kuyruk boşken uyuyan tüketici yeni öğe geldiğinde uyandırılır.|225
+Spinlock|Döngülü kilit|Spinlock|Serbest bırakılana kadar etkin olarak denenen kilit.|Kilit boşalana kadar işlemci tekrar tekrar bakar.|233
+Bariyer|Bariyer|Barrier|Katılımcılar belirli aşamaya ulaşana kadar ilerlemeyi bekleten eşzamanlama noktası.|Dört işin tümü ulaşınca sonraki aşama başlar.|271
+IPC|Süreçler arası iletişim|Interprocess communication|Süreçler arasında veri paylaşma ve haberleşme yöntemleri.|İstemci dosya sunucusuna okuma isteği yollar.|98
+Mesaj kuyruğu|Mesaj kuyruğu|Message queue|Alıcı işleyene kadar iletileri tutan mekanizma.|Alıcı hazır olana kadar iki istek sırada durur.|256
+Paylaşılan bellek|Paylaşılan bellek|Shared memory|Birden fazla sürecin erişimine eşlenen ortak bellek bölümü.|İki iş aynı sayacın değerini görebilir.|232
+Monolitik çekirdek|Monolitik çekirdek|Monolithic kernel|Temel işletim sistemi hizmetlerinin çoğunu çekirdek alanında yürüten tasarım.|Dosya sistemi ve sürücüler aynı çekirdek alanında çalışabilir.|102
+Mikroçekirdek|Mikroçekirdek|Microkernel|Birçok hizmeti ayrı süreçlere çıkaran küçük çekirdek tasarımı.|Dosya hizmeti ayrı bir sunucu sürecinde yürüyebilir.|98
+Hata yalıtımı|Hata yalıtımı|Fault isolation|Bir bileşendeki arızanın diğerlerine yayılmasını sınırlama.|Bir sunucu durduğunda başka bir hizmet çalışmayı sürdürebilir.|258
+Sanal bellek|Sanal bellek|Virtual memory|Program adreslerini fiziksel konumlardan ayıran yönetim yaklaşımı.|İki program 4096 adresini ayrı alanlarda kullanabilir.|94
+Sanal adres|Sanal adres|Virtual address|Programın kendi adres alanında kullandığı konum.|Programın gördüğü sayfa 2’deki 10. bayt.|236
+Fiziksel adres|Fiziksel adres|Physical address|Bellek sisteminde karşılık gelen donanım adresi.|Çerçeve 3 ve ofset 2 ile 4 KiB sayfalarda adres 12290’dır.|237
+Adres alanı|Adres alanı|Address space|Bir programın veya sistemin adresleyebildiği konumlar bütünü.|Bir işin görebildiği 0 ile 65535 arasındaki konumlar.|345
+Sayfa|Sayfa|Page|Sanal belleğin sabit boyutlu yönetim birimi.|4096 baytlık sayfada ilk uzaklık 0, sonuncu 4095’tir.|94
+Çerçeve|Çerçeve|Frame|Fiziksel bellekte bir sayfayı alabilen bölüm.|Fiziksel yer 2 bugün bir, yarın başka sayfayı taşıyabilir.|237
+Sayfa tablosu|Sayfa tablosu|Page table|Sanal sayfa eşlemeleriyle erişim izinlerini tutan yapı.|Sanal sayfa 5 için çerçeve 9 kaydedilir.|275
+MMU|Bellek yönetim birimi|Memory management unit|Adres çevirisi ve erişim denetimini gerçekleştiren donanım.|Bellek erişiminde adresi çevirip izni denetler.|237
+TLB|Adres çeviri önbelleği|Translation lookaside buffer|Son kullanılan adres çevirilerini saklayan hızlı önbellek.|Aynı sayfadaki ikinci erişim tabloyu yeniden okumayabilir.|238
+Sayfa hatası|Sayfa hatası|Page fault|Bir erişimin mevcut sayfa eşlemesiyle tamamlanamaması olayı.|Henüz yüklenmemiş sayfaya erişim sistemi devreye sokar.|94
+Talep üzerine sayfalama|Talep üzerine sayfalama|Demand paging|Sayfaları ilk kullanım sırasında belleğe getirme yöntemi.|Dosyanın yalnız okunan bölümünü belleğe getir.|94
+LRU|En uzun süredir kullanılmayan|Least recently used|En uzun süredir kullanılmayan kaydı çıkaran değiştirme ilkesi.|A, B, A dizisinin sonunda önce B çıkarılabilir.|239
+Belady anomalisi|Belady anomalisi|Belady’s anomaly|Bazı yöntemlerde kapasite artarken sayfa hatalarının da artabilmesi.|FIFO ile daha fazla yer bazen daha fazla hata üretir.|239
+İç parçalanma|İç parçalanma|Internal fragmentation|Ayrılmış alanın içinde kullanılamadan kalan bölüm.|Sekiz baytlık blokta beş bayt saklayınca üçü içeride boş kalır.|95
+Dış parçalanma|Dış parçalanma|External fragmentation|Boş alanın ayrı küçük parçalar halinde dağılması.|İki ayrı dört baytlık boşluk tek altı baytlık alan veremez.|138
+Swap|Takas|Swap|Bellekteki verileri gerektiğinde ikincil depolamaya taşıma alanı veya işlemi.|Boştaki sayfanın içeriği diske taşınarak yer açılabilir.|94
+Copy-on-write|Yazarken kopyalama|Copy on write|Ortak verinin özel kopyasını ilk yazmada üretme tekniği.|İki süreç aynı sayfayı okur, biri yazınca kopya ayrılır.|176
+Çalışma kümesi|Çalışma kümesi|Working set|Bir işin yakın zamanda etkin kullandığı sayfalar.|Bir döngü sürekli aynı üç sayfaya dokunur.|238
+Bellek koruması|Bellek koruması|Memory protection|Erişimleri izin verilen adres ve işlem türleriyle sınırlama.|Bir görevin bölüm sınırını aşan okuma reddedilir.|345
+Sanal makine|Sanal makine|Virtual machine|Yazılım tarafından sağlanan programlanabilir bilgisayar ortamı.|Ayrı bir konuk sistem kendi işlemcisini görür.|328
+Emülatör|Öykünücü|Emulator|Başka bir makinenin davranışını taklit eden yazılım.|Başka bir işlemcinin komutlarını yazılımla uygular.|280
+Hipervizör|Sanal makine yöneticisi|Hypervisor|Sanal makinelerin donanım kaynaklarını paylaşmasını yöneten katman.|İki konuk arasında işlemci zamanı paylaştırır.|328
+QEMU|Makine öykünücüsü|QEMU|İşlemcileri ve aygıtları modelleyebilen açık kaynaklı sanallaştırma aracı.|Bir RISC-V sistemi bilgisayarında modelleyebilirsin.|280
+KVM|Çekirdek tabanlı sanal makine|Kernel-based Virtual Machine|Linux çekirdeğinin donanım destekli sanallaştırma altyapısı.|Linux üzerindeki bir konuk donanım desteğiyle çalışabilir.|328
+UNIX|UNIX işletim sistemi|UNIX|Bell Labs’te gelişen, çok kullanıcılı işletim sistemi ailesinin öncüsü.|Bir komutun çıktısı diğerinin girdisi olabilir.|171
+Multics|Çok kullanıcılı zaman paylaşım sistemi|Multics|Zaman paylaşımı ve koruma üzerine etkili bir işletim sistemi projesi.|Aynı makinedeki kullanıcılar farklı erişim haklarına sahip olur.|170
+CTSS|Uyumlu zaman paylaşım sistemi|Compatible Time-Sharing System|MIT’de geliştirilen erken zaman paylaşımı sistemlerinden biri.|Biri düşünürken işlemci başka terminalin işini yapar.|169
+COHERENT|UNIX uyumlu sistem|COHERENT|Mark Williams Company tarafından geliştirilen UNIX uyumlu sistem.|Kaynak uyumlu program farklı araçlarla derlenebilir.|96
+MINIX|Öğretim işletim sistemi|MINIX|Andrew Tanenbaum’un eğitim için başlattığı mikroçekirdekli sistem.|Bir dosya isteğini sunucuya mesaj olarak izle.|98
+Linux|Linux çekirdeği|Linux|Linus Torvalds’ın 1991’de başlattığı açık kaynaklı çekirdek.|A ve B görevlerinin işlemciyi paylaşmasını incele.|100
+BSD|Berkeley yazılım dağıtımı|Berkeley Software Distribution|Berkeley’deki UNIX çalışmalarından doğan dağıtımlar ailesi.|4.2BSD soketlerle ağ programlamasını yaygınlaştırdı.|288
+FreeBSD|BSD kökenli işletim sistemi|FreeBSD|BSD geleneğini sürdüren açık kaynaklı işletim sistemi.|Çekirdek ve temel kullanıcı araçları birlikte geliştirilir.|331
+GNU|Özgür sistem projesi|GNU|Özgür bir UNIX uyumlu işletim sistemi geliştirme projesi.|GCC bu projenin araçlarından biridir.|217
+xv6|MIT öğretim sistemi|xv6|MIT’nin işletim sistemleri eğitimi için geliştirdiği küçük çekirdek.|Bir dosya okumasını çekirdeğin kaynak kodundan izle.|103
+Kabuk|Kabuk|Shell|Kullanıcı komutlarını yorumlayıp programları başlatan yazılım.|cat komutunun adını ve dosya yolunu ayırır.|80
+Terminal|Terminal|Terminal|Metin girdisi ve çıktısı üzerinden etkileşimi sağlayan uç.|Komut yazdığın ve metin yanıtını gördüğün uç.|263
+Terminal emülatörü|Terminal emülatörü|Terminal emulator|Bir metin terminalinin davranışını yazılımla sağlayan uygulama.|Tarayıcıdaki xterm imleç hareketlerini ekrana uygular.|263
+Komut satırı|Komut satırı|Command line|Komut ve argümanların metin olarak girildiği arayüz.|ls yazıp Enter’a bastığında tek istek yollarsın.|116
+Pipe|Boru|Pipe|Bir sürecin çıktısını diğerinin girdisine taşıyan kanal.|cat çıktısı doğrudan grep girdisi olur.|81
+Standart giriş|Standart giriş|Standard input|UNIX’te varsayılan okuma akışı, dosya tanımlayıcısı 0.|Filtre satırları önceki komuttan okuyabilir.|81
+Standart çıkış|Standart çıkış|Standard output|UNIX’te olağan sonuçların yazıldığı akış, dosya tanımlayıcısı 1.|Sayma sonucu sonraki programa iletilebilir.|82
+Standart hata|Standart hata|Standard error|Tanı iletilerine ayrılmış akış, dosya tanımlayıcısı 2.|Bulunamayan dosya uyarısı normal sonuçtan ayrı akar.|82
+Yönlendirme|Yönlendirme|Redirection|Bir akışı başka bir dosyaya veya kanala bağlama.|Çıktıyı ekran yerine bir dosyaya gönder.|80
+Dosya tanımlayıcısı|Dosya tanımlayıcısı|File descriptor|Süreç içinde açık bir kaynağa başvurmak için kullanılan tamsayı.|UNIX’te 1 genellikle standart çıkıştır.|176
+fork|Süreç çatallama|Fork|Çağıran süreçten yeni bir çocuk süreç oluşturan UNIX çağrısı.|Çağrı çocuğa 0, ebeveyne çocuğun kimliğini döndürür.|176
+exec|Program görüntüsünü değiştirme|Exec|Geçerli süreç görüntüsünü yeni bir programla değiştiren çağrı ailesi.|Aynı süreç bir kabuk yerine ls komutunu çalıştırır.|177
+wait|Çocuk süreci bekleme|Wait|Çocuk sürecin durum değişikliğini beklemeye yarayan çağrı ailesi.|Ebeveyn çocuğun çıkış durumunu alır.|178
+exit|Süreci sonlandırma|Exit|Sürecin bir durum değeriyle sonlanmasını sağlayan işlem.|Bir komut sıfır ile başarılı bittiğini bildirebilir.|179
+init|İlk kullanıcı süreci|Init|UNIX benzeri sistemlerde kullanıcı alanının ilk süreci.|Açılışta diğer hizmetleri başlatabilir.|223
+cat|Dosya içeriğini birleştir|Cat|Dosya içeriklerini sırayla standart çıkışa yazan araç.|cat a.txt ile metni çıktı akışına ver.|80
+grep|Satır süzme|Grep|Verilen desene uyan metin satırlarını seçen araç.|grep elma yalnız elma geçen satırları geçirir.|81
+wc|Sözcük ve satır sayma|Word count|Satır, sözcük ve bayt gibi birimleri sayan araç.|wc -l satır sonlarını sayar.|82
+ls|Dizin listeleme|List|Dizin içeriğini veya dosya bilgilerini listeleyen araç.|ls ile kayıtlı dosyaların adlarını oku.|116
+sort|Satır sıralama|Sort|Metin satırlarını seçilen düzene göre sıralayan araç.|b ve a satırları a ve b sırasına gelir.|83
+Dosya sistemi|Dosya sistemi|File system|Kalıcı veriyi adlar ve depolama alanlarıyla düzenleyen sistem.|a.txt adıyla kaydedilen metni daha sonra bulur.|95
+Dizin|Dizin|Directory|Dosya adlarını dosya kayıtlarıyla eşleyen yapı.|Bir klasör iki dosya adını kendi kayıtlarına bağlar.|172
+Yol|Yol|Path|Bir dosya veya dizinin konumunu tarif eden adlar dizisi.|/ev/not.txt konumunu kökten başlayarak oku.|172
+Inode|Dosya bilgi düğümü|Inode|UNIX ailesinde dosya bilgilerini ve veri konumlarını tutabilen kayıt.|İki ad aynı dosya bilgisine işaret edebilir.|172
+Blok|Blok|Block|Depolamanın birlikte yönetilen veri birimi.|Sekiz baytlık bloklar için 9 bayt iki yer ister.|240
+Sektör|Sektör|Sector|Bir blok aygıtının adreslenebilir veri birimlerinden biri.|512 baytlık sektörlerden sekizi 4 KiB eder.|267
+Günlükleme|Günlükleme|Journaling|Değişiklikleri kurtarmada kullanılacak bir günlükte kaydetme yöntemi.|Dosya değişikliği önce günlüğe kaydedilir.|243
+Erişim izni|Erişim izni|Access permission|Bir kullanıcının kaynak üzerinde hangi işlemleri yapabileceğini belirten kural.|4 okuma, 2 yazma, 1 çalıştırma bitidir.|173
+Bağlama noktası|Bağlama noktası|Mount point|Bir dosya sisteminin dizin ağacına eklendiği konum.|Başka diskteki dosyalar /mnt altında görünebilir.|172
+Soket|Soket|Socket|İki yazılımın haberleşmesi için kullanılan uç nokta.|İstemci bir uçtan veri yollar, sunucu diğer uçtan okur.|288
+Protokol|Protokol|Protocol|Haberleşen tarafların uyduğu biçim ve işlem kuralları.|İki taraf uzunluk alanını aynı sırayla okur.|288
+Ethernet|Yerel ağ standardı|Ethernet|Yerel ağlarda çerçeve iletimini tanımlayan standartlar ailesi.|Aynı ağdaki iki cihaz arasında çerçeve taşır.|288
+MAC adresi|Ortam erişim adresi|MAC address|Bağlantı katmanında ağ arayüzünü tanımlamak için kullanılan adres.|Yerel bir çerçeve hedef kartın adresine gider.|288
+IP|İnternet protokolü|Internet Protocol|Paketlerin ağlar arasında adreslenmesi ve iletilmesi için protokol.|Paket farklı ağlardan geçerken hedefe yönelir.|288
+IPv4|İnternet protokolü sürüm 4|Internet Protocol version 4|32 bit adresler kullanan internet protokolü sürümü.|192.0.2.4 adresi dört baytla yazılır.|289
+IPv6|İnternet protokolü sürüm 6|Internet Protocol version 6|128 bit adresler kullanan internet protokolü sürümü.|2001:db8::1 bir örnek adrestir.|289
+Alt ağ maskesi|Alt ağ maskesi|Subnet mask|IPv4 adresinin ağ bölümünü seçen bit deseni.|255.255.255.0 ilk üç baytı ağ için ayırır.|289
+Yönlendirici|Yönlendirici|Router|Paketleri hedefe göre ağlar arasında aktaran cihaz veya yazılım.|Hedef başka ağdaysa paketi sonraki ağa iletir.|288
+Paket|Paket|Packet|Ağda başlıklarla birlikte taşınan veri birimi.|12 baytlık veriyi üçer bayttan dört parçaya ayır.|104
+Datagram|Bağımsız ileti|Datagram|Bağımsız olarak iletilebilen ileti birimi.|Tek bir UDP iletisi kaybolsa da sonraki gelebilir.|291
+Port|Bağlantı noktası|Port|Taşıma katmanında hizmet uçlarını ayırt eden numara.|Bir web sunucusu HTTPS için 443’ü dinleyebilir.|295
+TCP|İletim denetimi protokolü|Transmission Control Protocol|Sıralı ve güvenilir bayt akışı sağlayan taşıma protokolü.|Sırası değişen baytlar uygulamaya doğru sırayla teslim edilir.|292
+UDP|Kullanıcı datagram protokolü|User Datagram Protocol|Teslim ve sıralama garantisi vermeden datagram ileten protokol.|Canlı ses için gecikmiş bir parça beklenmeyebilir.|291
+ACK (ağ)|Alındı onayı|Acknowledgement|Verinin alındığına ilişkin onay iletisi veya alanı.|Sırada 5 numaralı baytı beklediğini gönderen tarafa bildir.|293
+Zaman aşımı|Zaman aşımı|Timeout|Beklenen yanıt gelmeden belirlenen sürenin dolması.|Beklenen onay zamanında gelmezse yeniden dene.|105
+Yeniden iletim|Yeniden iletim|Retransmission|Kaybolduğu varsayılan verinin tekrar gönderilmesi.|Kaybolan ikinci parçayı bir daha gönder.|293
+DNS|Alan adı sistemi|Domain Name System|Alan adlarını çeşitli kaynak kayıtlarıyla ilişkilendiren dağıtık ad sistemi.|Bir site adının karşılığındaki IP adresini bul.|294
+HTTP|Hiper metin aktarım protokolü|Hypertext Transfer Protocol|Web kaynakları için istek ve yanıt kurallarını tanımlayan protokol.|GET ile bir belge istersin, 200 yanıtı başarıyı bildirir.|295
+İstemci|İstemci|Client|Bir hizmete istek gönderen taraf.|Tarayıcı bir sayfa ister.|295
+Sunucu|Sunucu|Server|İstekleri karşılayıp hizmet sağlayan taraf.|Bir istek gelince kayıtlı sayfayı gönderir.|295
+Bant genişliği|Bant genişliği|Bandwidth|İletişim kanalının veri taşıma kapasitesi.|Saniyede 8 megabit ideal koşullarda saniyede 1 megabayt taşır.|104
+Dağıtık sistem|Dağıtık sistem|Distributed system|Birden fazla bilgisayarın ortak iş için haberleştiği sistem.|Bir bilgisayar sorgu alır, başka biri kaydı tutar.|307
+Çoğaltma|Çoğaltma|Replication|Aynı verinin kopyalarını farklı yerlerde tutma yöntemi.|Ana kayıttaki değişiklik ikinci bilgisayara da gider.|307
+Veritabanı|Veritabanı|Database|Sorgulanmak ve güncellenmek üzere düzenlenmiş veri koleksiyonu.|Kitapların numaralarını, adlarını ve yazarlarını düzenli sakla.|296
+SQL|Yapılandırılmış sorgu dili|Structured Query Language|İlişkisel veriyi tanımlamak ve sorgulamak için kullanılan dil.|SELECT ad FROM kitap bir sütunu getirir.|297
+Şema|Şema|Schema|Tablo, alan ve kısıtları belirleyen veri modeli tanımı.|kitap tablosunda numara ve ad alanlarını tanımla.|296
+Sütun|Sütun|Column|Tabloda aynı niteliğe ait değerleri taşıyan alan.|Bütün kitapların adları aynı alanda yer alır.|296
+Satır|Satır|Row|İlişkisel tabloda tek bir kaydı temsil eden öğe.|42 ve Dönüşüm aynı kitabın iki alanıdır.|296
+Birincil anahtar|Birincil anahtar|Primary key|Her kaydı benzersiz ve boş olmayan değerlerle belirleyen alanlar.|Her kitabı benzersiz numarasıyla bul.|298
+Yabancı anahtar|Yabancı anahtar|Foreign key|Başka bir anahtarın değerleriyle referans ilişkisi kuran alanlar.|Kitap satırındaki yazar numarası yazar tablosuna gider.|299
+İndeks|İndeks|Index|Kayıtlara anahtar üzerinden erişimi hızlandıran yardımcı yapı.|Sayfa numarasını bulmak için dizine bak.|106
+B-tree|Dengeli çok yollu ağaç|B-tree|Bir düğümde birçok sıralı anahtar tutabilen dengeli arama ağacı.|Tek sayfadaki ayraçlarla birçok alt sayfadan birini seç.|301
+B+ tree|Yaprakta veri taşıyan ağaç|B+ tree|Veri başvurularını yapraklarda tutan dengeli ağaç türü.|Aralık sorgusunda bağlantılı yaprakları sırayla oku.|302
+JOIN|Tablo birleştirme|Join|İlişkileri belirtilen koşula göre bir araya getiren işlem.|Kitap ve yazar satırlarını ortak numarada buluştur.|299
+Transaction|İşlem bütünü|Transaction|Tek bir mantıksal iş olarak yürütülen veritabanı işlemleri grubu.|İki hesap arasındaki aktarımı tek iş olarak kaydet.|304
+ACID|Bölünmezlik, tutarlılık, yalıtım ve kalıcılık|Atomicity, consistency, isolation, durability|Atomiklik, tutarlılık, izolasyon ve kalıcılık özellikleri.|Tamamlanmış aktarımdan sonra iki hesap da güncel kalmalı.|304
+Tutarlılık|Tutarlılık|Consistency|İşlemler sonrasında tanımlı veri kurallarının korunması.|Hesaplar arası aktarım toplam bakiyeyi korur.|304
+İzolasyon|İzolasyon|Isolation|Eşzamanlı işlemlerin birbirinin ara sonuçlarını görme biçimini sınırlayan özellik.|Eşzamanlı okuyucu aktarımın yarısını görmemelidir.|305
+Kalıcılık|Kalıcılık|Durability|Onaylanmış değişikliklerin öngörülen arızalardan sonra da korunması.|Onaylanmış değişiklik yeniden açılışta da mevcuttur.|306
+WAL|Önce günlüğe yazma|Write-ahead logging|Değişen sayfadan önce ilgili günlük kaydını kalıcılaştırma yöntemi.|Veri sayfasından önce değişikliği kayda geçir.|306
+Rollback|İşlemi geri alma|Rollback|Bir işlemin yaptığı değişiklikleri geri alma.|İkinci kayıt başarısızsa ilk değişikliği de iptal et.|304
+SQLite|Gömülü veritabanı motoru|SQLite|Uygulama içinde çalışan gömülü ilişkisel veritabanı motoru.|Uygulama tek dosyada bir kitaplık saklayabilir.|107
+PostgreSQL|İlişkisel veritabanı sistemi|PostgreSQL|Sunucu olarak çalışan açık kaynaklı ilişkisel veritabanı sistemi.|Sunucu, değişiklikleri WAL kayıtlarına yazar.|306
+Git|Dağıtık sürüm kontrol sistemi|Git|Geçmişi yerel depolarda tutabilen dağıtık sürüm kontrol sistemi.|İki geliştirici aynı başlangıçtan bağımsız ilerler.|108
+Depo|Depo|Repository|Sürüm kayıtlarını, nesneleri ve başvuruları saklayan alan.|Kod ve değişiklik geçmişini birlikte tut.|108
+Blob|İçerik nesnesi|Blob|Git’te dosya içeriğini adından bağımsız tutan nesne.|Aynı metni taşıyan iki ad tek içerik nesnesini paylaşabilir.|308
+Tree|Dizin nesnesi|Tree|Git’te dosya ve alt dizin adlarını nesne kimliklerine bağlayan kayıt.|not.txt adı ilgili içerik nesnesine bağlanır.|310
+Commit|Sürüm kaydı|Commit|Git’te proje ağacı ve geçmiş bilgilerini birleştiren sürüm kaydı.|Bir dizin görünümüyle önceki kaydın kimliğini saklar.|311
+Branch|Dal|Branch|Bir geliştirme çizgisinin ucuna işaret eden hareketli referans.|deney ilerlerken main aynı kaydı gösterebilir.|109
+HEAD|Geçerli konum|HEAD|Git’te geçerli dalı veya doğrudan geçerli kaydı gösteren başvuru.|Dal değiştirince hangi sürümde çalıştığını işaret eder.|313
+Merge|Birleştirme|Merge|Birden fazla geliştirme geçmişini birleştirme işlemi.|İki geçmiş tek kayıtta buluşabilir.|110
+Diff|Fark|Diff|İki sürüm arasındaki değişiklikleri ifade eden karşılaştırma.|İki satır silinip bir satır eklenmiş olabilir.|315
+Fetch işlemi|Uzaktan alma|Fetch|Git’te uzak depodan nesneleri ve referans güncellemelerini alma.|Uzak kayıtlar gelirken çalışma dosyaları aynı kalabilir.|317
+Push|Uzağa gönderme|Push|Git’te yerel kayıtlarla uzak referansları güncelleme işlemi.|Yerel dalın yeni sürümünü sunucudaki dala gönder.|316
+İçerik adresleme|İçerik adresleme|Content addressing|Veriyi içeriğinden hesaplanan kimlikle bulma yöntemi.|Dosya adı değişse de aynı içerik aynı kimliği alır.|308
+Sıkıştırma|Sıkıştırma|Compression|Verinin saklanması veya iletilmesi için gereken alanı azaltma.|Tekrarlanan diziyi daha az baytla sakla.|318
+Rust|Sahiplik denetimli programlama dili|Rust|Sahiplik ve ödünç alma kurallarını derleme aşamasında denetleyen dil.|Bir String taşınınca önceki ad kullanılamaz.|112
+Sahiplik|Sahiplik|Ownership|Bir değerin yönetiminden sorumlu bağın belirlenmesi.|Dizgiyi b alırsa onu bırakma sorumluluğu da b’ye geçer.|112
+Ödünç alma|Ödünç alma|Borrowing|Bir değerin sahipliğini almadan referansla kullanılması.|Kitabı geri verecek bir okur gibi değere geçici eriş.|113
+Paylaşılan referans|Paylaşılan referans|Shared reference|Rust’ta aynı anda başka ortak başvurularla bulunabilen referans.|İki okur aynı veriye bakabilir.|113
+Değişebilir referans|Değişebilir referans|Mutable reference|Rust’ta ödünç süresince benzersiz erişim sağlayan referans.|Bir yazıcı etkinse aynı yere ikinci erişimi beklet.|321
+Option|İsteğe bağlı değer|Option|Rust’ta bir değerin varlığını veya yokluğunu modelleyen tür.|Bulunan kayıt Some, bulunmayan None ile anlatılır.|324
+Result|Başarı veya hata|Result|Rust’ta başarı veya hata değerini taşıyan tür.|Okunan dosya Ok, okuma hatası Err olur.|325
+Pattern matching|Örüntü eşleme|Pattern matching|Bir değerin yapısına göre uygun kod dalını seçme.|match ile Some ve None durumlarını ayrı işle.|324
+Konteyner|Yalıtılmış çalışma ortamı|Container|Süreçlerin ortak çekirdekte yalıtılmış kaynak görünümleriyle çalıştığı ortam.|İki uygulama farklı dosya görünümleriyle aynı çekirdeği paylaşır.|329
+Docker|Konteyner aracı|Docker|Konteyner görüntüleri hazırlamak ve çalıştırmak için kullanılan araçlar.|Bir uygulama ve kütüphaneleri aynı görüntüde paketlenebilir.|329
+GPU|Grafik işlem birimi|Graphics processing unit|Çok sayıda benzer işlemi paralel gerçekleştirebilen işlemci.|Bir görüntünün çok sayıda pikselini paralel hesapla.|334
+Profilleme|Profilleme|Profiling|Bir programın zaman ve kaynak kullanımını ölçme.|En çok zaman alan döngüyü ölçerek bul.|332
+GDB|GNU hata ayıklayıcısı|GNU Debugger|Programı durdurup yazmaçları, belleği ve çağrıları inceleyebilen hata ayıklayıcı.|Programı seçtiğin satırda durdurup x’i oku.|281
+Kesme noktası|Kesme noktası|Breakpoint|Hata ayıklayıcıda yürütmenin durması istenen konum.|Toplama yürütülmeden hemen önce dur.|281
+Watchpoint|Veri izleme noktası|Watchpoint|Bir bellek erişimi veya değer değişiminde yürütmeyi durduran izleme noktası.|Sayaç değiştiğinde programı durdur.|282
+Matris|Matris|Matrix|Sayıları veya simgeleri satır ve sütunlarda düzenleyen yapı.|Bir noktayı çevirmek için iki satır iki sütunluk katsayı kullan.|186
+Vektör|Vektör|Vector|Bileşenlerle gösterilebilen yön ve büyüklük taşıyan nicelik.|Doğuda 3, kuzeyde 4 birim hızın büyüklüğü 5’tir.|185
+Zaman adımı|Zaman adımı|Time step|Sayısal modelde ardışık iki hesaplama anı arasındaki süre.|Bir saniyeyi on tane 0,1 saniyelik parçaya ayır.|189
+Sayısal integrasyon|Sayısal tümlev|Numerical integration|Sürekli değişimi ayrık hesaplamalarla yaklaşık olarak bulma.|Her adımda hız × süre ekleyerek konumu yaklaşık bul.|84
+AtlasFS|Atlas eğitim dosya sistemi|AtlasFS|Atlas-32’de metin dosyaları için 256 baytlık blok bütçesi kullanan eğitim modeli.|merhaba.at kaynağını adıyla açıp içeriğini oku.|352
+Atlas-8|Sekiz bitlik eğitim işlemcisi|Atlas-8|Sekiz bitlik yazmaçlarla program yürüten Atlasia öğretim işlemcisi.|255 + 1 sonucu 0, elde 1 olur.|22
+Atlas-32|32 bitlik eğitim bilgisayarı|Atlas-32|Atlas komutlarını 32 bit yazmaçlarla ve ayrı süreç alanlarıyla yürüten sanal sistem.|Aynı programın toplamı 256 olarak görünür.|359
+Elde taşıma|Elde taşıma|Carry propagation|Bir basamağın kapasitesi dolduğunda artışın daha büyük basamağa aktarılması.|99’a 1 eklediğinde önce birler, sonra onlar sıfırlanır ve yüzler 1 olur.|360
+Çark|Dişli çark|Gear wheel|Bir dişin hareketini komşusuna ileten döner parça. Ondalık modelde her adım bir rakamlık yer değiştirmedir.|9’dan sonraki hareket kadranı 0’a getirir.|360
+Basamak|Basamak|Digit position|Konumsal gösterimde bir rakamın hangi birimi saydığını belirleyen yer.|33 sayısındaki soldaki 3, üç onluk anlamına gelir.|361
+Delikli kart|Delikli kart|Punched card|Belirli konumlardaki deliklerle veri veya makineye verilecek bir talimat saklayan ortam.|Bir sırada ilk iki ipliği kaldırmak için ilgili konumları del.|364
+Çözgü|Çözgü|Warp|Dokuma tezgâhında gerilmiş boyuna iplikler. Desen için içlerinden bazıları kaldırılır.|Birinci ve üçüncü ipliği kaldırıp ikinciyi altta bırak.|364
+Atkı|Atkı|Weft|Çözgü ipliklerinin arasından enine geçirilen iplik.|Desende bir satır tamamlandığında atkı bir kez geçmiştir.|364
+Sonlu fark|Sonlu fark|Finite difference|Bir tablodaki komşu iki değerin farkı. Polinomlarda farkları tekrar almak sabit bir diziye ulaştırır.|1, 4, 9, 16 için farklar 3, 5, 7 ve ikinci farklar 2, 2’dir.|365
+Bellek|Bellek|Memory|Veriyi bir işlemden sonrakine saklayan ortam. Adreslenebilir bellekte konumlar numaralandırılır.|Bir ara toplamı saklayıp çarpmada yeniden kullan.|24
+Komut|Komut|Instruction|İşlemcinin yorumladığı işlem ve gerekiyorsa işlenenleri. Bir komut birden çok bayt tutabilir.|MOV R0, 7 bir yazmaçta 7 saklar.|48
+ADD|Topla|Add|Atlas’ta iki yazmacı toplar, sonucu ilkine yazar. Tutulan bit sayısı hedefe bağlıdır.|R0 = 2 ve R1 = 3 için ADD R0, R1 sonunda R0 = 5 olur.|36
+INC|Bir artır|Increment|Seçilen yazmacı bir artırır. Sayı temsil alanını aşarsa alt bitler tutulur.|INC R0 ile 8’den 9’a geç.|30
+DEC|Bir azalt|Decrement|Seçilen yazmacı bir azaltır. Sıfır bayrağı yeni sonuca göre değişir.|DEC R2 ile 1’den 0’a geçince döngü bitebilir.|58
+OUT|Çıktıya gönder|Output|Atlas eğitim komutu, yazmaçtaki işaretsiz sayıyı onluk yazıya çevirir.|OUT R0 ile 65 sayısını okuyabilirsin.|64
+Adresleme|Adresleme|Addressing|Bir komut için gereken verinin nerede aranacağını belirleme yöntemi.|7 sayısını doğrudan alabilir veya 7 numaralı konumu okuyabilirsin.|52

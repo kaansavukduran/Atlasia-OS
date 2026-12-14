@@ -242,11 +242,11 @@ main {
   justify-content: space-between;
   padding: 0 16px;
 }
-.chapter button:nth-child(2) {
+.chapter [data-a="lessons"] {
   color: #e2e3ea;
   text-align: left;
 }
-.chapter button:nth-child(2) svg {
+.chapter [data-a="lessons"] svg {
   color: var(--dim);
 }
 .article {
@@ -1032,28 +1032,18 @@ textarea {
     transition: none !important;
   }
 }
-.mobilelab {
-  display: none;
-}
 @media (max-width: 900px) {
-  .mobilelab {
-    display: flex;
-    order: 2;
-    color: var(--orange);
-    font-size: 12px;
-    padding: 3px;
-  }
   .chapter {
     padding: 0 7px;
     gap: 0;
   }
-  .chapter button:nth-child(2) {
+  .chapter [data-a="lessons"] {
     font-size: 12px;
     margin-right: auto;
     text-align: left;
     gap: 5px;
   }
-  .chapter button:nth-child(2) svg {
+  .chapter [data-a="lessons"] svg {
     width: 14px;
   }
   .chapter button[data-a="mark"] {
@@ -1298,12 +1288,12 @@ dialog pre {
 .dialogbody details p {
   margin-top: 10px;
 }
-.chapter button:nth-child(2) {
+.chapter [data-a="lessons"] {
   min-width: 0;
   flex: 1;
   justify-content: flex-start;
 }
-.chapter button:nth-child(2) span {
+.chapter [data-a="lessons"] span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

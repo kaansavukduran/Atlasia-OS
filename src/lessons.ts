@@ -16,6 +16,8 @@ export const stages = [
   "Git ve sürüm kontrolü",
   "Rust ve modern sistemler",
   "Atlasia OS geliştirme",
+  "Mekanik hesaplama ve kartlar",
+  "Bilgisayar tasarımları",
 ];
 export const modules = [
   "Bilgi ve hesaplama",
@@ -168,6 +170,18 @@ for (const line of path.trim().split("\n")) {
     extra: "",
     task,
   });
+}
+import { historyLessons } from "./historyLessons";
+lessons.push(...historyLessons);
+
+export function route(id: number) {
+  const { stage, j } = lessons[id];
+  return (
+    "#/ders/" +
+    [stage + 1, Math.floor(j / 4) + 1, (j % 4) + 1]
+      .map((n) => String(n).padStart(2, "0"))
+      .join("/")
+  );
 }
 export const order = lessons
   .map((_, id) => id)

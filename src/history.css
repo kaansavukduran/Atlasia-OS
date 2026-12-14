@@ -1,0 +1,365 @@
+#result.historyLab {
+  --h-face: var(--bg);
+  --h-iron: color-mix(in srgb, var(--panel), var(--dim) 8%);
+  --h-accent: var(--orange);
+  --h-fill: color-mix(in srgb, var(--panel), var(--orange) 12%);
+  border: 0;
+  border-radius: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  container-type: inline-size;
+  padding: 0;
+  background:
+    radial-gradient(var(--line) 0.65px, transparent 0.9px) center / 19px 19px,
+    var(--bg);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.histHead.labhead {
+  height: auto;
+  min-height: 56px;
+  padding-block: 5px;
+}
+.histHead h2 {
+  overflow-wrap: anywhere;
+}
+.histHead.labhead small {
+  color: var(--dim);
+}
+.histInner {
+  max-width: 800px;
+  margin: auto;
+  padding: clamp(14px, 4cqi, 34px) clamp(12px, 4cqi, 30px);
+}
+.histInner button[hidden],
+.histInner div:empty {
+  display: none;
+}
+.histInner button {
+  min-height: 42px;
+  gap: 0.45em;
+  padding: 8px 12px;
+}
+.histFields,
+.histScene,
+.histActions,
+.histReadout,
+.histDraft,
+.histTime {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.histFields {
+  gap: 16px;
+  margin: 0 auto 14px;
+  color: var(--dim);
+  font-size: 0.92em;
+}
+.histFields label {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.histFields input,
+.histFields select {
+  color: var(--text);
+  background: var(--panel);
+  min-height: 42px;
+  max-width: 100%;
+  border-color: color-mix(in srgb, var(--line), var(--dim) 25%);
+}
+.histFields input {
+  font: 1.14rem var(--mono);
+  width: 6em;
+}
+.histError,
+.histMessage {
+  color: var(--h-accent);
+  margin: 8px 0;
+}
+.histScene {
+  gap: 4cqi;
+}
+.histScene:has(.histDiagram:empty):not(:has(.histGrid)) {
+  display: none;
+}
+.histDiagram {
+  flex: 1 1 250px;
+  max-width: 100%;
+  min-width: 0;
+}
+.histWheels {
+  display: block;
+  width: min(100%, 660px, 89vh);
+  margin: 0 auto;
+  text-anchor: middle;
+  color: var(--dim);
+  font-family: var(--mono);
+}
+.histWheels .histOn {
+  color: var(--h-accent);
+  --h-iron: var(--h-fill);
+}
+.histArrow {
+  color: color-mix(in srgb, var(--dim), var(--line) 50%);
+}
+.histSpin {
+  transform: rotate(var(--finish));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .histSpin.turn {
+    animation: hist-turn 0.44s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+@keyframes hist-turn {
+  from {
+    transform: rotate(var(--start));
+  }
+  to {
+    transform: rotate(var(--finish));
+  }
+}
+.histReadout {
+  align-items: stretch;
+  gap: 0;
+  background: var(--panel);
+  outline: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 16px auto;
+  padding: 12px 0;
+}
+.histReadout > div {
+  flex: 1 1 auto;
+  padding: 0 12px;
+  color: var(--dim);
+  text-align: center;
+  font-size: 0.88em;
+  min-width: 0;
+}
+.histReadout > div + div {
+  border-left: 1px solid var(--line);
+}
+.histReadout b {
+  display: block;
+  color: var(--text);
+  font: 1.3rem/1.2 var(--mono);
+  margin-top: 5px;
+}
+.histReadout div:first-child b {
+  color: var(--h-accent);
+}
+.histActions {
+  padding: 3px 0;
+}
+.histActions button:not(.primary) {
+  color: var(--text);
+  border-color: var(--line);
+  background-color: var(--panel);
+}
+.histActions button:hover:not(.primary),
+.histDraft button:hover {
+  border-color: var(--dim);
+  color: var(--text);
+}
+.histActions button[aria-disabled="true"] {
+  color: var(--dim);
+  cursor: default;
+}
+.histAt {
+  margin-inline: auto;
+  font: 1.1rem var(--mono);
+  color: var(--dim);
+}
+.histLive {
+  margin: 16px auto 8px;
+  padding: 12px 16px;
+  background: var(--panel);
+  border-inline-start: 3px solid var(--h-accent);
+  min-height: 6em;
+}
+.histLive strong {
+  font-weight: 600;
+}
+.histLive p,
+.histInner details p {
+  margin: 0.35em 0;
+  font-size: 0.95em;
+  line-height: 1.55;
+  color: var(--dim);
+}
+.histInner details {
+  background: var(--bg);
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 0.94em;
+}
+.histInner summary {
+  color: var(--dim);
+  padding: 10px 0;
+}
+.histCompare > div > div {
+  padding-block: 7px;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+}
+.histCompare b {
+  color: var(--text);
+  font-weight: 550;
+}
+.histDraft {
+  justify-content: flex-start;
+  gap: 4px;
+  margin: 4px auto 6px;
+}
+.histDraft button {
+  font-size: 0.88em;
+  padding: 8px;
+}
+.histGrid,
+.histPixels {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  align-items: center;
+  text-align: center;
+  font: 1rem var(--mono);
+  background: var(--panel);
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid var(--line);
+}
+.histGrid {
+  width: min(100%, calc(var(--cols) * 48px + 16px));
+  gap: 3px;
+}
+.histGrid span {
+  font-size: 0.9em;
+  color: var(--dim);
+  padding: 6px 0;
+}
+.histGrid button {
+  color: var(--dim);
+  padding: 0;
+  min-height: 40px;
+  font: 20px var(--mono);
+  border: 1px solid var(--line);
+}
+.histGrid button[aria-pressed="true"] {
+  background: var(--h-fill);
+  color: var(--h-accent);
+}
+.histGrid button.histRow {
+  border-color: var(--h-accent);
+}
+.histPixels {
+  width: min(100%, calc(var(--cols) * 38px));
+  margin: auto;
+  gap: 2px;
+}
+.histPixels i {
+  aspect-ratio: 1;
+  background: var(--h-iron);
+  border-radius: 1px;
+}
+.histPixels .off {
+  background: var(--dim);
+}
+.histPixels .on {
+  background: var(--h-accent);
+}
+.histWeave .on {
+  clip-path: inset(0 10%);
+}
+.histWeave .off {
+  clip-path: inset(10% 0);
+}
+.histTime span {
+  flex: 1;
+  min-width: 3em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+  text-align: center;
+  color: var(--dim);
+}
+.histTime b {
+  display: block;
+  color: var(--h-accent);
+  font-weight: 500;
+}
+@container (max-width:540px) {
+  .histFields {
+    gap: 10px;
+  }
+  .histFields label {
+    display: grid;
+    gap: 4px;
+    flex: 1;
+    justify-content: stretch;
+  }
+  .histFields input {
+    width: 100%;
+    min-width: 0;
+  }
+  .histActions {
+    gap: 6px;
+  }
+  .histActions button,
+  .histActions button.primary {
+    padding: 7px 9px;
+    gap: 5px;
+    min-height: 44px;
+  }
+  .histActions button:not(.primary) svg {
+    display: none;
+  }
+  .histReadout > div {
+    padding-inline: 6px;
+  }
+  .histReadout b {
+    font-size: 1.08rem;
+  }
+  .histScene:has(.histGrid) .histDiagram {
+    flex: 1 1 120px;
+  }
+}
+@container (max-width:400px) {
+  .histActions button.primary svg {
+    display: none;
+  }
+  .histAt {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 560px) {
+  .histHead.labhead small {
+    display: none;
+  }
+  .histHead.labhead button:last-child {
+    margin-left: auto;
+  }
+}
+@media (forced-colors: active) {
+  .histPixels .on {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .histPixels .off {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+@container (max-width:420px) {
+  .histWheels text[y="120"] {
+    font-size: 24px;
+  }
+}

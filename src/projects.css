@@ -1,0 +1,186 @@
+dialog:has(.projects-book) {
+  width: min(1050px, 95vw);
+  max-height: 90dvh;
+}
+.projects-book {
+  font-size: var(--size);
+  overflow-wrap: anywhere;
+  --soft: color-mix(in srgb, var(--orange) 8%, var(--panel));
+}
+.projects-book summary,
+.projects-book [data-local-toggle] {
+  scroll-margin-top: 80px;
+  font-size: 1em;
+  color: var(--text);
+}
+.projects-book summary code {
+  margin-inline: 0.3em;
+}
+.projects-book details[open] > summary {
+  background: var(--soft);
+  font-weight: 600;
+}
+.projects-book summary small {
+  color: var(--dim);
+  font-weight: 400;
+}
+.projects-book summary small:not(:empty) {
+  margin-left: 1em;
+}
+.projects-book .project-board {
+  padding-block: 0.3em 1.25em;
+  border-bottom: 1px solid var(--line);
+}
+.project-grid {
+  display: grid;
+  gap: 1.5em;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.projects-book h3,
+.projects-book h4 {
+  color: var(--text);
+  margin: 0.7em 0 0.4em;
+  font-size: 1em;
+}
+.projects-book h4 {
+  font-size: 0.925em;
+}
+.projects-book ol {
+  padding-left: 1.5em;
+  margin-block: 0.25em 1.25em;
+}
+.projects-book li + li {
+  margin-top: 0.7em;
+}
+.projects-book li::marker {
+  color: var(--orange);
+  font: 1em var(--mono);
+}
+.projects-book .row,
+.projects-book button {
+  font-size: max(14px, 0.875em);
+  min-height: 44px;
+  text-align: left;
+  border-color: var(--line);
+  gap: 0.4em;
+  padding: 0.45em 0.7em;
+}
+.project-editor label > span,
+.project-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45em;
+}
+.project-editor label > span {
+  font: 1em var(--mono);
+  color: var(--dim);
+  padding-block: 0.25em;
+}
+.projects-book .project-editor textarea,
+.projects-book pre {
+  color: var(--text);
+  font: max(16px, 1em)/1.4 var(--mono);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.75em;
+  margin: 0.25em 0 0.55em;
+  display: block;
+}
+.projects-book .project-editor textarea {
+  min-height: 6em;
+  max-height: 55dvh;
+  resize: vertical;
+}
+.projects-book pre {
+  overflow: auto;
+  max-height: 18em;
+}
+.projects-book [data-trace] pre {
+  white-space: pre;
+}
+.project-editor small,
+.project-compare small {
+  color: var(--dim);
+  display: block;
+  margin-top: 0.35em;
+}
+.project-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.9em;
+}
+.projects-book .project-compare pre {
+  color: var(--orange);
+  font-size: 1.3em;
+}
+.project-compare small {
+  margin-top: -0.35em;
+}
+.projects-book [data-terminal],
+.projects-book [data-local-toggle] {
+  color: var(--orange);
+  margin: 0.5em 0;
+}
+.projects-book .project-local {
+  margin-bottom: 1em;
+  padding: 0.5em 1em;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.projects-book .project-local ol {
+  margin-top: 1.25em;
+}
+@media (max-width: 820px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5em;
+  }
+  .projects-book .project-local {
+    padding: 0.4em;
+  }
+  dialog:has(.projects-book) .dialogbody {
+    padding: 12px;
+  }
+}
+
+/* FitAddon measures its direct parent. Keep padding on the outer display. */
+#terminal-stage {
+  width: 100%;
+  height: 100%;
+}
+#workspace:has(#terminal-stage) {
+  overflow-y: auto;
+}
+#workspace #display:has(#terminal-stage) {
+  min-height: 190px;
+}
+#workspace .shortcuts button {
+  min-height: 36px;
+}
+@media (max-width: 900px) {
+  #workspace:has(#terminal-stage) {
+    height: auto;
+    padding-bottom: 8px;
+  }
+  #workspace #display:has(#terminal-stage) {
+    flex: none;
+    height: clamp(235px, 43dvh, 400px);
+    padding: 10px;
+  }
+  #workspace .shortcuts button {
+    min-height: 44px;
+  }
+  #workspace:has(#terminal-stage) .status {
+    padding: 8px 14px;
+    line-height: 1.35;
+    font-size: 14px;
+  }
+}
+.projects-book [data-addition] strong {
+  color: var(--orange);
+}
+.projects-book [data-replay] {
+  margin-top: 0.5em;
+}

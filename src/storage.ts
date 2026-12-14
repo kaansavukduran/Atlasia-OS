@@ -3,6 +3,8 @@ import { AtlasFS, seed } from "./kernel";
 import { lessons } from "./lessons";
 export type Save = {
   technical: boolean;
+  drafts: Record<string, string>;
+  variants: Record<number, string>;
   circuit: number[];
   modes: Record<number, string>;
   disk: Record<string, string>;
@@ -17,6 +19,8 @@ export type Save = {
 };
 export const state: Save = {
   technical: false,
+  drafts: {},
+  variants: {},
   circuit: [0, 1],
   modes: {},
   disk: { ...seed },
@@ -25,9 +29,9 @@ export const state: Save = {
   notes: {},
   programs: {},
   values: {},
-  last: 2,
+  last: 360,
   size: 16,
-  width: 390,
+  width: 448,
 };
 const db = new Promise<IDBDatabase>((resolve, reject) => {
   const req = indexedDB.open("atlasia-os", 1);
@@ -35,9 +39,22 @@ const db = new Promise<IDBDatabase>((resolve, reject) => {
   req.onsuccess = () => resolve(req.result);
   req.onerror = () => reject(req.error);
 });
+function optionalTexts(value: unknown, key: RegExp) {
+  return (
+    value === undefined ||
+    (!!value &&
+      typeof value === "object" &&
+      !Array.isArray(value) &&
+      Object.entries(value).every(
+        ([k, v]) => key.test(k) && typeof v === "string",
+      ))
+  );
+}
 export function restore(s: Save) {
   if (
     s?.version !== 1 ||
+    !optionalTexts(s.drafts, /^\d+(?:-local)?$/) ||
+    !optionalTexts(s.variants, /^\d+$/) ||
     !Array.isArray(s.circuit ?? []) ||
     !validCircuit(s.circuit ?? []) ||
     (s.modes !== undefined &&
@@ -67,6 +84,8 @@ export function restore(s: Save) {
     throw Error("Uyumlu bir Atlasia proje dosyası seç.");
   Object.assign(state, {
     technical: s.technical === true,
+    drafts: s.drafts ?? {},
+    variants: s.variants ?? {},
     circuit: s.circuit ?? [0, 1],
     modes: s.modes ?? {},
     disk: Object.fromEntries(new AtlasFS(s.disk).files),

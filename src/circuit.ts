@@ -17,6 +17,8 @@ export function signals(arr: number[], a: number, b: number, cin: number) {
 }
 export function circuit(arr: number[], a: number, b: number, cin: number) {
   const values = signals(arr, a, b, cin);
+  const isAdder =
+    arr.length === adder.length && arr.every((x, i) => x === adder[i]);
   const label = (i: number) => ["A", "B", "C"][i] ?? "K" + (i - 2);
   const select = (j: number) =>
     `<select aria-label="K${1 + Math.floor(j / 2)} giriş ${1 + (j % 2)}" data-wire="${j}">${seq(
@@ -29,6 +31,21 @@ export function circuit(arr: number[], a: number, b: number, cin: number) {
       .join("")}</select>`;
   return `<h2>NAND devre editörü</h2><p>A ve B toplanacak bitler, C sağdan gelen elde. Bağlantıları seçerek her kapının çıkışını değiştir.</p>
  <div class="choices">${[a, b, cin].map((x, i) => `<button data-a="cell:${i}" aria-pressed="${!!x}">${label(i)} · ${x}</button>`).join("")}</div>
+ ${isAdder ? `<p class="lit">Toplam K8 = ${values[10]} · Elde K9 = ${values[11]}<br>${a} + ${b} + ${cin} = ${2 * values[11] + values[10]}</p>` : ""}
+ ${
+   arr.length
+     ? `<details class="truth-table"><summary>Girişleri karşılaştır</summary><table><caption>Son kapı · K${arr.length / 2}</caption><thead><tr><th>A</th><th>B</th><th>C</th><th>Çıkış</th></tr></thead><tbody>${seq(
+         8,
+       )
+         .map((i) => {
+           const x = i >> 2,
+             y = (i >> 1) & 1,
+             z = i & 1;
+           return `<tr class="${a === x && b === y && cin === z ? "lit" : ""}"><td>${x}</td><td>${y}</td><td>${z}</td><td>${signals(arr, x, y, z).at(-1)}</td></tr>`;
+         })
+         .join("")}</tbody></table></details>`
+     : ""
+ }
  ${seq(arr.length / 2)
    .map(
      (i) =>
@@ -36,5 +53,5 @@ export function circuit(arr: number[], a: number, b: number, cin: number) {
    )
    .join("")}
  <div class="choices"><button data-a="wire:add" ${arr.length >= 36 ? "disabled" : ""}>Kapı ekle</button><button data-a="wire:remove" ${arr.length === 0 ? "disabled" : ""}>Son kapıyı kaldır</button><button data-a="wire:adder">Tam toplayıcıyı kur</button></div>
- <p>Tam toplayıcı örneğinde K4 ilk iki girişin XOR sonucudur. K8 toplamı, K9 yeni eldeyi taşır. K1 ile K7’yi tersleyen son kapıyı incele.</p>`;
+ <p>Tam toplayıcı örneğinde K4 ilk iki girişin XOR sonucudur. K8 toplamı, K9 yeni eldeyi taşır. K1 ile K7’yi NAND ile birleştiren son kapıyı incele.</p>`;
 }

@@ -14,8 +14,8 @@ p.on("pageerror", (e) => {
   console.error(e);
 });
 await p.goto(process.env.URL || "http://127.0.0.1:5173/Atlasia-OS/");
-await p.waitForSelector(".cells", { timeout: 7000 });
-assert.equal(await p.locator("h1").textContent(), "Turing’in kâğıt makinesi");
+await p.waitForSelector(".histWheels", { timeout: 12000 });
+assert.equal(await p.locator("h1").textContent(), "Pascaline");
 assert.equal(await p.locator("[data-a=prev]").isDisabled(), true);
 await p.evaluate(() => document.fonts.ready);
 await p.screenshot({ path: "/tmp/desktop.png" });
@@ -33,6 +33,46 @@ const click = (a) =>
     .locator('[data-a="' + a + '"]')
     .first()
     .click({ timeout: 3500 });
+const historyAction = (a) => p.locator('[data-history="' + a + '"]').click();
+await click("jump");
+for (const expected of [90, 0, 100]) {
+  await historyAction("step");
+  assert.equal(
+    await p.locator(".histReadout b").first().innerText(),
+    String(expected),
+  );
+}
+await historyAction("undo");
+assert.equal(await p.locator(".histReadout b").first().innerText(), "0");
+await click("read");
+await p.locator(".term-link").first().click();
+assert.equal(
+  await p.locator(".bilingual [lang=en]").innerText(),
+  "Carry propagation",
+);
+await click("close");
+await click("map");
+await p.locator("[data-part='4']").click();
+assert.match(await p.locator("#mapdetail").innerText(), /dokuzuncu/);
+await click("close");
+await click("history");
+await p.locator("dialog [data-a=machines]").click();
+await p.locator("#recordCount").press("ArrowRight");
+assert.match(await p.locator("#capacity").innerText(), /1 sayı sığmadı/);
+await click("close");
+await click("next");
+await p.waitForSelector('h1:text("Mekanik elde taşıma")');
+await p.evaluate(() => (location.hash = "#/ders/16/02/01"));
+await p.waitForSelector(".histGrid");
+const hole = p.locator("[data-history=hole-0-0]");
+await hole.click();
+await historyAction("own");
+await historyAction("example");
+await historyAction("restore");
+assert.equal(await hole.getAttribute("aria-pressed"), "true");
+await p.evaluate(() => (location.hash = "#/ders/01/01/03"));
+await p.waitForSelector(".cells");
+assert.equal(await p.locator("h1").textContent(), "Turing’in kâğıt makinesi");
 await click("next");
 await p.waitForSelector('h1:text("Durum ve algoritma")');
 await click("next");
@@ -68,8 +108,8 @@ await click("lessons");
 const links = await p
   .locator("dialog a.row")
   .evaluateAll((nodes) => nodes.map((n) => n.hash));
-assert.equal(links.length, 360);
-assert.equal(new Set(links).size, 360);
+assert.equal(links.length, 388);
+assert.equal(new Set(links).size, 388);
 await click("close");
 for (const hash of links) {
   await p.evaluate((h) => {
@@ -90,12 +130,46 @@ for (const hash of links) {
     hash,
   );
 }
+console.log("İki panelde açılan ders sayısı", links.length);
 await p.locator("#end").click();
 assert.match(await p.locator("#result pre").innerText(), /8 Merhaba Dünya!/);
 await p.setViewportSize({ width: 1280, height: 800 });
+const resizer = p.locator("#resizer");
+const before = Number(await resizer.getAttribute("aria-valuenow"));
+await resizer.press("ArrowRight");
+assert.equal(Number(await resizer.getAttribute("aria-valuenow")), before + 20);
+await click("guides-final");
+const finalProject = p.locator('dialog [data-project="14"]');
+await finalProject.locator("[data-run]").click();
+assert.equal(
+  (await finalProject.locator('[data-bits="8"] pre').innerText()).trim(),
+  "0",
+);
+assert.equal(
+  (await finalProject.locator('[data-bits="32"] pre').innerText()).trim(),
+  "256",
+);
+await finalProject.locator("[data-terminal]").click();
+for (const cmd of [
+  "atlasc proje15.at",
+  "başlat proje15",
+  "ps",
+  "bellek",
+  "bloklar",
+  "adım",
+  "sürdür",
+]) {
+  await p.getByRole("button", { name: cmd, exact: true }).click();
+}
+await p.waitForFunction(() =>
+  document.querySelector(".xterm")?.textContent.includes("256"),
+);
+await p.evaluate((h) => (location.hash = h), links.at(-1));
+await p.waitForSelector("#end");
+await p.locator("#end").click();
 await p.screenshot({ path: "/tmp/final.png" });
 await click("search");
-await p.locator("#query").fill("COBOL");
+await p.locator("#query").fill("COBOL kayıtları");
 await p.locator("#results a").first().click();
 await p.waitForSelector('h1:text("COBOL kayıtları")');
 await p.locator("#end").click();
@@ -159,5 +233,56 @@ const chooser = p.waitForEvent("filechooser");
 await click("import");
 await (await chooser).setFiles(imported);
 await p.waitForSelector("dialog", { state: "hidden" });
+// Legacy v1 backups do not contain project drafts, historical lesson data or snapshots.
+const old = await p.evaluate(async () => {
+  const db = await new Promise((ok) => {
+    const req = indexedDB.open("atlasia-os", 1);
+    req.onsuccess = () => ok(req.result);
+  });
+  return await new Promise((ok) => {
+    const req = db.transaction("projects").objectStore("projects").get("work");
+    req.onsuccess = () => ok(req.result);
+  });
+});
+delete old.drafts;
+delete old.variants;
+old.last = 88;
+old.bookmarks = [0, 88];
+old.notes = { 88: "Kayıt <özel> & Çığ" };
+old.programs = { 88: "print(9 + 2)" };
+old.disk = { "eski.at": "print(7)" };
+old.values = { 0: [73] };
+await click("projects");
+p.once("dialog", (d) => d.accept());
+const legacy = p.waitForEvent("filechooser");
+await click("import");
+await (
+  await legacy
+).setFiles({
+  name: "eski.json",
+  mimeType: "application/json",
+  buffer: Buffer.from(JSON.stringify(old)),
+});
+await p.waitForSelector("dialog", { state: "hidden" });
+await p.reload();
+await p.waitForSelector("#source");
+assert.match(p.url(), /ders\/08\/01\/01$/);
+assert.equal(await p.locator("#source").inputValue(), "print(9 + 2)");
+assert.equal(
+  await p.locator("[data-a=mark]").getAttribute("aria-pressed"),
+  "true",
+);
+await click("notes");
+assert.equal(
+  await p.locator("dialog textarea").inputValue(),
+  "Kayıt <özel> & Çığ",
+);
+await click("close");
+await p.evaluate(() => (location.hash = "#/ders/01/01/01"));
+await p.waitForSelector(".switches");
+assert.equal(await p.locator(".readout b").nth(1).innerText(), "73");
 assert.equal(errors.length, 0);
+console.log(
+  "Pascaline, kart, sözlük, Atlas-8/32, terminal, eski bağlantılar ve kayıt v1 denetlendi.",
+);
 await browser.close();

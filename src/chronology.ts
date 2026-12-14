@@ -1,7 +1,9 @@
 // IDs are permanent storage keys. A period dates a milestone, not every exercise in it.
 const span = (first: number, last: number) =>
   Array.from({ length: last - first + 1 }, (_, i) => first + i);
-export const eras = [
+import { historyLessons } from "./historyLessons";
+type Era = readonly [string, string, string, readonly number[]];
+const classic: Era[] = [
   [
     "1936",
     "Turing ve hesaplama",
@@ -87,7 +89,7 @@ export const eras = [
     [171, 80, ...span(172, 179), 95, ...span(240, 243)],
   ],
   [
-    "1969–1971",
+    "1970",
     "ARPANET ve ilişkisel veri",
     "1969’da ARPANET’in ilk bağlantıları kuruldu. 1970’te Edgar F. Codd verileri ilişkilerle düzenlemeyi önerdi. Sonraki ağ ve veritabanı sistemlerinin iki temel problemini incele.",
     [...span(296, 299)],
@@ -105,9 +107,9 @@ export const eras = [
     [90, ...span(208, 215), 97, 167, ...span(144, 147), ...span(248, 251)],
   ],
   [
-    "1978–1981",
+    "1980",
     "BSD ve COHERENT",
-    "Berkeley’de UNIX üzerine yeni araçlar eklenirken Mark Williams Company UNIX uyumlu bir sistemi kendi araçlarıyla geliştirdi. Uyumlu kaynak ile aynı ikiliyi çalıştırabilme arasındaki fark burada önemli.",
+    "1978’de ilk BSD dağıtımıyla Berkeley’de UNIX üzerine yeni araçlar eklenirken Mark Williams Company UNIX uyumlu bir sistemi kendi araçlarıyla geliştirdi. Uyumlu kaynak ile aynı ikiliyi çalıştırabilme arasındaki fark burada önemli.",
     [96, ...span(244, 247)],
   ],
   [
@@ -117,10 +119,16 @@ export const eras = [
     [...span(288, 291), 104, 105, 292, 293, 294],
   ],
   [
-    "1983–1987",
-    "GNU, ACK ve GCC",
-    "GNU projesi 1983’te duyuruldu. Amsterdam Compiler Kit ve 1987’de yayımlanan GCC, bir dili birden fazla işlemciye taşıma problemini farklı araçlarla ele aldı.",
-    [216, 217, 219, 91],
+    "1983",
+    "GNU ve Amsterdam Compiler Kit",
+    "Richard Stallman, GNU projesini 1983’te duyurdu. Aynı yıl yayımlanan Amsterdam Compiler Kit makalesi, birden çok dili farklı işlemcilere uyarlamanın maliyetini ele aldı.",
+    [216],
+  ],
+  [
+    "1987",
+    "GCC ve hedef işlemci",
+    "GNU derleyicisinin 1987’deki ilk sürümüyle birlikte kaynak koddan işlemci komutlarına uzanan adımları yeniden inceleyebiliriz.",
+    [217, 219, 91],
   ],
   [
     "1987",
@@ -142,10 +150,16 @@ export const eras = [
     ],
   ],
   [
-    "1992–1993",
+    "1992",
     "Çekirdek tartışması",
     "Tanenbaum ile Torvalds’ın tartışmasını aynı dosya isteğini iki mimaride izleyerek oku. 1993’te başlayan FreeBSD projesi de UNIX ailesinin farklı bir kolunu gösteriyor.",
-    [102, ...span(284, 287), 331],
+    [102, ...span(284, 287)],
+  ],
+  [
+    "1993",
+    "FreeBSD",
+    "Kişisel bilgisayarda birlikte geliştirilen çekirdek ve sistem araçları, dosya ve ağ hizmetlerine nasıl yansır?",
+    [331],
   ],
   [
     "1997–2000",
@@ -166,10 +180,16 @@ export const eras = [
     [...span(108, 111), ...span(308, 319)],
   ],
   [
-    "2006–2010",
-    "xv6, KVM ve RISC-V",
+    "2006–2007",
+    "xv6 ve KVM",
     "MIT’nin xv6 öğretim çekirdeği 2006’da x86 ile başladı. 2010’da Berkeley’de başlayan RISC-V çalışmaları, xv6’nın daha sonra taşınacağı açık bir komut seti sundu.",
-    [103, 328, ...span(272, 275)],
+    [103, 328],
+  ],
+  [
+    "2010",
+    "RISC-V",
+    "Berkeley ekibi araştırma ve öğretimde kullanılabilecek açık bir komut seti tasarladı. Bu mimariyi daha sonra ona taşınan xv6 ile birlikte incele.",
+    span(272, 275),
   ],
   [
     "2013",
@@ -178,10 +198,16 @@ export const eras = [
     [329, 330, ...span(332, 335)],
   ],
   [
-    "2015–2022",
+    "2015",
     "Rust ve Linux",
     "Rust 1.0 2015’te yayımlandı. Linux 6.1’e ilk Rust desteği Aralık 2022’de girdi. Bir değerin kimde olduğu ve ne zaman değiştirilebildiği çekirdek kodunda neden önemli?",
-    [112, 113, 114, ...span(320, 327), 115],
+    [112, 113, 114, ...span(320, 327)],
+  ],
+  [
+    "2022",
+    "Linux ve Rust",
+    "Linux 6.1, Rust ile çekirdek kodu yazmak için ilk altyapıyı sundu. Donanımla etkileşim hâlâ dikkatli tasarım gerektiriyor.",
+    [115],
   ],
   [
     "Bugün",
@@ -190,4 +216,14 @@ export const eras = [
     [...span(116, 119), ...span(336, 359)],
   ],
 ] as const;
+const additions: Era[] = historyLessons.map((l, i) => [
+  l.year,
+  l.title,
+  l.problem,
+  [360 + i],
+]);
+const startYear = (era: Era) => parseInt(era[0]) || Infinity;
+export const eras: Era[] = [...classic, ...additions].sort(
+  (a, b) => startYear(a) - startYear(b),
+);
 export const chronology = eras.flatMap((e) => [...e[3]]);

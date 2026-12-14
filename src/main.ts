@@ -1,28 +1,64 @@
 import { eras, chronology } from "./chronology";
 import { checkpoint, versions, recover } from "./storage";
-import { projects, snippets } from "./projects";
-import { dictionary, normalize } from "./dictionary";
+import { showProjects } from "./projectView";
+import { teaching, references, guidance } from "./teaching";
+import { lexicon } from "./lexicon";
+
+import { museum, wireMuseum } from "./museum";
+import { version } from "../package.json";
+import {
+  dictionary,
+  normalize,
+  systemMap,
+  selectPart,
+  annotation,
+  meaning,
+} from "./dictionary";
 import "./style.css";
-import { lessons, stages, order } from "./lessons";
+import { lessons, stages, order, route } from "./lessons";
 import { btn, esc, icon, q, pad } from "./common";
 import { mount, action, names, cleanup } from "./labs";
 import { load, state, save, warning, restore } from "./storage";
+import "./reading.css";
 let disposeComputer = () => {};
 let current = 0,
   labOnly = false;
 const modal = document.querySelector("dialog")!;
-const route = (i: number) => {
-  const l = lessons[i];
-  return (
-    "#/ders/" +
-    [l.stage + 1, Math.floor(l.j / 4) + 1, (l.j % 4) + 1].map(pad).join("/")
-  );
-};
 const sequence = () => (state.technical ? order : chronology);
 const link = (i: number) =>
   `<a class="row ${current === i ? "selected" : ""}" href="${route(i)}"><code>${pad(state.technical ? lessons[i].j + 1 : chronology.indexOf(i) + 1)}</code>${lessons[i].title}${icon("ChevronRight")}</a>`;
-const fmt = (s: string) =>
-  esc(s).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+const sourceLinks = (i: number) =>
+  references(i)
+    .map(
+      ([label, url]) =>
+        `<a class="row" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ExternalLink")}</a>`,
+    )
+    .join("");
+function reading(i: number) {
+  const l = lessons[i],
+    t = teaching[i],
+    fmt = annotation(i);
+  const era = eras.find((e) => e[3].includes(i))!;
+  const p = (s?: string) => (s ? `<p>${fmt(s)}</p>` : "");
+  const next = sequence()[sequence().indexOf(i) + 1];
+  return `<h1 tabindex="-1">${esc(l.title)}</h1>
+ ${p(t?.problem)}${p(l.intro)}
+ ${i < 360 ? `<details class="context" ${!state.technical && era[3][0] === i ? "open" : ""}><summary>${era[0]} · Dönemin sorusu</summary>${p(era[2])}</details>` : ""}
+ ${l.head ? `<h2>${esc(l.head)}</h2>` : ""}${p(l.detail)}${p(l.extra)}
+ <div class="reader-actions">${btn("terms", "BookOpen", "Bu ne demek?", true)}${btn("map", "Layers", "Büyük resmi göster", true)}</div>
+ ${i === 28 || i === 48 ? `<p><strong>Kodu okumadan önce</strong> Her satır işlemciye küçük bir iş verir. MOV bir sayı yükler. R0 ilk yazmacın adıdır. Virgülün solu hedefi, sağı aktarılacak değeri gösterir. Sayıyı değiştirirsen ilk satırdan yeniden başlarsın.</p>` : ""}
+ <section class="practice"><h2>${icon("MousePointerClick")}Birlikte deneyelim</h2>
+ ${p(t?.walk)}
+ <details ${i < 360 && sequence().find((j) => lessons[j].lab === l.lab) === i ? "open" : ""}><summary>Kontroller nasıl çalışır?</summary><p>${esc(guidance(i))}</p></details>
+ <div class="try"><h3>Kendi denemen</h3>${fmt(l.task)}</div></section>
+ ${[8, 22, 11].includes(i) ? `<p>Pascaline’de 99 + 1 iki kez elde üretti. ADD seçip 99 ve 1 gir. 01100011 + 1 işleminde iki kez elde oluşur ve 01100100 yani 100 çıkar. 255 + 1 işlemi ise sekiz basamağın hepsini aşar.</p><a class="row" href="${route(360)}">Çarklara dön ${icon("ArrowRight")}</a>` : ""}
+ ${[359, 119, 22, 356].includes(i) ? btn("guides-final", "Cpu", "Taşma projesi · 255 + 1", true, "primary") : ""}
+ <details class="depth"><summary>Mühendislik ayrıntıları</summary>${p(t?.depth)}<h3>Kaynakları incele</h3>${sourceLinks(i)}</details>
+ ${[24, 32, 34, 44, 45, 48, 70, 338, 339].includes(i) || i >= 372 ? btn("machines", "MemoryStick", "Tarihsel bilgisayarları karşılaştır", true) : ""}
+ ${l.stage < 15 && l.j === lessons.filter((x) => x.stage === l.stage).length - 1 ? btn("guides", "FolderOpen", "Aşama projesi", true) : ""}
+ ${t?.bridge ? `<div class="bridge">${p(t.bridge)}${next !== undefined ? `<a href="${route(next)}">Sırada · ${esc(lessons[next].title)} ${icon("ArrowRight")}</a>` : ""}</div>` : ""}
+ <div class="extra">${btn("notes", "StickyNote", state.notes[i] ? "Notlarım" : "Not ekle", true)}${btn("sources", "ExternalLink", "Kaynaklar", true)}</div>`;
+}
 function settings() {
   document.documentElement.style.setProperty("--size", state.size + "px");
   document.documentElement.style.setProperty("--width", state.width + "px");
@@ -55,42 +91,54 @@ function render() {
   const step = state.technical ? l.j + 1 : chronology.indexOf(i) + 1;
   const chapter = state.technical
     ? pad(l.stage + 1) + " · " + stages[l.stage]
-    : era[0] + " · " + era[1];
+    : era[0] + " · " + (i >= 360 ? l.module : era[1]);
   document.title = l.title + " · Atlasia OS";
   settings();
   q("#app").innerHTML =
-    `<header><a href="${route(state.last)}" class="brand"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">Atlasia <span>OS</span></a><nav>${btn("lessons", "BookOpen", "Dersler", true, labOnly ? "" : "active")}${btn("labs", "FlaskConical", "Laboratuvar", true, labOnly ? "active" : "")}${btn("history", "History", "Tarih", true)}${btn("library", "LibraryBig", "Kütüphane", true)}</nav><div class="tools"><button class="search" data-a="search" title="Ara" aria-keyshortcuts="Control+k">${icon("Search")}<span>Ara</span><kbd>Ctrl K</kbd></button>${btn("computer", "SquareTerminal", "Bilgisayarım")}${btn("projects", "FolderOpen", "Projelerim")}${btn("settings", "Settings", "Ayarlar")}</div></header>
- <aside id="warn">Kalıcı kayıt kullanılamıyor. Projelerim menüsünden yedek alabilirsin.</aside>
+    `<header><a href="${route(state.last)}" class="brand"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">Atlasia <span>OS</span></a><nav>${btn("lessons", "BookOpen", "Dersler", true, labOnly || isComputer ? "" : "active")}${btn("labs", "FlaskConical", "Laboratuvar", true, labOnly ? "active" : "")}${btn("history", "History", "Tarih", true)}${btn("library", "LibraryBig", "Kütüphane", true)}</nav><div class="tools"><button class="search" data-a="search" title="Ara" aria-keyshortcuts="Control+k">${icon("Search")}<span>Ara</span><kbd>Ctrl K</kbd></button>${btn("computer", "SquareTerminal", "Bilgisayarım", true, isComputer ? "active" : "")}${btn("projects", "FolderOpen", "Projelerim", true)}${btn("settings", "Settings", "Ayarlar", true)}</div></header>
+ <aside id="warn" role="alert">Kalıcı kayıt kullanılamıyor. Projelerim menüsünden yedek alabilirsin.</aside>
  <main class="${labOnly ? "solo" : ""}">
+ ${labOnly ? "" : `<div class="mobile-switch"><button data-a="read">${icon("BookOpen")}Anlatım</button><button data-a="jump">${icon("FlaskConical")}${isComputer ? "Terminal" : "Deney"}</button></div>`}
  <aside id="lesson">
- <div class="chapter"><button class="mobilelab" data-a="jump">Laboratuvara geç ↓</button><button data-a="lessons">${icon("List")}<span>${chapter}</span> ${icon("ChevronDown")}</button>
+ <div class="chapter"><button data-a="lessons">${icon("List")}<span>${chapter}</span> ${icon("ChevronDown")}</button>
  ${btn("mark", "Bookmark", "Yer imi", false, state.bookmarks.includes(i) ? "marked" : "")}</div>
- <div class="article"><div class="progress"><span>Ders ${pad(step)} <em>/ ${count}</em></span><div><i style="width:${(step * 100) / count}%"></i></div></div>
- ${state.technical ? "" : `<details class="context" ${era[3][0] === i ? "open" : ""}><summary>${era[0]} · Dönemin sorusu</summary><p>${era[2]}</p></details>`}<h1>${l.title}</h1><p>${fmt(l.intro)}</p>
- ${l.head ? `<h2>${l.head}</h2><p>${fmt(l.detail)}</p><p>${fmt(l.extra)}</p>` : `<h2>${l.module}</h2><p>${l.lab === "cpu" ? "Adım ile tek komut yürüt. PC sıradaki adresi, IR son işlem kodunu gösterir. Değişen yazmaçları komutla birlikte oku." : names[l.lab] + " bölümünde bir seferde tek değeri değiştir. İşlem günlüğünde önceki ve yeni durumları karşılaştır."}</p>`}
- <div class="try"><h3>${icon("MousePointerClick")}Şimdi sen dene</h3>${l.task}</div>
- <div class="extra">${btn("notes", "StickyNote", state.notes[i] ? "Notlarım" : "Not ekle", true)}${btn("sources", "ExternalLink", "Kaynaklar", true)}</div></div>
- <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === sequence().at(-1) ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer"></div>
- </aside><section id="workspace" aria-label="Etkileşimli laboratuvar"></section></main>`;
+ <div class="article" tabindex="0" role="region" aria-label="Ders anlatımı"><div class="progress"><span>Ders ${pad(step)} <em>/ ${count}</em></span><span>${esc(i >= 360 ? (state.technical ? "Teknik sıra" : "Kronolojik sıra") : l.module)}</span></div>
+ ${reading(i)}</div>
+ <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === sequence().at(-1) ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer" tabindex="0" role="separator" aria-label="Anlatım genişliği" aria-orientation="vertical" aria-valuemin="320" aria-valuemax="640" aria-valuenow="${Math.round(state.width)}"></div>
+ </aside><section id="workspace" tabindex="-1" aria-label="Etkileşimli laboratuvar"></section></main>`;
   q('[data-a="prev"]').toggleAttribute("disabled", i === sequence()[0]);
+  const resize = (x: number) => {
+    state.width = Math.round(
+      Math.min(640, innerWidth * 0.49, Math.max(320, x)),
+    );
+    q("#resizer").setAttribute("aria-valuenow", String(state.width));
+    settings();
+  };
+  q("#resizer").onkeydown = (e) => {
+    const x: Record<string, number> = {
+      ArrowLeft: state.width - 20,
+      ArrowRight: state.width + 20,
+      Home: 320,
+      End: 640,
+    };
+    if (Object.hasOwn(x, e.key)) {
+      e.preventDefault();
+      resize(x[e.key]);
+      void save();
+    }
+  };
   q("#resizer").onpointerdown = (e) => {
     e.preventDefault();
     const target = q("#resizer");
     target.setPointerCapture(e.pointerId);
     target.onpointermove = (p) => {
-      state.width = Math.min(640, innerWidth * 0.49, Math.max(320, p.clientX));
-      settings();
+      resize(p.clientX);
     };
     target.onlostpointercapture = () => {
       target.onpointermove = null;
       void save();
     };
   };
-  if (l.j === count - 1)
-    q(".article").insertAdjacentHTML(
-      "beforeend",
-      btn("guides", "FolderOpen", "Aşama projesi", true),
-    );
   if (isComputer) {
     document.title = "Bilgisayarım · Atlasia OS";
     q("h1").textContent = "Atlas-32";
@@ -104,10 +152,18 @@ bellek
 adım
 ps
 sürdür</pre><div class="try">Kaynak dosyaların saklanır. Hazır kuyruk ve derlenen programlar bu ekrandan ayrıldığında sıfırlanır.</div>`;
-    if (/^ders[0-9]+\.at$/.test(lab) && typeof state.disk[lab] === "string")
+    if (
+      /^(?:ders|proje)[0-9]+\.at$/.test(lab) &&
+      typeof state.disk[lab] === "string"
+    )
       q(".article").innerHTML = q(".article")
         .innerHTML.replaceAll("merhaba.at", lab)
         .replaceAll("./merhaba", "./" + lab.slice(0, -3));
+    if (/^proje[0-9]+\.at$/.test(lab) && Object.hasOwn(state.disk, lab))
+      q(".article").insertAdjacentHTML(
+        "afterbegin",
+        `<h2>Projen yüklendi</h2><p>Kaynağı gör, derle, görevi başlat ve henüz bitmeden incele. Son satır işi tamamlar.</p><pre>cat ${lab}\natlasc ${lab}\nbaşlat ${lab.slice(0, -3)}\nps\nbellek\nbloklar\nadım\nsürdür</pre>`,
+      );
     q("footer").innerHTML =
       '<a class="row" href="' +
       route(state.last) +
@@ -123,39 +179,77 @@ sürdür</pre><div class="try">Kaynak dosyaların saklanır. Hazır kuyruk ve de
       "afterend",
       `<a href="${route(i)}" class="open-lesson">Derse git</a>`,
     );
+  q("[data-a=mark]")?.setAttribute(
+    "aria-pressed",
+    String(state.bookmarks.includes(i)),
+  );
   if (innerWidth <= 900) window.scrollTo(0, 0);
+  if (hash.startsWith("#/ders/")) q("h1").focus({ preventScroll: true });
   if (hash.startsWith("#/tarih/")) void resource("history", hash.split("/")[2]);
 }
 function show(title: string, html: string) {
   modal.innerHTML = `<div class="dialoghead"><h2 id="dialogtitle">${title}</h2>${btn("close", "X", "Kapat")}</div><div class="dialogbody">${html}</div>`;
   modal.setAttribute("aria-labelledby", "dialogtitle");
-  modal.showModal();
+  if (!modal.open) modal.showModal();
+  q(".dialoghead button").focus({ preventScroll: true });
   modal.scrollTop = 0;
 }
 async function resource(a: string, year = "") {
-  const { history, terms, sources } = await import("./resources");
-  if (a === "sources") show("Kaynaklar", sources);
+  const { history, sources } = await import("./resources");
+  if (a === "sources")
+    show(
+      "Kaynaklar",
+      `<h3>${esc(lessons[current].title)}</h3>${sourceLinks(current)}<p>Bağlantılar internet gerektirir. Dersler, örnekler ve sözlük bu cihazda çevrimdışı kullanılabilir.</p><h3>Genel başvuru</h3>${sources}`,
+    );
   if (a === "history") {
     show(
       "Bilgisayar tarihi",
-      history
-        .map(
-          ([when, title, body, index]) =>
-            `<article id="y${when}"><code>${when}</code><h3>${title}</h3><p>${body}</p>${link(+index)}</article>`,
-        )
-        .join(""),
+      btn(
+        "machines",
+        "MemoryStick",
+        "Tarihsel bilgisayarları karşılaştır",
+        true,
+      ) +
+        history
+          .map(
+            ([when, title, body, index]) =>
+              `<article id="y${when}-${index}"><code>${when}</code><h3>${title}</h3><p>${body}</p>${link(+index)}</article>`,
+          )
+          .join(""),
     );
-    if (year) document.getElementById("y" + year)?.scrollIntoView();
+    if (year)
+      Array.from(modal.querySelectorAll("article"))
+        .find((node) => node.id.startsWith("y" + year + "-"))
+        ?.scrollIntoView();
   }
-  if (a === "library") {
+  if (a === "library" || a === "terms") {
     show(
-      "Kütüphane",
-      btn("sources", "ExternalLink", "Kaynak belgeler", true) +
+      a === "terms" ? "Bu ne demek?" : "Kütüphane",
+      btn("map", "Layers", "Büyük resmi göster", true) +
+        btn("sources", "ExternalLink", "Kaynak belgeler", true) +
         '<input id="lookup" placeholder="Terim ara" aria-label="Sözlükte ara"><div id="entries"></div>',
     );
-    dictionary(terms, current);
+    dictionary(current, a === "terms");
   }
   if (a === "search") {
+    // Normalize once per search session. Prefer exact titles over incidental mentions.
+    const indexed = sequence().map((id) => {
+      const l = lessons[id];
+      return {
+        id,
+        title: normalize(l.title),
+        body: normalize(
+          [
+            l.module,
+            l.intro,
+            l.detail,
+            l.task,
+            ...Object.values(teaching[id]),
+            eras.find((e) => e[3].includes(id))?.[1],
+          ].join(" "),
+        ),
+      };
+    });
     show(
       "Ara",
       '<input id="query" placeholder="Ders, terim veya kişi ara" aria-label="Arama metni"><div id="results"></div>',
@@ -169,16 +263,20 @@ async function resource(a: string, year = "") {
       }
       const match = (s: string) => normalize(s).includes(query);
       q("#results").innerHTML =
-        lessons
-          .map((l, j) =>
-            match([l.title, l.module, l.intro, l.detail, l.task].join(" "))
-              ? link(j)
-              : "",
+        indexed
+          .filter((x) => x.title.includes(query) || x.body.includes(query))
+          .sort(
+            (a, b) =>
+              Number(b.title.includes(query)) - Number(a.title.includes(query)),
           )
+          .map((x) => link(x.id))
           .join("") +
-          terms
-            .filter((x) => match(x.join(" ")))
-            .map(([t, b]) => `<h3>${t}</h3><p>${b}</p>`)
+          lexicon
+            .map((t, i) =>
+              match(t.key + " " + t.definition)
+                ? `<button class="row" data-a="term:${i}">${esc(t.name)} · ${esc(t.en)}</button>`
+                : "",
+            )
             .join("") +
           history
             .filter((x) => match(x.join(" ")))
@@ -189,7 +287,37 @@ async function resource(a: string, year = "") {
     field.dispatchEvent(new Event("input"));
   }
 }
+async function reportOfflineStatus(target: HTMLElement) {
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) {
+    target.textContent = "Bu oturumda çevrimdışı kayıt etkin değil.";
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    target.textContent = reg?.waiting
+      ? "Yeni sürüm hazır. Tüm Atlasia sekmelerini kapatıp yeniden aç."
+      : reg?.active
+        ? "Dersler çevrimdışı kullanıma hazır. Dış kaynaklar için internet gerekir."
+        : reg?.installing
+          ? "Dersler bu cihaza indiriliyor."
+          : "Çevrimdışı kayıt yapılamadı. İnternete bağlanıp sayfayı yenile.";
+    reg?.installing?.addEventListener(
+      "statechange",
+      () => {
+        if (target.isConnected) void reportOfflineStatus(target);
+      },
+      { once: true },
+    );
+  } catch {
+    target.textContent = "Çevrimdışı durum okunamadı.";
+  }
+}
 function command(a: string) {
+  if (a.startsWith("term:")) {
+    const i = Number(a.slice(5));
+    show(esc(lexicon[i].name), meaning(i));
+    return;
+  }
   if (a.startsWith("recover:")) {
     void recover(a.slice(8))
       .then(() => {
@@ -200,7 +328,12 @@ function command(a: string) {
     return;
   }
   switch (a) {
+    case "read":
+      q(".article").focus({ preventScroll: true });
+      q(".chapter").scrollIntoView();
+      break;
     case "jump":
+      q("#workspace").focus({ preventScroll: true });
       q("#workspace").scrollIntoView();
       break;
     case "computer":
@@ -243,10 +376,20 @@ function command(a: string) {
                 .join("")),
       );
       break;
+    case "machines":
+      show("Tarihsel bilgisayar laboratuvarı", museum());
+      wireMuseum();
+      break;
     case "labs":
       show(
         "Laboratuvar",
         btn("computer", "SquareTerminal", "Bilgisayarım · Atlas-32", true) +
+          btn(
+            "machines",
+            "MemoryStick",
+            "Tarihsel bilgisayarları karşılaştır",
+            true,
+          ) +
           Object.entries(names)
             .map(
               ([code, t]) =>
@@ -255,6 +398,15 @@ function command(a: string) {
             .join(""),
       );
       break;
+    case "map":
+      show("Büyük resmi göster", systemMap());
+      selectPart(0);
+      q(".system-map").onclick = (e) => {
+        const el = (e.target as Element).closest<HTMLElement>("[data-part]");
+        if (el) selectPart(Number(el.dataset.part));
+      };
+      break;
+    case "terms":
     case "search":
     case "sources":
     case "library":
@@ -267,6 +419,7 @@ function command(a: string) {
         ? state.bookmarks.filter((x) => x !== current)
         : [...state.bookmarks, current];
       q("[data-a=mark]").classList.toggle("marked", !have);
+      q("[data-a=mark]").setAttribute("aria-pressed", String(!have));
       void save();
       break;
     }
@@ -297,12 +450,14 @@ function command(a: string) {
     case "settings":
       show(
         "Ayarlar",
-        `<div class="row">Metin boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true)}<p>Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin.</p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
+        `<div class="row">Anlatım boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true)}<p>Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin. Panel ayırıcısında sağ ve sol oklarla genişliği değiştir.</p><p>Atlasia OS · ${version} · Ayarlar bu cihazda saklanır.</p><p id="offline-state" role="status"></p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
       );
+      void reportOfflineStatus(q("#offline-state"));
       break;
     case "resize":
-      state.width = 390;
+      state.width = 448;
       settings();
+      q("#resizer").setAttribute("aria-valuenow", "448");
       void save();
       modal.close();
       break;
@@ -317,14 +472,16 @@ function command(a: string) {
       command("settings");
       break;
     case "guides":
-      show(
-        "Proje rehberleri",
-        projects
-          .map(
-            ([name, first, last, href], j) =>
-              `<details ${j === lessons[current].stage ? "open" : ""}><summary>${pad(j + 1)} · ${esc(name)}</summary><p>${esc(first)}</p>${snippets[j] ? "<pre>" + esc(snippets[j]) + "</pre>" : ""}<p>${esc(last)}</p><a class="row" href="${href}">İlgili dersi aç →</a></details>`,
-          )
-          .join(""),
+      showProjects(show, lessons[current].stage);
+      break;
+    case "guides-final":
+      showProjects(show, 14);
+      break;
+    case "compare":
+      showProjects(
+        show,
+        14,
+        document.querySelector<HTMLTextAreaElement>("#source")?.value,
       );
       break;
     case "checkpoint":
@@ -368,6 +525,8 @@ function command(a: string) {
               new Set([
                 ...Object.keys(state.notes),
                 ...Object.keys(state.programs),
+                ...Object.keys(state.variants),
+                ...Object.keys(state.values),
               ]),
             )
               .map(Number)
@@ -415,7 +574,7 @@ function command(a: string) {
 document.addEventListener("click", (e) => {
   const t = e.target as HTMLElement;
   if (t === modal) modal.close();
-  if (t.closest("a")) modal.close();
+  if (t.closest("a")?.hash) modal.close();
   const el = t.closest<HTMLElement>("[data-a]");
   if (el) command(el.dataset.a!);
 });
@@ -433,4 +592,9 @@ load()
     render();
   });
 if (import.meta.env.PROD && "serviceWorker" in navigator)
-  navigator.serviceWorker.register(import.meta.env.BASE_URL + "sw.js");
+  navigator.serviceWorker
+    .register(import.meta.env.BASE_URL + "sw.js", { updateViaCache: "none" })
+    .catch(() => {
+      const status = q("#offline-state");
+      if (status) void reportOfflineStatus(status);
+    });

@@ -1,23 +1,109 @@
-export const projects =
-  `Sekiz bitlik toplayıcı|Devre editöründe ilk NAND kapısını A ve B’ye bağla. K2 için A ile K1’i, K3 için B ile K1’i seç. K2 ve K3’ü K4’te birleştirince XOR elde edersin.|Tam toplayıcı örneğiyle karşılaştır. K8 ve K9’u toplam ve elde olarak not et. Atlas ALU’da 255 + 1 çalıştır. Her sütunda aynı küçük devrenin rolünü izle.|#/ders/01/05/04
-Atlas-8 veri yolu|Bir programda 13’ü R0’a yükle, R1’e kopyala ve iki sayıyı topla. STORE ile 0x2000 adresine sakla.|PC ve SP’yi adım adım izle. Yazmaçta 26 göründüğü anla bellekte göründüğü anı iki ayrı satıra kaydet.|#/ders/02/04/01
-Kendi assembler örneğin|Bir döngüde R0’ı üç kez artır. Döngünün başına isim ver. Adres hesabı için tek baytlık işlem koduna yazmaç başına bir, adres başına iki bayt ekle.|Makine kodundaki hedef adresini hesabınla karşılaştır. Döngü öncesine NOP eklediğinde etiketin neden bir bayt ilerlediğini gözle.|#/ders/03/06/01
-C ile küçük hesap makinesi|Bilgisayarında bir C derleyicisi varsa hesap.c dosyasına aşağıdaki örneği yaz. Sayıların adreslerini fonksiyona ver ve önce ikisini de oku.|cc -std=c17 -Wall -Wextra hesap.c -o hesap komutuyla derle. ./hesap çalıştırıldığında 8 görürsün. Dizi modelinde aynı hücreleri yan yana incele.|#/ders/04/01/01
-Hazır kuyruk|A, B ve C için FIFO sırası kur. Bir görev bitmemişse çıkarıldıktan sonra kuyruğun sonuna yeniden eklensin. B yalnız bir tur istesin.|Olay dizisini FIFO A B C - A - - C - - olarak yaz. Çıkış sırası A B C A C olur. Aynı işi LIFO ile kıyasla.|#/ders/05/01/02
-UNIX veri hattı|Üç komutu ayrı çalıştırıp ara metni sakla. Önce cat ile kayıtları oku. Ardından Linux satırlarını ayır. Sonunda satırları say.|Yerel bir UNIX kabuğunda printf 'Linux\\nUNIX\\nLinux\\n' ¦ grep Linux ¦ wc -l komutunu dene. Aynı üç satırla modelin sonucunu karşılaştır.|#/ders/06/01/03
-Kuruş defteri ve yörünge|COBOL alanında üç bakiyeyi yedişer rakamla kaydet. Kesir sayısını sabit tut. Her tutarı iki şekilde yaz. Örneğin 0000300 kaydını 300 kuruş ve 3,00 lira olarak göster.|Yörünge modelinde ise aynı süreyi iki zaman adımıyla hesapla. Para hesabında sabit ölçek, yörüngede yaklaşık sayısal çözüm kullanılmasının gerekçesini not et.|#/ders/07/01/03
-Atlas dilinde bir betik|Bir sayacı azaltırken her turda t = t + n ile toplam biriktir. let t = 0 bildirimini döngünün önüne koy. Sonda print(t) çağır.|Önce n = 10 için 55 elde et. Sonra n = 23 dene. Atlas-8’de 20, Atlas-32’de 276 elde edersin. İki makinenin sayı genişliklerini karşılaştır.|#/ders/08/05/03
-İşletim sistemi taslağı|Zamanlayıcıya 2 5 3 4 ver. Her dilimin sonunda hangi işin kaldığını yaz. Ardından dört sayfalık erişimi yalnız iki çerçevede yürüt.|Hazır kuyruğun hangi işi, sayfa tablosunun hangi veriyi seçtiğini ayrı diyagramlarda göster. Aynı sırada gelmeleri aynı kaynak oldukları anlamına gelmez.|#/ders/09/01/01
-Derleme ve mesajlaşma|main.c dosyasından math.h üzerinden bir yordam çağıran iki dosyalı proje düşün. Make modelinde değişen dosyaları işaretle. Her hedefin hangi adımda yenilendiğini yaz.|Dosya okumasını sunucuya taşı. Mesaj kipinde bir isteğin gidip gelmesini çiz. İki şemadan biri derleme sırasını, diğeri çalışma sırasını gösterir.|#/ders/10/01/01
-xv6 kaynak gezisi|MIT’nin resmî xv6-riscv deposunda kernel/main.c, kernel/proc.c ve kernel/trap.c dosyalarını sırayla incele. main, scheduler ve usertrap yordamları arasında başlatma, seçim ve dönüş rollerini ayır.|RISC-V araç zinciri ve QEMU kurulu bir geliştirme ortamında resmî depo kökünden make qemu çalıştır. Kabuk açılınca ls kullan. QEMU seri konsolundan çıkış için Ctrl+A ardından X kullan.|#/ders/11/04/04
-İndeksli kayıt defteri|Sıralı anahtarlar arasından bir kayıt ara. Sonra aynı kaydın disk bloklarına nasıl yerleşeceğini hesapla. Kayıt boyunu blok sınırının bir bayt üstüne taşı.|SQLite kuruluysa geçici bir bellek içi oturumda aşağıdaki SQL örneğini çalıştır. EXPLAIN QUERY PLAN çıktısında birincil anahtar aramasını bul.|#/ders/12/01/03
-Yerel sürüm geçmişi|Git modelinde bir temel commit ve iki dal oluştur. Bir dalda oyun sahnesi, diğerinde fizik ayarı değiştir. Sonra birleştir.|Kendi deneme deponda git log --graph --oneline --all çıktısını karşılaştır. Modelin kısa C adları yerine gerçek Git nesne özetlerini gösterir.|#/ders/13/01/03
-Rust sahiplik günlüğü|Aşağıdaki kodu sahip.rs adıyla kaydet. Rust kurulu bir ortamda rustc sahip.rs ile derle ve ./sahip ile çalıştır. Değerin sahibi yerinde kalırken okuma için ödünç verildiğini incele.|println satırından önce metni değiştirmeyi dene. Derleyicinin son okumanın konumunu nasıl bildirdiğini gözlemle. Değişikliği son okumanın arkasına taşı.|#/ders/14/01/02
-Atlasia sistem görüntüsü|Önce Atlas-8’de kendi mesajını üret. Ardından Atlas-32’ye aktar. Terminaldeki örnek komutları kullanarak kaynağı oku, derle ve çalıştır. Aynı programı iki kez başlatıp ps ve bellek ile ayrı görevleri gör.|Kaynağı, ders notlarını, devreni ve deney ayarlarını Projelerim menüsünden dışa aktar. Yedek bir JSON çalışma alanıdır. Yürütmeyi sürdürmek için dosyaları açıp yeniden derle.|#/ders/15/07/04`
-    .split("\n")
-    .map((line) => line.split("|").map((part) => part.replaceAll("¦", "|")));
-export const snippets: Record<number, string> = {
-  3: String.raw`#include <stdio.h>
+import { adder } from "./circuit";
+import { circuitSource } from "./projectRuntime";
+
+type Guide = {
+  title: string;
+  href: string;
+  problem: string;
+  model: string;
+  file: string;
+  source: string;
+  steps: string[];
+  expect: string;
+  hint: string;
+  next: string;
+  local?: {
+    title: string;
+    file: string;
+    code: string;
+    packages: string;
+    tasks: { action: string; command?: string }[];
+    url: string;
+  };
+};
+
+export const guides: Guide[] = [
+  {
+    title: "Sekiz bitlik toplayıcı",
+    href: "#/ders/01/05/04",
+    problem:
+      "Pascaline’de 9’dan sonra komşu çark hareket ediyordu. Bir bitlik sütunda 1’den sonra aynı işi bir tel nasıl yapar?",
+    model: "Dokuz NAND kapılı devre",
+    file: "toplayici.txt",
+    source: circuitSource(adder),
+    steps: [
+      "A ve B toplanacak baytlardır. Her sütuna bu iki sayıdan birer bit ve sağdan gelen C girer. En sağda C sıfırdır. NAND yalnız iki girişi de 1 iken 0 üretir.",
+      "K1’den K4’e kadar olan bağlantılar A ile B farklıysa 1 verir. K5–K8 bu işlemi C ile tekrarlar. K8 toplam bitidir. K9, sonraki sütuna giden eldeyi verir.",
+      "Çalıştır’a basıp izdeki 0. bitin K9 değerini 1. bitin Gelen sütununda bul. A’yı 254 yap. En sağdaki bit 0 olduğundan 1 eklemek artık zinciri başlatmaz.",
+      "A’yı tekrar 255 yap. Kendi bağlantılarını dene. Örneğin K9’un ikinci girişini K5’ten K1’e taşı. İkinci sütundan sonra gerçek toplam ile devrenin çıktısının neden ayrıldığını izle.",
+    ],
+    expect:
+      "255 + 1 için sekiz çıkış biti de 0 olur. Son elde 1 olduğundan tam toplam 256’dır.",
+    hint: "Kapılar sırayla çalışır. K3 yalnız A, B, C, K1 veya K2’den veri alabilir. K9’u K9’a bağlamak bu modelde geçersizdir.",
+    next: "Toplayıcı iki giriş ister. Şimdi bu girişleri yazmaçlarda saklayacağız.",
+  },
+  {
+    title: "Sanal işlemci ve veri yolu",
+    href: "#/ders/02/04/01",
+    problem:
+      "Bir kablodaki değer değişince eskisini kaybederiz. Aynı sayıyı iki kez kullanıp sonucu sabit bir adrese bırakan küçük bir işlemci programı yaz.",
+    model: "Atlas-8 işlemcisi",
+    file: "veriyolu.asm",
+    source:
+      "MOV R0, 13\nCOPY R1, R0\nADD R0, R1\nSTORE [0x2000], R0\nOUT R0\nHALT",
+    steps: [
+      "MOV sabit 13’ü R0 yazmacına taşır. COPY, R0’ın bir kopyasını R1’e alır. İki giriş artık değişmeden toplayıcıya ulaşabilir.",
+      "ADD sonucu ilk yazmaca yazar. İşlem izinde R0 ile [2000] farklıyken durup düşün. Köşeli parantez içindeki 2000, onaltılık bir bellek adresidir.",
+      "STORE, belleği günceller. OUT sayıyı ekrana verir. HALT işlemi durdurur. PC ise okunacak sonraki komutun adresidir.",
+      "COPY satırını MOV R1, 1 ile değiştir, ilk satıra 255 yaz. Bir önceki projenin taşıması bu kez yazmaca sığmaz. Ardından SUB ile fark alan kendi sürümünü oluştur.",
+    ],
+    expect:
+      "R0 önce 13, ardından 26 olur. R1’de 13 kalır. 0x2000 adresine 26 yazılır ve sayı ekrana çıkar.",
+    hint: "İlk işlenen hedef yazmaçtır. ADD R1, R0 yazarsan STORE hâlâ R0’ı okur. İşlem izinde hangi satırda ayrıldıklarına bak.",
+    next: "Döngü kurmak için işlemciye hangi adrese döneceğini bildireceğiz.",
+  },
+  {
+    title: "Assembly dili ve assembler",
+    href: "#/ders/03/06/01",
+    problem:
+      "Araya bir komut girdiğinde geri dönüş adresi de kayar. Her defasında baytları yeniden saymak yerine başlangıca bir ad ver.",
+    model: "İki geçişli çevirici ve Atlas-8",
+    file: "say.asm",
+    source: "MOV R0, 0\nMOV R1, 3\ntur: INC R0\nDEC R1\nJNZ tur\nOUT R0\nHALT",
+    steps: [
+      "R0 topladığın birimleri, R1 kalan tur sayısını tutar. INC artırır, DEC azaltır. DEC’in sonucu sıfır değilse JNZ, tur etiketine gider.",
+      "İlk geçişte çevirici her MOV için bir işlem kodu, bir yazmaç ve bir sayı olmak üzere üç bayt sayar. tur adresi bu yüzden 6’dır.",
+      "İkinci geçişte JNZ içine 06 00 yazılır. Düşük bayt önce gelir. İzde hem bu baytları hem yürütülen adresleri karşılaştır.",
+      "tur satırından önce ayrı bir satıra NOP ekle. Bir baytlık etkisiz komut hedefi 7’ye taşır. Kendin beş turluk bir sürüm yaz.",
+    ],
+    expect:
+      "Ekran 3 gösterir. tur, NOP eklemeden önce 0x0006, ekledikten sonra 0x0007 konumundadır.",
+    hint: "Etiketi bir yerde değiştirirsen JNZ satırını da düzelt. R1’i 0 ile başlatmak sıfır tur anlamına gelmez. İlk DEC sayıyı 255’e sarar.",
+    next: "Komutları kendimiz seçtik. Bir sonraki adımda C’deki bir işlemin olası makine karşılığını inceleyeceğiz.",
+  },
+  {
+    title: "C ile küçük hesap makinesi",
+    href: "#/ders/04/01/01",
+    problem:
+      "Bir hesap yordamı, diziye konmuş iki girdiyi adreslerinden okuyabilsin. Önce bu erişimi görünür kıl, ardından gerçek C programını yerelde derle.",
+    model: "C’deki iki okumayı gösteren Atlas-8 modeli",
+    file: "hesap.asm",
+    source:
+      "MOV R0, 5\nSTORE [0x2000], R0\nMOV R0, 3\nSTORE [0x2001], R0\nLOAD R0, [0x2000]\nLOAD R1, [0x2001]\nADD R0, R1\nOUT R0\nHALT",
+    steps: [
+      "İlk dört komut iki komşu bayta 5 ve 3 bırakır. İkinci MOV, R0’ın eski içeriğini silse de ilk sayı bellekte kalır.",
+      "LOAD bir adresin içeriğini okur. İkinci LOAD adresini 0x2000 yaparsan iki giriş de 5 olur. C’de aynı adresi iki kez vermek de böyle sonuçlanır.",
+      "ADD yerine SUB yazarak çıkarma ekle. Yerel örnekte karşılığı *a - *b ifadesidir. Buradaki yıldız, bir işaretçinin gösterdiği değeri okur.",
+      "C kodunu yerel rehberden indir. C’de int boyutu hedefe bağlıdır. Bu örnekteki bir baytlık aralık gerçek C dizisinin yerleşimi için kural değildir.",
+    ],
+    expect:
+      "Model de yerel C de başlangıçta 8 verir. İki okuma aynı adrese giderse sonuç 10’dur.",
+    hint: "Adresin kendisiyle içeriğini karıştırma. C’de &x[0] adres, x[0] ise sayıdır. Parantez ve köşeli parantezleri kontrol et.",
+    next: "Diziye sayılar yerine bekleyen görevleri koyabiliriz. Artık okuma sırasını da belirlememiz gerekiyor.",
+    local: {
+      title: "C17 hesabını derle",
+      file: "hesap.c",
+      code: String.raw`#include <stdio.h>
 int topla(const int *a, const int *b) {
     return *a + *b;
 }
@@ -26,15 +112,401 @@ int main(void) {
     printf("%d\n", topla(&x[0], &x[1]));
     return 0;
 }`,
-  11: `CREATE TABLE kayit(id INTEGER PRIMARY KEY, ad TEXT);
-INSERT INTO kayit VALUES (7, 'Ada');
+      packages: "build-essential",
+      tasks: [
+        {
+          action:
+            "C derleyicisini kontrol et. İlk satırda derleyici adı ve sürümünü görmelisin.",
+          command: "cc --version",
+        },
+        {
+          action:
+            "C17 dilini seçip uyarıları aç. -o hesap, oluşacak dosyanın adıdır. Başarılı derlemede genellikle hiçbir şey yazılmaz.",
+          command: "cc -std=c17 -Wall -Wextra hesap.c -o hesap",
+        },
+        {
+          action:
+            "Bulunduğun klasördeki programı çalıştır. 8 görmelisin. İkinci sayıyı 4 yapıp yeniden derlediğinde 9 çıkar.",
+          command: "./hesap",
+        },
+        {
+          action:
+            "No such file uyarısında ls ile adı denetle. İndirme adının hesap.c.txt olmadığından emin ol. Derleme hatasında önce belirtilen ilk satırı düzelt, sonra yeniden derle.",
+        },
+      ],
+      url: "https://gcc.gnu.org/onlinedocs/gcc/Invoking-GCC.html",
+    },
+  },
+  {
+    title: "Veri yapıları ve görev kuyruğu",
+    href: "#/ders/05/01/02",
+    problem:
+      "A iki tur, B bir tur, C iki tur çalışmak istiyor. Tek işlemci varken her birine ne zaman sıra gelir?",
+    model: "Hazır kuyruk betiği",
+    file: "kuyruk.txt",
+    source: "FIFO\nA 2\nB 1\nC 2",
+    steps: [
+      "Her satırda bir görev adı ile ihtiyaç duyduğu toplam tur sayısı var. Üçü de başlangıçta hazır.",
+      "FIFO ilk gireni önden çıkarır. Seçilen iş bir tur çalışır. İş kaldıysa yeni sayıyla sona eklenir. İzde A(1), A’nın bir tur daha istediğini söyler.",
+      "İlk satırı LIFO yap. Bu kez en son eklenen görev önce çıkar. C tekrar sona döndüğünde B’nin önüne geçer. Yeni işler sürekli gelse A çok uzun bekleyebilir.",
+      "Kendi kuyruğuna D 1 ekle. B’nin iki yöntemde ilk kez kaçıncı turda çalıştığını karşılaştır.",
+    ],
+    expect: "FIFO ile A → B → C → A → C. LIFO ile C → C → B → A → A.",
+    hint: "Adları benzersiz tut. Süreyi 1–20 arasında tam sayı olarak yaz. İzdeki parantezler çıktıya aittir, kaynağa ekleme.",
+    next: "İşlemci zamanını paylaştırdık. Şimdi bir programın çıktısını diğerinin girdisine bağlayacağız.",
+  },
+  {
+    title: "UNIX komutları ve komut yorumlayıcısı",
+    href: "#/ders/06/01/03",
+    problem:
+      "Bir metinde Linux geçen satırları saymak istiyorsun. Dosyayı okuyacak, seçecek ve sayacak üç küçük aracı bağla.",
+    model: "Kabukta veri kanalı modeli",
+    file: "hat.txt",
+    source: "cat kitap.txt | grep Linux | wc -l\nLinux\nUNIX\nLinux",
+    steps: [
+      "İlk satır komut, alttaki satırlar kitap.txt içeriğidir. Bu küçük yorumlayıcı boş satırları atlar, satır başı ve sonundaki boşlukları temizler.",
+      "cat bütün satırları çıkarır. | işareti bu metni sıradaki komuta verir. grep Linux, büyük küçük harfe dikkat ederek Linux içerenleri bırakır.",
+      "wc -l kendisine ulaşan satırları sayar. İzde her aşamadan sonra kaç satır kaldığına bak. grep Linux yerine grep UNIX yaz.",
+      "En sona Linux Linux satırı ekle. grep Linux ile bir kez daha çalıştır. İki eşleşme tek satır getirdiği için sayım yalnız bir artar.",
+    ],
+    expect:
+      "İlk akışta iki Linux satırı vardır. UNIX seçilince 1, son denemede Linux için 3 görünür.",
+    hint: "Satır sayan wc -l komutunda son simge küçük L harfi. Model cat kitap.txt, grep, sort ve wc -l komutlarını destekler.",
+    next: "Aynı hat fikrini, yapısı önceden belli sayısal kayıtlara uygulayacağız.",
+    local: {
+      title: "Gerçek bir UNIX hattını çalıştır",
+      file: "hat.sh",
+      code: String.raw`printf 'Linux\nUNIX\nLinux\n' | grep Linux | wc -l`,
+      packages: "grep coreutils",
+      tasks: [
+        {
+          action:
+            "Dosyadaki metni oku. printf burada sanal dosyanın üç satırını üretir. Ters eğik çizgi ile n bir satır sonudur.",
+          command: "cat hat.sh",
+        },
+        {
+          action:
+            "Kabuğa dosyayı ver. 2 görmelisin. Son wc aşamasını kaldırıp kaydedersen eşleşen satırların kendisini görürsün.",
+          command: "sh hat.sh",
+        },
+      ],
+      url: "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_09_02",
+    },
+  },
+  {
+    title: "Bilimsel hesaplama ve muhasebe",
+    href: "#/ders/07/01/03",
+    problem:
+      "Yörüngenin konumu için yaklaşım kabul edilebilir, bir defterde tek kuruş kaybı bile sorun yaratır. Bu iki hesap türüne uygun gösterimleri seç.",
+    model: "FORTRAN ve COBOL derslerindeki sayısal modeller",
+    file: "defter.txt",
+    source: "yörünge 0.1 1 10\nkuruş 0000300 0000490 0000010",
+    steps: [
+      "İlk satır sırasıyla zaman adımı, başlangıç hızı ve adım sayısıdır. Birim uzaklıktan başlar, merkez yönündeki ivmeyle hızı, sonra yeni hızla konumu güncelleriz.",
+      "Adımı 0.05 yapıp adım sayısını 20’ye çıkar. Toplam süre yine 1 birim. Dairesel hareket için beklediğimiz 1 yarıçapına hangi sonuç daha yakın?",
+      "İkinci satırdaki yedişer rakamı tam kuruş olarak topla. Görüntülerken sağdan iki hane ayır. 0000300 böylece 3,00 TL olur.",
+      "Bu kez son kaydı 0000001 yap. Kuruş toplamını kuruş hassasiyetinde izlerken yörünge değerlerinin neden hiç etkilenmediğini düşün.",
+    ],
+    expect:
+      "Toplam 800 kuruş, yani 8,00 TL. Son kaydı değiştirince 7,91 TL. İki yörünge denemesinde son zaman 1,000.",
+    hint: "Girişte ondalık ayıracı noktadır. Zaman adımı 0.001–1 ve tur sayısı 1–500 arasında olmalı. Para alanlarında nokta veya virgül kullanma.",
+    next: "Bu satırlardaki sözcükleri yorumladık. Aynı fikri kendi komut dilimize taşıyalım.",
+  },
+  {
+    title: "Kendi programlama dilin ve derleyicin",
+    href: "#/ders/08/05/03",
+    problem:
+      "Bir formülü Türkçe komutlarla anlatıp iki işlemcide yürüt. Önce dilinin sözcüklerini seç, sonra hangi makine komutlarına dönüştüklerini izle.",
+    model: "Dört anahtar sözcüklü Atlas ön yüzü",
+    file: "dilim.txt",
+    source:
+      "sözlük kur iken bitir göster\nkur n = 10\nkur t = 0\niken n\nt = t + n\nn = n - 1\nbitir\ngöster(t)",
+    steps: [
+      "İlk satır sırayla let, while, end ve print karşılıklarını tanımlar. Bu ön yüz yalnız satırın ilk sözcüğünü çevirir. Değişken ve ifade kurallarını Atlas’tan alır.",
+      "kur değeri ilk kez tanımlar. iken, n sıfırdan farklı olduğu sürece bloğu tekrarlar. t birikmiş toplam, n ise sıradaki sayıdır.",
+      "İşlem izinde Atlas kaynağını, toplama ifadesinin ağacını ve yürütülen komutları karşılaştır. Sözlükte ve son satırda göster yerine bas yaz.",
+      "Başlangıcı 23 yap. 1’den 23’e toplam 276 eder. 256’lık bir grup atılınca düşük bayt 20 kalır. Terminale aktar düğmesi çevrilmiş Atlas kodunu saklar.",
+    ],
+    expect:
+      "10 için iki işlemcide de 55. 23 için Atlas-8’de 20, Atlas-32’de 276.",
+    hint: "İlk satırda birbirinden farklı dört sözcük kullan. Atlas hata satırı numaraları çevrilmiş, sözlüksüz kaynağa göredir. Döngü sonunda bitir bulunmalı.",
+    next: "Derlediğin programın sayıları için bellek, komutları için işlemci zamanı ayıracağız.",
+  },
+  {
+    title: "Bellek yöneticisi ve zamanlayıcı",
+    href: "#/ders/09/01/01",
+    problem:
+      "Zamanlayıcı hazır işlerden birini seçebilir. O işin istediği veri henüz bellekte yoksa yöneticinin ayrıca yer bulması gerekir.",
+    model: "Dönüşümlü sıra ve FIFO sayfa değişimi",
+    file: "bellek.txt",
+    source: "dilim 2 çerçeve 2\nA 1 2 1 3 1\nB 1 1 2\nC 1 2 1 2",
+    steps: [
+      "Görev satırlarındaki her sayı bir zaman birimi ve o birimde istenen sayfadır. A1 ile B1 ayrı görevlerin sayfalarıdır. İşlemci bir görev için en çok iki birim ayırır.",
+      "İstenen sayfa bellekte değilse sayfa hatası doğar. Boş çerçeve kalmadığında en eski yüklenen sayfa çıkar. Bir isabet, bu modelde sayfanın sırasını değiştirmez.",
+      "Çerçeveyi 2’den 8’e çıkar. İlk yüklemeler yine gerekli, ama artık yedi farklı sayfanın tamamı sığar. İşlemci sırası aynı kalır.",
+      "Yeniden iki çerçeve seçip dilimi 1 yap. Yeni sıranın belleğe etkisine bak. Gerçekte diskten getirme işi bekletebilir. Model karşılaştırmayı kolaylaştırmak için bu gecikmeyi sıfır sayar.",
+    ],
+    expect:
+      "İlk sıra A A B B C C A A B C C A. A, B, C sırasıyla 7, 6, 7 birim bekler. Başlangıçta 11, sekiz çerçevede 7 sayfa hatası olur.",
+    hint: "A ile başlayan 2–6 görev yaz. Bir görev en fazla 30 sayfa isteyebilir. Aynı sayfa numarası başka bir görevde farklı bir veriye aittir.",
+    next: "Bir hizmeti kendi adres alanına ayırırsak veriyi bir süreçten diğerine nasıl taşıyacağız?",
+  },
+  {
+    title: "Mikroçekirdek ve dosya sunucusu",
+    href: "#/ders/10/01/01",
+    problem:
+      "Kabuğun dosya okumak için bir hizmete ulaşması gerekiyor. İsteği ayrı bir sunucuya göndermekle çekirdek içinde çağrı yapmak arasında hangi adımlar değişir?",
+    model: "AtlasFS ve iki mimarinin basitleştirilmiş istek yolu",
+    file: "sunucu.txt",
+    source: "mesaj\nyaz not.txt ilk\noku not.txt\nyaz not.txt son\noku not.txt",
+    steps: [
+      "yaz komutu bu projeye özel geçici diski hazırlar. İlk oku komutunda uygulamanın istediği adı dosya sunucusuna kadar takip et.",
+      "Diskten gelen yanıt ters yönde döner. Aynı isme son yazınca ikinci isteğin yolu aynı kalır, ama dönen içerik değişir.",
+      "İlk satırı çağrı yap. Modelde dosya işlevi ve disk işlevi tek çekirdeğin içindedir. Okların sayısı gerçek süre veya işlemci ayrıcalığı değişimi sayısı değildir.",
+      "Yeni bir dosya adı seçip iki farklı kaydı iste. Programın görünür çıktısı aynı kalırken hizmetlerin nerede çalışabildiğini karşılaştır.",
+    ],
+    expect:
+      "İki okumada önce ilk, sonra son görünür. Bir okuma için mesaj yolunda 8, çağrı yolunda 6 ok vardır.",
+    hint: "Okumadan önce aynı adla bir dosya yaz. Her çalıştırmada bu geçici disk boş açılır. Bilgisayarım’daki kayıtlar burada kullanılmaz.",
+    next: "Şimdi aynı programdan iki süreç yaratıp gerçekten ayrı bellek bölgeleri alıp almadıklarına bakalım.",
+  },
+  {
+    title: "Linux ve xv6 ile çekirdek geliştirme",
+    href: "#/ders/11/04/04",
+    problem:
+      "Bir programı iki kez başlatırsak verisi de ortak mı olur? Önce denetleyebildiğin bir çekirdekte çalışma alanlarını karşılaştır. Sonra Linux ve xv6 üzerinde çocuk süreç oluştur.",
+    model: "Geçici Atlas-32 oturumu",
+    file: "cekirdek.txt",
+    source:
+      "yaz is.at let x = 7;print(x)\natlasc is.at\ndilim 1\nbaşlat is\nbaşlat is\nps\nbellek\nadım\nps\nsürdür\nbellek",
+    steps: [
+      "yaz kaynağı geçici diske koyar. Noktalı virgül iki Atlas satırını ayırır. atlasc yürütülebilir görüntüyü oluşturur. İzde her $ işareti yeni bir komutu gösterir.",
+      "İki başlat aynı görüntüden ayrı süreçler kurar. ps komut sayacını, bellek bölümlerin fiziksel başlangıcını gösterir. İki süreç aynı yerel adrese yazsa da tabanları farklıdır.",
+      "adım bir komut ilerletir. Bir komutluk dilim dolunca sıra diğerine gelir. sürdür ikisini de bitirir. Sondaki bellek ile bölümlerin geri verildiğini doğrula.",
+      "Dilim değerini 3 yap ve bir adım daha ekle. İlk süreç ikinci komutunu ne zaman alıyor? Linux ve xv6’daki fork ise çalışan sürecin durumundan bir çocuk üretir.",
+    ],
+    expect:
+      "İki farklı taban, 0x10000 ve 0x20000 görünür. sürdür çıktısı 7 7 olur. İki süreç bitince 255 bölüm boş kalır.",
+    hint: "başlat için is, atlasc için is.at yaz. Başlatma öncesinde derleme gerekir. Bir sonraki çalıştırma yeni ve boş bir geçici diskte başlar.",
+    next: "Ayrı süreçler bir kayda erişmek isteyince, veriyi bulma ve iletme aşamaları ayrılır.",
+    local: {
+      title: "Linux’ta fork, ardından QEMU’da kendi xv6 derlemen",
+      file: "gozlem.c",
+      code: String.raw`#ifdef ATLAS_LINUX
+#define _POSIX_C_SOURCE 200809L
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+#else
+#include "kernel/types.h"
+#include "user/user.h"
+#endif
+
+int main(void) {
+    int x = 7;
+    int pid = fork();
+    if (pid < 0) {
+        printf("fork hatasi\n");
+        exit(1);
+    }
+    if (pid == 0) {
+        x += 1;
+        printf("cocuk %d\n", x);
+        exit(0);
+    }
+    if (wait(0) != pid)
+        exit(1);
+    printf("ebeveyn %d\n", x);
+    exit(0);
+}`,
+      packages:
+        "build-essential git perl bc gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu qemu-system-misc",
+      tasks: [
+        {
+          action:
+            "Linux için önce normal bir kullanıcı programı derle. -DATLAS_LINUX üstteki başlık dosyalarını seçer. Çocuk kendi x değerini 8 yapar. wait ebeveyni beklettiği için cocuk 8 satırından sonra ebeveyn 7 gelir.",
+          command:
+            "cc -std=c17 -Wall -Wextra -DATLAS_LINUX gozlem.c -o gozlem\n./gozlem",
+        },
+        {
+          action:
+            "QEMU başka bir işlemciyi yazılımla canlandırır. RISC-V derleyicisini ve QEMU 7.2 veya üstünü denetle. İlk komut bulunamazsa kurulan paketin adını ve sürümünü kontrol et.",
+          command:
+            "qemu-system-riscv64 --version\nriscv64-linux-gnu-gcc --version",
+        },
+        {
+          action:
+            "MIT’nin xv6 kaynaklarını yeni bir klasöre al. Bu rehberde kullanılan sürümden sana ait bir dal aç. Aynı C kaynağını kullanıcı programları arasına kopyala.",
+          command:
+            "git clone https://github.com/mit-pdos/xv6-riscv.git xv6-atlas\ncd xv6-atlas\ngit switch -c gozlem fa2ddcb7ca87a77af579380a6eafd5aff163b44f\ncp ../gozlem.c user/gozlem.c",
+        },
+        {
+          action:
+            "xv6-atlas klasöründeki Makefile dosyasını düz metin düzenleyicide aç. $U/_cat\\ satırını hemen altına kopyala. Yalnız kopyada _cat yazısını _gozlem yap. Sondaki ters eğik çizgiyi koru. Kaydet.",
+        },
+        {
+          action:
+            "kernel/main.c dosyasında xv6 kernel is booting yazısını Atlasia xv6 ile değiştir. Tırnaklara ve satır sonuna dokunma. Bu, derlediğin çekirdeğin açıldığını tanımana yarar. Değişiklikleri inceleyip tek işlemciyle başlat.",
+          command: "git diff -- Makefile kernel/main.c\nmake qemu CPUS=1",
+        },
+        {
+          action:
+            "Atlasia xv6 ve ardından $ göründüğünde artık xv6 kabuğundasın. ls listesinde gozlem adını bul. Sonra gozlem yaz. Linux’taki iki satırı bekle.",
+          command: "ls\ngozlem",
+        },
+        {
+          action:
+            "Çıkmak için Ctrl+A’ya basıp bırak, ardından x tuşuna bas. Linux terminalinde kernel/proc.c içindeki scheduler ile kernel/trap.c içindeki usertrap işlevini bul. İlki hazır süreci seçer. İkincisi kullanıcı kodundan çekirdeğe geçişleri yönetir.",
+          command:
+            "grep -n scheduler kernel/proc.c\ngrep -n usertrap kernel/trap.c",
+        },
+        {
+          action:
+            "No rule to make target mesajında user/gozlem.c dosyasını ve Makefile’daki adı denetle. xv6 kabuğunda komut bulunamazsa çıkıp kendi klasöründe make qemu CPUS=1 ile yeniden derle.",
+        },
+      ],
+      url: "https://github.com/mit-pdos/xv6-riscv/tree/fa2ddcb7ca87a77af579380a6eafd5aff163b44f",
+    },
+  },
+  {
+    title: "Veritabanı ve ağ sistemi",
+    href: "#/ders/12/01/03",
+    problem:
+      "İstemci, numarasını bildiği kişinin adını istiyor. Sunucu önce kaydı bulmalı, ardından yanıtın bütün baytlarının ulaştığından emin olmalı.",
+    model: "Sıralı anahtar ve onaylı paket aktarımı",
+    file: "istek.txt",
+    source: "ara 7 paket 2 kayıp 2\n3 Ece\n7 Ada\n11 Ali\n19 Cem\n25 Deniz",
+    steps: [
+      "İlk satırdaki 7 aranan anahtardır. Alttaki numaralar kayıtları ayırt eder. Sıralı dizinin ortasında 11 bulununca daha büyük anahtarlar aramanın dışında kalır.",
+      "Yanıtın UTF-8 baytlarını ikişer ayır. Ada için ilk pakette iki, ikincide bir bayt kalır. Model her parçadan sonra alıcının onayını bekler.",
+      "kayıp 2, ikinci paketin ilk denemesini düşürür. ACK, alıcının beklediği sıradaki baytın numarasıdır. kayıp 0 ile yeniden çalıştırıp gönderim sayısını karşılaştır.",
+      "Aynı kayda Çağla yaz. Ç ve ğ birer harf olsalar da UTF-8’de ikişer bayttır. Yanıt şimdi kaç pakete bölünüyor?",
+    ],
+    expect:
+      "Ada üç bayttır. Kayıp sonrası ikinci parça tekrar gönderilir ve son ACK 3 olur. Çağla yedi bayt ve dört pakettir.",
+    hint: "Anahtarlar 0–999 arasında ve farklı olmalı. Paket boyu ve yanıt en fazla 32 bayt. Model gerçek ağa istek göndermez.",
+    next: "Bir kaydı her değiştirdiğimizde önceki durumu da saklamak isteyebiliriz.",
+    local: {
+      title: "SQLite sorgusunu incele",
+      file: "kayit.sql",
+      code: `CREATE TABLE kayit(id INTEGER PRIMARY KEY, ad TEXT);
+INSERT INTO kayit VALUES (3,'Ece'), (7,'Ada'), (11,'Ali'), (19,'Cem'), (25,'Deniz');
 EXPLAIN QUERY PLAN SELECT ad FROM kayit WHERE id=7;
 SELECT ad FROM kayit WHERE id=7;`,
-  13: `fn main() {
-    let mut metin = String::from("Atlas");
-    let okuma = &metin;
-    println!("{}", okuma);
-    metin.push_str(" OS");
-    println!("{}", metin);
+      packages: "sqlite3",
+      tasks: [
+        {
+          action:
+            "Bellekte geçici bir veritabanı açıp dosyadaki komutları sırayla okut. SEARCH satırındaki INTEGER PRIMARY KEY kayda erişim yoludur. Son satırda Ada görünür.",
+          command: "sqlite3 :memory: < kayit.sql",
+        },
+        {
+          action:
+            "İki WHERE koşulunu ad='Ada' yapıp tekrar dene. İsim alanına ayrı bir indeks koymadık. SCAN görülürse SQLite bu kez tabloyu tarıyor.",
+        },
+      ],
+      url: "https://www.sqlite.org/eqp.html",
+    },
+  },
+  {
+    title: "Git benzeri sürüm kontrol sistemi",
+    href: "#/ders/13/01/03",
+    problem:
+      "Aynı başlangıçtan iki bağımsız çalışma üret. İçeriği, dosya adını ve geçmişteki yerini ayrı nesnelerle izle, ardından dalları birleştir.",
+    model: "Bellekte çalışan dosya ve dal günlüğü",
+    file: "gecmis.txt",
+    source:
+      "yaz ayar 1\ncommit temel\nbranch deney\nyaz sahne deniz\ncommit oyun\nswitch deney\nyaz fizik 9\ncommit hareket\nswitch main\nmerge deney",
+    steps: [
+      "yaz bir dosya hazırlar. commit o andaki dosyaların anlık görüntüsünü ve ebeveynini kaydeder. B içerik, T dizin ağacı, C kayıt etiketidir. Gerçek Git kimlik üretmek için nesnenin özetini kullanır.",
+      "branch deney yeni bir işaretçi açar. switch hangi işaretçinin ilerleyeceğini seçer. İki dalın ayrı dosyalara yazdığını izde doğrula.",
+      "merge değişiklikleri ortak atayla karşılaştırır. Aynı içerik birden fazla kayıtta aynı B etiketini alır. Tek bir dosyayı iki dalda farklı değiştirerek çakışmayı gözle.",
+      "Kendi sürümünde başka bir dal aç ve tek tarafı ilerlet. Birleştirmede yeni kayıt üretmeden işaretçiyi ileri taşımak yeterlidir.",
+    ],
+    expect:
+      "main → C4, deney → C3. C4’ün iki ebeveyni C2 ve C3’tür. ayar, sahne ve fizik birlikte görünür.",
+    hint: "Dal değiştirmeden önce çalışmanı commit ile kaydet. Model dosya silme ve satır düzeyinde birleştirmeyi kapsamaz. Her çalıştırmada geçmiş betikten kurulur.",
+    next: "İki dalın aynı dosyayı değiştirmesi gibi iki başvurunun aynı veriyi değiştirmesi de sorun yaratabilir.",
+  },
+  {
+    title: "Rust ile güvenli görev kuyruğu",
+    href: "#/ders/14/01/02",
+    problem:
+      "Kuyruğun ilk öğesine bakarken biri o öğeyi çıkarırsa elimizdeki başvuru neyi gösterir? Okumanın nerede bittiğini açıkça belirt.",
+    model: "Ödünç alma modeli",
+    file: "odunc.txt",
+    source: "ekle A\nekle B\noku\nbırak\nçıkar",
+    steps: [
+      "ekle sona bir öğe koyar. oku, ilk öğeye paylaşılan bir başvuru tutar. Başvuru öğenin sahibi değildir.",
+      "bırak okuma süresini bitirir. Şimdi çıkar kuyruğu değiştirebilir. İzde A çıktıktan sonra B’nin öne geldiğini gör.",
+      "bırak satırını kaldır. Model açık bir okuma sürerken yapıyı değiştirmeye izin vermez. Rust çoğu durumda son kullanımı bulur, özel bir bırak komutu istemez.",
+      "Yeni sürümünde üçüncü bir görev ve ikinci bir okuma ekle. Ardından gerçek Rust örneğinde ilk başvuruyu değişiklikten sonra tekrar kullanmayı dene.",
+    ],
+    expect:
+      "Ön A, çıkan A, kalan B. Yereldeki VecDeque iki uçtan ekleme ve çıkarmayı destekler.",
+    hint: "Kuyruğa önce bir öğe ekle. Ödünç varken sona eklemek de yazmadır, çünkü bellek yerleşimi değişebilir.",
+    next: "Sayıların temsili, derleme, kuyruk ve bellek yönetimi aynı işletim sisteminde buluşacak.",
+    local: {
+      title: "Rust ile VecDeque derle",
+      file: "kuyruk.rs",
+      code: `use std::collections::VecDeque;
+
+fn main() {
+    let mut kuyruk = VecDeque::new();
+    kuyruk.push_back(String::from("A"));
+    kuyruk.push_back(String::from("B"));
+    let on = kuyruk.front().expect("bos kuyruk");
+    println!("on {}", on);
+    let cikan = kuyruk.pop_front().expect("bos kuyruk");
+    println!("cikan {}", cikan);
+    println!("kalan {}", kuyruk.front().expect("bos kuyruk"));
 }`,
-};
+      packages: "rustc",
+      tasks: [
+        {
+          action:
+            "Derleyicinin sürümünü kontrol et. 2021 dil sürümü için rustc 1.56 veya üstü gerekir.",
+          command: "rustc --version",
+        },
+        {
+          action:
+            "Kaynağı bir çalıştırılabilir dosyaya çevir. Derleme başarılıysa ardından gelen komut üç satır yazdırır. on A, cikan A, kalan B.",
+          command: "rustc --edition=2021 kuyruk.rs -o kuyruk && ./kuyruk",
+        },
+        {
+          action:
+            'println!("on {}", on); satırını let cikan satırının altına taşı. Kaydet ve aynı komutu tekrarla. E0502 uyarısı ilk başvurunun hâlâ kullanıldığı sırada kuyruğun değiştirildiğini gösterir. && hata durumunda eski programı çalıştırmaz.',
+        },
+        {
+          action:
+            "Okuma satırını geri koy ve tekrar derle. Başvuru artık çıkarma öncesinde son kez kullanılıyor. Rust verinin saklandığı yer değişmeden önce okumayı tamamlayabildiğini bilir.",
+        },
+      ],
+      url: "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html",
+    },
+  },
+  {
+    title: "Atlasia eğitim işletim sistemi",
+    href: "#/ders/15/07/04",
+    problem:
+      "Pascaline’de 99 + 1 için elde yüzler çarkına ulaştı. Aynı durum bir işlemcinin en soldaki bitinde olursa elde nereye gider?",
+    model: "Aynı kaynaktan iki ayrı yürütme",
+    file: "proje15.at",
+    source: "let a = 255\nlet b = 1\nprint(a + b)",
+    steps: [
+      "let bellekte adlandırılmış bir değer oluşturur. print parantez içindeki ifadeyi hesaplar ve sonucu yazar. Çalıştır iki hedef için derler, ayrı işlemcilerde yürütür.",
+      "İkilik 11111111’e 1 eklenince 1 00000000 oluşur. Atlas-8’de ADD’in C bayrağı elde bilgisini tutar ama yazmaca yalnız sekiz sıfır sığar. İşaretsiz toplam aralığı aşar. İşaretli yorumda ise −1 + 1 = 0 olduğundan V taşma bayrağı kapalıdır.",
+      "Atlas-32’nin yazmacında dokuzuncu bite yer var. a değerini 254 yap. Artık iki sonuç da 255. Sonra kendi programını yaz veya derleyici dersinde Karşılaştır’ı kullan.",
+      "Terminale aktar ile kaynak dosyasını aç. Örneğin proje15.at için cat proje15.at kaynağı okur, atlasc proje15.at derler, ./proje15 çalıştırır. Terminaldeki düğmeler gerçek dosya adını gösterir.",
+      "Süreci bitmeden incelemek için bu kez başlat proje15 seç. ps, bellek ve bloklar ile hazır işleri, ayrılan bölümleri ve dosyaları bul. adım bir komut yürütür. sürdür sonuca kadar ilerler.",
+    ],
+    expect:
+      "Başlangıç programında Atlas-8 çıktısı 0, Atlas-32 çıktısı 256’dır. Terminalde yeniden derlediğin program da 256 yazar.",
+    hint: "Sayı sabitleri 0–255 arasındadır. 256 üretmek için 255 + 1 kullan. Bir iletide yalnız ilk 256 karakter kodu desteklenir. Terminalden ayrılınca süreçler biter, kaynak ve proje sürümün kalır.",
+    next: "Projelerim’den JSON yedeği alarak ders notlarını, programını ve AtlasFS’deki dosyalarını birlikte saklayabilirsin.",
+  },
+];
+
+// Preserve the original guide tuples for lesson links and existing consumers.
+export const projects = guides.map((g) => [g.title, g.problem, g.next, g.href]);

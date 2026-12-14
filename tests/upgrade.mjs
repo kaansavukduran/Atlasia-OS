@@ -1,0 +1,105 @@
+import { chromium } from "playwright-core";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { extname } from "node:path";
+import assert from "node:assert/strict";
+let root = process.env.LEGACY_DIST;
+assert.ok(root, "LEGACY_DIST must point to the built 0.5.0 dist folder");
+const server = createServer(async (req, res) => {
+  let path =
+    new URL(req.url, "http://127.0.0.1").pathname.replace(
+      /^\/Atlasia-OS\//,
+      "",
+    ) || "index.html";
+  try {
+    if (!/^[\w.\/-]+$/.test(path) || path.includes("..")) throw Error();
+    let data = await readFile(root + "/" + path);
+    res.writeHead(200, {
+      "Content-Type":
+        {
+          ".html": "text/html",
+          ".js": "application/javascript",
+          ".css": "text/css",
+          ".woff2": "font/woff2",
+          ".svg": "image/svg+xml",
+          ".webmanifest": "application/manifest+json",
+        }[extname(path)] || "text/plain",
+      "Cache-Control": "no-store",
+    });
+    res.end(data);
+  } catch {
+    res.writeHead(404);
+    res.end();
+  }
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const url = "http://127.0.0.1:" + server.address().port + "/Atlasia-OS/";
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME || "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+const ctx = await browser.newContext();
+try {
+  let p = await ctx.newPage();
+  p.setDefaultTimeout(15000);
+  await p.goto(url);
+  await p.waitForSelector(".cells");
+  await p.waitForFunction(() => navigator.serviceWorker.controller);
+  await p.evaluate(() => (location.hash = "#/ders/08/01/01"));
+  await p.locator("#source").fill("print(42)");
+  await p.locator("[data-a=mark]").click();
+  await p.locator("[data-a=notes]").click();
+  await p.locator("dialog textarea").fill("eski sürüm • ışık");
+  await p.locator("[data-a=close]").click();
+  await p.waitForFunction(() => !localStorage.getItem("atlasia-os:pending:v1"));
+  console.log("0.5.0 ready", await p.evaluate(() => caches.keys()));
+  root = "dist";
+  await p.evaluate(async () => {
+    const reg = await navigator.serviceWorker.ready;
+    await reg.update();
+  });
+  await p.waitForFunction(
+    async () => !!(await navigator.serviceWorker.getRegistration())?.waiting,
+  );
+  assert.equal(await p.locator("#source").inputValue(), "print(42)");
+  console.log("new version waiting, current tab retained");
+  await p.close();
+  await new Promise((r) => setTimeout(r, 700));
+  p = await ctx.newPage();
+  p.setDefaultTimeout(10000);
+  await ctx.setOffline(true);
+  await p.goto(url);
+  await p.waitForSelector("#source");
+  assert.equal(await p.locator("#source").inputValue(), "print(42)");
+  assert.equal(
+    await p.locator("[data-a=mark]").getAttribute("aria-pressed"),
+    "true",
+  );
+  await p.locator("[data-a=notes]").click();
+  assert.equal(
+    await p.locator("dialog textarea").inputValue(),
+    "eski sürüm • ışık",
+  );
+  await p.locator("[data-a=close]").click();
+  await p.locator("header [data-a=lessons]").click();
+  assert.equal(await p.locator("dialog a.row").count(), 388);
+  await p.locator("[data-a=first]").click();
+  await p.waitForSelector(".histWheels");
+  assert.deepEqual(
+    await p.evaluate(() =>
+      caches
+        .keys()
+        .then((ks) => ks.map((k) => k.split("-").slice(0, 3).join("-"))),
+    ),
+    ["atlasia-os-v2"],
+  );
+  await p.locator("header [data-a=settings]").click();
+  assert.match(await p.locator("dialog p").nth(1).innerText(), /2\.0\.0/);
+  console.log(
+    "restored offline and old cache deleted",
+    await p.locator("dialog p").nth(1).innerText(),
+  );
+} finally {
+  await browser.close();
+  server.close();
+}

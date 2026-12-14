@@ -40,6 +40,7 @@ export class AtlasFS {
   }
   write(name: string, text: string) {
     if (
+      typeof name !== "string" ||
       !/^[\p{L}\d_.-]{1,64}$/u.test(name) ||
       typeof text !== "string" ||
       text.length > 4096
@@ -77,6 +78,7 @@ type Task = {
   z: boolean;
   base: number;
   length: number;
+  elapsed: number;
 };
 export class Kernel {
   ram = new ArrayBuffer(16 * 1024 * 1024);
@@ -105,6 +107,7 @@ export class Kernel {
       base,
       z: false,
       length: image.byteLength,
+      elapsed: 0,
     });
   }
   run(budget: number) {
@@ -125,9 +128,9 @@ export class Kernel {
       this.mode = "kullanıcı";
       try {
         for (
-          let i = 0;
-          i < this.quantum && budget > 0 && !done;
-          i++, budget--
+          ;
+          task.elapsed < this.quantum && budget > 0 && !done;
+          task.elapsed++, budget--
         ) {
           if (task.pc >= task.length || task.pc % 12)
             throw Error("Geçersiz komut adresi.");
@@ -208,7 +211,14 @@ export class Kernel {
       } finally {
         this.mode = "çekirdek";
       }
-      if (!done) this.queue.push(task);
+      if (!done) {
+        // A single-step pause must not behave like the end of a time slice.
+        if (task.elapsed < this.quantum) this.queue.unshift(task);
+        else {
+          task.elapsed = 0;
+          this.queue.push(task);
+        }
+      }
     }
     return output;
   }
@@ -224,6 +234,7 @@ export class Kernel {
           "atlasc test.at · ./test",
           "başlat test · adım · sürdür · ps",
           "dilim 4 · bellek · bloklar · clear",
+          "bellek P1 · Bir sürecin ilk dört veri sözcüğünü oku.",
         ].join("\n");
       case "ls":
         return [...this.disk.files.keys(), ...this.images.keys()].join("  ");
@@ -237,8 +248,11 @@ export class Kernel {
           .join("\n");
       case "yaz":
         this.disk.write(name, args.join(" ").replaceAll(";", "\n"));
+        // Running tasks keep private copies. New tasks must use the updated file.
+        this.images.delete(name.replace(/\.at$/, ""));
         return name + " kaydedildi.";
       case "atlasc": {
+        if (!name) throw Error("Kaynak adını ekle. Örneğin atlasc say.at yaz.");
         const out = name.replace(/\.at$/, "");
         const image = translate(this.disk.read(name));
         this.images.set(out, image);
@@ -266,6 +280,28 @@ export class Kernel {
             .join("\n") || "Hazır kuyruk boş."
         );
       case "bellek":
+        if (name) {
+          const t = this.queue.find(
+            (task) => "P" + task.id === name.toUpperCase(),
+          );
+          if (!t)
+            throw Error("Hazır bir süreç seç. Kimlikleri ps ile görebilirsin.");
+          const data = new Uint32Array(this.ram, t.base + 32768, 4);
+          return [
+            name.toUpperCase() + " · Yerel → Fiziksel · Değer",
+            ...Array.from(data, (x, i) => {
+              const local = 32768 + i * 4;
+              return (
+                "0x" +
+                local.toString(16) +
+                " → 0x" +
+                (t.base + local).toString(16) +
+                " · " +
+                x
+              );
+            }),
+          ].join("\n");
+        }
         return (
           this.queue
             .map((t) => "P" + t.id + " → 0x" + t.base.toString(16))
@@ -283,6 +319,7 @@ export class Kernel {
         if (!Number.isInteger(+name) || +name < 1 || +name > 1000)
           throw Error("1–1000 arasında bir sayı yaz.");
         this.quantum = +name;
+        for (const task of this.queue) task.elapsed = 0;
         return name + " komut";
       case "adım":
         return [this.run(1), this.shell("ps")].filter(Boolean).join("\n");

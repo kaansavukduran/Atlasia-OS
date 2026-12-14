@@ -1,0 +1,464 @@
+/* Reader, lab and reference drawer use the same fixed-height tool strips. */
+header {
+  gap: clamp(12px, 2vw, 40px);
+  padding-inline: clamp(14px, 1.65vw, 24px);
+}
+header .active,
+.mobile-switch [aria-pressed="true"] {
+  color: var(--orange);
+}
+header .tools button {
+  gap: 7px;
+}
+header .tools button:not(.search) {
+  padding-inline: 8px;
+}
+nav button {
+  padding-inline: clamp(8px, 1vw, 15px);
+}
+.mobile-switch {
+  display: none;
+}
+#resizer {
+  right: 0;
+}
+#resizer:after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 5px;
+  height: 42px;
+  width: 3px;
+  border-radius: 4px;
+  background: #555868;
+}
+#resizer:hover:after,
+#resizer:focus-visible:after {
+  background: var(--orange);
+}
+.article {
+  overflow-wrap: anywhere;
+  line-height: 1.63;
+  scrollbar-gutter: stable;
+}
+.article:focus-visible {
+  outline-offset: -3px;
+}
+.article h1 {
+  margin: 0.32em 0 0.44em;
+  line-height: 1.2;
+  font-size: 1.85em;
+}
+.article h1:focus {
+  outline: none;
+}
+.article h1 + p {
+  color: #e0e2ea;
+}
+.article summary {
+  font-size: 0.94em;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.progress {
+  justify-content: space-between;
+  gap: 8px;
+  letter-spacing: 0.02em;
+}
+.progress span:first-child {
+  white-space: nowrap;
+}
+.progress span:last-child {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 470;
+  color: var(--dim);
+  letter-spacing: 0;
+}
+.term-link {
+  display: inline;
+  font: inherit;
+  text-align: inherit;
+  min-height: 0;
+  color: #9fcef9;
+  background: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline dotted #87acd5;
+  text-underline-offset: 0.23em;
+}
+.term-link:hover:not(:disabled) {
+  text-decoration-style: solid;
+}
+strong .term-link {
+  color: inherit;
+}
+.reader-actions,
+.crosslinks {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+}
+.reader-actions button,
+.crosslinks button,
+.article > button:not(.primary) {
+  font-size: 0.85em;
+  gap: 0.4em;
+  padding: 6px 0;
+  color: #a8cffa;
+  text-align: left;
+  min-height: 36px;
+}
+.reader-actions svg {
+  width: 16px;
+}
+.practice h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0 8px;
+  color: var(--orange);
+  font-size: 1.1em;
+}
+.practice summary,
+.depth summary {
+  padding: 10px 0;
+  color: var(--text);
+}
+.practice .try {
+  margin-block: 14px;
+  padding: 12px 14px;
+}
+.depth h3 {
+  font-size: 0.92em;
+}
+.depth p,
+.practice details p {
+  margin: 10px 0;
+}
+.depth {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.bridge {
+  margin-top: 16px;
+  font-size: 0.95em;
+}
+.bridge a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #a8cffa;
+}
+.extra {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+.dialogbody {
+  overflow-wrap: anywhere;
+}
+dialog {
+  width: min(620px, 96vw);
+  overscroll-behavior: contain;
+}
+dialog[open] .dialoghead {
+  z-index: 4;
+  gap: 10px;
+}
+dialog summary,
+dialog article {
+  scroll-margin-top: 68px;
+}
+dialog .row {
+  text-align: left;
+}
+dialog .row.selected {
+  background: #ff804d0f;
+}
+#entries summary small {
+  font-size: 0.9em;
+  color: var(--dim);
+  margin-left: 1em;
+}
+.bilingual {
+  margin: 1em 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  color: var(--orange);
+}
+.bilingual [lang] {
+  color: #b4d6f5;
+}
+.definition {
+  padding: 0 6px 1em;
+}
+.definition > button {
+  margin-top: 12px;
+}
+.definition > h3 {
+  margin: 1em 0 0.3em;
+}
+.definition p {
+  margin: 4px 0 12px;
+}
+.definition .crosslinks button {
+  color: #acdcff;
+  min-height: 38px;
+  text-align: left;
+  font-size: 14px;
+}
+.system-map {
+  display: grid;
+  max-width: 440px;
+  margin: auto;
+  gap: 17px;
+}
+.system-map button {
+  background: #242730;
+  border: 1px solid #444754;
+  padding: 10px 16px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--text);
+}
+.system-map button:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  bottom: -19px;
+  left: 50%;
+  font: 16px var(--mono);
+  color: #9fcef9;
+}
+.system-map button[data-part="3"]::after {
+  content: "↕";
+}
+.system-map button[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: #38261f;
+}
+.system-map code {
+  font: 16px var(--mono);
+}
+#mapdetail {
+  margin-top: 16px;
+}
+#workspace:focus-visible {
+  outline-offset: -2px;
+}
+.labhead h2 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1310px) {
+  .tools .search {
+    width: auto;
+    margin: 0;
+  }
+  .tools .search span,
+  .tools .search kbd {
+    display: none;
+  }
+}
+@media (max-width: 1190px) {
+  header .tools button span {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 980px) {
+  header nav button {
+    padding-inline: 5px;
+    gap: 5px;
+  }
+  header {
+    gap: 10px;
+  }
+}
+@media (max-width: 900px) {
+  .tools .search {
+    border: 0;
+    background: transparent;
+  }
+  header {
+    gap: 0;
+    padding: 4px 10px 0;
+  }
+  header .tools {
+    gap: 0;
+  }
+  header .tools button,
+  .chapter button {
+    min-width: 42px;
+    min-height: 44px;
+  }
+  .mobile-switch {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    justify-content: center;
+    gap: 10px;
+    background: #17191f;
+    border-block: 1px solid var(--line);
+  }
+  .mobile-switch button {
+    flex: 1;
+    min-height: 42px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .mobile-switch button svg {
+    color: var(--orange);
+  }
+  .mobile-switch button:focus-visible {
+    outline-offset: -3px;
+  }
+  .article {
+    flex: auto;
+    scrollbar-gutter: auto;
+  }
+  .reader-actions button,
+  .crosslinks button,
+  .extra button,
+  .article summary {
+    min-height: 44px;
+  }
+  #workspace,
+  .chapter {
+    scroll-margin-top: 44px;
+  }
+  main:not(.solo) #workspace:not(.full) {
+    scroll-margin-bottom: 72px;
+  }
+  :focus-visible {
+    scroll-margin-block: 50px 78px;
+  }
+  .article .progress {
+    font-size: 12px;
+  }
+  .article h1 {
+    font-size: 1.6em;
+  }
+  .extra {
+    margin-bottom: 0;
+  }
+  footer {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 520px) {
+  .dialogbody {
+    padding: 12px 15px 18px;
+  }
+  header .tools button:not(.search) {
+    padding-inline: 5px;
+  }
+  nav button {
+    padding-inline: 3px;
+  }
+  .chapter {
+    padding: 0 12px;
+  }
+  .chapter [data-a="lessons"] {
+    font-size: 13px;
+  }
+  .article {
+    padding: 16px 18px;
+  }
+  .article .progress span:last-child {
+    display: none;
+  }
+  .article .reader-actions {
+    gap: 0 10px;
+  }
+  .reader-actions button {
+    font-size: max(0.8em, 13px);
+  }
+  .labhead {
+    height: auto;
+    min-height: 50px;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding-block: 4px;
+  }
+  .labhead h2 {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+@media (max-width: 365px) {
+  header {
+    padding-inline: 6px;
+  }
+  header .tools button {
+    min-width: 38px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 3px;
+  }
+  .brand img {
+    width: 25px;
+  }
+  footer {
+    padding-inline: 10px;
+  }
+  footer button.primary {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
+}
+.budget {
+  border-left: 2px solid var(--orange);
+  padding: 0 14px;
+  margin-bottom: 20px;
+}
+.budget label {
+  display: block;
+  margin: 14px 0;
+}
+.budget select {
+  margin-left: 8px;
+}
+.budget output {
+  color: var(--orange);
+  font-weight: 660;
+}
+.budget input {
+  accent-color: var(--orange);
+  padding: 0;
+  min-height: 36px;
+  display: block;
+}
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin: 8px 0;
+}
+.word-grid i {
+  height: 15px;
+  background: #353943;
+  border-radius: 2px;
+}
+.word-grid i.filled {
+  background: #ff935e;
+}

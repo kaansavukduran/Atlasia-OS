@@ -1,0 +1,517 @@
+#workspace .work {
+  padding: clamp(12px, 2.4vw, 30px);
+  container-type: inline-size;
+}
+#workspace .work [hidden],
+#workspace .lab-versions [hidden] {
+  display: none;
+}
+.work .script {
+  margin-top: 0;
+}
+.work .script button,
+#workspace .lab-versions button,
+.work .lab-compare button,
+.work .compiler-actions button,
+.lab-fields button,
+.side-actions button {
+  border-color: var(--line);
+  background: var(--panel);
+  gap: 6px;
+  min-height: 38px;
+  font-size: 14px;
+  padding: 7px 10px;
+  color: var(--text);
+}
+#workspace .work button:enabled:hover,
+#workspace .lab-versions button:enabled:hover {
+  border-color: var(--orange);
+}
+.work .lab-hint,
+.lab-why,
+.work .lab-side p,
+.work figcaption,
+.work .schedule p {
+  font:
+    400 14px/1.55 Inter,
+    system-ui;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.work .lab-hint,
+.work .lab-side p,
+.work .lab-compare details div,
+.work .schedule p {
+  margin-block: 10px;
+}
+#workspace .lab-versions,
+.lab-fields,
+.lab-fields > div,
+.work .lab-compare,
+.work .compiler-actions,
+.work .side-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#workspace .lab-versions {
+  font-size: 13px;
+  color: var(--dim);
+  padding: 10px 0 0;
+}
+#workspace > .lab-versions {
+  background: var(--panel);
+  padding: 6px 14px;
+  border-top: 1px solid var(--line);
+}
+#workspace .lab-fields {
+  gap: 10px;
+  align-items: flex-end;
+}
+.lab-fields label {
+  flex: 1 1 125px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lab-fields label.wide {
+  flex: 3 1 200px;
+}
+#workspace .lab-fields input:not([type="checkbox"]),
+.lab-fields select {
+  width: 100%;
+  display: block;
+  margin-top: 5px;
+  min-height: 42px;
+  font: 17px var(--mono);
+  border-color: color-mix(in srgb, var(--dim) 70%, var(--line));
+  color: var(--text);
+  background: var(--bg);
+}
+#workspace .lab-fields input:invalid {
+  border-color: var(--orange);
+}
+.lab-fields fieldset {
+  display: flex;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  margin: 0;
+}
+.lab-fields fieldset label {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+}
+.lab-fields input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--orange);
+}
+.lab-fields > div {
+  align-self: flex-end;
+}
+.work .raw-source summary,
+.work .lab-side summary,
+.lab-compare summary,
+.carry-table summary {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--dim);
+  padding: 8px 0;
+}
+.lab-compare details {
+  flex: 1 0 auto;
+}
+.lab-compare details[open] {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.lab-compare details div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+}
+.lab-compare section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lab-compare code {
+  display: block;
+  white-space: pre-wrap;
+  max-height: 220px;
+  overflow: auto;
+  color: var(--dim);
+  font: 16px/1.5 var(--mono);
+}
+.lab-compare h4,
+.lab-side h4 {
+  margin: 8px 0;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--orange);
+}
+#workspace .walk {
+  justify-content: flex-start;
+  margin-block: 14px;
+}
+#workspace .walk span {
+  min-width: 5ch;
+  text-align: center;
+}
+#workspace .walk button {
+  min-height: 40px;
+  gap: 6px;
+}
+#workspace #result {
+  padding: clamp(12px, 3cqw, 22px);
+  overflow-wrap: anywhere;
+  background: var(--panel);
+}
+#result h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+#result pre {
+  font-size: 17px;
+  max-height: 22em;
+  overflow: auto;
+}
+#result figure {
+  margin: 14px auto;
+}
+#result figure small {
+  font-size: 13px;
+  color: var(--dim);
+}
+#result .lab-scroll,
+.lab-scroll {
+  overflow: auto;
+}
+#result .orbit {
+  max-height: 238px;
+}
+.lab-why {
+  padding: 12px 14px;
+  background: var(--bg);
+  border-left: 3px solid var(--orange);
+  text-align: left;
+  margin: 16px auto 0;
+}
+#visual .lab-why {
+  max-width: 650px;
+}
+.lab-why b,
+.cpu-bus b {
+  color: var(--text);
+  font-weight: 570;
+}
+.lab-side {
+  margin-block: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.lab-side output {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  margin: 14px 0;
+}
+.lab-side h4,
+.lab-side p {
+  line-height: 1.5;
+}
+.work .lab-compare,
+.work .compiler-actions,
+.work .trail {
+  margin-top: 14px;
+}
+.work .compiler-actions #transfer,
+.work .compiler-actions [data-a="compare"] {
+  margin: 0;
+  color: var(--orange);
+}
+.work .trail {
+  position: relative;
+  max-height: 140px;
+  padding: 3px;
+}
+.work .trail button {
+  min-height: 38px;
+}
+#result .dependency svg {
+  display: block;
+  width: min(100%, 410px);
+  margin: 10px auto;
+  font: 15px var(--mono);
+}
+#result .git-history svg {
+  font: 16px var(--mono);
+}
+.work .trace-values,
+.work .pipe-trace,
+.time-series,
+.syntax-tree ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.work .trace-values,
+.work .pipe-trace,
+.work .syntax-tree {
+  margin-block: 14px;
+}
+.work .trace-values code,
+.work .pipe-trace code,
+.syntax-tree code,
+.process-tree code {
+  padding: 7px 11px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  font: 17px/1.4 var(--mono);
+  border-radius: 6px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+  display: inline-block;
+}
+.work .trace-values .marked,
+.work .pipe-trace .marked,
+.process-tree .marked {
+  color: var(--orange);
+  border-color: var(--orange);
+  font-weight: 600;
+}
+.work .trace-values code small {
+  display: block;
+  color: var(--dim);
+  font-size: 14px;
+}
+.work .trace-fs,
+.work .trace-heap {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+}
+.work .trace-fs code,
+.work .trace-heap code {
+  padding: 5px;
+}
+.work .syntax-tree ul,
+.work .process-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+}
+.work .syntax-tree > ul {
+  justify-content: center;
+  gap: 20px;
+}
+.work .syntax-tree ul ul {
+  flex-wrap: nowrap;
+  justify-content: center;
+  position: relative;
+  gap: 0;
+  padding-top: 12px;
+}
+.work .syntax-tree li {
+  text-align: center;
+  padding: 0 3px;
+  position: relative;
+}
+.work .syntax-tree li li {
+  padding-top: 10px;
+  border-top: 1px solid var(--dim);
+}
+.work .syntax-tree ul ul::before,
+.work .syntax-tree li li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 11px;
+  border-left: 1px solid var(--dim);
+}
+.work .syntax-tree li li::before {
+  height: 10px;
+}
+.work .syntax-tree code {
+  padding: 4px 8px;
+  max-width: 200px;
+}
+.process-tree {
+  margin-block: 10px;
+}
+.process-tree ul ul {
+  border-left: 1px solid var(--dim);
+  padding-left: 12px;
+  margin-left: 9px;
+}
+.process-tree li {
+  padding-top: 6px;
+  overflow-wrap: anywhere;
+}
+.schedule .task {
+  --accent: var(--orange);
+  color: var(--accent);
+  display: inline-block;
+  background: var(--bg);
+  text-align: center;
+  min-width: 25px;
+  padding: 4px;
+  font: 16px var(--mono);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+}
+.schedule .task-B {
+  --accent: #82c1ff;
+}
+.schedule .task-C {
+  --accent: #a4e2c4;
+}
+.schedule .task-D {
+  --accent: #ffc86c;
+}
+.schedule .task-E {
+  --accent: #e1b7ff;
+}
+.schedule .task-F {
+  --accent: #ffa4cd;
+}
+.schedule .future {
+  border-style: dashed;
+  background: transparent;
+  color: var(--dim);
+}
+.time-series {
+  margin: 9px 0;
+  gap: 4px;
+}
+.schedule table,
+.carry-table table {
+  width: 100%;
+  font-size: 14px;
+  text-align: center;
+}
+.schedule table td,
+.schedule table th,
+.carry-table table td,
+.carry-table table th {
+  padding: 6px;
+}
+#visual .cpu-bus,
+#visual .cpu-stack {
+  margin-block: 14px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+#visual .relay {
+  margin: 14px auto;
+  color: var(--dim);
+  font-size: 14px;
+}
+#visual .relay svg {
+  display: block;
+  width: min(100%, 380px);
+  margin: auto;
+  font: 15px var(--mono);
+}
+#visual .carry-table {
+  width: min(100%, 530px);
+  margin: 0 auto 14px;
+}
+#workspace:has(.canvas) .journal {
+  height: clamp(104px, 17dvh, 190px);
+}
+#workspace .canvas.cpu {
+  min-height: 0;
+  flex-wrap: wrap;
+}
+.bus-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--orange);
+}
+.bus-path code {
+  font: 15px var(--mono);
+  background: var(--bg);
+  padding: 6px;
+  color: var(--text);
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.truth-table summary {
+  margin: 14px auto;
+  line-height: 1.65;
+}
+.work .lab-scroll table {
+  overflow-wrap: normal;
+}
+.work .lab-scroll {
+  outline-offset: -2px;
+}
+.work .lab-scroll:focus-visible {
+  outline-color: var(--orange);
+}
+@container (max-width:550px) {
+  #workspace .canvas.cpu #visual,
+  #workspace .canvas.cpu #editor {
+    width: 100%;
+    flex: 1 0 auto;
+    min-height: 245px;
+  }
+  #workspace .canvas.cpu #editor {
+    max-height: 45dvh;
+  }
+  #workspace .walk .primary {
+    margin-left: 0;
+  }
+}
+@container (max-width:350px) {
+  .work .trace-fs code small,
+  .work .trace-heap code small {
+    font-size: 12px;
+  }
+  #workspace .walk button {
+    padding: 8px;
+  }
+}
+@media (max-width: 900px) {
+  #workspace .canvas.cpu {
+    flex-wrap: nowrap;
+  }
+  #workspace .work {
+    min-height: 0;
+  }
+  #workspace .work button,
+  #workspace .lab-versions button,
+  #workspace #controls button,
+  #workspace .work summary {
+    min-height: 42px;
+  }
+  #workspace .lab-versions button {
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+@media (max-height: 560px) {
+  #workspace:has(.canvas) {
+    overflow: auto;
+  }
+  #workspace .canvas {
+    min-height: 290px;
+  }
+  #workspace:has(.canvas) .journal {
+    min-height: 120px;
+  }
+}

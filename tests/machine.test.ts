@@ -31,8 +31,8 @@ it("hatalı komutlar", () => {
     expect(() => assemble(line)).toThrow();
 });
 import { lessons } from "../src/lessons";
-it("360 dersin örnekleri", () => {
-  expect(lessons.length).toBe(360);
+it("388 dersin örnekleri", () => {
+  expect(lessons.length).toBe(388);
   for (const l of lessons) {
     expect(l.task).toBeTruthy();
     if (l.lab === "cpu") {
@@ -53,9 +53,9 @@ it("Atlas kodunu derleyip Atlas-8 üzerinde yürütür", () => {
   expect(() => execute("print(x)")).toThrow();
 });
 import { experiment, experiments } from "../src/experiments";
-it("15 aşama ve ileri deneylerin başlangıç verileri", () => {
-  expect(new Set(lessons.map((l) => l.stage)).size).toBe(15);
-  expect(new Set(lessons.map((l) => l.lab)).size).toBe(24);
+it("17 aşama ve ileri deneylerin başlangıç verileri", () => {
+  expect(new Set(lessons.map((l) => l.stage)).size).toBe(17);
+  expect(new Set(lessons.slice(0, 360).map((l) => l.lab)).size).toBe(24);
   for (const l of lessons)
     if (experiments[l.lab])
       expect(experiment(l.lab, l.initial).length, l.title).toBeGreaterThan(0);
@@ -102,10 +102,14 @@ it("dokuz NAND ile tam toplayıcı", () => {
   }
 });
 import { order, stages } from "../src/lessons";
-it("90 modülün okuma sırası ve tüm ders adresleri", () => {
-  const sizes = [24, 24, 24, 32, 24, 20, 16, 28, 28, 20, 32, 24, 16, 20, 28];
-  expect(new Set(order).size).toBe(360);
-  expect(new Set(lessons.map((l) => l.stage + ":" + l.module)).size).toBe(90);
+it("Eski 90 modülün okuma sırası ve tüm ders adresleri", () => {
+  const sizes = [
+    24, 24, 24, 32, 24, 20, 16, 28, 28, 20, 32, 24, 16, 20, 28, 12, 16,
+  ];
+  expect(new Set(order).size).toBe(388);
+  expect(
+    new Set(lessons.slice(0, 360).map((l) => l.stage + ":" + l.module)).size,
+  ).toBe(90);
   for (let i = 0; i < stages.length; i++) {
     const stage = order.map((j) => lessons[j]).filter((l) => l.stage === i);
     expect(stage.map((l) => l.j)).toEqual(
