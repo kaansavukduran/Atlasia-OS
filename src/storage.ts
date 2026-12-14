@@ -36,7 +36,10 @@ const db = new Promise<IDBDatabase>((resolve, reject) => {
 export function restore(s: Save) {
   if (
     s?.version !== 1 ||
+    !Array.isArray(s.circuit ?? []) ||
     !validCircuit(s.circuit ?? []) ||
+    (s.modes !== undefined &&
+      (!s.modes || Array.isArray(s.modes) || typeof s.modes !== "object")) ||
     !Object.values(s.modes ?? {}).every((x) => typeof x === "string") ||
     !Array.isArray(s.bookmarks) ||
     ![...s.bookmarks, s.last].every(
@@ -47,6 +50,7 @@ export function restore(s: Save) {
       (x) =>
         x &&
         typeof x === "object" &&
+        !Array.isArray(x) &&
         Object.keys(x).every((k) => /^\d+$/.test(k)),
     ) ||
     ![...Object.values(s.notes), ...Object.values(s.programs)].every(
@@ -94,4 +98,42 @@ export async function save() {
 }
 export function warning() {
   document.body.classList.add("warning");
+}
+
+// Keep manual checkpoints independent of the active project.
+export async function checkpoint() {
+  const key = "v:" + Date.now();
+  const d = await db;
+  return new Promise<void>((ok, fail) => {
+    const tx = d.transaction("projects", "readwrite");
+    tx.objectStore("projects").put(state, key);
+    tx.oncomplete = () => ok();
+    tx.onabort = () => fail(tx.error);
+  });
+}
+export async function versions() {
+  const d = await db;
+  return new Promise<string[]>((ok, fail) => {
+    const r = d.transaction("projects").objectStore("projects").getAllKeys();
+    r.onsuccess = () =>
+      ok(
+        r.result
+          .map(String)
+          .filter((s) => /^v:\d+$/.test(s))
+          .sort()
+          .reverse(),
+      );
+    r.onerror = () => fail(r.error);
+  });
+}
+export async function recover(key: string) {
+  const d = await db;
+  const previous = await new Promise<Save>((ok, fail) => {
+    const r = d.transaction("projects").objectStore("projects").get(key);
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => fail(r.error);
+  });
+  await checkpoint();
+  restore(previous);
+  await save();
 }

@@ -30,15 +30,58 @@ export function workshop(id: number) {
       }
     };
   area.value = state.programs[id] ?? l.initial;
+  function orbit() {
+    if (!frames[idx].point) return "";
+    const scale =
+      100 / Math.max(1, ...frames.map((f) => Math.hypot(...f.point!)));
+    const coords = (f: Frame) => [f.point![0] * scale, -f.point![1] * scale];
+    const [x, y] = coords(frames[idx]);
+    const path = frames
+      .slice(0, idx + 1)
+      .map((f) => coords(f).join(","))
+      .join(" ");
+    return `<svg role="img" aria-label="Merkez ve cismin izlediği yol" viewBox="-180 -115 360 230" class="orbit"><circle r="${scale}" fill="none" stroke="#454958" stroke-dasharray="3 5"/><circle r="6" fill="#ff804d"/><polyline fill="none" stroke="#65b1ff" stroke-width="2" points="${path}"/><circle fill="white" cx="${x}" cy="${y}" r="4"/></svg>`;
+  }
   function paint() {
     const frame = frames[idx];
     q(".walk span").textContent = idx + 1 + " / " + frames.length;
     q("#go").toggleAttribute("disabled", idx === frames.length - 1);
     q("#back").toggleAttribute("disabled", idx === 0);
     q("#result").innerHTML =
-      `<h3>${esc(frame.title)}</h3><div class="vals">${frame.values?.map((x) => `<code>${esc(x)}</code>`).join("") ?? ""}</div><pre>${esc(frame.body)}</pre><div class="trail">${frames.length > 1 ? frames.map((f, j) => `<button data-idx="${j}" aria-current="${j === idx ? "step" : "false"}">${j + 1} · ${esc(f.title)}</button>`).join("") : ""}</div>`;
+      `<h3>${esc(frame.title)}</h3>${orbit()}<div class="vals">${frame.values?.map((x) => `<code>${esc(x)}</code>`).join("") ?? ""}</div><pre>${esc(frame.body)}</pre><div class="trail">${frames.length > 1 ? frames.map((f, j) => `<button data-idx="${j}" aria-current="${j === idx ? "step" : "false"}">${j + 1} · ${esc(f.title)}</button>`).join("") : ""}</div>`;
   }
-  function compute() {
+  let worker: Worker | undefined;
+  function compute(changed = false) {
+    worker?.terminate();
+    if (
+      changed &&
+      ["os", "compiler"].includes(l.lab) &&
+      typeof Worker !== "undefined"
+    ) {
+      worker = new Worker(new URL("./runner.ts", import.meta.url), {
+        type: "module",
+      });
+      const active = worker;
+      q("#result").textContent = "Program çalışıyor…";
+      for (const name of ["go", "back", "end"])
+        q("#" + name).toggleAttribute("disabled", true);
+      active.onmessage = (e) => {
+        if (active !== worker || !host.isConnected) return;
+        active.terminate();
+        frames = e.data;
+        idx = 0;
+        q("#end").toggleAttribute("disabled", false);
+        paint();
+      };
+      active.onerror = () => {
+        if (active === worker && host.isConnected) {
+          q("#end").toggleAttribute("disabled", false);
+          compute();
+        }
+      };
+      active.postMessage({ kind: l.lab, input: area.value });
+      return;
+    }
     try {
       frames = experiment(l.lab, area.value);
     } catch (e) {
@@ -54,7 +97,7 @@ export function workshop(id: number) {
   area.oninput = () => {
     state.programs[id] = area.value;
     void save();
-    compute();
+    compute(true);
   };
   q("#back").onclick = () => {
     idx = Math.max(0, idx - 1);
@@ -77,4 +120,5 @@ export function workshop(id: number) {
     }
   };
   compute();
+  return () => worker?.terminate();
 }

@@ -1,5 +1,8 @@
+import { checkpoint, versions, recover } from "./storage";
+import { projects, snippets } from "./projects";
+import { dictionary, normalize } from "./dictionary";
 import "./style.css";
-import { lessons, stages } from "./lessons";
+import { lessons, stages, order } from "./lessons";
 import { btn, esc, icon, q, pad } from "./common";
 import { mount, action, names, cleanup } from "./labs";
 import { load, state, save, warning, restore } from "./storage";
@@ -58,7 +61,7 @@ function render() {
  ${l.head ? `<h2>${l.head}</h2><p>${fmt(l.detail)}</p><p>${fmt(l.extra)}</p>` : `<h2>${l.module}</h2><p>${l.lab === "cpu" ? "Adım ile tek komut yürüt. PC sıradaki adresi, IR son işlem kodunu gösterir. Değişen yazmaçları komutla birlikte oku." : names[l.lab] + " bölümünde bir seferde tek değeri değiştir. İşlem günlüğünde önceki ve yeni durumları karşılaştır."}</p>`}
  <div class="try"><h3>${icon("MousePointerClick")}Şimdi sen dene</h3>${l.task}</div>
  <div class="extra">${btn("notes", "StickyNote", state.notes[i] ? "Notlarım" : "Not ekle", true)}${btn("sources", "ExternalLink", "Kaynaklar", true)}</div></div>
- <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === lessons.length - 1 ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer"></div>
+ <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === order.at(-1) ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer"></div>
  </aside><section id="workspace" aria-label="Etkileşimli laboratuvar"></section></main>`;
   q('[data-a="prev"]').toggleAttribute("disabled", !i);
   q("#resizer").onpointerdown = (e) => {
@@ -74,6 +77,11 @@ function render() {
       void save();
     };
   };
+  if (l.j === count - 1)
+    q(".article").insertAdjacentHTML(
+      "beforeend",
+      btn("guides", "FolderOpen", "Aşama projesi", true),
+    );
   if (isComputer) {
     document.title = "Bilgisayarım · Atlasia OS";
     q("h1").textContent = "Atlas-32";
@@ -101,6 +109,11 @@ sürdür</pre><div class="try">Kaynak dosyaların saklanır. Hazır kuyruk ve de
       if (host.isConnected) disposeComputer = computer(host);
     });
   } else mount(i);
+  if (labOnly)
+    q(".labhead h2").insertAdjacentHTML(
+      "afterend",
+      `<a href="${route(i)}" class="open-lesson">Derse git</a>`,
+    );
   if (innerWidth <= 900) window.scrollTo(0, 0);
   if (hash.startsWith("#/tarih/")) void resource("history", hash.split("/")[2]);
 }
@@ -125,17 +138,14 @@ async function resource(a: string, year = "") {
     );
     if (year) document.getElementById("y" + year)?.scrollIntoView();
   }
-  if (a === "library")
+  if (a === "library") {
     show(
       "Kütüphane",
       btn("sources", "ExternalLink", "Kaynak belgeler", true) +
-        terms
-          .map(
-            ([key, body]) =>
-              `<details><summary>${key}</summary><p>${body}</p></details>`,
-          )
-          .join(""),
+        '<input id="lookup" placeholder="Terim ara" aria-label="Sözlükte ara"><div id="entries"></div>',
     );
+    dictionary(terms, current);
+  }
   if (a === "search") {
     show(
       "Ara",
@@ -143,14 +153,16 @@ async function resource(a: string, year = "") {
     );
     const field = modal.querySelector("input")!;
     field.oninput = () => {
-      const match = (s: string) =>
-        s
-          .toLocaleLowerCase("tr")
-          .includes(field.value.toLocaleLowerCase("tr").trim());
+      const query = normalize(field.value.trim());
+      if (!query) {
+        q("#results").textContent = "Ders başlığı, konu veya kişi adı yaz.";
+        return;
+      }
+      const match = (s: string) => normalize(s).includes(query);
       q("#results").innerHTML =
         lessons
           .map((l, j) =>
-            match([l.title, l.module, l.intro, l.task].join(" "))
+            match([l.title, l.module, l.intro, l.detail, l.task].join(" "))
               ? link(j)
               : "",
           )
@@ -169,6 +181,15 @@ async function resource(a: string, year = "") {
   }
 }
 function command(a: string) {
+  if (a.startsWith("recover:")) {
+    void recover(a.slice(8))
+      .then(() => {
+        location.hash = route(state.last);
+        render();
+      })
+      .catch(() => show("Depolama", "Kayıt geri yüklenemedi."));
+    return;
+  }
   switch (a) {
     case "jump":
       q("#workspace").scrollIntoView();
@@ -226,19 +247,22 @@ function command(a: string) {
           esc(state.notes[current] ?? "") +
           "</textarea>",
       );
-      q("textarea").oninput = (e) => {
+      q("dialog textarea").oninput = (e) => {
         state.notes[current] = (e.target as HTMLTextAreaElement).value;
         q("[data-a=notes] span").textContent = state.notes[current]
           ? "Notlarım"
           : "Not ekle";
         void save();
       };
-      q("textarea").focus();
+      q("dialog textarea").focus();
       break;
     case "prev":
     case "next":
-      if (current === lessons.length - 1 && a === "next") command("lessons");
-      else location.hash = route(current + (a === "prev" ? -1 : 1));
+      if (current === order.at(-1) && a === "next") command("lessons");
+      else
+        location.hash = route(
+          order[order.indexOf(current) + (a === "prev" ? -1 : 1)],
+        );
       break;
     case "settings":
       show(
@@ -262,21 +286,65 @@ function command(a: string) {
       void save();
       command("settings");
       break;
+    case "guides":
+      show(
+        "Proje rehberleri",
+        projects
+          .map(
+            ([name, first, last, href], j) =>
+              `<details ${j === lessons[current].stage ? "open" : ""}><summary>${pad(j + 1)} · ${esc(name)}</summary><p>${esc(first)}</p>${snippets[j] ? "<pre>" + esc(snippets[j]) + "</pre>" : ""}<p>${esc(last)}</p><a class="row" href="${href}">İlgili dersi aç →</a></details>`,
+          )
+          .join(""),
+      );
+      break;
+    case "checkpoint":
+      checkpoint()
+        .then(() => command("versions"))
+        .catch(() =>
+          show(
+            "Depolama",
+            "Sürüm kaydedilemedi. Projelerim bölümünden JSON yedeği alabilirsin.",
+          ),
+        );
+      break;
+    case "versions":
+      versions()
+        .then((keys) =>
+          show(
+            "Proje sürümleri",
+            "<p>Bu tarayıcıda saklanan sürümler. Geri yüklersen mevcut çalışma da ayrı bir sürüm olarak korunur.</p>" +
+              btn("checkpoint", "Save", "Sürümü kaydet", true) +
+              keys
+                .map((key) =>
+                  btn(
+                    "recover:" + key,
+                    "History",
+                    new Date(+key.slice(2)).toLocaleString("tr-TR"),
+                    true,
+                  ),
+                )
+                .join(""),
+          ),
+        )
+        .catch(() => show("Depolama", "Sürümler okunamadı."));
+      break;
     case "projects":
       show(
         "Projelerim",
-        `<p>Programlar, notlar ve deney değerleri bu tarayıcıya kaydedilir. Başka bir cihaza taşımak için yedek al.</p>${btn("export", "Download", "Dışa aktar", true)}${btn("import", "Upload", "İçe aktar", true)}<input hidden id="file" type="file" accept=".json"><p id="info" role="status"></p><h3>Yer imleri</h3>${state.bookmarks.map(link).join("") || "Henüz yer imi yok."}<h3>Notlar ve programlar</h3>${
-          Array.from(
-            new Set([
-              ...Object.keys(state.notes),
-              ...Object.keys(state.programs),
-            ]),
-          )
-            .map(Number)
-            .filter((i) => lessons[i])
-            .map(link)
-            .join("") || "Henüz kayıt yok."
-        }`,
+        btn("guides", "BookOpen", "15 proje rehberi", true) +
+          btn("versions", "History", "Proje sürümleri", true) +
+          `<p>Programlar, notlar ve deney değerleri bu tarayıcıya kaydedilir. Başka bir cihaza taşımak için yedek al.</p>${btn("export", "Download", "Dışa aktar", true)}${btn("import", "Upload", "İçe aktar", true)}<input hidden id="file" type="file" accept=".json"><p id="info" role="status"></p><h3>Yer imleri</h3>${state.bookmarks.map(link).join("") || "Henüz yer imi yok."}<h3>Notlar ve programlar</h3>${
+            Array.from(
+              new Set([
+                ...Object.keys(state.notes),
+                ...Object.keys(state.programs),
+              ]),
+            )
+              .map(Number)
+              .filter((i) => lessons[i])
+              .map(link)
+              .join("") || "Henüz kayıt yok."
+          }`,
       );
       break;
     case "export": {

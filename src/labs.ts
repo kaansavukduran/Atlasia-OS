@@ -418,7 +418,10 @@ export function mount(index: number) {
   cleanup();
   id = index;
   ({ lab, initial: init } = lessons[id]);
-  if (Object.hasOwn(experiments, lab)) return workshop(id);
+  if (Object.hasOwn(experiments, lab)) {
+    dispose = workshop(id);
+    return;
+  }
   start();
   q("#workspace").innerHTML =
     `<div class="labhead">${icon(lab === "cpu" ? "Cpu" : "CircuitBoard")}<h2>${names[lab]}</h2><small><i></i> Canlı</small>${btn("expand", "Maximize", "Genişlet")}</div>

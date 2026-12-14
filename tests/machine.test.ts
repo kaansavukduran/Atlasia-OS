@@ -31,8 +31,8 @@ it("hatalı komutlar", () => {
     expect(() => assemble(line)).toThrow();
 });
 import { lessons } from "../src/lessons";
-it("120 dersin örnekleri", () => {
-  expect(lessons.length).toBe(120);
+it("360 dersin örnekleri", () => {
+  expect(lessons.length).toBe(360);
   for (const l of lessons) {
     expect(l.task).toBeTruthy();
     if (l.lab === "cpu") {
@@ -68,7 +68,7 @@ it("COBOL, Make, Linux, derleyici ve kabuk çıktıları", () => {
   expect(experiment("scheduler", "4 8 8").at(-1)?.values?.join("")).toBe(
     "AAAABBBBAAAABBBB",
   );
-  expect(experiment("os", lessons.at(-1)!.initial).at(-1)?.body).toContain(
+  expect(experiment("os", lessons[119].initial).at(-1)?.body).toContain(
     "3 2 1 Merhaba Dünya!",
   );
 });
@@ -100,4 +100,43 @@ it("dokuz NAND ile tam toplayıcı", () => {
     const d = signals(adder, a, b, c);
     expect(d[10] + 2 * d[11]).toBe(a + b + c);
   }
+});
+import { order, stages } from "../src/lessons";
+it("90 modülün okuma sırası ve tüm ders adresleri", () => {
+  const sizes = [24, 24, 24, 32, 24, 20, 16, 28, 28, 20, 32, 24, 16, 20, 28];
+  expect(new Set(order).size).toBe(360);
+  expect(new Set(lessons.map((l) => l.stage + ":" + l.module)).size).toBe(90);
+  for (let i = 0; i < stages.length; i++) {
+    const stage = order.map((j) => lessons[j]).filter((l) => l.stage === i);
+    expect(stage.map((l) => l.j)).toEqual(
+      Array.from({ length: sizes[i] }, (_, j) => j),
+    );
+    for (const l of stage) expect(l.intro, l.title).toBeTruthy();
+  }
+});
+import { terms } from "../src/resources";
+it("sözlük başlıkları ve içerikleri", () => {
+  expect(terms.length).toBeGreaterThanOrEqual(500);
+  expect(new Set(terms.map((x) => x[0])).size).toBe(terms.length);
+  for (const [key, body] of terms) expect(body, key).toBeTruthy();
+});
+import { projects } from "../src/projects";
+it("her proje için geçerli ders", () => {
+  expect(projects.length).toBe(15);
+  for (const [i, p] of projects.entries()) {
+    expect(p.length).toBe(4);
+    const [stage, module, step] = p[3].split("/").slice(2).map(Number);
+    expect(stage).toBe(i + 1);
+    expect(
+      lessons.some((l) => l.stage === i && l.j === (module - 1) * 4 + step - 1),
+    ).toBe(true);
+  }
+});
+it("Atlas fonksiyonları iç içe çağrılarda parametreyi korur", () => {
+  const code = "fn kare(x) = x*x\nfn art(x) = kare(x+1)+x\nprint(art(3))";
+  expect(execute(code).cpu.out).toBe("19 ");
+  const k = new Kernel();
+  k.disk.write("fn.at", code);
+  k.shell("atlasc fn.at");
+  expect(k.shell("./fn")).toBe("19 ");
 });

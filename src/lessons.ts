@@ -138,3 +138,40 @@ export const lessons = [data, architecture, assembly].flatMap((block, stage) =>
   }),
 );
 lessons.push(...guided);
+
+// Storage IDs are append-only. Reading order is independent so existing work survives new chapters.
+import path from "./path.txt?raw";
+let stage = 0,
+  chapter = "",
+  heading = "";
+for (const line of path.trim().split("\n")) {
+  if (line.startsWith("@")) {
+    const [number, name, h] = line.slice(1).split("|");
+    stage = +number - 1;
+    chapter = name;
+    heading = h;
+    continue;
+  }
+  const [title, lab, source, text, task] = line.split("|");
+  const split = text.indexOf(". ") + 1;
+  const j = lessons.filter((x) => x.stage === stage).length;
+  lessons.push({
+    title,
+    lab,
+    stage,
+    j,
+    initial: source.replaceAll("~", "\n").replaceAll("¦", "|"),
+    module: chapter,
+    intro: text.slice(0, split),
+    head: heading,
+    detail: text.slice(split).trim(),
+    extra: "",
+    task,
+  });
+}
+export const order = lessons
+  .map((_, id) => id)
+  .sort(
+    (a, b) =>
+      lessons[a].stage - lessons[b].stage || lessons[a].j - lessons[b].j,
+  );

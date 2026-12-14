@@ -52,7 +52,8 @@ await click("lessons");
 const links = await p
   .locator("dialog a.row")
   .evaluateAll((nodes) => nodes.map((n) => n.hash));
-assert.equal(links.length, 120);
+assert.equal(links.length, 360);
+assert.equal(new Set(links).size, 360);
 await click("close");
 for (const hash of links) {
   await p.evaluate((h) => {
@@ -63,16 +64,18 @@ for (const hash of links) {
     hash,
   );
   await p.waitForSelector("#visual, #result");
+  assert.equal(
+    await p.getByRole("heading", { name: "Girdiyi düzenle" }).count(),
+    0,
+    hash,
+  );
   assert.ok(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     hash,
   );
 }
 await p.locator("#end").click();
-assert.match(
-  await p.locator("#result pre").innerText(),
-  /3 2 1 Merhaba Dünya!/,
-);
+assert.match(await p.locator("#result pre").innerText(), /8 Merhaba Dünya!/);
 await p.setViewportSize({ width: 1280, height: 800 });
 await p.screenshot({ path: "/tmp/final.png" });
 await click("search");
@@ -91,6 +94,21 @@ await p.waitForFunction(() =>
 await p.screenshot({ path: "/tmp/computer.png" });
 assert.match(await p.locator(".xterm").textContent(), /11 Merhaba Dünya!/);
 await p.evaluate(() => (location.hash = "#/ders/08/01/01"));
+await p.locator("#source").fill("print(9 + 2)");
+await p.locator("#end").click();
+assert.equal((await p.locator("#result pre").innerText()).trim(), "11");
+await click("notes");
+await p.locator("dialog textarea").fill("Birinci not");
+await click("close");
+await p.reload();
+await click("notes");
+assert.equal(await p.locator("dialog textarea").inputValue(), "Birinci not");
+await click("close");
+assert.equal(await p.locator("#source").inputValue(), "print(9 + 2)");
+await click("library");
+await p.locator("#lookup").fill("ACK (");
+assert.equal(await p.locator("#entries details").count(), 2);
+await click("close");
 await p.locator("#transfer").click();
 await p.getByRole("button", { name: "atlasc ders89.at", exact: true }).click();
 await p.getByRole("button", { name: "./ders89", exact: true }).click();
@@ -104,5 +122,26 @@ assert.equal(await p.locator(".connections").count(), 9);
 await p.reload();
 await click("op:Devre");
 assert.equal(await p.locator(".connections").count(), 9);
+await click("projects");
+await p.locator("dialog [data-a=guides]").click();
+assert.equal(await p.locator("dialog details").count(), 15);
+await click("close");
+await click("projects");
+await click("versions");
+await click("checkpoint");
+await p.waitForSelector('dialog [data-a^="recover:"]');
+await p.locator('dialog [data-a^="recover:"]').first().click();
+await p.waitForSelector("dialog", { state: "hidden" });
+await click("projects");
+const download = p.waitForEvent("download");
+await click("export");
+const f = await download;
+assert.equal(f.suggestedFilename(), "atlasia.json");
+const imported = await f.path();
+p.once("dialog", (d) => d.accept());
+const chooser = p.waitForEvent("filechooser");
+await click("import");
+await (await chooser).setFiles(imported);
+await p.waitForSelector("dialog", { state: "hidden" });
 assert.equal(errors.length, 0);
 await browser.close();

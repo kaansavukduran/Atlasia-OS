@@ -16,7 +16,7 @@ export function translate(source: string) {
     const values = [...ops[op]].map((type) => {
       let x = program.bytes[pos++];
       if (type === "a") x += program.bytes[pos++] * 256;
-      if (op === "JMP" || op === "JZ") return offsets.get(x)!;
+      if (op === "CALL" || op === "JMP" || op === "JZ") return offsets.get(x)!;
       if (type === "a" && x !== 65535) return 32768 + (x - 32768) * 4;
       return x;
     });
@@ -154,6 +154,17 @@ export class Kernel {
               break;
             case "CMP":
               task.z = r[a] === r[b];
+              break;
+            case "CALL":
+              if (task.sp <= 49152) throw Error("Yığın dolu.");
+              task.sp -= 4;
+              mem[task.sp / 4] = task.pc;
+              task.pc = a;
+              break;
+            case "RET":
+              if (task.sp >= page) throw Error("Yığın boş.");
+              task.pc = mem[task.sp / 4];
+              task.sp += 4;
               break;
             case "PUSH":
               if (task.sp <= 49152) throw Error("Yığın dolu.");

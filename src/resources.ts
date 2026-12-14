@@ -56,7 +56,28 @@ Yazmaç|Register. İşlemcinin hızlı erişebildiği küçük veri deposu.
 Yığın|Stack. Son eklenenin önce çıkarıldığı veri yapısı.`
   .split("\n")
   .map((s) => s.split("|"));
+import additions from "./terms.txt?raw";
+terms.push(
+  ...additions
+    .trim()
+    .split("\n")
+    .map((s) => s.split("|")),
+);
+terms.sort(([a], [b]) => a.localeCompare(b, "tr"));
 export const sources = [
+  ["MIT · xv6 dersleri ve kod rehberi", "pdos.csail.mit.edu/6.S081/"],
+  ["MINIX · Kaynak arşivi", "www.minix3.org/previous-versions/"],
+  [
+    "UNIX arşivi · COHERENT",
+    "www.tuhs.org/Archive/Distributions/Other/Coherent/",
+  ],
+  ["GNU Make · Bağımlılıklar", "www.gnu.org/software/make/manual/"],
+  ["GNU GCC · Derleyici belgeleri", "gcc.gnu.org/onlinedocs/"],
+  ["Linux · Rust rehberi", "docs.kernel.org/rust/"],
+  ["PostgreSQL · WAL", "www.postgresql.org/docs/current/wal-intro.html"],
+  ["TCP · RFC 9293", "www.rfc-editor.org/rfc/rfc9293.html"],
+  ["RISC-V · Komut seti", "docs.riscv.org/"],
+  ["Crafting Interpreters · Dil tasarımı", "craftinginterpreters.com/"],
   ["Nand2Tetris · Mantık, mimari ve assembler", "www.nand2tetris.org/course"],
   [
     "Computer History Museum · Zaman çizelgesi",

@@ -1277,3 +1277,7 @@ textarea {
   border-color: var(--orange);
   margin-bottom: 15px;
 }
+.open-lesson{font-size:12px;color:var(--orange);white-space:nowrap}
+.orbit{display:block;width:min(100%,390px);background:#111419;margin:14px auto;border-radius:10px}
+dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 var(--mono);color:#ffba97}
+.dialogbody details p{margin-top:10px}

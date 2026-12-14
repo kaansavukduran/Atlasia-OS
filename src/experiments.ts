@@ -1,4 +1,4 @@
-import { execute } from "./atlas";
+import { execute, compileAtlas } from "./atlas";
 import { hex } from "./machine";
 export const experiments: Record<string, string> = {
   pointer: "C · Bellek ve işaretçiler",
@@ -19,7 +19,12 @@ export const experiments: Record<string, string> = {
   rust: "Rust · Sahiplik modeli",
   os: "Atlas Shell",
 };
-export type Frame = { title: string; body: string; values?: string[] };
+export type Frame = {
+  title: string;
+  body: string;
+  point?: number[];
+  values?: string[];
+};
 function check(valid: boolean, hint: string) {
   if (!valid) throw Error(hint);
 }
@@ -34,6 +39,7 @@ export function experiment(kind: string, input: string): Frame[] {
     .split("\n")
     .map((s) => s.trim())
     .filter(Boolean);
+  check(lines.length <= 100, "Bir deneyde en fazla 100 satır kullan.");
   const tokens = input.trim().split(/\s+/),
     nums = tokens.map(Number);
   const ints = (min: number, max: number, count = 32) =>
@@ -157,6 +163,7 @@ export function experiment(kind: string, input: string): Frame[] {
           "\nEnerji = " +
           ((vx * vx + vy * vy) / 2 - 1 / r).toFixed(5),
       );
+      result[result.length - 1].point = [x, y];
       vx -= (a * x) / r ** 3;
       vy -= (a * y) / r ** 3;
       x += vx * a;
@@ -439,7 +446,7 @@ export function experiment(kind: string, input: string): Frame[] {
         continue;
       } else if (op === "atlasc" && files.has(file)) {
         program = files.get(file)!;
-        const r = execute(program);
+        const r = compileAtlas(program);
         add(line, "Derlendi · " + r.program.bytes.length + " bayt\n" + r.asm);
         continue;
       } else if (op === "çalıştır" && program) {

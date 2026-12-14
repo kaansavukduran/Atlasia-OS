@@ -1,7 +1,7 @@
 import { CPU, assemble } from "./machine";
 export const hello =
   'let a = 5\nlet b = 3\nlet sonuc = a + b * 2\nprint(sonuc)\nprint("Merhaba Dünya!")';
-// Atlas expressions compile through the stack so nesting never requires more than two registers.
+// R0 holds results, R1/R2 scratch values, R3 zero, and R4 the current argument.
 export function compileAtlas(code: string) {
   if (code.length > 4096) throw Error("Kaynak için 4096 karakter sınırı var.");
   const output: string[] = [],
@@ -9,6 +9,10 @@ export function compileAtlas(code: string) {
     tokens: string[] = [],
     tree: string[] = [],
     blocks: string[] = [];
+  const functions = new Map<string, string>();
+  const reserved = ["fn", "let", "if", "end", "print", "while"];
+  const valid = (s: string) =>
+    /^[a-zA-Z_]\w*$/.test(s) && !reserved.includes(s);
   let index = 0;
   const emit = (...args: string[]) => output.push(...args);
   for (const [i, raw] of code.split("\n").entries()) {
@@ -24,12 +28,24 @@ export function compileAtlas(code: string) {
     const expect = (t: string) => {
       if (take() !== t) fail(t + " bekleniyordu.");
     };
+    let parameter = "";
     const atom = (): string => {
       const name = take();
       if (name === "(") {
         const v = expr();
         expect(")");
         return v;
+      }
+      if (functions.has(name)) {
+        expect("(");
+        const value = expr();
+        expect(")");
+        emit("PUSH R4", "COPY R4, R0", "CALL " + functions.get(name), "POP R4");
+        return name + "(" + value + ")";
+      }
+      if (name && name === parameter) {
+        emit("COPY R0, R4");
+        return name;
       }
       if (/^\d+$/.test(name)) {
         if (+name > 255) fail("0 ile 255 arasında bir sayı yaz.");
@@ -65,7 +81,27 @@ export function compileAtlas(code: string) {
       }
     };
     const head = take();
-    if (head === "print") {
+    if (head === "fn") {
+      const name = take();
+      if (
+        blocks.length ||
+        !valid(name) ||
+        functions.has(name) ||
+        variables.has(name)
+      )
+        fail("Üst düzeyde benzersiz fonksiyon adı kullan.");
+      expect("(");
+      parameter = take();
+      expect(")");
+      expect("=");
+      if (!valid(parameter) || functions.has(parameter))
+        fail("Geçersiz parametre.");
+      const tag = "F" + index++;
+      emit("JMP " + tag + "E", tag + ": NOP");
+      tree.push(name + "(" + parameter + ") ← " + expr());
+      emit("RET", tag + "E: NOP");
+      functions.set(name, tag);
+    } else if (head === "print") {
       expect("(");
       if (words[pos]?.startsWith('"')) {
         const str = take().slice(1, -1);
@@ -93,11 +129,7 @@ export function compileAtlas(code: string) {
       tree.push("end");
     } else {
       const name = head === "let" ? take() : head;
-      if (
-        !/^[a-zA-Z_]\w*$/.test(name) ||
-        ["let", "if", "end", "print", "while"].includes(name)
-      )
-        fail("Geçersiz ad " + name);
+      if (!valid(name) || functions.has(name)) fail("Geçersiz ad " + name);
       if (head !== "let" && !variables.has(name))
         fail("Önce let ile tanımla · " + name);
       if (head === "let" && variables.has(name))

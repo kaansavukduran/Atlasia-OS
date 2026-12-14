@@ -36,6 +36,7 @@ export const ops: Record<string, string> = {
   COPY: "rr",
   NOP: "",
 };
+const instructions = Object.keys(ops);
 export function assemble(source: string) {
   const labels = new Map<string, number>(),
     lines = new Map<number, number>(),
@@ -64,7 +65,7 @@ export function assemble(source: string) {
       if (args.length !== signature.length)
         fail(i, name + " için " + signature.length + " işlenen gerekiyor.");
       lines.set(bytes.length, i);
-      bytes.push(Object.keys(ops).indexOf(name));
+      bytes.push(instructions.indexOf(name));
       args.forEach((arg, j) => {
         const type = signature[j];
         if (type === "r") {
@@ -130,7 +131,7 @@ export class CPU {
     };
     const start = this.pc;
     this.ir = read();
-    const op = Object.keys(ops)[this.ir];
+    const op = instructions[this.ir];
     if (!op) throw Error("Tanımsız işlem kodu " + this.ir);
     const [a, b] = [...ops[op]].map((k) => {
       let n = read();
