@@ -1,0 +1,31 @@
+{
+  "name": "atlasia-os",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node offline.mjs",
+    "test": "vitest run",
+    "e2e": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ubuntu-mono": "^5.3.1",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "lucide": "^1.91.0"
+  }
+}
