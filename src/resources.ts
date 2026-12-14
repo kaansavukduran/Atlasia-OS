@@ -5,29 +5,29 @@ export const history =
 1948|Manchester Baby|Williams, Kilburn ve Tootill’in ekibi 21 Haziran’da bellekte tutulan bir programı çalıştırdı.|44
 1949|EDSAC|Maurice Wilkes önderliğinde Cambridge’de geliştirilen makinenin ilk komutları, kâğıt şeritten program yüklemeyi sağladı.|70
 1952|A-0|Grace Hopper’ın sistemi, yordamları bir araya getiren erken bir çeviri aracıydı.|69
-1957|FORTRAN|John Backus ve IBM ekibi matematiksel ifadelerden verimli makine kodu üretti.|51
+1957|FORTRAN|John Backus ve IBM ekibi matematiksel ifadelerden verimli makine kodu üretti.|84
 1958|Lisp|John McCarthy sembolik hesaplama için listeleri merkeze aldı.|62
-1959|COBOL|CODASYL’in ticari veri işleme dili, FLOW-MATIC gibi önceki çalışmalardan yararlandı.|31
+1959|COBOL|CODASYL’in ticari veri işleme dili, FLOW-MATIC gibi önceki çalışmalardan yararlandı.|86
 1960|ALGOL 60|Blok yapısı, değişkenin geçerli olduğu bölgeyi program metninde göstermeye yardımcı oldu.|63
-1964|Multics|Zaman paylaşımı, birden fazla kullanıcının programlarını ve dosyalarını birbirinden ayırmayı gerektirdi.|32
+1964|Multics|Zaman paylaşımı, birden fazla kullanıcının programlarını ve dosyalarını birbirinden ayırmayı gerektirdi.|80
 1967|BCPL|Martin Richards’ın dili sistem yazılımlarının farklı makinelere taşınmasına yardımcı oldu.|51
-1969|UNIX ve Space Travel|Ken Thompson’ın Space Travel oyununu PDP-7’ye taşıması, o makine için araçlar geliştirmesine vesile oldu. Aynı dönemde UNIX’in ilk dosya sistemi şekillendi.|65
-1972|C|Dennis Ritchie, B dilini PDP-11 üzerinde geliştirirken tür sistemini genişletti. 1973’te UNIX çekirdeğinin büyük kısmı C ile yeniden yazıldı.|55
-1976|Make|Stuart Feldman, bir dosya değişince bağımlı hedefleri yeniden derlemeyi otomatikleştirdi.|69
-1978|BSD|Berkeley’deki ilk dağıtım UNIX için ek araçlar sundu. 1983’te 4.2BSD ile soket arayüzü yaygınlaştı.|66
-1980|COHERENT|Mark Williams Company’nin UNIX uyumlu sistemi derleyici, bağlayıcı ve sistem araçlarını bir arada sundu.|69
-1983|GNU|Richard Stallman özgür bir UNIX uyumlu sistem kurma hedefini duyurdu. GCC’nin ilk sürümü 1987’de yayımlandı.|68
-1987|MINIX|Andrew Tanenbaum’un öğretim sistemi, kaynak kodu üzerinden süreçler ve mesajlaşmayı inceleme olanağı verdi.|66
-1991|Linux|Linus Torvalds’ın 386 için geliştirdiği çekirdeğin ilk sürümünde zamanlama, terminal ve disk kodları bulunuyordu.|67
-1992|Çekirdek tartışması|Tanenbaum ile Torvalds mikroçekirdek, taşınabilirlik ve donanım tercihlerinin maliyetlerini tartıştı.|66
-1993|FreeBSD|BSD geleneği kişisel bilgisayarlarda bütünleşik bir işletim sistemi geliştirmeyi sürdürdü.|65
-2000|SQLite|Uygulama içinde çalışan bir veritabanı motoru, ayrı sunucu kurmadan sorgu çalıştırmayı sağladı.|32
-2005|Git|Linux geliştirmesinde dağıtık sürüm takibi için içerik adreslemeli nesneler kullanıldı.|69
-2006|xv6|MIT, UNIX’in temel fikirlerini küçük bir eğitim çekirdeğiyle yeniden anlattı. Daha sonra RISC-V’ye taşındı.|66
+1969|UNIX ve Space Travel|Ken Thompson’ın Space Travel oyununu PDP-7’ye taşıması, o makine için araçlar geliştirmesine vesile oldu. Aynı dönemde UNIX’in ilk dosya sistemi şekillendi.|80
+1972|C|Dennis Ritchie, B dilini PDP-11 üzerinde geliştirirken tür sistemini genişletti. 1973’te UNIX çekirdeğinin büyük kısmı C ile yeniden yazıldı.|72
+1976|Make|Stuart Feldman, bir dosya değişince bağımlı hedefleri yeniden derlemeyi otomatikleştirdi.|97
+1978|BSD|Berkeley’deki ilk dağıtım UNIX için ek araçlar sundu. 1983’te 4.2BSD ile soket arayüzü yaygınlaştı.|104
+1980|COHERENT|Mark Williams Company’nin UNIX uyumlu sistemi derleyici, bağlayıcı ve sistem araçlarını bir arada sundu.|96
+1983|GNU|Richard Stallman özgür bir UNIX uyumlu sistem kurma hedefini duyurdu. GCC’nin ilk sürümü 1987’de yayımlandı.|88
+1987|MINIX|Andrew Tanenbaum’un öğretim sistemi, kaynak kodu üzerinden süreçler ve mesajlaşmayı inceleme olanağı verdi.|98
+1991|Linux|Linus Torvalds’ın 386 için geliştirdiği çekirdeğin ilk sürümünde zamanlama, terminal ve disk kodları bulunuyordu.|100
+1992|Çekirdek tartışması|Tanenbaum ile Torvalds mikroçekirdek, taşınabilirlik ve donanım tercihlerinin maliyetlerini tartıştı.|102
+1993|FreeBSD|BSD geleneği kişisel bilgisayarlarda bütünleşik bir işletim sistemi geliştirmeyi sürdürdü.|102
+2000|SQLite|Uygulama içinde çalışan bir veritabanı motoru, ayrı sunucu kurmadan sorgu çalıştırmayı sağladı.|107
+2005|Git|Linux geliştirmesinde dağıtık sürüm takibi için içerik adreslemeli nesneler kullanıldı.|108
+2006|xv6|MIT, UNIX’in temel fikirlerini küçük bir eğitim çekirdeğiyle yeniden anlattı. Daha sonra RISC-V’ye taşındı.|103
 2010|RISC-V|Berkeley’de geliştirilmeye başlanan açık komut seti, mimari araştırmaları için ortak bir temel sundu.|50
-2013|Docker|Konteyner görüntüleri uygulamanın çalışma ortamıyla birlikte taşınmasını kolaylaştırdı.|70
-2015|Rust 1.0|Sahiplik kuralları bellek ömrüne ilişkin birçok hatanın derleme sırasında yakalanmasını sağladı.|62
-2022|Linux 6.1|Çekirdek kaynak ağacına Rust için ilk destek eklendi.|69`
+2013|Docker|Konteyner görüntüleri uygulamanın çalışma ortamıyla birlikte taşınmasını kolaylaştırdı.|103
+2015|Rust 1.0|Sahiplik kuralları bellek ömrüne ilişkin birçok hatanın derleme sırasında yakalanmasını sağladı.|112
+2022|Linux 6.1|Çekirdek kaynak ağacına Rust için ilk destek eklendi.|115`
     .split("\n")
     .map((s) => s.split("|"));
 export const terms = `Adres|Bir bellek konumunu seçen sayı.

@@ -1,8 +1,12 @@
+import { circuit, adder } from "./circuit";
+import { experiments } from "./experiments";
+import { workshop } from "./workshop";
 import { btn, esc, icon, q, seq, pad } from "./common";
 import { lessons } from "./lessons";
 import { state, save } from "./storage";
 import { alu, CPU, assemble, bin, hex } from "./machine";
 export const names: Record<string, string> = {
+  ...experiments,
   bits: "Bit laboratuvarı",
   gate: "Mantık kapıları",
   tape: "Turing makinesi",
@@ -98,6 +102,8 @@ const desc = () => {
     case "ram":
       return hex(8192 + v[16], 4) + " adresinde " + v[v[16]] + " saklı.";
     case "gate":
+      if (gate === "Devre")
+        return "NAND · " + state.circuit.length / 2 + " kapı";
       return (
         (gate === "NOT" ? "NOT " + a : a + " " + gate + " " + b) +
         " → " +
@@ -180,6 +186,11 @@ function content() {
       .join(
         "",
       )}</div>${gate === "Yazılabilir" ? numberInput("Seçili bayt", v[v[16]], v[16]) : desc()}<p>İlk iki bayt · ${a + b * 256} (little-endian)</p>`;
+  if (gate === "Devre")
+    return (
+      choices([...Object.keys(operations).slice(0, -1), "Devre"], gate) +
+      circuit(state.circuit, a, b, v[2])
+    );
   const result = operations[gate](a, b);
   if (lab === "alu") {
     let c = 0;
@@ -188,7 +199,7 @@ function content() {
       .reverse();
     return `${choices(["ADD", "AND", "OR", "XOR"], gate)}<p>${numberInput("A", a, 0)} ${numberInput("B", b, 1)}</p><div class="binary">${bin(a)}<br>${bin(b)}<hr>${bin(result)}</div><h2>${desc()}</h2>${gate === "ADD" ? `<p>Eldeler · ${chain.join(" ")}<br>C = ${c}　 V = ${+alu(a, b).overflow}</p>` : ""}`;
   }
-  return `${choices(Object.keys(operations).slice(0, -1), gate)}<div class="logic"><div><button data-a="cell:0">A · ${a}</button>${gate !== "NOT" ? `<button data-a="cell:1">B · ${b}</button>` : ""}</div>━━<b>${gate}</b>━━<strong class="${result ? "lit" : ""}">${result}</strong></div>
+  return `${choices([...Object.keys(operations).slice(0, -1), "Devre"], gate)}<div class="logic"><div><button data-a="cell:0">A · ${a}</button>${gate !== "NOT" ? `<button data-a="cell:1">B · ${b}</button>` : ""}</div>━━<b>${gate}</b>━━<strong class="${result ? "lit" : ""}">${result}</strong></div>
  <table><caption>Doğruluk tablosu</caption><thead><tr><th>A</th>${gate === "NOT" ? "" : "<th>B</th>"}<th>Çıkış</th></tr></thead><tbody>${seq(
    gate === "NOT" ? 2 : 4,
  )
@@ -229,7 +240,7 @@ function start(reset = false) {
       gate = "Yazılabilir";
       break;
     case "gate":
-      v = [1, 0];
+      v = [1, 0, 0];
       break;
     case "alu":
       v = init.split(",").map(Number);
@@ -242,6 +253,13 @@ function start(reset = false) {
   }
   if (!reset && state.values[id]?.length === v.length && lab !== "cpu")
     v = [...state.values[id]];
+  const modes: Record<string, string[]> = {
+    gate: Object.keys(operations).slice(0, -1),
+    ram: ["Yazılabilir", "Salt okunur"],
+    reg: ["Yükle", "Artır", "Tut"],
+    alu: ["ADD", "AND", "OR", "XOR"],
+  };
+  if (!reset && modes[lab]?.includes(state.modes[id])) gate = state.modes[id];
   if ((lab === "tape" && v[8] > 8) || (lab === "ram" && v[16] > 15))
     start(true);
 }
@@ -312,6 +330,16 @@ export function action(a: string) {
     journal();
     return;
   }
+  if (op === "wire") {
+    if (k === "add" && state.circuit.length < 36) state.circuit.push(0, 1);
+    else if (k === "remove") state.circuit.splice(-2);
+    else if (k === "adder") state.circuit = [...adder];
+    else if (Number.isInteger(i)) state.circuit[i] = Number(n);
+    void save();
+    paint();
+    log(desc());
+    return;
+  }
   if (op === "expand") {
     const yes = q("#workspace").classList.toggle("full");
     q('[data-a="expand"]').outerHTML = btn(
@@ -376,6 +404,7 @@ export function action(a: string) {
         advance();
     }
   }
+  if (["gate", "ram", "reg", "alu"].includes(lab)) state.modes[id] = gate;
   state.values[id] = [...v];
   void save();
   paint();
@@ -389,6 +418,7 @@ export function mount(index: number) {
   cleanup();
   id = index;
   ({ lab, initial: init } = lessons[id]);
+  if (Object.hasOwn(experiments, lab)) return workshop(id);
   start();
   q("#workspace").innerHTML =
     `<div class="labhead">${icon(lab === "cpu" ? "Cpu" : "CircuitBoard")}<h2>${names[lab]}</h2><small><i></i> Canlı</small>${btn("expand", "Maximize", "Genişlet")}</div>
@@ -396,6 +426,7 @@ export function mount(index: number) {
  <section class="journal"><div>${icon("SquareTerminal")} İşlem günlüğü ${btn("clear", "Trash2", "Günlüğü temizle")}</div><div id="lines" role="log" aria-live="polite"></div></section>`;
   q("#workspace").onchange = (e) => {
     const el = e.target as HTMLInputElement;
+    if (el.dataset.wire) action("wire:" + el.dataset.wire + ":" + el.value);
     if (el.dataset.num) action("num:" + el.dataset.num + ":" + el.value);
     if (el.id === "speed") {
       speed = +el.value;

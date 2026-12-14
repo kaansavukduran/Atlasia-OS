@@ -1,4 +1,10 @@
+import { validCircuit } from "./circuit";
+import { AtlasFS, seed } from "./kernel";
+import { lessons } from "./lessons";
 export type Save = {
+  circuit: number[];
+  modes: Record<number, string>;
+  disk: Record<string, string>;
   version: 1;
   bookmarks: number[];
   notes: Record<number, string>;
@@ -9,6 +15,9 @@ export type Save = {
   width: number;
 };
 export const state: Save = {
+  circuit: [0, 1],
+  modes: {},
+  disk: { ...seed },
   version: 1,
   bookmarks: [],
   notes: {},
@@ -27,9 +36,11 @@ const db = new Promise<IDBDatabase>((resolve, reject) => {
 export function restore(s: Save) {
   if (
     s?.version !== 1 ||
+    !validCircuit(s.circuit ?? []) ||
+    !Object.values(s.modes ?? {}).every((x) => typeof x === "string") ||
     !Array.isArray(s.bookmarks) ||
     ![...s.bookmarks, s.last].every(
-      (x) => Number.isInteger(x) && x >= 0 && x < 72,
+      (x) => Number.isInteger(x) && x >= 0 && x < lessons.length,
     ) ||
     ![s.size, s.width].every(Number.isFinite) ||
     ![s.programs, s.notes, s.values].every(
@@ -49,6 +60,9 @@ export function restore(s: Save) {
   )
     throw Error("Uyumlu bir Atlasia proje dosyası seç.");
   Object.assign(state, {
+    circuit: s.circuit ?? [0, 1],
+    modes: s.modes ?? {},
+    disk: Object.fromEntries(new AtlasFS(s.disk).files),
     version: 1,
     bookmarks: s.bookmarks,
     notes: s.notes,

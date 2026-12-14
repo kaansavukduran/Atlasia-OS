@@ -14,7 +14,19 @@ Sekiz adet 8 bit yazmaç, 16 bit adresler ve 64 KiB birleşik kod/veri alanı. P
 
 ## İçerik ve kapsam
 
-İlk yayındaki modeller öğretim amaçlıdır. Aşama 4–15 geliştirme yol haritasındadır. Kayıt biçimi v1. IndexedDB'ye kaydedilen kodlardan işlemci baştan kurulabilir. Geri alma geçmişi ve canlı işlemci durumu oturumla sınırlıdır.
+0.4 sürümünde ilk üç aşamanın 72 dersi ve sonraki 12 aşamanın 48 giriş dersi var. 24 laboratuvar arasında Atlas derleyicisi, COBOL, Make ve zamanlama bulunur. İleri derslerde kullanılan modeller tarihsel araçların seçilmiş davranışlarını gösterir. Hedef müfredat 360 ders.
+
+[Bilgisayarım](https://kaansavukduran.github.io/Atlasia-OS/#/bilgisayarim) ekranında Atlas-32 eğitim çekirdeğine komut ver. 16 MiB RAM, 64 KiB süreç bölümleri, 32 bit yazmaçlar, Round Robin ve AtlasFS blok modeli kullanılır. Kaynak dosyalar IndexedDB’ye yazılır. Çalışan görevler ve yüklenmiş görüntüler oturumla sınırlıdır. Sanal makine TypeScript ile çalışır, fiziksel donanımda önyüklenmez.
+
+```text
+cat merhaba.at
+atlasc merhaba.at
+./merhaba
+```
+
+Atlas dilinde let, atama, tam sayılı +, - ve *, if, while, end ve print desteklenir. Sayısal sabitler 0–255 aralığındadır. Derleyici laboratuvarı Atlas-8 üzerinde çalışır. Atlas-32’ye aktardığında aritmetik 32 bite genişler. Eğitim amaçlı alt kümede fonksiyon tanımı yoktur.
+
+ Kayıt biçimi v1. IndexedDB'ye kaydedilen kodlardan işlemci baştan kurulabilir. Geri alma geçmişi ve canlı işlemci durumu oturumla sınırlıdır.
 
 ## Teşekkürler
 

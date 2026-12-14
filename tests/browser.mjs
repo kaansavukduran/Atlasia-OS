@@ -48,5 +48,61 @@ await p.locator('[href="#/laboratuvar/cpu"]').click();
 await p.waitForSelector(".cm-editor");
 await click("play");
 await p.waitForSelector('p:text("Çıkış › 8")', { timeout: 6000 });
+await click("lessons");
+const links = await p
+  .locator("dialog a.row")
+  .evaluateAll((nodes) => nodes.map((n) => n.hash));
+assert.equal(links.length, 120);
+await click("close");
+for (const hash of links) {
+  await p.evaluate((h) => {
+    location.hash = h;
+  }, hash);
+  await p.waitForFunction(
+    (h) => document.querySelector("header a.brand").hash === h,
+    hash,
+  );
+  await p.waitForSelector("#visual, #result");
+  assert.ok(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    hash,
+  );
+}
+await p.locator("#end").click();
+assert.match(
+  await p.locator("#result pre").innerText(),
+  /3 2 1 Merhaba Dünya!/,
+);
+await p.setViewportSize({ width: 1280, height: 800 });
+await p.screenshot({ path: "/tmp/final.png" });
+await click("search");
+await p.locator("#query").fill("COBOL");
+await p.locator("#results a").first().click();
+await p.waitForSelector('h1:text("COBOL kayıtları")');
+await p.locator("#end").click();
+assert.equal(await p.locator("#result pre").innerText(), "123,45 TL");
+await click("computer");
+await p.waitForSelector(".xterm");
+await p.getByRole("button", { name: "atlasc merhaba.at", exact: true }).click();
+await p.getByRole("button", { name: "./merhaba", exact: true }).click();
+await p.waitForFunction(() =>
+  document.querySelector(".xterm")?.textContent.includes("11 Merhaba Dünya!"),
+);
+await p.screenshot({ path: "/tmp/computer.png" });
+assert.match(await p.locator(".xterm").textContent(), /11 Merhaba Dünya!/);
+await p.evaluate(() => (location.hash = "#/ders/08/01/01"));
+await p.locator("#transfer").click();
+await p.getByRole("button", { name: "atlasc ders89.at", exact: true }).click();
+await p.getByRole("button", { name: "./ders89", exact: true }).click();
+await p.waitForFunction(() =>
+  document.querySelector(".xterm")?.textContent.includes("11"),
+);
+await p.evaluate(() => (location.hash = "#/ders/01/05/04"));
+await click("op:Devre");
+await click("wire:adder");
+assert.equal(await p.locator(".connections").count(), 9);
+await p.reload();
+await click("op:Devre");
+assert.equal(await p.locator(".connections").count(), 9);
 assert.equal(errors.length, 0);
 await browser.close();

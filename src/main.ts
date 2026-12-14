@@ -3,6 +3,7 @@ import { lessons, stages } from "./lessons";
 import { btn, esc, icon, q, pad } from "./common";
 import { mount, action, names, cleanup } from "./labs";
 import { load, state, save, warning, restore } from "./storage";
+let disposeComputer = () => {};
 let current = 0,
   labOnly = false;
 const modal = document.querySelector("dialog")!;
@@ -23,6 +24,8 @@ function settings() {
 }
 function render() {
   modal.close();
+  disposeComputer();
+  disposeComputer = () => {};
   cleanup();
   const hash = location.hash;
   const lab = hash.split("/")[2];
@@ -34,26 +37,28 @@ function render() {
     : lessons.findIndex((_, i) => route(i) === hash);
   if (i < 0) i = state.last;
   current = i;
-  if (!labOnly) {
+  const isComputer = hash.split("/")[1] === "bilgisayarim";
+  if (!labOnly && !isComputer) {
     state.last = i;
     void save();
   }
   const l = lessons[i];
+  const count = lessons.filter((x) => x.stage === l.stage).length;
   document.title = l.title + " · Atlasia OS";
   settings();
   q("#app").innerHTML =
-    `<header><a href="${route(state.last)}" class="brand"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">Atlasia <span>OS</span></a><nav>${btn("lessons", "BookOpen", "Dersler", true, labOnly ? "" : "active")}${btn("labs", "FlaskConical", "Laboratuvar", true, labOnly ? "active" : "")}${btn("history", "History", "Tarih", true)}${btn("library", "LibraryBig", "Kütüphane", true)}</nav><div class="tools"><button class="search" data-a="search" title="Ara" aria-keyshortcuts="Control+k">${icon("Search")}<span>Ara</span><kbd>Ctrl K</kbd></button>${btn("projects", "FolderOpen", "Projelerim")}${btn("settings", "Settings", "Ayarlar")}</div></header>
+    `<header><a href="${route(state.last)}" class="brand"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">Atlasia <span>OS</span></a><nav>${btn("lessons", "BookOpen", "Dersler", true, labOnly ? "" : "active")}${btn("labs", "FlaskConical", "Laboratuvar", true, labOnly ? "active" : "")}${btn("history", "History", "Tarih", true)}${btn("library", "LibraryBig", "Kütüphane", true)}</nav><div class="tools"><button class="search" data-a="search" title="Ara" aria-keyshortcuts="Control+k">${icon("Search")}<span>Ara</span><kbd>Ctrl K</kbd></button>${btn("computer", "SquareTerminal", "Bilgisayarım")}${btn("projects", "FolderOpen", "Projelerim")}${btn("settings", "Settings", "Ayarlar")}</div></header>
  <aside id="warn">Kalıcı kayıt kullanılamıyor. Projelerim menüsünden yedek alabilirsin.</aside>
  <main class="${labOnly ? "solo" : ""}">
  <aside id="lesson">
  <div class="chapter"><button class="mobilelab" data-a="jump">Laboratuvara geç ↓</button><button data-a="lessons">${icon("List")}${pad(l.stage + 1)} · ${stages[l.stage]} ${icon("ChevronDown")}</button>
  ${btn("mark", "Bookmark", "Yer imi", false, state.bookmarks.includes(i) ? "marked" : "")}</div>
- <div class="article"><div class="progress"><span>Ders ${pad(l.j + 1)} <em>/ 24</em></span><div><i style="width:${((l.j + 1) * 100) / 24}%"></i></div></div>
+ <div class="article"><div class="progress"><span>Ders ${pad(l.j + 1)} <em>/ ${count}</em></span><div><i style="width:${((l.j + 1) * 100) / count}%"></i></div></div>
  <h1>${l.title}</h1><p>${fmt(l.intro)}</p>
  ${l.head ? `<h2>${l.head}</h2><p>${fmt(l.detail)}</p><p>${fmt(l.extra)}</p>` : `<h2>${l.module}</h2><p>${l.lab === "cpu" ? "Adım ile tek komut yürüt. PC sıradaki adresi, IR son işlem kodunu gösterir. Değişen yazmaçları komutla birlikte oku." : names[l.lab] + " bölümünde bir seferde tek değeri değiştir. İşlem günlüğünde önceki ve yeni durumları karşılaştır."}</p>`}
  <div class="try"><h3>${icon("MousePointerClick")}Şimdi sen dene</h3>${l.task}</div>
  <div class="extra">${btn("notes", "StickyNote", state.notes[i] ? "Notlarım" : "Not ekle", true)}${btn("sources", "ExternalLink", "Kaynaklar", true)}</div></div>
- <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === 71 ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer"></div>
+ <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === lessons.length - 1 ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer"></div>
  </aside><section id="workspace" aria-label="Etkileşimli laboratuvar"></section></main>`;
   q('[data-a="prev"]').toggleAttribute("disabled", !i);
   q("#resizer").onpointerdown = (e) => {
@@ -69,7 +74,33 @@ function render() {
       void save();
     };
   };
-  mount(i);
+  if (isComputer) {
+    document.title = "Bilgisayarım · Atlasia OS";
+    q("h1").textContent = "Atlas-32";
+    q(".chapter").innerHTML = btn("lessons", "BookOpen", "Derslere dön", true);
+    q(".article").innerHTML =
+      `<h1>Atlas-32</h1><p>Bu sanal bilgisayarın 16 MiB belleği var. Her süreç kendi 64 KiB alanında çalışır. Komutlar yerel bilgisayarına erişmez.</p><h2>İlk programın</h2><p><code>cat merhaba.at</code> ile kaynağı oku. <code>atlasc merhaba.at</code> ile derle. <code>./merhaba</code> ile çalıştır.</p><h2>İki görev, tek işlemci</h2><p>Aşağıdaki komutları sırayla gir. İki görevin bellekteki yerlerini gör ve sırayla çalıştır.</p><pre>atlasc say.at
+dilim 1
+başlat say
+başlat say
+bellek
+adım
+ps
+sürdür</pre><div class="try">Kaynak dosyaların saklanır. Hazır kuyruk ve derlenen programlar bu ekrandan ayrıldığında sıfırlanır.</div>`;
+    if (/^ders[0-9]+\.at$/.test(lab) && typeof state.disk[lab] === "string")
+      q(".article").innerHTML = q(".article")
+        .innerHTML.replaceAll("merhaba.at", lab)
+        .replaceAll("./merhaba", "./" + lab.slice(0, -3));
+    q("footer").innerHTML =
+      '<a class="row" href="' +
+      route(state.last) +
+      '">← Derse dön</a>' +
+      btn("projects", "FolderOpen", "Projelerim", true);
+    const host = q("#workspace");
+    void import("./computer").then(({ computer }) => {
+      if (host.isConnected) disposeComputer = computer(host);
+    });
+  } else mount(i);
   if (innerWidth <= 900) window.scrollTo(0, 0);
   if (hash.startsWith("#/tarih/")) void resource("history", hash.split("/")[2]);
 }
@@ -142,6 +173,10 @@ function command(a: string) {
     case "jump":
       q("#workspace").scrollIntoView();
       break;
+    case "computer":
+      modal.close();
+      location.hash = "#/bilgisayarim";
+      break;
     case "close":
       modal.close();
       break;
@@ -150,8 +185,8 @@ function command(a: string) {
         "Ders planı",
         stages
           .map((s, j) =>
-            j < 3
-              ? `<details ${lessons[current].stage === j ? "open" : ""}><summary>${pad(j + 1)} · ${s}</summary>${lessons.map((l, k) => (l.stage === j ? (k % 4 === 0 ? "<h3>" + l.module + "</h3>" : "") + link(k) : "")).join("")}</details>`
+            lessons.some((l) => l.stage === j)
+              ? `<details ${lessons[current].stage === j ? "open" : ""}><summary>${pad(j + 1)} · ${s}</summary>${lessons.map((l, k) => (l.stage === j ? (l.j % 4 === 0 ? "<h3>" + l.module + "</h3>" : "") + link(k) : "")).join("")}</details>`
               : `<div class="row muted">${pad(j + 1)} · ${s}<small>Planlandı</small></div>`,
           )
           .join(""),
@@ -160,12 +195,13 @@ function command(a: string) {
     case "labs":
       show(
         "Laboratuvar",
-        Object.entries(names)
-          .map(
-            ([code, t]) =>
-              `<a class="row" href="#/laboratuvar/${code}">${icon("CircuitBoard")}${t}${icon("ChevronRight")}</a>`,
-          )
-          .join(""),
+        btn("computer", "SquareTerminal", "Bilgisayarım · Atlas-32", true) +
+          Object.entries(names)
+            .map(
+              ([code, t]) =>
+                `<a class="row" href="#/laboratuvar/${code}">${icon("CircuitBoard")}${t}${icon("ChevronRight")}</a>`,
+            )
+            .join(""),
       );
       break;
     case "search":
@@ -201,7 +237,7 @@ function command(a: string) {
       break;
     case "prev":
     case "next":
-      if (current === 71 && a === "next") command("lessons");
+      if (current === lessons.length - 1 && a === "next") command("lessons");
       else location.hash = route(current + (a === "prev" ? -1 : 1));
       break;
     case "settings":
