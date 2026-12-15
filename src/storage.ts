@@ -1,7 +1,9 @@
+import { checkTrails, type Trails } from "./session";
 import { validCircuit } from "./circuit";
 import { AtlasFS, seed } from "./kernel";
 import { lessons } from "./lessons";
 export type Save = {
+  trails: Trails;
   technical: boolean;
   drafts: Record<string, string>;
   variants: Record<number, string>;
@@ -29,7 +31,8 @@ export const state: Save = {
   notes: {},
   programs: {},
   values: {},
-  last: 360,
+  trails: {},
+  last: 388,
   size: 16,
   width: 448,
 };
@@ -53,6 +56,7 @@ function optionalTexts(value: unknown, key: RegExp) {
 export function restore(s: Save) {
   if (
     s?.version !== 1 ||
+    (s.trails !== undefined && !checkTrails(s.trails)) ||
     !optionalTexts(s.drafts, /^\d+(?:-local)?$/) ||
     !optionalTexts(s.variants, /^\d+$/) ||
     !Array.isArray(s.circuit ?? []) ||
@@ -95,6 +99,7 @@ export function restore(s: Save) {
     programs: s.programs,
     values: s.values,
     last: s.last,
+    trails: s.trails ?? {},
     size: Math.min(24, Math.max(14, s.size)),
     width: Math.max(320, Math.min(640, s.width)),
   });

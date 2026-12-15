@@ -18,9 +18,13 @@ import {
 import "./style.css";
 import { lessons, stages, order, route } from "./lessons";
 import { btn, esc, icon, q, pad } from "./common";
-import { mount, action, names, cleanup } from "./labs";
+import { openScene } from "./sceneView";
+import { sceneNames, scenes, firstVisit } from "./journey";
+import { mount, action, names as oldNames, cleanup } from "./labs";
 import { load, state, save, warning, restore } from "./storage";
 import "./reading.css";
+const names = { ...sceneNames(), ...oldNames };
+let disposeScene = () => {};
 let disposeComputer = () => {};
 let current = 0,
   labOnly = false;
@@ -44,6 +48,7 @@ function reading(i: number) {
   const next = sequence()[sequence().indexOf(i) + 1];
   return `<h1 tabindex="-1">${esc(l.title)}</h1>
  ${p(t?.problem)}${p(l.intro)}
+ ${i === firstVisit.id ? `<details class="context"><summary>Bu izler kaç yıllık?</summary>${p(firstVisit.fact)}</details>` : ""}
  ${i < 360 ? `<details class="context" ${!state.technical && era[3][0] === i ? "open" : ""}><summary>${era[0]} · Dönemin sorusu</summary>${p(era[2])}</details>` : ""}
  ${l.head ? `<h2>${esc(l.head)}</h2>` : ""}${p(l.detail)}${p(l.extra)}
  <div class="reader-actions">${btn("terms", "BookOpen", "Bu ne demek?", true)}${btn("map", "Layers", "Büyük resmi göster", true)}</div>
@@ -56,7 +61,7 @@ function reading(i: number) {
  ${[359, 119, 22, 356].includes(i) ? btn("guides-final", "Cpu", "Taşma projesi · 255 + 1", true, "primary") : ""}
  ${studyBlock(i)}
  <details class="depth"><summary>Mühendislik ayrıntıları</summary>${p(t?.depth)}<h3>Kaynakları incele</h3>${sourceLinks(i)}</details>
- ${[24, 32, 34, 44, 45, 48, 70, 338, 339].includes(i) || i >= 372 ? btn("machines", "MemoryStick", "Tarihsel bilgisayarları karşılaştır", true) : ""}
+ ${[24, 32, 34, 44, 45, 48, 70, 338, 339].includes(i) || (i >= 372 && i < 388) ? btn("machines", "MemoryStick", "Tarihsel bilgisayarları karşılaştır", true) : ""}
  ${l.stage < 15 && l.j === lessons.filter((x) => x.stage === l.stage).length - 1 ? btn("guides", "FolderOpen", "Aşama projesi", true) : ""}
  ${t?.bridge ? `<div class="bridge">${p(t.bridge)}${next !== undefined ? `<a href="${route(next)}">Sırada · ${esc(lessons[next].title)} ${icon("ArrowRight")}</a>` : ""}</div>` : ""}
  <div class="extra">${btn("notes", "StickyNote", state.notes[i] ? "Notlarım" : "Not ekle", true)}${btn("sources", "ExternalLink", "Kaynaklar", true)}</div>`;
@@ -67,6 +72,8 @@ function settings() {
 }
 function render() {
   modal.close();
+  disposeScene();
+  disposeScene = () => {};
   disposeComputer();
   disposeComputer = () => {};
   cleanup();
@@ -175,6 +182,8 @@ sürdür</pre><div class="try">Kaynak dosyaların saklanır. Hazır kuyruk ve de
     void import("./computer").then(({ computer }) => {
       if (host.isConnected) disposeComputer = computer(host);
     });
+  } else if (scenes[i]) {
+    disposeScene = openScene(i, q("#workspace"));
   } else mount(i);
   if (labOnly)
     q(".labhead h2").insertAdjacentHTML(
@@ -346,10 +355,12 @@ function command(a: string) {
   }
   switch (a) {
     case "read":
+      q("main").classList.add("reading");
       q(".article").focus({ preventScroll: true });
       q(".chapter").scrollIntoView();
       break;
     case "jump":
+      q("main").classList.remove("reading");
       q("#workspace").focus({ preventScroll: true });
       q("#workspace").scrollIntoView();
       break;

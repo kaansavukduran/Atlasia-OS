@@ -1,14 +1,16 @@
-# Atlasia OS 2.1.0
+# Atlasia OS 2.2.0
 
 Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar bilimi alanları açılır. Baris Dere’nin dizisinden işlenen 19 konu 61 derse bağlı. 12. video bir eğitim tanıtımı olduğu için bu bölümde Codd’un makalesine dayalı bir kayıt örneği var. 10 akademik başvuru ve CS2023’ün 17 alanı kaynaklarına bağlandı. Ders metinleri ve alıştırmalar çevrimdışı kullanılabilir. Dış bağlantılar internet gerektirir.
 
-[Türkçe atölyeyi aç](https://kaansavukduran.github.io/Atlasia-OS/) · [İlk derse git](https://kaansavukduran.github.io/Atlasia-OS/#/ders/16/01/01) · [Final dersini aç](https://kaansavukduran.github.io/Atlasia-OS/#/ders/15/07/04)
+[Türkçe atölyeyi aç](https://kaansavukduran.github.io/Atlasia-OS/) · [İlk derse git](https://kaansavukduran.github.io/Atlasia-OS/#/ders/18/01/01) · [Final dersini aç](https://kaansavukduran.github.io/Atlasia-OS/#/ders/15/07/04)
 
-Yeni bir tarayıcıda ilk ders 1642’de Pascaline ile başlar. Eski kullanıcılar kaldıkları derse döner. **Dersler → Kronolojik → İlk derse git** ile çarklara dön. Alternatif sıra **Dersler → Teknik sıra** menüsünde. Tarihler dönüm noktalarını gösterir. Deneylerde kullanılan Atlas komutları ve güncel öğretim modelleri o tarihlerde kullanılan donanımı birebir taklit etmez.
+Yeni bir tarayıcıda ilk ders Taş Devri’nde kâselere taş koyarak başlar. Eski kullanıcılar kaldıkları derse döner. **Dersler → Kronolojik → İlk derse git** ile kâselere dön. Bir kâseye dokun. Göster ile bir adımı izle, Geri al ile kaldır ve kendin tekrarla. Deney defterim içinde kendi hâlini sakla. Alternatif sıra **Dersler → Teknik sıra** menüsünde. Tarihler dönüm noktalarını gösterir. Deneylerde kullanılan Atlas komutları ve güncel öğretim modelleri o tarihlerde kullanılan donanımı birebir taklit etmez.
+
+İlk 12 derste **Dinle** o anki ipucunu Türkçe okur. 75 kısa ses dosyası kendi metinlerimizden eSpeak NG 1.52.0 ile üretildi. İlk çevrimiçi açılışta Ayarlar içindeki çevrimdışı hazır mesajını bekle.
 
 ## İlk deneyden kendi programına
 
-1. Çarklarda **Adım** düğmesine üç kez bas. 99’a 1 eklerken gösterge önce 90, sonra 0 ve en son 100 olur. Her ara adımda komşu çarka giden eldeyi izle. Başlangıcı 98 yaparak yeniden dene.
+1. [Pascaline](https://kaansavukduran.github.io/Atlasia-OS/#/ders/16/01/01) çarklarında **Adım** düğmesine üç kez bas. 99’a 1 eklerken gösterge önce 90, sonra 0 ve en son 100 olur. Her ara adımda komşu çarka giden eldeyi izle. Başlangıcı 98 yaparak yeniden dene.
 2. Dersin içindeki altı çizili terimlere dokun. **Bu ne demek?** o dersin kavramlarını, **Büyük resmi göster** programın işlemciye giden yolunu açar. **Mühendislik ayrıntıları** bölümünde kaynaklara ulaşabilirsin.
 3. **Tarih → Tarihsel bilgisayarları karşılaştır** altında 33 sayı seç. Manchester Baby’nin 32 sözcüğüne bir sayı sığmaz. Sayı başına bit sayısını değiştir ve aynı verinin Atlas-8’de kapladığı alanı karşılaştır.
 4. **Projelerim → 15 proje rehberi** içinden bir örneği aç, **Çalıştır** ile çıktıyı gör ve metni değiştir. Son projede 255 + 1 için Atlas-8 sonucu 0, Atlas-32 sonucu 256 olur. Kendi programını derleyici laboratuvarından da iki makineye gönderebilirsin.
@@ -40,7 +42,7 @@ Sekiz adet 8 bit yazmaç, 16 bit adresler ve 64 KiB birleşik kod/veri alanı. P
 
 ## İçerik ve kapsam
 
-Öğretim programında 17 teknik aşama, 97 modül ve 388 ders bulunuyor. 49 ayrı laboratuvar türünün 25’i tarihsel deneylerdir. Bazı dersler farklı başlangıç değerleri ve modellerle aynı laboratuvarı kullanır. Tarihsel bilgisayar karşılaştırması ve Atlas-32 terminali bu sayıya dahil edilmedi. C, FORTRAN, COBOL, Rust, Linux ve xv6 çalışmaları eğitim modelleridir. Uygulama gerçek tarihsel işletim sistemlerini ve bu dillerin tam derleyicilerini çalıştırmaz.
+Öğretim programında 18 teknik aşama, 100 modül ve 400 ders bulunuyor. 61 ayrı laboratuvar türünün 25’i tarihsel deneylerdir. Bazı dersler farklı başlangıç değerleri ve modellerle aynı laboratuvarı kullanır. Tarihsel bilgisayar karşılaştırması ve Atlas-32 terminali bu sayıya dahil edilmedi. C, FORTRAN, COBOL, Rust, Linux ve xv6 çalışmaları eğitim modelleridir. Uygulama gerçek tarihsel işletim sistemlerini ve bu dillerin tam derleyicilerini çalıştırmaz.
 
 [Bilgisayarım](https://kaansavukduran.github.io/Atlasia-OS/#/bilgisayarim) ekranında Atlas-32 eğitim çekirdeğine komut ver. 16 MiB RAM, 64 KiB süreç bölümleri, 32 bit yazmaçlar, Round Robin ve AtlasFS blok modeli kullanılır. Kaynak dosyalar IndexedDB’ye yazılır. Çalışan görevler ve yüklenmiş görüntüler oturumla sınırlıdır. Sanal makine TypeScript ile çalışır, fiziksel donanımda önyüklenmez.
 

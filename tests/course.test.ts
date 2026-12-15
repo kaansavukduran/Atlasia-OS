@@ -5,13 +5,14 @@ import { chronology, eras } from "../src/chronology";
 import { teaching, references } from "../src/teaching";
 import { lexicon } from "../src/lexicon";
 it("iki sıra, tek kimlik, eski bağlantılar", () => {
-  const ids = Array.from({ length: 388 }, (_, i) => i);
+  const ids = Array.from({ length: 400 }, (_, i) => i);
   for (const list of [order, chronology])
     expect([...list].sort((a, b) => a - b)).toEqual(ids);
-  expect(new Set(ids.map(route)).size).toBe(388);
+  expect(new Set(ids.map(route)).size).toBe(400);
   expect(route(2)).toBe("#/ders/01/01/03");
   expect(route(88)).toBe("#/ders/08/01/01");
-  expect(chronology.slice(0, 13)).toEqual([...ids.slice(360, 372), 2]);
+  expect(chronology.slice(0, 12)).toEqual(ids.slice(388, 400));
+  expect(chronology.slice(12, 25)).toEqual([...ids.slice(360, 372), 2]);
   expect(chronology.at(-1)).toBe(359);
   expect(chronology.indexOf(387)).toBeLessThan(chronology.indexOf(115));
   expect(chronology.indexOf(385)).toBeLessThan(chronology.indexOf(384));
@@ -20,7 +21,7 @@ it("iki sıra, tek kimlik, eski bağlantılar", () => {
 });
 it("her dersin açıklaması, deney adımları, teknik incelemesi ve kaynağı var", () => {
   for (const key of ["problem", "walk", "depth"] as const)
-    expect(new Set(teaching.map((x) => x[key])).size, key).toBe(388);
+    expect(new Set(teaching.map((x) => x[key])).size, key).toBe(400);
   lessons.forEach((l, i) => {
     const t = teaching[i];
     for (const field of [t.problem, t.walk, t.depth, t.bridge])
@@ -78,5 +79,5 @@ it("tüm v1 ders adresleri ve sıra numaraları korunur", () => {
   expect(createHash("sha256").update(oldRoutes).digest("hex")).toBe(
     "eb2a0e7045f21b2acb4a980d69c82409b404f96425b57bdae157d897103d48bc",
   );
-  expect(new Set(lessons.map((l) => l.lab)).size).toBe(49);
+  expect(new Set(lessons.map((l) => l.lab)).size).toBe(61);
 });

@@ -1,4 +1,8 @@
-# Atlasia OS 2.1.0 devir notu
+# Atlasia OS 2.2.0 devir notu
+
+2.1.0 [912bfb0](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49531395819) canlıda doğrulandı. 2.2.0 ile ilk 12 ders 388–399 kimlikleriyle eklendi. Yeni kayıt ilk kâseye açılır. Deney hareketlerini v1 kaydının isteğe bağlı trails alanında saklıyoruz. Eski kullanıcı son dersinde kalır.
+
+## 2.1.0
 
 Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar bilimi alanları açılır. Baris Dere’nin dizisinden işlenen 19 konu 61 derse bağlı. 12. video bir eğitim tanıtımı olduğu için bu bölümde Codd’un makalesine dayalı bir kayıt örneği var. 10 akademik başvuru ve CS2023’ün 17 alanı kaynaklarına bağlandı. Ders metinleri ve alıştırmalar çevrimdışı kullanılabilir. Dış bağlantılar internet gerektirir.
 

@@ -1,6 +1,7 @@
 // IDs are permanent storage keys. A period dates a milestone, not every exercise in it.
 const span = (first: number, last: number) =>
   Array.from({ length: last - first + 1 }, (_, i) => first + i);
+import { visits } from "./journey";
 import { historyLessons } from "./historyLessons";
 type Era = readonly [string, string, string, readonly number[]];
 const classic: Era[] = [
@@ -223,7 +224,8 @@ const additions: Era[] = historyLessons.map((l, i) => [
   [360 + i],
 ]);
 const startYear = (era: Era) => parseInt(era[0]) || Infinity;
-export const eras: Era[] = [...classic, ...additions].sort(
-  (a, b) => startYear(a) - startYear(b),
-);
+export const eras: Era[] = [
+  ...visits.map((v): Era => [v.year, v.title, v.fact, v.ids]),
+  ...[...classic, ...additions].sort((a, b) => startYear(a) - startYear(b)),
+];
 export const chronology = eras.flatMap((e) => [...e[3]]);

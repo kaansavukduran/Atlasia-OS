@@ -1,3 +1,4 @@
+import { additions, scenes } from "./journey";
 import early from "./early.txt?raw";
 import middle from "./middle.txt?raw";
 import late from "./late.txt?raw";
@@ -21,6 +22,10 @@ for (const text of [early, middle, late]) {
     teaching[+id] = { problem, walk, depth, bridge };
   }
 }
+additions.forEach(
+  ({ problem, walk, depth, bridge }, i) =>
+    (teaching[388 + i] = { problem, walk, depth, bridge }),
+);
 historyLessons.forEach((lesson, i) => (teaching[i + 360] = lesson));
 
 import { earlySources } from "./earlySources";
@@ -43,13 +48,14 @@ const readingCode: Record<string, [string, string]> = {
   reg: ["Yazmaç ve saat", "labs.ts"],
 };
 export function references(id: number): Source[] {
+  if (additions[id - 388]) return additions[id - 388].sources;
   const { lab } = lessons[id];
-  const primary =
-    id >= 360 ? historyLessons[id - 360].source : bibliography[id];
-  const [label, file] =
-    id >= 360
-      ? ["Tarihsel modeller", "historyModels.ts"]
-      : (readingCode[lab] ?? ["Deneyin hesap adımları", "experiments.ts"]);
+  const primary = historyLessons[id - 360]
+    ? historyLessons[id - 360].source
+    : bibliography[id];
+  const [label, file] = historyLessons[id - 360]
+    ? ["Tarihsel modeller", "historyModels.ts"]
+    : (readingCode[lab] ?? ["Deneyin hesap adımları", "experiments.ts"]);
   return [
     primary,
     [
@@ -95,8 +101,10 @@ const introduction: Record<string, string> = {
   os: "yaz ile dosya oluştur. Kaynak satırlarını noktalı virgülle ayırabilirsin. atlasc kodu çevirir, çalıştır Atlas-8’de işletir. Bilgisayarım ayrı bir Atlas-32 oturumudur.",
 };
 export function guidance(id: number) {
+  if (scenes[id])
+    return "Çizimdeki nesneye veya alttaki düğmeye dokun. Göster bir hareket yapar. Geri al son hareketini geri çevirir. Başa al ilk duruma döndürür. Deney defterim bölümünde bir denemeyi saklayabilir ve geri çağırabilirsin.";
   const key = lessons[id].lab;
-  if (id >= 360)
+  if (historyLessons[id - 360])
     return "Çalıştır hareketi başlatır. Duraklat ile durup Adım ve Geri ile tek tek incele. Başa al aynı girdiyi korur. Örneğe dön başlangıç değerlerini getirir. Kendi sürümünü saklayıp yeniden açabilirsin.";
   const basic = key in readingCode && !["compiler", "os"].includes(key);
   const controls = basic

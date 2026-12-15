@@ -1,3 +1,4 @@
+import { additions, stageNames } from "./journey";
 import { guided } from "./advanced";
 import { sample } from "./machine";
 export const stages = [
@@ -18,6 +19,7 @@ export const stages = [
   "Atlasia OS geliştirme",
   "Mekanik hesaplama ve kartlar",
   "Bilgisayar tasarımları",
+  ...stageNames,
 ];
 export const modules = [
   "Bilgi ve hesaplama",
@@ -172,7 +174,7 @@ for (const line of path.trim().split("\n")) {
   });
 }
 import { historyLessons } from "./historyLessons";
-lessons.push(...historyLessons);
+lessons.push(...historyLessons, ...additions);
 
 export function route(id: number) {
   const { stage, j } = lessons[id];

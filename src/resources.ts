@@ -92,7 +92,9 @@ export const sources = [
   .join("");
 
 import { historyLessons } from "./historyLessons";
+import { visits } from "./journey";
 export const history = [
+  ...visits.map((v) => [v.year, v.title, v.fact, String(v.id)]),
   ...originalHistory,
   ...historyLessons.map(({ year, title, intro }, i) => [
     year,

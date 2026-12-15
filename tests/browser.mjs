@@ -14,9 +14,21 @@ p.on("pageerror", (e) => {
   console.error(e);
 });
 await p.goto(process.env.URL || "http://127.0.0.1:5173/Atlasia-OS/");
+await p.waitForSelector(".xp-fig", { timeout: 12000 });
+assert.equal(await p.locator("h1").textContent(), "Her kâseye bir taş");
+assert.equal(await p.locator("[data-a=prev]").isDisabled(), true);
+await p.locator('.xp-fig [data-move="0"]').first().click();
+await p.locator('[data-scene="step"]').click();
+await p.locator('.xp-choices [data-move="2"]').press("Enter");
+assert.match(await p.locator(".xp-lead").innerText(), /Her kâsede/);
+await p.reload();
+await p.waitForSelector('.xp-choices [aria-pressed="true"]');
+assert.equal(await p.locator('.xp-choices [aria-pressed="true"]').count(), 3);
+await p.locator('[data-scene="undo"]').click();
+assert.equal(await p.locator('.xp-choices [aria-pressed="true"]').count(), 2);
+await p.evaluate(() => (location.hash = "#/ders/16/01/01"));
 await p.waitForSelector(".histWheels", { timeout: 12000 });
 assert.equal(await p.locator("h1").textContent(), "Pascaline");
-assert.equal(await p.locator("[data-a=prev]").isDisabled(), true);
 await p.evaluate(() => document.fonts.ready);
 await p.screenshot({ path: "/tmp/desktop.png" });
 await p.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
@@ -108,8 +120,8 @@ await click("lessons");
 const links = await p
   .locator("dialog a.row")
   .evaluateAll((nodes) => nodes.map((n) => n.hash));
-assert.equal(links.length, 388);
-assert.equal(new Set(links).size, 388);
+assert.equal(links.length, 400);
+assert.equal(new Set(links).size, 400);
 await click("close");
 for (const hash of links) {
   await p.evaluate((h) => {

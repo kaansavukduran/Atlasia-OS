@@ -24,6 +24,7 @@ const server = createServer(async (req, res) => {
           ".js": "application/javascript",
           ".css": "text/css",
           ".woff2": "font/woff2",
+          ".mp3": "audio/mpeg",
           ".svg": "image/svg+xml",
           ".webmanifest": "application/manifest+json",
         }[extname(path)] || "text/plain",
@@ -108,9 +109,9 @@ try {
   );
   await p.locator("[data-a=close]").click();
   await p.locator("header [data-a=lessons]").click();
-  assert.equal(await p.locator("dialog a.row").count(), 388);
+  assert.equal(await p.locator("dialog a.row").count(), 400);
   await p.locator("[data-a=first]").click();
-  await p.waitForSelector(".histWheels");
+  await p.waitForSelector(".xp-fig");
   assert.deepEqual(
     await p.evaluate(() =>
       caches
