@@ -58,6 +58,7 @@ export function openGuide(
  <button class="tiny-logo" data-tiny="list" aria-label="Atlasia OS · İlk adımlar"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">Atlasia <span>OS</span></button>
  <button class="tiny-index" data-tiny="list" aria-label="${chapter(id)} · Bölümler">${icon("BookOpen")}<span>${chapter(id)}</span>${icon("ChevronDown")}</button>
  <button class="tiny-lab" data-tiny="lab" aria-label="Atölye">${icon("FlaskConical")}<span>Atölye</span></button>
+ ${btn("math", "Sigma", "Matematik", true)}
  <button data-tiny="quiet"></button>
  ${btn("settings", "Settings", "Ayarlar", true)}
  </header>
@@ -169,7 +170,7 @@ export function openGuide(
       const next = button("next");
       next.innerHTML = storyIds[order + 1]
         ? "Devam " + icon("ArrowRight")
-        : "Bölümler " + icon("BookOpen");
+        : "Matematik " + icon("Sigma");
       if (order < 3) next.insertAdjacentHTML("beforeend", hand);
     }
     if (!playing) cue();
@@ -221,6 +222,7 @@ export function openGuide(
               `<a class="row tiny-row ${k === id ? "selected" : ""}" href="${guidedRoute(k)}" ${k === id ? 'aria-current="step"' : ""}>${thumb(k)}${esc(stories[k].title)}${icon("ChevronRight")}</a>`,
           )
           .join("") +
+        btn("math", "Sigma", "Matematik · Taş Devri’nden 2026’ya", true) +
         btn("lessons", "BookOpen", "Tüm dersler", true) +
         btn("projects", "FolderOpen", "Projelerim", true),
     );
@@ -290,7 +292,7 @@ export function openGuide(
         break;
       case "next":
         if (storyIds[order + 1]) go(storyIds[order + 1], 0);
-        else list();
+        else location.hash = "#/matematik";
         break;
     }
   }

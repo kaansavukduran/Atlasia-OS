@@ -70,7 +70,7 @@ try {
   let p = await ctx.newPage();
   p.setDefaultTimeout(15000);
   await p.goto(url);
-  await p.waitForSelector(".cells, .histWheels, .xp-fig");
+  await p.waitForSelector(".cells, .histWheels, .xp-fig, #playfield");
   await p.waitForFunction(() => navigator.serviceWorker.controller);
   await p.evaluate(() => (location.hash = "#/ders/08/01/01"));
   await p.locator("#source").fill("print(42)");

@@ -53,6 +53,7 @@ import {
   Hand,
   Pointer,
   Footprints,
+  Sigma,
 } from "lucide";
 const icons = {
   BookOpen,
@@ -108,6 +109,7 @@ const icons = {
   Hand,
   Pointer,
   Footprints,
+  Sigma,
 };
 export type Icon = keyof typeof icons;
 export const icon = (name: Icon) =>

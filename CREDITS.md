@@ -12,6 +12,12 @@ Dersler Türkçe yazılmış özgün anlatımlar ve çalışan örnekler içerir
 - Baris Dere’nin [Yazılım nasıl öğrenilir](https://www.youtube.com/playlist?list=PLZYKO7600KN-SrrzbLe4dIt1MjR-bIOAY) dizisindeki öğretici konular için özgün açıklama ve deneyler hazırlandı. 12. videonun tanıtım içeriğinin yerine Codd’un 1970 tarihli çalışması kullanıldı. Video dökümü uygulamada dağıtılmaz.
 - Başvuru kayıtları [tarih durakları](src/landmarks.json) ve [üniversite, video ve CS2023 eşlemeleri](src/study.json) içinde. Bunlar Atlasia’ya ait öğretim uyarlamalarıdır. Kaynak kurumlarla ortaklık veya akreditasyon iddiası yoktur.
 
+## Matematik
+
+[Matematik dizinindeki](src/math/catalog.ts) her ders kaynaklarını kendi içinde taşır. [MacTutor](https://mathshistory.st-andrews.ac.uk/) tarihleri ve biyografileri, [Clay Matematik Enstitüsü](https://www.claymath.org/millennium-problems/) Milenyum Problemlerinin durumlarını, [LMFDB](https://www.lmfdb.org/zeros/zeta/list?limit=5) Riemann deneyindeki ilk beş yüksekliği ve [First Proof](https://1stproof.org/) 2026 değerlendirmesini belgeliyor. Kaynaklar ve yayımlanan hesap sonuçları, özgün Türkçe derslerin dayanaklarıdır. Çizimler uygulamada hesaplanır.
+
+Matematik yolunun ilk on dersi için 60 kayıt Türkçe metinlerden eSpeak NG 1.52.0 ve FFmpeg ile üretildi. Bu araçlar yüklüyken `node scripts/math-voice.mjs` kayıtları yeniden üretir. Bir metni değiştirirsen yeni kayıtları dinle, ardından `tests/mathPath.test.ts` içindeki metin özetini güncelle.
+
 ## Model sınırları
 
 - Klasik devreler mantıksal seviyeleri gösterir. Ek modeller gerilim eşikleri, gürültü ve zamanlamayı örnek sayılarla ele alır. Gerçek elektronik bileşen toleransları ölçülmez.

@@ -1,0 +1,808 @@
+/* Mathematics uses the same pages and colour palette as the workbench. */
+#app .mx-top,
+.mx-more,
+.mx-bar,
+.mx-progress,
+.mx-byline,
+.mx-nav,
+.mx-adjust,
+.mx-knob,
+.mx-knob label,
+.mx-link,
+.mx-quick,
+.mx-stages {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#app header.mx-top {
+  height: 62px;
+  flex: none;
+  padding: 0 clamp(10px, 3vw, 60px);
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.mx-top button,
+.mx-nav button,
+.mx-bar button {
+  min-height: 40px;
+  white-space: nowrap;
+  color: #d0d4e0;
+}
+.mx-top .mx-logo {
+  padding-left: 0;
+  margin-right: clamp(6px, 2vw, 34px);
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  font-weight: 740;
+  color: white;
+}
+.mx-logo b,
+.mx-date,
+.mx-text h3,
+.mx-event b {
+  color: #ffab82;
+}
+.mx-logo img {
+  width: 33px;
+}
+.mx-more,
+.mx-progress,
+.mx-level,
+.mx-nav .primary {
+  margin-left: auto;
+}
+.mx {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 clamp(16px, 3vw, 50px);
+  --gutter: clamp(16px, 2.35vw, 38px);
+  --mint: #87dfc2;
+}
+.mx-bar {
+  height: clamp(52px, 8vh, 74px);
+  flex: none;
+  color: #bec4d3;
+  font-size: 14px;
+}
+.mx-bar button {
+  color: var(--mint);
+  border: 1px solid var(--line);
+  padding-inline: 12px;
+  background: #1b2026;
+}
+.mx-where {
+  font-variant-numeric: tabular-nums;
+}
+.mx-progress progress {
+  appearance: none;
+  background: #363942;
+  border: none;
+  overflow: hidden;
+  border-radius: 12px;
+  width: clamp(80px, 14vw, 235px);
+  height: 6px;
+  accent-color: var(--mint);
+}
+.mx-progress progress::-webkit-progress-bar {
+  background: #363942;
+}
+.mx-progress progress::-webkit-progress-value {
+  background: var(--mint);
+}
+.mx-progress progress::-moz-progress-bar {
+  background: var(--mint);
+}
+.mx-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 36px);
+  flex: 1;
+  min-height: 0;
+}
+.mx-sheet {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mx-heading {
+  padding-top: 10px;
+}
+.mx-byline {
+  font-size: 14px;
+  color: #b5bdcd;
+  font-weight: 550;
+  line-height: 1.4;
+}
+.mx-date {
+  font-variant-numeric: tabular-nums;
+}
+.mx-level {
+  font-size: 13px;
+  text-align: right;
+}
+.mx-status {
+  display: inline-block;
+  color: #93eac7;
+}
+.mx h1 {
+  font-size: clamp(23px, 2.35vw, 36px);
+  margin: 10px 0 18px;
+  letter-spacing: -0.037em;
+  outline: 0;
+  text-wrap: balance;
+}
+.mx-stages {
+  border-bottom: 1px solid #383a44;
+  gap: 4px;
+}
+.mx-stages button {
+  flex: 1;
+  min-height: 44px;
+  color: #bdc1d0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.mx-stages [aria-pressed="true"] {
+  color: #ffab82;
+  border-bottom-color: var(--orange);
+}
+.mx-reading,
+.mx-board {
+  flex: 1;
+  min-height: 0;
+  line-height: 1.6;
+  font-size: var(--size);
+  color: #d3d6e1;
+}
+.mx-text {
+  padding: clamp(15px, 2.8vh, 32px) 3px 6px;
+}
+.mx-text p,
+.mx-experiment p {
+  margin: 0 0 1em;
+}
+.mx-text h2,
+.mx-prompt {
+  font-size: 1.22em;
+  line-height: 1.4;
+  letter-spacing: -0.018em;
+  font-weight: 620;
+  color: var(--text);
+  margin: 0 0 0.75em;
+}
+.mx-text h3 {
+  font-size: 1em;
+  margin: 1.2em 0 0.4em;
+}
+.mx-event {
+  padding-left: 14px;
+  border-left: 2px solid #755444;
+}
+.mx-event b {
+  display: block;
+  font-size: 0.9em;
+}
+.mx-text ol {
+  list-style: none;
+  padding: 0;
+  counter-reset: k;
+  margin: 0;
+}
+.mx-text li {
+  position: relative;
+  padding-left: 44px;
+  margin-bottom: 1.25em;
+  counter-increment: k;
+}
+.mx-text li:before {
+  content: counter(k);
+  position: absolute;
+  top: 0;
+  left: 1px;
+  font-weight: 620;
+  color: #ffb391;
+  background: #362923;
+  border: 1px solid #78523d;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 16px;
+}
+.mx-link {
+  margin: 10px 0;
+  color: #9fddff;
+  font-size: 0.95em;
+  padding: 5px 0;
+}
+.mx-link svg,
+.mx-entry svg {
+  flex: none;
+}
+.mx-right {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #1b1e25;
+  overflow: hidden;
+}
+.mx-experiment {
+  padding: var(--gutter);
+}
+.mx-prompt {
+  font-size: 1.08em;
+}
+.mx-drawing {
+  background: #fff4db;
+  border-radius: 13px;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32dvh;
+  margin: 0 auto 14px;
+}
+.mx-knob {
+  justify-content: space-between;
+  line-height: 1.35;
+}
+.mx-knob label {
+  font-weight: 560;
+  color: var(--text);
+}
+.mx-knob b {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.mx-knob button {
+  font-size: 13px;
+  min-width: 40px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.mx-adjust {
+  margin: 0 0 14px;
+}
+.mx-adjust button {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  color: #ffe1ce;
+  border-color: #5d4940;
+  background: #302824;
+}
+.mx-adjust button span {
+  display: none;
+}
+.mx-adjust input {
+  accent-color: #ff905f;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  cursor: pointer;
+}
+.mx-live strong {
+  font-size: 1.18em;
+  line-height: 1.38;
+  display: block;
+  color: var(--mint);
+  margin-bottom: 0.36em;
+}
+.mx-live p {
+  margin: 0;
+}
+.mx-nav {
+  flex: none;
+  min-height: clamp(62px, 10vh, 90px);
+  padding: 6px 0;
+}
+.mx-nav button {
+  min-height: 44px;
+}
+.mx-nav .primary {
+  background: #ff915f;
+  color: #22160e;
+  font-weight: 680;
+  padding: 10px 17px;
+}
+.mx-nav .primary:hover:not(:disabled) {
+  color: #15151a;
+  background: #ffb996;
+}
+.mx-answers {
+  display: grid;
+  gap: 9px;
+}
+.mx-answers button,
+.mx-order button {
+  border: 1px solid #414550;
+  color: #e7e9f2;
+  background: #1b1e25;
+  justify-content: start;
+  text-align: left;
+  line-height: 1.45;
+  font-size: 1em;
+  padding: 12px 16px;
+}
+.mx-answers button span {
+  font-weight: 630;
+  color: #aab3cc;
+}
+.mx-answers button[aria-pressed="true"] {
+  background: #3b2721;
+  border-color: #e6926c;
+}
+.mx-feedback {
+  color: #ffbc9d;
+}
+.mx-feedback b,
+.mx-order [aria-pressed="true"] {
+  color: #87dfc2;
+}
+.mx-feedback b {
+  display: block;
+  margin-bottom: 0.6em;
+}
+.mx-feedback b + p {
+  color: var(--text);
+}
+.mx-order p {
+  margin-top: 6px;
+}
+.mx-quick {
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 12px 0;
+}
+.mx-quick a {
+  font-size: 14px;
+  color: #ffb293;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mx-filter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+.mx-filter select {
+  padding: 8px;
+  min-width: 0;
+  font-size: 14px;
+  color: white;
+}
+.mx-count {
+  color: #a7e4d2;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.mx-entry {
+  margin-bottom: 4px;
+}
+.mx-entry small {
+  display: block;
+  color: #b3b9cd;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.mx-entry[aria-current] {
+  background: #292d37;
+}
+.mx-entry [aria-label] {
+  margin-left: auto;
+  color: #87dfc2;
+}
+.mx-entry .mx-status {
+  margin-left: 8px;
+}
+@media (min-width: 901px) and (max-width: 1380px) {
+  #app header:has(nav) {
+    gap: 14px;
+    padding-inline: 14px;
+  }
+  #app header nav button {
+    padding-inline: 8px;
+  }
+  #app header nav {
+    gap: 1px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1000px) {
+  #app header nav button {
+    font-size: 13px;
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  #app header .tools {
+    gap: 3px;
+  }
+}
+@media (max-width: 1000px) {
+  #app .mx-top,
+  .mx-more {
+    gap: 4px;
+  }
+  .mx-more button span {
+    display: none;
+  }
+  .mx-top button {
+    min-width: 40px;
+  }
+}
+@media (max-width: 900px) {
+  #app header.tiny-top button.tiny-lab span,
+  #app header.tiny-top button[data-a="settings"] span {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  #app header.mx-top {
+    height: 54px;
+    gap: 3px;
+    padding-inline: 8px;
+  }
+  .mx-top .mx-logo {
+    margin: 0;
+    padding: 0;
+  }
+  .mx-top .mx-logo span {
+    display: none;
+  }
+  .mx {
+    max-width: 660px;
+    padding-inline: 15px;
+  }
+  .mx-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .mx-sheet {
+    flex: 1;
+  }
+  .mx-experiment {
+    padding: 14px 1px 0;
+  }
+  .mx-live {
+    border-bottom: 1px solid #404553;
+    padding-bottom: 12px;
+  }
+  .mx-prompt {
+    font-size: 1em;
+  }
+  .mx-bar {
+    height: 50px;
+    gap: 7px;
+    font-size: 12px;
+  }
+  .mx-bar button {
+    min-height: 36px;
+    font-size: 13px;
+    padding: 6px 8px;
+    gap: 5px;
+  }
+  .mx-progress progress {
+    width: 76px;
+  }
+  .mx-heading {
+    padding-top: 3px;
+  }
+  .mx h1 {
+    font-size: clamp(21px, 5.65vw, 28px);
+    margin: 6px 0;
+  }
+  .mx-stages button {
+    font-size: 14px;
+    padding: 6px 3px;
+    min-height: 42px;
+  }
+  .mx-text {
+    padding-top: 14px;
+  }
+  .mx-nav {
+    min-height: 60px;
+    gap: 5px;
+  }
+  .mx-nav button {
+    min-width: 42px;
+  }
+  .mx-nav button span {
+    display: none;
+  }
+  .mx-nav .primary {
+    padding: 8px 11px;
+    gap: 6px;
+  }
+  .mx-nav [data-m="prep"] span {
+    display: inline;
+  }
+  .mx-level {
+    display: none;
+  }
+  .mx-byline {
+    font-size: 13px;
+  }
+}
+@media (max-width: 580px) {
+  .mx-top [data-m="problems"] span {
+    display: none;
+  }
+  .mx-progress progress {
+    display: none;
+  }
+  .mx-knob button span {
+    display: none;
+  }
+  .mx-nav [data-m="prep"] span {
+    display: none;
+  }
+  #app header.mx-top {
+    gap: 0;
+  }
+  .mx-top [data-m="index"] {
+    padding: 6px;
+    gap: 6px;
+  }
+  .mx-more {
+    gap: 0;
+  }
+  .mx-more button,
+  .mx-top button {
+    min-width: 38px;
+  }
+}
+@media (max-width: 395px) {
+  #app header.tiny-top {
+    padding-inline: 5px;
+    gap: 2px;
+  }
+  #app header.tiny-top button.tiny-logo span {
+    display: none;
+  }
+  #app header.tiny-top button {
+    min-width: 38px;
+    padding-inline: 4px;
+  }
+  #app header nav button {
+    font-size: 10px;
+    padding: 1px 2px;
+  }
+  .mx {
+    padding-inline: 10px;
+  }
+  .mx-nav {
+    gap: 2px;
+  }
+  .mx-nav button {
+    min-width: 36px;
+    padding: 5px;
+  }
+  .mx-nav .primary {
+    font-size: 13px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .mx-stages button {
+    font-size: 13px;
+  }
+  .mx-filter select {
+    font-size: 12px;
+  }
+}
+@media (max-width: 355px) {
+  .mx-top .mx-logo {
+    min-width: 28px;
+  }
+  .mx-top .mx-logo img {
+    width: 26px;
+  }
+  .mx-top [data-m="index"] {
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  .mx-bar button,
+  .mx-bar,
+  .mx-byline {
+    font-size: 12px;
+  }
+}
+@media (max-height: 640px) {
+  #app header.mx-top {
+    height: 43px;
+  }
+  .mx-bar {
+    height: 41px;
+  }
+  .mx-nav {
+    min-height: 48px;
+    padding-block: 2px;
+  }
+  .mx-heading {
+    padding-top: 1px;
+  }
+  .mx h1 {
+    font-size: 20px;
+    margin: 4px 0;
+  }
+  .mx-stages button {
+    min-height: 36px;
+    padding-block: 4px;
+  }
+  .mx-experiment,
+  .mx-text {
+    padding-top: 10px;
+  }
+  .mx-drawing {
+    margin-bottom: 6px;
+  }
+}
+@media (max-height: 480px) {
+  #app header.mx-top {
+    height: 40px;
+  }
+  .mx-bar {
+    height: 35px;
+  }
+  .mx-bar button {
+    border: none;
+    background: none;
+    min-height: 32px;
+  }
+  .mx-heading {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .mx h1 {
+    font-size: 16px;
+    margin: 2px 0;
+    text-wrap: auto;
+  }
+  .mx-byline {
+    font-size: 11px;
+    max-width: 35%;
+  }
+  .mx-level {
+    display: none;
+  }
+  .mx-nav button {
+    min-height: 38px;
+  }
+  .mx-nav {
+    min-height: 42px;
+  }
+  .mx-stages button {
+    min-height: 31px;
+    font-size: 13px;
+  }
+  .mx-progress {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) and (max-height: 480px) {
+  .mx-byline,
+  .mx-progress {
+    display: none;
+  }
+  .mx-bar {
+    height: 30px;
+  }
+  .mx h1 {
+    font-size: 14px;
+  }
+  .mx-heading {
+    display: block;
+  }
+}
+
+.mx-nav .primary b {
+  font-weight: inherit;
+}
+.mx-help {
+  font-size: 0.92em;
+  color: #99e6d9;
+  line-height: 1.35;
+  text-align: left;
+  gap: 8px;
+  margin: 3px 0 12px;
+  border: 1px solid #45615a;
+}
+.mx-help svg {
+  flex: none;
+}
+.mx-level {
+  font-size: 12px;
+  max-width: 48%;
+}
+.mx-status {
+  white-space: nowrap;
+}
+@media (min-width: 801px) and (max-width: 1010px) {
+  .mx-level {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #app header.tiny-top button[data-a="math"] span {
+    display: inline;
+    font-size: 12px;
+  }
+  #app header.tiny-top button.tiny-logo {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  #app header.tiny-top .tiny-logo img {
+    display: block;
+    margin: 0;
+  }
+  #app header.tiny-top button.tiny-logo span {
+    display: none;
+  }
+  .mx-top button[data-m="problems"] span {
+    display: none;
+  }
+  .mx-bar {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 350px) {
+  #app header.tiny-top button[data-a="math"] {
+    gap: 0;
+  }
+  #app header.tiny-top button[data-a="math"] svg {
+    display: none;
+  }
+  .mx-bar {
+    gap: 3px;
+  }
+  .mx-bar button {
+    gap: 3px;
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 800px) and (max-height: 700px) {
+  .mx-prompt {
+    margin-bottom: 7px;
+    font-size: 1em;
+  }
+  .mx-experiment {
+    padding-top: 6px;
+  }
+  .mx-knob button {
+    min-height: 32px;
+    padding: 4px;
+  }
+  .mx-adjust {
+    margin-bottom: 6px;
+  }
+  .mx-adjust button {
+    height: 40px;
+    width: 44px;
+  }
+  .mx-drawing {
+    max-height: clamp(92px, 18vh, 124px);
+    margin-bottom: 3px;
+  }
+  .mx-live strong {
+    font-size: 1em;
+  }
+}
+@media (max-width: 800px) and (max-height: 480px) {
+  .mx-adjust button {
+    height: 36px;
+  }
+  .mx-experiment {
+    padding: 2px;
+  }
+}

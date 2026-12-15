@@ -6,6 +6,7 @@ import { firstVisit } from "./journey";
 import { historyLabs } from "./historyLessons";
 import { structured } from "./labFields";
 import { readPositions, replacePositions, type Positions } from "./positions";
+import { defaultMath, readMath, type MathProgress } from "./math/progress";
 export type Guide = {
   active: boolean;
   id: number;
@@ -17,6 +18,7 @@ function firstStep(active = true): Guide {
   return { active, id: firstVisit.id, step: 0, quiet: false, program: [] };
 }
 export type Save = {
+  math: MathProgress;
   guide: Guide;
   trails: Trails;
   technical: boolean;
@@ -36,6 +38,7 @@ export type Save = {
 };
 function initialState(): Save {
   return {
+    math: defaultMath(),
     guide: firstStep(),
     technical: false,
     drafts: {},
@@ -126,6 +129,7 @@ function validated(s: Save): Save {
       guide.program = g.program;
   }
   return {
+    math: readMath(s.math),
     guide,
     technical: s.technical === true,
     drafts: s.drafts ?? {},

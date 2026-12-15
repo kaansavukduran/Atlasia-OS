@@ -8,6 +8,8 @@ import { lexicon } from "./lexicon";
 
 import { museum, wireMuseum } from "./museum";
 import { guidedId, guidedRoute, hasGuide, openGuide } from "./child/guide";
+import { mathRoute } from "./math/catalog";
+import { mountMath, relatedMath, findMath } from "./math/view";
 import { version } from "../package.json";
 import {
   dictionary,
@@ -75,6 +77,7 @@ function reading(i: number) {
  ${[8, 22, 11].includes(i) ? `<p>Pascaline’de 99 + 1 iki kez elde üretti. ADD seçip 99 ve 1 gir. 01100011 + 1 işleminde iki kez elde oluşur ve 01100100 yani 100 çıkar. 255 + 1 işlemi ise sekiz basamağın hepsini aşar.</p><a class="row" href="${route(360)}">Çarklara dön ${icon("ArrowRight")}</a>` : ""}
  ${[359, 119, 22, 356].includes(i) ? btn("guides-final", "Cpu", "Taşma projesi · 255 + 1", true, "primary") : ""}
  ${studyBlock(i)}
+ ${relatedMath(i)}
  ${i === 469 ? btn("inventory", "FolderOpen", "Tahıl ambarını aç", true, "primary") : ""}
  ${related[i]?.length ? `<details><summary>Bağlantılı dersler</summary>${related[i].map(link).join("")}</details>` : ""}
  <details class="depth"><summary>Mühendislik ayrıntıları</summary>${p(t?.depth)}<h3>Kaynakları incele</h3>${sourceLinks(i)}</details>
@@ -102,6 +105,19 @@ function render(classic = false, speak = false) {
   disposeComputer = () => {};
   cleanup();
   const hash = location.hash;
+  if (
+    hash === "#/matematik" ||
+    hash.startsWith("#/matematik/") ||
+    (!hash && state.math.active)
+  ) {
+    settings();
+    state.guide.active = false;
+    current = state.last;
+    labOnly = false;
+    disposeScene = mountMath(show);
+    return;
+  }
+  state.math.active = false;
   const child = guidedId(hash);
   if (child !== undefined) {
     settings();
@@ -137,7 +153,7 @@ function render(classic = false, speak = false) {
   document.title = l.title + " · Atlasia OS";
   settings();
   q("#app").innerHTML =
-    `<header><a href="${route(state.last)}" class="brand"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">Atlasia <span>OS</span></a><nav>${btn("lessons", "BookOpen", "Dersler", true, labOnly || isComputer ? "" : "active")}${btn("labs", "FlaskConical", "Laboratuvar", true, labOnly ? "active" : "")}${btn("history", "History", "Tarih", true)}${btn("library", "LibraryBig", "Kütüphane", true)}</nav><div class="tools"><button class="search" data-a="search" title="Ara" aria-keyshortcuts="Control+k">${icon("Search")}<span>Ara</span><kbd>Ctrl K</kbd></button>${btn("computer", "SquareTerminal", "Bilgisayarım", true, isComputer ? "active" : "")}${btn("projects", "FolderOpen", "Projelerim", true)}${btn("settings", "Settings", "Ayarlar", true)}</div></header>
+    `<header><a href="${route(state.last)}" class="brand"><img src="${import.meta.env.BASE_URL}mark.svg" alt="">Atlasia <span>OS</span></a><nav>${btn("lessons", "BookOpen", "Dersler", true, labOnly || isComputer ? "" : "active")}${btn("labs", "FlaskConical", "Laboratuvar", true, labOnly ? "active" : "")}${btn("math", "Sigma", "Matematik", true)}${btn("history", "History", "Tarih", true)}${btn("library", "LibraryBig", "Kütüphane", true)}</nav><div class="tools"><button class="search" data-a="search" title="Ara" aria-keyshortcuts="Control+k">${icon("Search")}<span>Ara</span><kbd>Ctrl K</kbd></button>${btn("computer", "SquareTerminal", "Bilgisayarım", true, isComputer ? "active" : "")}${btn("projects", "FolderOpen", "Projelerim", true)}${btn("settings", "Settings", "Ayarlar", true)}</div></header>
  <aside id="warn" role="alert">Kalıcı kayıt kullanılamıyor. Projelerim menüsünden yedek alabilirsin.</aside>
  <main class="${labOnly ? "solo" : ""}">
  ${labOnly ? "" : `<div class="mobile-switch"><button data-a="read">${icon("BookOpen")}Anlatım</button><button data-a="jump">${icon("FlaskConical")}${isComputer ? "Terminal" : "Deney"}</button></div>`}
@@ -292,7 +308,10 @@ async function resource(a: string, year = "") {
       a === "terms" ? "Bu ne demek?" : "Kütüphane",
       btn("map", "Layers", "Büyük resmi göster", true) +
         btn("sources", "ExternalLink", "Kaynak belgeler", true) +
-        (a === "library" ? collections() : "") +
+        (a === "library"
+          ? collections() +
+            btn("math", "Sigma", "Matematik · Taş Devri’nden 2026’ya", true)
+          : "") +
         '<input id="lookup" placeholder="Terim ara" aria-label="Sözlükte ara"><div id="entries"></div>',
     );
     dictionary(current, a === "terms");
@@ -329,14 +348,16 @@ async function resource(a: string, year = "") {
       }
       const match = (s: string) => normalize(s).includes(query);
       q("#results").innerHTML =
-        indexed
-          .filter((x) => x.title.includes(query) || x.body.includes(query))
-          .sort(
-            (a, b) =>
-              Number(b.title.includes(query)) - Number(a.title.includes(query)),
-          )
-          .map((x) => link(x.id))
-          .join("") +
+        findMath(query) +
+          indexed
+            .filter((x) => x.title.includes(query) || x.body.includes(query))
+            .sort(
+              (a, b) =>
+                Number(b.title.includes(query)) -
+                Number(a.title.includes(query)),
+            )
+            .map((x) => link(x.id))
+            .join("") +
           findStudies(query) +
           lexicon
             .map((t, i) =>
@@ -395,7 +416,11 @@ function openActiveLesson() {
   window.history.replaceState(
     null,
     "",
-    state.guide.active ? guidedRoute(state.guide.id) : route(state.last),
+    state.math.active
+      ? mathRoute(state.math.id)
+      : state.guide.active
+        ? guidedRoute(state.guide.id)
+        : route(state.last),
   );
   render();
 }
@@ -403,7 +428,7 @@ function openActiveLesson() {
 function confirmTrainingReset() {
   show(
     "Eğitimi sıfırla",
-    `<p>Okuma konumların ve deney adımların sıfırlanır. İlk adımlardaki <strong>Taş ve kâse</strong> açılır.</p>
+    `<p>Okuma konumların, deney adımların ve matematik ilerlemen sıfırlanır. İlk adımlardaki <strong>Taş ve kâse</strong> açılır.</p>
     <label class="keep-work"><input id="keep-work" type="checkbox" checked aria-describedby="reset-scope">Çalışmalarımı koru</label>
     <p id="reset-scope" aria-live="polite"></p>
     <p class="reset-backup">${icon("History")}<span>Önce bu tarayıcıya yedek alınır. Görünüm ayarların ve eski proje sürümlerin korunur.</span></p>
@@ -489,6 +514,10 @@ function command(a: string) {
       }
       command("lessons");
       break;
+    case "math":
+      modal.close();
+      location.hash = mathRoute(state.math.id);
+      break;
     case "guide":
       goGuide(state.guide.id);
       break;
@@ -504,6 +533,7 @@ function command(a: string) {
       show(
         "Ders planı",
         btn("guide", "Footprints", "İlk adımlar · Resimlerle öğren", true) +
+          btn("math", "Sigma", "Matematik · Taş Devri’nden 2026’ya", true) +
           `<div class="choices"><button data-a="historical" aria-pressed="${!state.technical}">Kronolojik</button><button data-a="technical" aria-pressed="${state.technical}">Teknik sıra</button></div><p class="path-intro">${state.technical ? "Konular teknik ön koşullara göre sıralanır." : "Tarihler eldeki belgeyi, bulguyu veya çalışmayı gösterir. Deneylerde bugünün araçlarını da kullanıyoruz."}</p><button data-a="first">İlk derse git →</button>` +
           (!state.technical
             ? eras
@@ -603,7 +633,7 @@ function command(a: string) {
     case "settings":
       show(
         "Ayarlar",
-        `<div class="row">Anlatım boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${state.guide.active ? btn("lessons", "BookOpen", "Tüm dersler", true) : btn("guide", "Footprints", "İlk adımlar", true) + btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true)}${btn("reset-training", "RotateCcw", "Eğitimi sıfırla", true)}<p>${state.guide.active ? "Resimlere dokun. Sesi yeniden duymak için resmin yanındaki hoparlöre bas. Göster, nereye dokunacağını işaret eder." : "Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin. Panel ayırıcısında sağ ve sol oklarla genişliği değiştir."}</p><p>Atlasia OS · ${version} · Ayarlar bu cihazda saklanır.</p><p id="offline-state" role="status"></p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
+        `<div class="row">Anlatım boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${state.guide.active ? btn("lessons", "BookOpen", "Tüm dersler", true) : btn("guide", "Footprints", "İlk adımlar", true) + (state.math.active ? btn("lessons", "BookOpen", "Tüm dersler", true) : btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true))}${btn("reset-training", "RotateCcw", "Eğitimi sıfırla", true)}<p>${state.math.active ? "Konular ile ara. Tarih sırası düğmesiyle sıralamayı değiştir. Her dersin sorusunu doğru yanıtladığında ilerlemen kaydedilir." : state.guide.active ? "Resimlere dokun. Sesi yeniden duymak için resmin yanındaki hoparlöre bas. Göster, nereye dokunacağını işaret eder." : "Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin. Panel ayırıcısında sağ ve sol oklarla genişliği değiştir."}</p><p>Atlasia OS · ${version} · Ayarlar bu cihazda saklanır.</p><p id="offline-state" role="status"></p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
       );
       void reportOfflineStatus(q("#offline-state"));
       break;
@@ -743,7 +773,8 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "k") {
     e.preventDefault();
-    command("search");
+    if (state.math.active) q('[data-m="index"]').click();
+    else command("search");
   }
   if (e.key === "Escape" && !modal.open && q(".full")) action("expand");
 });

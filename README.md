@@ -1,4 +1,4 @@
-# Atlasia OS 4.0.0
+# Atlasia OS 5.0.0
 
 [İlk adımları aç](https://kaansavukduran.github.io/Atlasia-OS/#/birlikte/388) · [Kuşa yol göster](https://kaansavukduran.github.io/Atlasia-OS/#/birlikte/469) · [Atölyeyi aç](https://kaansavukduran.github.io/Atlasia-OS/#/ders/18/01/01)
 
@@ -10,6 +10,30 @@
 
 İlk adımlar, 489 derslik atölyeden seçilen 44 konuyu tarih sırasıyla işler. 344 resimli adımda çocuk nesneleri eşler, işaretlerle hatırlar, paylaşır, ışıklarla haber verir, bir makineye iş yaptırır. 89 adımda önce el işareti olmadan dener. Son bölümde kuşun gideceği yolu üç okla kurar. Üçgeni seçince kuş okları sırayla izler. Kuş yolun dışına çıkmaya çalışırsa işaretli oku değiştirip programı tekrar çalıştırabilir.
 
+## Taş Devri’nden 2026’ya matematik
+
+[Matematiği aç](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/ilk-es) veya ilk ekrandaki **Matematik** düğmesine bas. Önce kâselere bak. **Dene** bölümündeki **+** düğmesi bir taş getirir. Boş kâse kaldı mı? **−** ile bir taşı geri alıp yeniden dene. İlk on derste hoparlör düğmesiyle 60 kayıtlı Türkçe yönergeyi, açıklamayı ve soruyu dinleyebilirsin. Sonraki derslerde sesli okuma cihazda yüklü bir Türkçe ses gerektirir.
+
+1. **Öykü** ile sorunun nereden çıktığını öğren. **Örnek** çözümü adım adım gösterir. **Dene** ile değeri değiştir, çizimle sonucu karşılaştır. **Sen çöz** sorusunu kendin yanıtla. Doğru yanıtın gerekçesini incele. Her sorunun yalnızca ilk doğru yanıtı sayılır.
+2. Başlangıçta **Tarih sırası** seçilidir. Tarihler eldeki bir belgeye, bulguya, yönteme veya yayına aittir. Eski insanların nasıl düşünmüş olabileceğini bugünkü örnekler ve simgelerle canlandırıyoruz. Bilinmeyen başlangıç tarihlerini kesin bir icat yılı gibi yorumlama.
+3. **Ön bilgi** ile gerek duyduğun daha basit dersi aç. **Derse dön** ile bıraktığın adıma geç. İstersen **Tarih sırası → Temelden ileriye** seç. Bu sırada her dersten önce onun için gerekli konular gelir.
+4. **Konular** düğmesi veya **Ctrl K** ile bir konu, tarih veya kişi ara. Alan, düzey, dönem ve problem durumuyla listeyi daralt. **Kaynaklar** bölümünde tarihleri ve belgelere giden bağlantıları bulabilirsin. Atölyeye bağlanan 107 matematik dersinde ilgili deneye de geçebilirsin.
+5. Derslerde ve menülerde yazı ekrana sığmadığında **Önceki** ve **Sonraki** ile sayfa değiştir. Kaldığın konu, adım, seçtiğin sıra, deney ayarları ve çözdüğün sorular bu tarayıcıda ve dışa aktardığın yedekte tutulur.
+
+| Alan | Ders | Örnek |
+| --- | ---: | --- |
+| Temel matematik | 33 | [Bir tane ne demek?](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/kil-bir) |
+| Cebir ve sayılar | 31 | [Logaritma](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/cebir-logaritma) ve [karmaşık sayılar](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/cebir-karmasik) |
+| Geometri ve analiz | 32 | [Türev](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/analiz-turev) ve [Hilbert uzayları](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/yuksek-hilbert) |
+| Bilgisayar mühendisliği | 32 | [Makine dili](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/cs-makine-dili) ve [en kısa yol](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/cs-dijkstra) |
+| Olasılık, veri ve yapay zekâ | 26 | [Transformer’da dikkat](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/dikkat-mekanizmasi) |
+| İspat ve uygulamalar | 10 | [First Proof 2026](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/first-proof) |
+| Büyük problemler | 16 | [Riemann](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/riemann), [P ile NP](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/p-np) ve [Fermat](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/fermat) |
+
+**Büyük problemler** menüsünde 2026’daki durumuyla dokuz açık ve altı çözülmüş problem var. Süreklilik hipotezinde, ZFC aksiyomlarının tutarlılığı varsayımı altında bağımsızlık ayrı gösterilir. Birkaç örnek hesap, sonsuz sayıda durumu kapsayan bir iddiayı kanıtlamaz. **First Proof** dersindeki karşı örnek alıştırması, projenin araştırma sorularından ayrı bir öğretim örneğidir.
+
+Bu 180 ders, temel matematikten araştırma konularına uzanan bir seçkidir. Özellikle ileri konulara girişte gereken kavramları, sınırlamaları ve ek okumaları sunar. İlerleme sayacı yanıtlanan soruları gösterir. Mesleki yeterliği ölçmez.
+
 ## İlk adımlar ile atölye arasında geçiş
 
 Yeni tarayıcıda İlk adımlar açılır. Önceki sürümde ilk dersten ilerlediysen kaldığın ders açılır. **Ayarlar → İlk adımlar** ile resimli anlatıma geçebilirsin. Resimli bölümdeki **Atölye** düğmesi aynı konunun daha ayrıntılı dersini açar. Bu derslerden **Resimlerle öğren** ile dönebilirsin. Resimli anlatım ve atölyedeki denemeler ayrı saklanır.
@@ -20,7 +44,7 @@ Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar 
 
 ## Eğitime nasıl baştan başlarım?
 
-**Ayarlar → Eğitimi sıfırla** ile onay ekranını aç. **Çalışmalarımı koru** seçiliyse notların, kodların, yer imlerin, projelerin, elle sakladığın deneyler ve sanal bilgisayarındaki dosyalar kalır. Bunları da sıfırlamak için işareti kaldır. **Eğitimi sıfırla** düğmesi okuma konumlarını ve etkin deney adımlarını temizler, “Taş ve kâse” bölümünü ilk resimden açar. Yazı boyutu, panel genişliği ve eski proje sürümleri korunur.
+**Ayarlar → Eğitimi sıfırla** ile onay ekranını aç. **Çalışmalarımı koru** seçiliyse notların, kodların, yer imlerin, projelerin, elle sakladığın deneyler ve sanal bilgisayarındaki dosyalar kalır. Bunları da sıfırlamak için işareti kaldır. **Eğitimi sıfırla** düğmesi okuma konumlarını, matematik ilerlemeni ve etkin deney adımlarını temizler, “Taş ve kâse” bölümünü ilk resimden açar. Yazı boyutu, panel genişliği ve eski proje sürümleri korunur.
 
 **Geri al** ile önceki kayda dön. Pencereyi kapattıysan **Projelerim → Proje sürümleri** içinde **Sıfırlama öncesi** yazan tarihli kaydı seç. Yedek aynı tarayıcıda tutulur. Tarayıcı verilerini temizlemeden önce ayrıca **Projelerim → Dışa aktar** ile dosya indir.
 
@@ -59,11 +83,12 @@ export CHROME=/usr/bin/chromium URL=http://localhost:5173/Atlasia-OS/
 npm run e2e
 node tests/learning.mjs
 node tests/guide.mjs
+node tests/math.mjs
 node tests/reset.mjs
 node tests/code-pages.mjs
 ```
 
-Güncelleme deneyi için `d0551a2` sürümünün ayrı bir klasörde oluşturulmuş dist dizinini göster. Test yerel, geçici bir sunucu ve temiz bir Chromium profili kullanır.
+Güncelleme deneyi için `ab729c0` sürümünün ayrı bir klasörde oluşturulmuş dist dizinini göster. Test yerel, geçici bir sunucu ve temiz bir Chromium profili kullanır.
 
 ```sh
 LEGACY_DIST=../legacy/dist CHROME=/usr/bin/chromium node tests/upgrade.mjs
@@ -75,7 +100,7 @@ Sekiz adet 8 bit yazmaç, 16 bit adresler ve 64 KiB birleşik kod/veri alanı. P
 
 ## İçerik ve kapsam
 
-Öğretim programında 21 teknik aşama, 123 modül ve 489 ders bulunuyor. 150 ayrı laboratuvar türünün 25’i tarihsel deneylerdir. Bazı dersler farklı başlangıç değerleri ve modellerle aynı laboratuvarı kullanır. Tarihsel bilgisayar karşılaştırması ve Atlas-32 terminali bu sayıya dahil edilmedi. C, FORTRAN, COBOL, Rust, Linux ve xv6 çalışmaları eğitim modelleridir. Uygulama gerçek tarihsel işletim sistemlerini ve bu dillerin tam derleyicilerini çalıştırmaz.
+Atölye programında 21 teknik aşama, 123 modül ve 489 ders bulunuyor. 150 ayrı laboratuvar türünün 25’i tarihsel deneylerdir. Bazı dersler farklı başlangıç değerleri ve modellerle aynı laboratuvarı kullanır. Tarihsel bilgisayar karşılaştırması ve Atlas-32 terminali bu sayıya dahil edilmedi. C, FORTRAN, COBOL, Rust, Linux ve xv6 çalışmaları eğitim modelleridir. Uygulama gerçek tarihsel işletim sistemlerini ve bu dillerin tam derleyicilerini çalıştırmaz.
 
 [Bilgisayarım](https://kaansavukduran.github.io/Atlasia-OS/#/bilgisayarim) ekranında Atlas-32 eğitim çekirdeğine komut ver. 16 MiB RAM, 64 KiB süreç bölümleri, 32 bit yazmaçlar, Round Robin ve AtlasFS blok modeli kullanılır. Kaynak dosyalar IndexedDB’ye yazılır. Çalışan görevler ve yüklenmiş görüntüler oturumla sınırlıdır. Sanal makine TypeScript ile çalışır, fiziksel donanımda önyüklenmez.
 

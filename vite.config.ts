@@ -6,6 +6,7 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            { name: "mathematics", test: /[/\\]src[/\\]math[/\\](?!view)/ },
             {
               name: "scenes",
               test: /[/\\]src[/\\](?:systemActivities|mathActivities|precision|softwareActivities|play|beginnings)\.ts/,

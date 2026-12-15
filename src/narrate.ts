@@ -174,7 +174,7 @@ export function hush(): void {
   cancel?.();
 }
 
-function speakOnDevice(text: string, onError: () => void) {
+function speakOnDevice(text: string, onError: () => void, onEnd?: () => void) {
   const synth = window.speechSynthesis;
   if (!synth || !window.SpeechSynthesisUtterance) return onError();
   const read = () => {
@@ -189,7 +189,10 @@ function speakOnDevice(text: string, onError: () => void) {
     const cancel = () => synth.cancel();
     stop = cancel;
     line.onend = () => {
-      if (stop === cancel) stop = undefined;
+      if (stop === cancel) {
+        stop = undefined;
+        onEnd?.();
+      }
     };
     line.onerror = (e) => {
       if (stop !== cancel) return;
@@ -226,10 +229,11 @@ export function speak(
   text: string,
   onError: () => void,
   clip?: string,
+  onEnd?: () => void,
 ): void {
   hush();
   const url = clip ?? localClip(id, text);
-  if (!url || !window.Audio) return speakOnDevice(text, onError);
+  if (!url || !window.Audio) return speakOnDevice(text, onError, onEnd);
   const sound = new Audio();
   const cancel = () => {
     sound.onended = sound.onerror = null;
@@ -238,11 +242,14 @@ export function speak(
   const fallback = () => {
     if (stop !== cancel) return;
     hush();
-    speakOnDevice(text, onError);
+    speakOnDevice(text, onError, onEnd);
   };
   stop = cancel;
   sound.onended = () => {
-    if (stop === cancel) stop = undefined;
+    if (stop === cancel) {
+      stop = undefined;
+      onEnd?.();
+    }
   };
   sound.onerror = fallback;
   sound.src = url;

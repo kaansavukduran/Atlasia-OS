@@ -32,6 +32,7 @@ jobs:
           npm run e2e
           node tests/learning.mjs
           node tests/guide.mjs
+          node tests/math.mjs
           node tests/reset.mjs
           node tests/code-pages.mjs
       - uses: actions/configure-pages@v5

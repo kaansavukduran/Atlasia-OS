@@ -1,4 +1,18 @@
-# Atlasia OS 4.0.0 devir notu
+# Atlasia OS 5.0.0 devir notu
+
+[Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS) deposunun `main` dalındaki [4.0.0 kodu](https://github.com/kaansavukduran/Atlasia-OS/commit/ab729c0fc3dd46541178cb3e0d366e354bae99f6) ve [doğrulanan dağıtımı](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49541066873) temel alındı.
+
+**Matematik** resimli ilk adımlardan, atölyeden ve kütüphaneden açılır. Son resimli bölümdeki kuş hedefe ulaştığında Matematik düğmesi aynı yola çıkar. `#/matematik` kayıtlı konuya, `#/matematik/ilk-es` ilk derse gider. Eski 489 atölye adresi ve 44 resimli bölüm korunur.
+
+`src/math/catalog.ts` yedi alandaki 180 konuyu iki şekilde sıralar. Başlangıçta tarih sırası çalışır. Diğer sıra ön bilgileri önce sunar. Tarihler için özgün kaynak ve yayın yılını kontrol et. Ön bilgi zinciri ile açık problem durumlarını `tests/mathPath.test.ts` denetler. Yeni dersler kalıcı kimlik alır. İlerleme, soru başarıları ve deney ayarları aynı sürüm 1 kaydının `math` alanındadır. İçe aktarılan veriler doğrulanır. Sıfırlama öncesi yedek bunları da içerir.
+
+Her konuya bir deney, çözümlü bir örnek ve gerekçeli bir soru eklendi. 107 konu ayrıca toplam 65 farklı atölye dersine bağlı. 16 büyük problem arasında yedi Milenyum Problemi var. Açık soruların durumu, yayınlar ve [Clay listesi](https://www.claymath.org/millennium-problems/) ile 15 Aralık 2026’da karşılaştırıldı. 267 ayrı kaynak adresi tarandı. Lee makalesinin yayıncı yönlendirmesi otomatik isteğe 202 döndürdü. Başlık ve DOI [Crossref kaydı](https://api.crossref.org/works/10.1109/TEC.1961.5219222) üzerinden kontrol edildi. Aynı dersin Princeton bağlantısı da var.
+
+Yerelde 182 birim testi, üretim derlemesi, Chromium ve WebKit’te matematik ve çocuk akışları, 489 atölye adresi, Chromium’da çevrimdışı kullanım, 4.0.0’dan yükseltme, eğitim sıfırlama ve geri alma sınandı. 2.864 deney değerinde çizimler kontrol edildi. 180 konunun dört adımı 1280×768, 390×844, 320×568, 667×320 ve 320×568 büyük metin görünümünde tarandı. Fiziksel telefon ve öğrencilerle öğrenme değerlendirmesi bu kontrollerin kapsamı dışındadır.
+
+GitHub Pages akışında matematik denetimi de yayın öncesi çalışır. Yayın sonrası temiz tarayıcı profiliyle `URL=https://kaansavukduran.github.io/Atlasia-OS/ node tests/math.mjs` komutunu çalıştır. Açık sekmeler eski çevrimdışı sürümü tutabilir. Onları kapatıp tekrar açınca Ayarlar içinde 5.0.0 görünmelidir. Sonraki içerik güncellemesinde problem durumlarını ve en yeni yapay zekâ çalışmalarını kaynaklarından yeniden incele.
+
+## 4.0.0
 
 [Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS) deposundaki `main` dalında [3.1.0 kodu](https://github.com/kaansavukduran/Atlasia-OS/commit/198c526fe48b6de7765906f2d1b08ccd09cf2e06) ve [doğrulanan dağıtım](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49537147236) temel alındı.
 
