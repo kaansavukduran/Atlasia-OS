@@ -72,12 +72,41 @@ export const higher: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir listedeki aralıkların hiçbiri 2’yi içermiyor. Birleşim 2’yi içerir mi?",
-      "Hayır",
-      "Evet",
-      "Sonsuz listeyse evet",
-      "Birleşimde olmak en az bir aralıkta olmayı gerektirir. Uca çok yaklaşmak yetmez.",
+    explore: [
+      [
+        1,
+        "Mavi çizgi yarım metrede bitiyor. Boş halka sınırı dışarıda bırakır. Örneğin 0,4 metre geçer ama 0,5 metre geçemez.",
+      ],
+      [
+        2,
+        "Bugünün sınırı 2/3 metre. Dünkü 1/2 artık mavi çizginin içinde. Bir kez geçebilmesi birleşime girmesi için yeterli.",
+      ],
+      [
+        9,
+        "Sağ halka 9/10’a geldi. Kırmızı 1’e kadar hâlâ 1/10 var. Gün sayısını ne kadar artırırsan artır, kalan 1/(n+1) hep pozitif.",
+      ],
+    ],
+    terms: [
+      [
+        "(0, 1)",
+        "0’dan büyük ve 1’den küçük sayılar. Uçlar dışarıda kalır.",
+        "open unit interval",
+      ],
+      [
+        "Birleşim",
+        "Burada günlerin en az birinde geçebilen bütün genişliklerin kümesi.",
+        "union",
+      ],
+      [
+        "Tümleyen",
+        "Ele aldığımız kümenin dışında kalan bütün sayılar.",
+        "complement",
+      ],
+      [
+        "Sayılabilir",
+        "Günler gibi sıraya konup tek tek numaralandırılabilir.",
+        "countable",
+      ],
     ],
     uses: "Bir sensörün en az bir ölçümde eşik aşması, ayrı ayrı eşik aşma olaylarının birleşimidir. Bu yapı olaylara olasılık atamayı sağlar.",
     sources: [
@@ -144,12 +173,41 @@ export const higher: Topic[] = [
         };
       },
     },
-    quiz: [
-      "(3, 9) çiftine en yakın sabit sinyal hangisi?",
-      "(6, 6)",
-      "(3, 3)",
-      "(9, 9)",
-      "Hata oku (−3, 3) ile (1, 1) yönünün iç çarpımı −3 + 3 = 0.",
+    explore: [
+      [
+        2,
+        "İki ölçüm için de 2’yi seç. İlk tahmin tam isabet, ikincisi 4 eksik. Kırmızı ok yukarı bakıyor. Hataların kareleri 0 ve 16.",
+      ],
+      [
+        4,
+        "İki ölçümün ortası 4. Şimdi biri 2 fazla, diğeri 2 eksik. Karelerin toplamı 4 + 4 = 8’e indi. Kırmızı ok mavi çizgiye dik.",
+      ],
+      [
+        6,
+        "Bu kez ikinci ölçümü tutturdun, ilkinde 4 fazla söyledin. Kırmızı ok yeniden uzadı. 4’ün iki yanında eşit uzaklık aynı hatayı verdi.",
+      ],
+    ],
+    terms: [
+      [
+        "c",
+        "Her iki ölçüm için de kullandığımız tek tahmin.",
+        "constant estimate",
+      ],
+      [
+        "Kare hata",
+        "Tahminle ölçüm arasındaki farkı kendisiyle çarpınca çıkan sayı.",
+        "squared error",
+      ],
+      [
+        "İç çarpım",
+        "İki okun yatay kısımlarını çarp, düşey kısımlarını çarp ve iki sonucu topla.",
+        "inner product",
+      ],
+      [
+        "Dik izdüşüm",
+        "Burada siyah veri noktasına mavi doğru üzerinde en yakın olan nokta.",
+        "orthogonal projection",
+      ],
     ],
     uses: "Gürültülü kaydı daha basit bir sinyalle temsil etmek için uygun bir kapalı doğrusal alt uzaya izdüşüm alınır. En küçük kareler yöntemi bu fikri kullanır.",
     sources: [
@@ -198,12 +256,41 @@ export const higher: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Sinyal 0’dan 3’e sıçrıyor. Pencere sıçrama noktasında 2 ise türev ne okur?",
-      "6",
-      "3",
-      "2",
-      "Sıçrama üç katına çıkınca dağılımın verdiği değer de üç katına çıkar. 3 × 2 = 6.",
+    explore: [
+      [
+        1,
+        "Yeşil dikdörtgen 0’ın iki yanına eşit yayılıyor. Genişliği 1, yüksekliği 1. İkisini çarpınca alanı 1 buluyoruz.",
+      ],
+      [
+        2,
+        "Genişliği yarıya indirince yüksekliği ikiye katladık. Darbe daha kısa sürüyor ama toplam etki yine 2 × 1/2 = 1.",
+      ],
+      [
+        8,
+        "Genişlik 1/8. Darbe yalnızca 0’a yakın yerleri yokluyor. Alanı 1 tutup daralttıkça sonuç pencerenin 0’daki değerine yaklaşır.",
+      ],
+    ],
+    terms: [
+      [
+        "Darbe",
+        "Kısa süre etkili bir sinyal. Şekilde yeşil dikdörtgen.",
+        "pulse",
+      ],
+      [
+        "φ",
+        "Fi diye okunur. Her noktaya ne kadar ağırlık vereceğimizi belirleyen ölçüm penceresi.",
+        "test function",
+      ],
+      [
+        "φ(0)",
+        "Pencerenin tam 0 noktasına verdiği ağırlık.",
+        "value of phi at zero",
+      ],
+      [
+        "Dirac deltası",
+        "Her ölçüm penceresinin yalnızca 0’daki değerini okuyan ideal birim darbe.",
+        "Dirac delta",
+      ],
     ],
     uses: "Bir ses sistemine çok kısa bir darbe vererek tepkisini ölçebilirsin. İdeal birim darbenin matematiksel modeli Dirac deltasıdır.",
     sources: [bio("Schwartz"), sobolevNotes],
@@ -248,12 +335,41 @@ export const higher: Topic[] = [
           label(150, 189, "1", ink, 17),
       }),
     },
-    quiz: [
-      "Yatay parça uzunlukları yine 1. Tepe yüksekliği 5 ise enerji kaç?",
-      "50",
-      "25",
-      "0",
-      "Bir parça 25, öbürü de 25 katkı yapar. Kareler toplandığı için birbirini götürmez.",
+    explore: [
+      [
+        0,
+        "Kırmızı nokta iki uçla aynı hizada. Yeşil ipin hiçbir yeri yükselmiyor. İki eğim de sıfır olduğu için enerji 0.",
+      ],
+      [
+        2,
+        "Ortayı 2 birim kaldır. Solda 2 yükselip sağda 2 iniyorsun. İki eğimin de karesi 4. Bu yüzden toplam enerji 8.",
+      ],
+      [
+        4,
+        "Kırmızı yükseklik ikiye katlandı. Eğimlerin kareleri 4’ten 16’ya çıktığı için toplam enerji dört katına, yani 32’ye çıktı.",
+      ],
+    ],
+    terms: [
+      [
+        "Eğim",
+        "Yatayda bir birim ilerleyince yükseklikte olan değişim. Aşağı inerken eksi değer alır.",
+        "slope",
+      ],
+      [
+        "Enerji",
+        "Bu ip modelinde eğimin karesini yatay uzunluk boyunca toplayarak bulduğumuz ölçü.",
+        "energy",
+      ],
+      [
+        "Zayıf türev",
+        "Burada tepedeki tek noktaya eğim vermeden, iki tarafın eğimlerini birlikte kullanan türev.",
+        "weak derivative",
+      ],
+      [
+        "H¹",
+        "Hem yüksekliğin hem zayıf türevin karesinin toplamı sonlu olan profillerin uzayı.",
+        "first-order Sobolev space",
+      ],
     ],
     uses: "Sonlu elemanlar yöntemi karmaşık biçimleri küçük parçalara böler. Birleşme yerlerinde eğim değişse bile sürekli, parçalı doğrusal çözümler bu enerji hesabına uygundur.",
     sources: [
@@ -312,12 +428,33 @@ export const higher: Topic[] = [
         };
       },
     },
-    quiz: [
-      "r = 4 ve x = 0,5 ise sonraki iki oran sırayla nedir?",
-      "1, ardından 0",
-      "1, ardından 1",
-      "0, ardından 1",
-      "4 × 0,5 × 0,5 = 1. Sonraki adımda boş oran sıfır olduğundan çarpım da sıfır.",
+    explore: [
+      [
+        25,
+        "İki renk 0,6 dolayında üst üste geliyor. 0,6 doluluğu yeniden kurala koyunca 2,5 × 0,6 × 0,4 = 0,6 çıkıyor.",
+      ],
+      [
+        32,
+        "Katsayı 3,2 olunca iki renk de zikzak çiziyor. Yeni oranı tekrar kurala koydukça yaklaşık 0,51 ile 0,80 arasında gidip geliyoruz.",
+      ],
+      [
+        40,
+        "Başlangıçta yalnızca 0,001 fark vardı. Her tur bir önceki sonucu kullanınca bu küçük fark bazı turlarda büyüyüp iki rengi ayırdı.",
+      ],
+    ],
+    terms: [
+      [
+        "x",
+        "Havuzun dolu payı. 0 boş, 1 tamamen dolu demek.",
+        "filled fraction",
+      ],
+      ["1 − x", "Havuzda boş kalan pay.", "empty fraction"],
+      [
+        "r",
+        "Büyüme katsayısı. Burada ayardaki sayıyı 10’a bölerek bulursun.",
+        "growth parameter",
+      ],
+      ["Nesil", "Bir turun sonunda elde edilen yeni durum.", "generation"],
     ],
     uses: "Tahmin yazılımında yakın başlangıçlarla birden fazla hesap yapmak uzun vadeli belirsizliği görmeye yardım eder. Yuvarlamalı bilgisayar hesabı da yörüngeyi değiştirebilir.",
     sources: [
@@ -379,12 +516,41 @@ export const higher: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Ortalama 7, yarım fark −2 ise pikseller soldan sağa kaçtır?",
-      "5 ve 9",
-      "9 ve 5",
-      "7 ve 7",
-      "Solda 7 + (−2) = 5. Sağda 7 − (−2) = 9.",
+    explore: [
+      [
+        0,
+        "İlk iki mavi çubuğun boyu da 6. Parlaklık farkı sıfır olduğu için yalnızca ortalamayı gösteren yeşil taslakla aynı görünüyorlar.",
+      ],
+      [
+        2,
+        "İlk piksele 2 ekleyip ikinciden 2 çıkar. Mavi çift 8 ve 4 oldu. Toplam yine 12 olduğu için yeşil taslaktaki ortalama 6 kaldı.",
+      ],
+      [
+        -2,
+        "Yarım fark eksi olunca mavi çift 4 ve 8 oldu. Yeşil taslak aynı kaldı. İlk pikseli doğru bulabilmek için işareti de saklamalıyız.",
+      ],
+    ],
+    terms: [
+      [
+        "Piksel",
+        "Bir resimde tek bir renk ya da parlaklık değeri taşıyan küçük parça.",
+        "pixel",
+      ],
+      [
+        "Ortalama",
+        "İki parlaklığı toplayıp ikiye bölünce çıkan ortak değer.",
+        "average",
+      ],
+      [
+        "Yarım fark",
+        "İlk parlaklıktan ikincisini çıkarıp ikiye bölünce çıkan ayrıntı değeri.",
+        "half the difference",
+      ],
+      [
+        "Ölçek",
+        "Ayrıntı düzeyi. Komşu pikselleri tek değerle gösterince daha kaba bir ölçeğe geçersin.",
+        "scale",
+      ],
     ],
     uses: "Dönüşüm tek başına veri sayısını azaltmaz. Küçük ayrıntıları kaba yuvarlamak kayıplı sıkıştırmaya yardım eder. Kayıpsız kodlamada bilgi korunur.",
     sources: [

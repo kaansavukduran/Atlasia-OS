@@ -22,7 +22,8 @@ export type Topic = {
       art: string; // SVG CONTENTS ONLY, viewBox="0 0 480 200" on cream #fff4db. Helpers in ./draw
     };
   };
-  quiz: [string, string, string, string, string]; // new question, correct answer, plausible wrong, plausible wrong, reason. UI shuffles.
+  explore: [[number, string], [number, string], [number, string]]; // three observations tied to actual lab values
+  terms: [string, string, string][]; // Turkish label, plain-language definition, English in this context
   uses: string; // concrete engineering/scientific connection or limitation/proof nuance
   sources: Source[]; // e.g. [["MacTutor · ...","https://..."]]
   link?: number; // relevant legacy lesson id 0..488, if known

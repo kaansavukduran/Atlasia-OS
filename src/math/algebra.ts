@@ -150,12 +150,37 @@ export const algebra: Topic[] = [
           dots(7, (i) => circle(92 + 39 * i, 144, 16, blue)),
       }),
     },
-    quiz: [
-      "Dokuz kalemin beşi masada, kalanı kutuda. Kutuda kaç kalem var?",
-      "4",
-      "5",
-      "14",
-      "Açıktaki beş kalemi dokuzdan ayır. Dört kalır ve 4 + 5 = 9 olur.",
+    explore: [
+      [
+        0,
+        "Kesede taş yok. Üstte yalnız dışarıdaki iki taş var. Her birini bir mavi taşla eşleştir. Beş mavi taş açıkta kaldı.",
+      ],
+      [
+        3,
+        "Keseye üç taş koyduk. Dışarıdaki iki taşla birlikte beş oldu. Altta hâlâ iki taşın karşısı boş.",
+      ],
+      [
+        5,
+        "İki taşı daha keseye ekledik. Şimdi her mavi taşın karşısında bir taş var. Üstte de altta da yedi taş sayabilirsin.",
+      ],
+    ],
+    terms: [
+      [
+        "x",
+        "Kesenin içinde kaç taş olduğunu henüz bilmiyoruz. Bu sayının yerine x yazıyoruz.",
+        "unknown x",
+      ],
+      ["x + 2", "Kesedeki taşlara dışarıdaki iki taşı da ekle.", "x plus two"],
+      [
+        "=",
+        "İki tarafta da aynı miktar var. Bu işaret “eşittir” diye okunur.",
+        "equals sign",
+      ],
+      [
+        "< ve >",
+        "İşaretin açık yanı daha büyük sayıya bakar. 5 < 7, beşin yediden küçük olduğunu söyler.",
+        "less-than and greater-than signs",
+      ],
     ],
     uses: "Bir oyunda harcanan para ile kalan paranın toplamı başlangıç parasına eşit mi? Eksik kaydı aynı yolla bulabilirsin.",
     sources: [
@@ -208,12 +233,36 @@ export const algebra: Topic[] = [
           (n % 2 === 0 ? circle(240, 131, 10, red) : ""),
       }),
     },
-    quiz: [
-      "3x + 2 = 20 ise x kaçtır?",
-      "6",
-      "18",
-      "8",
-      "İki çıkarınca üç eş grubun toplamı 18 olur. Her biri 18 ÷ 3 = 6.",
+    explore: [
+      [
+        3,
+        "Üstteki 13 bilyeden 3 kırmızıyı ayırdık. Kalan 10 bilyeyi paylaştırdık. Alttaki iki kutuda da 5 bilye var.",
+      ],
+      [
+        4,
+        "Bir bilye daha ayırınca 9 kaldı. İki kutuya dörder bilye koyduk, biri arttı. 4,5 demek dört buçuk. Bilyeyi bölemiyoruz.",
+      ],
+      [
+        5,
+        "Şimdi üstten 5 bilye ayırdık. Kalan 8 bilye iki kutuya dörder dörder sığdı. Ortada bilye kalmadı.",
+      ],
+    ],
+    terms: [
+      [
+        "Denklem",
+        "İçinde bilmediğimiz bir sayı olan eşitlik. O sayıyı, iki yanı aynı yapacak biçimde ararız.",
+        "equation",
+      ],
+      [
+        "2x",
+        "Bir torbada x bilye varsa aynı miktarı taşıyan iki torbada x + x, kısaca 2x bilye olur.",
+        "twice x",
+      ],
+      [
+        "2x = 10",
+        "İki eşit torba birlikte 10 bilye tutuyor. Bir torbanın payını bulmak için 10’u ikiye böl.",
+        "twice x equals ten",
+      ],
     ],
     uses: "Bir cihazın toplam süresinden açılış süresini çıkarıp kalanını işlem sayısına bölmek, işlem başına ortalama süreyi verir.",
     sources: [mt("Hârizmî", "Al-Khwarizmi")],
@@ -257,12 +306,36 @@ export const algebra: Topic[] = [
           label(400, 179, "Fazla", red),
       }),
     },
-    quiz: [
-      "−2x < 6 ise hangi koşul gerekir?",
-      "x > −3",
-      "x < −3",
-      "x > 3",
-      "İki tarafı −2’ye bölmek karşılaştırmanın yönünü tersine çevirir. Örneğin x = 0 seçince hem 0 < 6 hem de 0 > −3 doğru olur.",
+    explore: [
+      [
+        6,
+        "Nokta 6’da. Asansördeki 5 kutuyla birlikte 11 kutu oldu. 12 kutuluk yerin biri boş.",
+      ],
+      [
+        7,
+        "Nokta yeşil bölgenin sonundaki 7’ye geldi. 5 + 7 = 12. Tam dolu asansör de izin verilen sınırda.",
+      ],
+      [
+        8,
+        "Bir kutu daha ekleyince nokta yeşil bölgeden çıktı. Artık 13 kutu var. Sınırı bir kutu aştık.",
+      ],
+    ],
+    terms: [
+      [
+        "Sınır",
+        "Bu asansörde izin verilen en büyük kutu sayısı 12.",
+        "upper bound",
+      ],
+      [
+        "x ≤ 7",
+        "“x yediden küçük veya yediye eşit” diye okunur. Yedi yeni kutu eklemek serbest.",
+        "x is less than or equal to seven",
+      ],
+      [
+        ">",
+        "“Büyüktür” diye okunur. 13 > 12, on üç kutunun on ikiden fazla olduğunu söyler.",
+        "greater-than sign",
+      ],
     ],
     uses: "Bir dizideki on yere sıfırdan başlayarak ad verirsen son yer dokuzdur. Burada doğru sınır x < 10 olur.",
     sources: [mt("Thomas Harriot ve editörü", "Harriot")],
@@ -319,12 +392,41 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir ekmek ve bir su 16 lira. Bir ekmek ve iki su 21 lira. Ekmek kaç lira?",
-      "11",
-      "5",
-      "10",
-      "İkinci fişin fazlası bir sudur ve 5 lira tutar. İlk fişten 5 çıkarınca ekmek 11 lira.",
+    explore: [
+      [
+        10,
+        "İki fişin mavi parçalarını karşılaştır. İkisinde de aynı kalem var. Alttaki fazladan defterin fiyatı 10 − 9 = 1 lira.",
+      ],
+      [
+        15,
+        "Şimdi iki fişin farkı 6 lira. Üstteki tek defter 6 lirayı kaplayınca 9 liranın 3 lirası mavi kaleme kalıyor.",
+      ],
+      [
+        17,
+        "İkinci fişte iki defterin her biri 8 lira oldu. Kalem 1 lira. Hem 8 + 1 = 9 hem de 8 + 8 + 1 = 17 sağlandı.",
+      ],
+    ],
+    terms: [
+      [
+        "d ve k",
+        "Her iki fişte de d bir defterin, k bir kalemin fiyatını gösterir.",
+        "prices d and k",
+      ],
+      [
+        "2d + k",
+        "İki defterle bir kalemin toplam fiyatı. Önce defter fiyatını ikiyle çarp, sonra kalemin fiyatını ekle.",
+        "twice d plus k",
+      ],
+      [
+        "Sistem",
+        "Aynı fiyatların uyması gereken iki eşitliği birlikte ele alıyoruz.",
+        "system of equations",
+      ],
+      [
+        "Eleme",
+        "Fişlerin farkını alınca iki tarafta da bulunan aynı kalem çıkar. Geriye tek bir defter kalır.",
+        "elimination",
+      ],
     ],
     uses: "İki farklı uzunlukta dosyanın aktarım süreleri, sabit bağlantı gecikmesiyle her ek baytın maliyetini ayırmaya yardım eder.",
     sources: [mt("Dokuz Bölüm", "HistTopics/Nine_chapters")],
@@ -370,12 +472,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "x² + 6x ifadesini tam kare yapmak için kaç eklemelisin?",
-      "9",
-      "3",
-      "36",
-      "Şeritlerin eni 6 ÷ 2 = 3 olur. Köşe 3 × 3 = 9 birim karedir.",
+    explore: [
+      [
+        1,
+        "Yeşil karenin her kenarı 3 birim. Birer birim enindeki iki mavi şeridi ekledik. Sarı köşe 1 × 1 alan kaplıyor.",
+      ],
+      [
+        2,
+        "Mavi şeritlerin eni iki katına çıktı. Sarı köşenin de hem eni hem boyu iki katına çıktı. Alanı 2 × 2 = 4 oldu.",
+      ],
+      [
+        4,
+        "Şeritlerin enini yeniden ikiye katladık. Sarı köşe 4 × 4 = 16 birim kareye çıktı. Büyük karenin her kenarı 3 + 4 = 7.",
+      ],
+    ],
+    terms: [
+      [
+        "x²",
+        "“x kare” diye okunur. Kenarı x olan kareyi kaplayan alanı bulmak için x’i kendisiyle çarp.",
+        "x squared",
+      ],
+      [
+        "4x",
+        "Burada her biri 2 birim eninde ve x birim uzunluğunda iki şeridin toplam alanı.",
+        "four times x",
+      ],
+      [
+        "(x + 2)²",
+        "Önce x’e 2 ekle. Sonra çıkan uzunluğu kendisiyle çarp. Böylece köşesi tamamlanan karenin alanını bulursun.",
+        "x plus two, all squared",
+      ],
     ],
     uses: "Bir yazılımcı bu düzeni kullanarak ekrana yeni kenarlık eklendiğinde kaç piksel daha çizileceğini hesaplayabilir.",
     sources: [
@@ -419,12 +545,41 @@ export const algebra: Topic[] = [
           circle(60 + n * 60, 157 - n * (6 - n) * 14, 10, red),
       }),
     },
-    quiz: [
-      "(x − 4)(x + 1) hangi iki değerde sıfır olur?",
-      "4 ve −1",
-      "−4 ve 1",
-      "4 ve 1",
-      "İlk çarpanı 4, ikinci çarpanı −1 sıfır yapar.",
+    explore: [
+      [
+        2,
+        "Topu gösteren nokta yükseliyor. Geçen süre 2, yere inene kadar kalan süre 4 saniye. Modelde yükseklik 2 × 4 = 8 birim.",
+      ],
+      [
+        4,
+        "Nokta şimdi iniş tarafında. Süreler yer değiştirdi. 4 × 2 de 8 ettiği için top aynı yükseklikten tekrar geçiyor.",
+      ],
+      [
+        6,
+        "Kalan süre sıfıra indi. 6 × 0 = 0. Nokta, ilk anda olduğu gibi yer çizgisine değiyor.",
+      ],
+    ],
+    terms: [
+      [
+        "t ve h",
+        "t geçen saniye sayısı, h ise topun o andaki yüksekliğidir.",
+        "time t and height h",
+      ],
+      [
+        "Çarpan",
+        "Birbiriyle çarpılan sayılardan her biri. Burada geçen süre t ile kalan süre 6 − t çarpılıyor.",
+        "factor",
+      ],
+      [
+        "Polinom",
+        "Bir sayıyı, o sayının karesini ve daha yüksek tam kuvvetlerini sabit sayılarla çarpıp toplayarak kurulan ifade.",
+        "polynomial",
+      ],
+      [
+        "Kök",
+        "Sonucu sıfır yapan değer. Yükseklik için bunlar topun yere değdiği anlardır.",
+        "root of a polynomial",
+      ],
     ],
     uses: "Oyunlarda bir nesneyle zeminin buluşmasını ararken yüksekliği sıfır yapan gelecek zamanı seçebilirsin. Bu model hava direncini dışarıda bırakır.",
     sources: [mt("François Viète", "Viete")],
@@ -472,12 +627,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "√50 ifadesini nasıl kısaltırsın?",
-      "5√2",
-      "25√2",
-      "2√5",
-      "50 = 25 × 2 ve √25 = 5. Sonucun karesini alırsan 50 bulursun.",
+    explore: [
+      [
+        1,
+        "Tek mavi karonun alanı 2 birim kare. Kenarını kendisiyle çarpınca 2 bulmalıyız. O uzunluğa √2 diyoruz.",
+      ],
+      [
+        2,
+        "Altta iki mavi karo yan yana duruyor. İki sıra toplam dört karo eder. Alan 8, kenar ise iki karo uzunluğunda, yani 2 × √2.",
+      ],
+      [
+        3,
+        "Üç sırada dokuz karo var. Toplam alan 9 × 2 = 18. Alttaki üç mavi karo, √18’in neden 3 × √2 olduğunu gösteriyor.",
+      ],
+    ],
+    terms: [
+      [
+        "√",
+        "Karekök işareti. Alanı verilen karenin kenar uzunluğunu anlatır.",
+        "square root sign",
+      ],
+      [
+        "Tam kare",
+        "Bir tam sayının kendisiyle çarpımı. Örneğin 3 × 3 = 9 olduğu için 9 bir tam karedir.",
+        "perfect square",
+      ],
+      [
+        "≈",
+        "“Yaklaşık eşittir” diye okunur. √2 için 1,414 yazdığımızda uzunluğun yalnızca yaklaşık değerini veririz.",
+        "approximately equal to",
+      ],
     ],
     uses: "Kare piksellerde köşegen uzunluklarını karşılaştırmak için uzunlukların karelerini kullanabilir, son ana kadar yuvarlamayı erteleyebilirsin.",
     sources: [mt("Christoff Rudolff", "Rudolff")],
@@ -516,12 +695,41 @@ export const algebra: Topic[] = [
           label(240, 167, `Toplam ${2 * n + 3} TL`, teal, 25),
       }),
     },
-    quiz: [
-      "Aynı girdi için iki farklı sonuç yazılı. Bu bir fonksiyon mu?",
-      "Hayır",
-      "Her zaman",
-      "İki sonuç da pozitifse evet",
-      "Kural her geçerli girdiye tek sonuç vermeli. İki farklı girdi ise aynı sonuca gidebilir.",
+    explore: [
+      [
+        0,
+        "Bisikleti şimdi aldın. Henüz bir saat geçmedi. Çizimde yalnız bir sarı kutu var. Kiralamayı başlatmanın bedeli 3 lira.",
+      ],
+      [
+        1,
+        "Bir saat geçti. Sarı kutunun yanına bir mavi kutu geldi. Başlangıçtaki 3 liraya 2 lira ekledik. Toplam 5 lira.",
+      ],
+      [
+        4,
+        "Dört mavi kutu 8 lira tutuyor. Sarı kutu hâlâ bir tane. Açılış ücretini bir kez ekliyoruz. Toplam 11 lira.",
+      ],
+    ],
+    terms: [
+      [
+        "Girdi",
+        "Hesaplamak için seçtiğimiz değer. Bu örnekte bisikleti kaç saat kullandığımız.",
+        "input",
+      ],
+      [
+        "Çıktı",
+        "Kuralı çalıştırınca elde ettiğimiz sonuç. Burada ödenecek tutar.",
+        "output",
+      ],
+      [
+        "Fonksiyon",
+        "İzin verilen her girdi için tek bir çıktı veren kural. Aynı süreyi girersen hep aynı fiyat çıkar.",
+        "function",
+      ],
+      [
+        "f(4)",
+        "“f dört” diye okunur. f adını verdiğimiz fiyat kuralında saat sayısını 4 seç.",
+        "f of four",
+      ],
     ],
     uses: "Bir programda yalnız girdileriyle sonuç üreten bir işlevi denetlemek için örnek girdilere karşılık beklenen çıktıları yazabilirsin.",
     sources: [
@@ -537,7 +745,7 @@ export const algebra: Topic[] = [
     when: "1816 · terim örneği",
     level: 2,
     history:
-      "Lacroix’nın kitabının 1816 tarihli İngilizce çevirisinde üstel fonksiyon ve logaritma birbirinin tersi olarak anlatılır. Bu tarih ters işlem fikrinin doğuşu değil, terimin kullanımına bir örnektir.",
+      "Lacroix’nın kitabının 1816 tarihli İngilizce çevirisinde üstel fonksiyon ve logaritma birbirinin tersi olarak anlatılır. Ters işlem düşüncesi daha eski. Bu tarih, terimin kullanıldığı bir örneği gösteriyor.",
     ask: "Bir makine sayıyı üçle çarpıp sonuca bir ekliyor. Çıkan 16 sayısından başlayarak ilk sayıyı geri bulabilir misin?",
     idea: "Ters fonksiyon çıkan değeri eski girdiye götürür. Bunun için iki farklı girdinin aynı çıktıya gitmemesi gerekir. f⁻¹ burada f kuralının tersidir. Bu simgeyi 1/f(x) kesriyle karıştırma.",
     worked: [
@@ -554,7 +762,7 @@ export const algebra: Topic[] = [
       try: "Üstteki işlemleri izle. Altta aynı sayıya dönmek için uygulanan sırayı oku.",
       run: (n) => ({
         result: `(${3 * n + 1} − 1) ÷ 3 = ${n}`,
-        why: "Önce son eklenen biri geri aldın. Geriye ilk sayının üç katı kaldı.",
+        why: "Önce son eklenen 1’i çıkardın. İlk sayının üç katı kaldı. Üçe bölünce başlangıca döndün.",
         art:
           dots(2, (i) =>
             dots(
@@ -585,12 +793,36 @@ export const algebra: Topic[] = [
           ),
       }),
     },
-    quiz: [
-      "Önce beş ekleyip sonra ikiyle çarptın. Sonuç 24. Başlangıç neydi?",
-      "7",
-      "9,5",
-      "17",
-      "Önce 24’ü ikiye bölüp 12 bul. Ardından beş çıkar.",
+    explore: [
+      [
+        1,
+        "Üstte soldan başla. 1’i 3 ile çarpınca 3, bir ekleyince 4 bulursun. Alttaki oklar bu yolu geri izliyor.",
+      ],
+      [
+        2,
+        "Bu kez son sayı 7. Alt sırayı sağdan oku. Önce eklenen 1’i çıkar. Kalan 6’yı üçe bölünce yine 2’ye dönersin.",
+      ],
+      [
+        5,
+        "Üst sırada 5, 15 ve 16 var. Altta aynı duraklardan ters sırada geçiyorsun. 16 − 1 = 15 ve 15 ÷ 3 = 5.",
+      ],
+    ],
+    terms: [
+      [
+        "f",
+        "Sayıyı önce 3 ile çarpan, sonra 1 ekleyen kurala verdiğimiz ad.",
+        "function f",
+      ],
+      [
+        "f⁻¹",
+        "“f’nin tersi” diye okunur. f’nin sonucunu alıp başlangıçtaki sayıyı bulur.",
+        "inverse function",
+      ],
+      [
+        "Ters işlem",
+        "Bir işlemin etkisini geri alan işlem. Eklediğin 1’i çıkarmak, sonra 3 ile çarpmayı 3’e bölerek geri almak gibi.",
+        "inverse operation",
+      ],
     ],
     uses: "Bir dosyayı kayıpsız sıkıştırırken farklı dosyaları aynı çıktıya çeviremezsin. Aksi halde açarken hangisini geri getireceğini bilemezsin.",
     sources: [mt("Ters fonksiyon terimi", "Miller/mathword/i")],
@@ -603,7 +835,7 @@ export const algebra: Topic[] = [
     level: 2,
     history:
       "Huygens 1661’de her eşit aralıkta değeri aynı oranla değişen bir eğriyi inceledi. Onun logaritmik dediği eğriyi bugün üstel fonksiyonla anlatıyoruz.",
-    ask: "Bir yaprağı her katladığında katman sayısı ikiye çıkıyor. Bir önceki adımı bulmak için ne yaparsın?",
+    ask: "Bir kâğıdı her seferinde ortadan ikiye katlıyorsun. Katman sayısı her defasında iki katına çıkıyor. Bir önceki adımı bulmak için ne yaparsın?",
     idea: "2 üzeri n ifadesinde ikiye taban, n’ye üs deriz. n pozitif tam sayıysa ikiyi n kez çarpan olarak yazarsın. Adımı bir geri almak ikiye bölmek demektir. Bu kuralı sıfırdan geriye de sürdürebiliriz.",
     worked: [
       "2³ = 8. Bir geri gel. 2² = 4.",
@@ -630,12 +862,36 @@ export const algebra: Topic[] = [
           label(240, 166, "Üstte üs, altta değer", muted, 19),
       }),
     },
-    quiz: [
-      "3⁻² neye eşit?",
-      "1/9",
-      "−9",
-      "1/6",
-      "3⁰ = 1. İki kez üçe bölünce 1/3, sonra 1/9 gelir.",
+    explore: [
+      [
+        0,
+        "Üst sıradaki 0’ın altında 1 var. İkiyle çarpmaya başlamadan önce bir bütünümüz var.",
+      ],
+      [
+        -1,
+        "Bir kutu sola kaydık. Geri gitmek için bütünü ikiye böldük. ½ ile 0,5 aynı miktarı, yarımı gösterir.",
+      ],
+      [
+        -2,
+        "Bir kutu daha sola geldik. Yarımın yarısı bir çeyrek, yani 0,25. Üs eksi olsa da miktar sıfırdan büyük.",
+      ],
+    ],
+    terms: [
+      [
+        "Taban",
+        "Bu örnekte 2. Sağa attığın her adımda önceki değeri bu sayıyla çarparsın.",
+        "base",
+      ],
+      [
+        "Üs",
+        "Tabanın sağ üstündeki küçük sayı. Burada 1’den başlayarak kaç adım gittiğini ve yönünü gösterir.",
+        "exponent",
+      ],
+      [
+        "2⁻²",
+        "“İki üzeri eksi iki” diye okunur. 1’i önce 2’ye, çıkan yarımı da 2’ye böl.",
+        "two to the negative second power",
+      ],
     ],
     uses: "Her yeni açma kapama düğmesi toplam durum sayısını ikiye katlar. Beş anahtarın birlikte alabileceği durum sayısı 2⁵ = 32’dir.",
     sources: [mt("Üstel eğri ve e", "HistTopics/e")],
@@ -687,12 +943,41 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "log₂(1/8) kaçtır?",
-      "−3",
-      "3",
-      "−4",
-      "Birden üç adım geri gidince yarım, çeyrek ve sekizde bir gelir. 2⁻³ = 1/8.",
+    explore: [
+      [
+        8,
+        "Üstte 1’den 8’e giderken 2 ve 4’ten geç. Üç kez ikiye katladın. 8’in altındaki 3, adımların sayısı.",
+      ],
+      [
+        9,
+        "Nokta 8’i aştı ama 16’ya varmadı. Üç katlama 8, dört katlama 16 verir. 9’a karşılık gelen üs 3 ile 4 arasında.",
+      ],
+      [
+        16,
+        "Üstteki 16’nın tam altında 4 var. 1’den dört kez ikiyle çarparak 16’ya gelirsin. Tersine log₂(16) sana bu 4’ü verir.",
+      ],
+    ],
+    terms: [
+      [
+        "Üs",
+        "2³ içinde küçük yazılan 3. Bu örnekte 2’yi üç kez çarpan olarak yazıyoruz. 2 × 2 × 2 = 8.",
+        "exponent",
+      ],
+      [
+        "Taban",
+        "2³ içindeki 2. Katlama adımında hangi sayıyla çarpacağını gösterir.",
+        "base",
+      ],
+      [
+        "log₂(x)",
+        "“İki tabanında x’in logaritması” diye okunur. 2’nin hangi kuvvetinin x’e eşit olduğunu verir.",
+        "log base two of x",
+      ],
+      [
+        "≈",
+        "İşaretin sağında yuvarlanmış bir değer görüyorsun. Gerçek değer ona çok yakın.",
+        "approximately equal to",
+      ],
     ],
     uses: "Aramayı her soruda tam yarıya indirebiliyorsan 32 ihtimali beş evet-hayır sorusuyla bire indirebilirsin. Bu nedenle ikili aramanın adım sayısı logaritmayla büyür.",
     sources: [napier, mt("Jost Bürgi", "Burgi"), logSource],
@@ -710,7 +995,7 @@ export const algebra: Topic[] = [
     idea: "Alttaki β (beta) tabanı gösterir. logᵦ(x), β’yı hangi üsse yükseltince x olur diye sorar. Sayı doğrusunda β pozitif ve 1’den farklı, x pozitiftir. Birin her kuvveti birdir. Pozitif tabanın hiçbir kuvveti sıfıra veya eksilere inmez.",
     worked: [
       "2⁶ = 64 ama 4³ = 64. log₂(64) = 6, log₄(64) = 3.",
-      "Dörtle çarpma iki kez ikiyle çarpmadır. Altı adımı ikişer grupla.",
+      "Dörtle çarpmak, iki kez ikiyle çarpmakla aynı sonucu verir. Altı adımı ikişer grupla.",
       "Genel hesapta aynı tabanda ölçülen iki üssü bölersin. logᵦ(x) = log₁₀(x) / log₁₀(β).",
       "Örneğin log₄(64) için log₂(64) / log₂(4) = 6 / 2 = 3.",
     ],
@@ -735,12 +1020,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "log₁₀(1000) kaçtır?",
-      "3",
-      "10",
-      "100",
-      "Üç tane 10’u çarpınca 1000 elde edilir. Üs üçtür.",
+    explore: [
+      [
+        2,
+        "İki çubuk aynı uzunlukta. 1 → 2 → 4 → 8 → 16 → 32 → 64 yolunda altı kez 2 ile çarptık.",
+      ],
+      [
+        4,
+        "Mavi çubuk yarıya indi. 4 ile çarpmak iki kez 2 ile çarpmaya denk. Üç adımda 1 → 4 → 16 → 64 yolunu aldık.",
+      ],
+      [
+        8,
+        "Bir kez 8 ile çarpmak üç kez 2 ile çarpmaya denk. Mavi çubuk yeşilin üçte biri kadar. 8 × 8 = 64.",
+      ],
+    ],
+    terms: [
+      [
+        "β",
+        "Yunanca beta harfi. Burada bir adımda hangi sayıyla çarptığımızı, yani tabanı gösterir.",
+        "base beta",
+      ],
+      [
+        "logᵦ(64)",
+        "64’ü elde etmek için β sayısının hangi üssü gerektiğini gösterir.",
+        "log base beta of sixty-four",
+      ],
+      [
+        "Taban değiştirme",
+        "Aynı sonuca yeni bir çarpanla ulaşırken gereken üssü bulma. Yeni bir adım iki eski adımsa adım sayısı yarıya iner.",
+        "change of base",
+      ],
     ],
     uses: "Bir sayının kaç ikili basamak istediğini bulmak için pozitif tam sayının iki tabanındaki logaritmasını aşağı yuvarla ve bir ekle. 64 için yedi basamak gerekir.",
     sources: [briggs, napier, logSource],
@@ -787,12 +1096,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "log₂(16 ÷ 2) kaçtır?",
-      "3",
-      "2",
-      "5",
-      "16 ÷ 2 = 8 ve log₂(8) = 3. Aynı sonucu 4 − 1 ile bulursun.",
+    explore: [
+      [
+        1,
+        "Yeşil çizgide 1’den 4’e iki aralık var. 1 ile çarpmak sayıyı değiştirmedi. Kırmızı nokta 4’te kaldı.",
+      ],
+      [
+        2,
+        "Mavi çizgi bir aralık uzadı. Her aralıkta değer iki katına çıktığı için 4’ten 8’e geldik. Toplam üç aralık var.",
+      ],
+      [
+        4,
+        "Mavi çizgi iki aralık uzunluğunda. 4’ü iki kez ikiye katlayınca 16 oluyor. İki yeşil ve iki mavi aralık toplam dört ediyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Çarpan",
+        "Çarpma işleminde kullandığın sayılardan biri. İlk çarpan 4, ikincisini sen seçersin.",
+        "factor",
+      ],
+      [
+        "Logaritmik cetvel",
+        "Üzerinde eşit uzunlukta ilerledikçe sayının hep aynı katına çıktığı cetvel. Burada her aralık değeri iki katına çıkarır.",
+        "logarithmic scale",
+      ],
+      [
+        "log₂(4) + log₂(2)",
+        "1’den 4’e iki aralık, sonra 2 ile çarpmak için bir aralık daha git. Toplam 3 aralık sonunda 8’e varırsın.",
+        "sum of two base-two logarithms",
+      ],
     ],
     uses: "Bir öğrenme modelinde çok sayıda küçük olasılığın çarpımı bilgisayarda sıfıra yuvarlanabilir. Pozitif olasılıkların logaritmalarını toplamak karşılaştırmayı korur.",
     sources: [
@@ -839,12 +1172,36 @@ export const algebra: Topic[] = [
           label(240, 171, `(${complex(2, n)}) + (${complex(2, -n)}) = 4`),
       }),
     },
-    quiz: [
-      "3 + i ile 3 − i’nin çarpımı nedir?",
-      "10",
-      "8",
-      "9",
-      "Ortadaki terimler birbirini götürür. 9 − i² = 9 − (−1) = 10.",
+    explore: [
+      [
+        0,
+        "İki tarafta da 2 yazıyor. Renkli şerit yok. Bu iki sayıyı toplarsan 4, çarparsan yine 4 elde edersin.",
+      ],
+      [
+        1,
+        "Yeşil şerit +i, mavi şerit −i kadar uzandı. Toplayınca birbirlerini götürürler. Çarptığımızda ise −i² = 1 eklenir.",
+      ],
+      [
+        2,
+        "Şeritlerin boyu iki katına çıktı. İkisini de çarptığımız için eklenen miktar 2 × 2 = 4 oldu. Toplam hâlâ 4, çarpım 8.",
+      ],
+    ],
+    terms: [
+      [
+        "i",
+        "Kendisiyle çarpınca −1 veren bir sayı tanımlıyor, adına sanal birim diyoruz.",
+        "imaginary unit",
+      ],
+      [
+        "2 + 2i",
+        "İlk 2 gerçek kısım. i’nin önündeki 2 ise kaç sanal birim eklediğimizi söyler.",
+        "two plus two i",
+      ],
+      [
+        "Eşlenik",
+        "Sanal kısmın işaretini çevirince elde ettiğin sayı. 2 + i’nin eşleniği 2 − i.",
+        "complex conjugate",
+      ],
     ],
     uses: "Ses çözümlemesinde gerçek bir ses kaydındaki karşılıklı frekansların karmaşık katsayıları eşleniktir. Böyle eşleri topladığında sanal kısımlar silinir.",
     sources: [
@@ -895,12 +1252,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "i²⁰²⁶ kaçtır?",
-      "−1",
-      "1",
-      "−i",
-      "2024 sayısı dördün katıdır. İki adım daha atınca i² = −1 gelir.",
+    explore: [
+      [
+        1,
+        "1 ile başlamıştık. Bir kere i ile çarpınca ikinci kutudaki i’ye geldik. Üstteki küçük 1, bir çarpma yaptığımızı söylüyor.",
+      ],
+      [
+        2,
+        "Bir kutu sağa kaydık. i’yi bir kez daha i ile çarptık. Bu iki i’nin çarpımı, seçtiğimiz kurala göre −1.",
+      ],
+      [
+        4,
+        "−1’den −i’ye, oradan 1’e geldik. Çünkü −i × i = −(−1) = 1. Mavi ok, dört çarpmada ilk kutuya geri döndüğümüzü gösteriyor.",
+      ],
+    ],
+    terms: [
+      [
+        "i²",
+        "“i kare” diye okunur. i ile i’nin çarpımıdır. Bu çarpım tanım gereği −1 eder.",
+        "i squared",
+      ],
+      [
+        "Döngü",
+        "Başa dönünce aynı sırayla tekrar eden adımlar. Burada dört kutu bir tur ediyor.",
+        "cycle",
+      ],
+      [
+        "i⁰",
+        "Hiç çarpma yapmadığımızdaki başlangıç değeri 1.",
+        "i to the zeroth power",
+      ],
     ],
     uses: "Bir programda döngünün uzunluğu belliyse tüm adımları tek tek hesaplamak yerine bölmeden kalana bakabilirsin.",
     sources: [mt("Sanal birim simgesi", "Miller/mathsym/constants")],
@@ -942,12 +1323,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "−4 + 3i sayısının sıfıra uzaklığı kaçtır?",
-      "5",
-      "−1",
-      "7",
-      "(−4)² = 16 ve 3² = 9. Toplam 25, karekökü 5.",
+    explore: [
+      [
+        0,
+        "Çizgilerin kesiştiği yerden üç kare sağa git. Yukarı ya da aşağı hareket yok. Bu yüzden kuş uçuşu uzaklık da 3.",
+      ],
+      [
+        4,
+        "Şimdi üç kare sağa, dört kare yukarı git. Yeşil çizgi köşeyi kesiyor. Uzunluğu 5 çünkü 3 × 3 + 4 × 4 = 5 × 5.",
+      ],
+      [
+        -4,
+        "Kırmızı çizgi bu kez aşağı iniyor. Üçgen ters döndü ama kenarları aynı uzunlukta. 3 − 4i de başlangıçtan 5 birim uzakta.",
+      ],
+    ],
+    terms: [
+      [
+        "Düzlem",
+        "Enine ve boyuna gidebildiğin düz yüzey. Kareli bir kâğıt gibi düşünebilirsin.",
+        "complex plane",
+      ],
+      [
+        "3 + 4i",
+        "Sıfırdan başlayıp üç birim sağa ve dört birim yukarı gidince ulaştığın noktanın sayısı.",
+        "three plus four i",
+      ],
+      [
+        "|3 + 4i|",
+        "İki dik çizgi, aralarındaki sayının sıfıra uzaklığını gösterir. Bu uzaklığa mutlak değer denir.",
+        "modulus of three plus four i",
+      ],
     ],
     uses: "Bir sinyalin birbirine dik iki bileşeninden toplam genliğini, yani büyüklüğünü, bu uzaklıkla hesaplayabilirsin.",
     sources: [
@@ -994,12 +1399,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "(1 − 3i) × i hangi noktaya götürür?",
-      "3 + i",
-      "−3 + i",
-      "1 + 3i",
-      "i − 3i² ifadesinde i² yerine −1 yaz. Sonuç i + 3 olur.",
+    explore: [
+      [
+        1,
+        "Kırmızı uç iki kare sağda ve bir kare yukarıda. i ile çarpınca sağ yön yukarıya, yukarı yön sola döndü. Yeni konum −1 + 2i.",
+      ],
+      [
+        2,
+        "Yeşil uç şimdi kırmızının tam karşısında. İki kez i ile çarpmak −1 ile çarpmaya denk. İki yön de tersine döndü.",
+      ],
+      [
+        4,
+        "Yeşil uç kırmızı ucun üstüne geldi. Dört çeyrek tur bir tam tur yapar. Uç, dönüş boyunca aynı çemberde kaldı.",
+      ],
+    ],
+    terms: [
+      [
+        "Çeyrek tur",
+        "Tam dönüşün dört eşit parçasından biri. Sağa bakan bir ok saatin tersine çeyrek tur dönünce yukarı bakar.",
+        "quarter turn",
+      ],
+      [
+        "90°",
+        "“Doksan derece” diye okunur. Çeyrek turun açı ölçüsüdür.",
+        "ninety degrees",
+      ],
+      [
+        "i ile çarpmak",
+        "Oku, boyunu koruyarak saatin tersine çeyrek tur döndürmek. Dönme merkezi çizgilerin kesiştiği noktadır.",
+        "multiplication by i",
+      ],
     ],
     uses: "Bir şeklin her köşesini i ile çarpınca şekil sıfır etrafında döner. Ekranın dikey ekseni aşağı doğru büyüyorsa çizime geçerken işareti değiştir.",
     sources: [
@@ -1056,12 +1485,41 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "e^(iπ/2) hangi sayıdır?",
-      "i",
-      "−1",
-      "1",
-      "Çeyrek turda yatay bileşen 0, dikey bileşen 1’dir. 0 + 1i = i.",
+    explore: [
+      [
+        1,
+        "Çemberin sağ ucundan sekizde bir tur ilerledik. Sağ uç ile tepe arasındaki yayın ortasındayız. Mavi ve kırmızı kenarlar eşit.",
+      ],
+      [
+        2,
+        "İki adımda tepeye geldik. Nokta tam merkezin üstünde. Bu yüzden yatay uzaklık 0, yukarı yöndeki uzaklık 1. Sayımız i.",
+      ],
+      [
+        4,
+        "Yarım turda sol uca ulaştık. Merkezden bir birim solda, aynı yükseklikteyiz. Bu noktadaki sayı −1. Yani e^(iπ) = −1.",
+      ],
+    ],
+    terms: [
+      [
+        "θ",
+        "“Teta” diye okunur. Başlangıç yönünden ne kadar döndüğümüzü anlatan açıya bu adı verdik.",
+        "angle theta",
+      ],
+      [
+        "π",
+        "“Pi” diye okunur. Yarıçapı 1 olan çemberin yarısını izlersen yaklaşık 3,14 birim yol alırsın. Bu uzunluk π’dir.",
+        "pi",
+      ],
+      [
+        "cos θ ve sin θ",
+        "Noktanın merkeze göre yatay ve dikey konumları. İlkini sağa, ikincisini yukarı doğru artacak şekilde ölçüyoruz.",
+        "cosine and sine of theta",
+      ],
+      [
+        "e^(iθ)",
+        "“e üzeri i teta” diye okunur. Çemberde θ kadar döndüğünde ulaştığın karmaşık sayıyı verir.",
+        "e to the power of i theta",
+      ],
     ],
     uses: "Bir ses sinyalini farklı hızlarda dönen sayıların toplamı olarak incelemek Fourier analizinin temelidir. Hangi hızın baskın olduğunu ölçerek notaları ayırabilirsin.",
     sources: [trigSource, mt("Doğal üstel taban", "HistTopics/e")],
@@ -1122,12 +1580,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bugün salı. 16 gün sonra günlerden ne?",
-      "Perşembe",
-      "Çarşamba",
-      "Cuma",
-      "Hafta yedi günde başa döner. 16 = 2 × 7 + 2. Salıdan iki gün ilerle.",
+    explore: [
+      [
+        2,
+        "Mavi ibre 10’da. İki saat ileri giderken 11’i geçip tepedeki 0’a geldik. Her 12 saatte bir saymaya baştan başlıyoruz.",
+      ],
+      [
+        5,
+        "Kırmızı ibre üç saat daha ilerleyip 3’e vardı. Başlangıca 5 ekleyince 15 eder. Bir tam turu çıkarınca 15 − 12 = 3 kalır.",
+      ],
+      [
+        17,
+        "Bu kez 12 saat daha ekledik. İbre tam bir tur fazladan attı ve yine 3’e geldi. 27 ile 15 aynı yeri gösteriyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Kadran",
+        "Saatin, üzerinde sayılar olan yüzü. Burada 12’nin yerine 0 yazdık.",
+        "clock face",
+      ],
+      [
+        "mod 12",
+        "12’ye böldüğünde kalan sayıya bak. Bu sayı, tam turlardan sonra kaç saat ilerlediğini gösteriyor.",
+        "modulo twelve",
+      ],
+      [
+        "≡",
+        "Denklik işareti. 15 ≡ 3 (mod 12), 15 ve 3’ün 12’ye bölümünde aynı kalanı verdiğini anlatır.",
+        "congruence sign",
+      ],
     ],
     uses: "Sonundan sonra tekrar başa dönen bir bellekte 12 yer varsa 11. yerden sonraki konumu (11 + 1) mod 12 = 0 diye hesaplayabilirsin.",
     sources: [
@@ -1177,12 +1659,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "5 asal. 3⁴ sayısının 5’e bölümünden kalan kaç?",
-      "1",
-      "3",
-      "0",
-      "5 sayısı 3’ü bölmez. Teorem gereği kalan 1. Gerçekten 81 = 16 × 5 + 1.",
+    explore: [
+      [
+        1,
+        "Üstteki sayıları 1 ile çarptık. Hepsi 7’den küçük olduğu için alt sırada aynı sayıları görüyorsun. Yeşil kutu ilk sırada.",
+      ],
+      [
+        2,
+        "İkişer ilerle. 2, 4, 6’dan sonra 8’e geldik. 8’den 7’yi çıkarınca 1 kalıyor. Bu yüzden yeşil kutu dördüncü adımda.",
+      ],
+      [
+        3,
+        "Beş adımda 3 × 5 = 15. Yine 1 kaldı. Alttaki sayıların yalnız yerleri değişti. 3⁶ = 729’u da 7’ye bölersen 1 artar.",
+      ],
+    ],
+    terms: [
+      [
+        "Asal sayı",
+        "1’den büyük, yalnızca 1’e ve kendine kalansız bölünebilen doğal sayı. Burada 7’yi kullanıyoruz.",
+        "prime number",
+      ],
+      [
+        "Kalan",
+        "Tam yedilik gruplar yaptıktan sonra elde kalan miktar. 15’te iki yedilik ve bir artan vardır.",
+        "remainder",
+      ],
+      [
+        "3⁶",
+        "“Üç üzeri altı” diye okunur. Altı tane 3’ü yan yana yazıp çarp. Burada 6’yı, asal sayı 7’den bir çıkararak bulduk.",
+        "three to the sixth power",
+      ],
     ],
     uses: "Bu sınamayı geçmek asallığı kanıtlamaz. Örneğin 2³⁴⁰ sayısının 341’e bölümünde kalan 1 olsa da 341 = 11 × 31. Böyle örnekler daha güçlü asallık sınamalarını gerekli kılar.",
     sources: [
@@ -1236,12 +1742,41 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Yalnız sıfır ve bir çeyrek tura izin verirsen neden grup oluşmaz?",
-      "1 + 1 kümeden çıkar",
-      "Birim kaybolur",
-      "0 + 1 tanımsızdır",
-      "Bir çeyrek turu iki kez yapmak yarım turdur. İzin verilen iki dönüş arasında yarım tur yok.",
+    explore: [
+      [
+        0,
+        "Sağ üstteki kırmızı nokta mavi halkanın içinde. Hiç döndürmediğimiz için her köşe yerinde. Dönüş açısı 0°.",
+      ],
+      [
+        1,
+        "Kırmızı nokta sol üste geldi. Aynı yönde üç köşe daha ilerlerse mavi halkaya döner. Bir çeyrek turu üç çeyrek tur geri alır.",
+      ],
+      [
+        2,
+        "İşaret mavi halkanın çaprazında. İki köşe geldik, geri dönmek için iki köşe daha var. Yarım turun tersi yine yarım tur.",
+      ],
+    ],
+    terms: [
+      [
+        "Simetri",
+        "Bir şekli hareket ettirip eski iziyle tam örtüştürebilmek. Kareyi merkezi çevresinde çeyrek tur döndürmek gibi.",
+        "symmetry",
+      ],
+      [
+        "Birim",
+        "Hiçbir şeyi değiştirmeyen hareket. Burada 0° dönüş.",
+        "identity element",
+      ],
+      [
+        "Ters",
+        "Önceki hareketin etkisini geri alan hareket. İkisini art arda yapınca her köşe eski yerine döner.",
+        "inverse element",
+      ],
+      [
+        "Grup",
+        "Birleştirebildiğimiz ve geri alabildiğimiz hareketlerin oluşturduğu yapı. Burada kareyi eski izine oturtan dört dönüş var.",
+        "group",
+      ],
     ],
     uses: "Bir çizim aracında dönüş komutlarını birleştirip tek komutla geri alabilirsin. Genel gruplarda işlem sırasını değiştirmek sonucu değiştirebilir.",
     sources: [mt("Arthur Cayley", "Cayley"), mw("Sonlu grup", "FiniteGroup")],
@@ -1277,7 +1812,7 @@ export const algebra: Topic[] = [
               : `${n} ile çarpınca 6 ayrı kalan var`,
           why:
             k > 0
-              ? "Sıfıra giden iki ayrı girdi var. Çıktıdan girdiyi her zaman geri bulamazsın."
+              ? "Birden fazla girdi sıfır sonucunu veriyor. Çıktıdan girdiyi her zaman geri bulamazsın."
               : "Her sonuç tek bir girdiden gelir. Bu çarpma işlemi geri alınabilir.",
           art:
             label(238, 28, `Girdiyi ${n} ile çarp`) +
@@ -1287,12 +1822,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Modül 8 iken hangi çarpım sıfır kalanı verir?",
-      "2 × 4",
-      "2 × 3",
-      "3 × 4",
-      "2 × 4 = 8. Diğerlerinin 8’e bölümünden kalanlar sırasıyla 6 ve 4’tür.",
+    explore: [
+      [
+        1,
+        "Üst sıradaki her sayıyı 1 ile çarpıp altıya böl. Hepsi 6’dan küçük. Alt sırada her sayı tam bir kez görünüyor.",
+      ],
+      [
+        2,
+        "Yeşil kutuda 3 var. 3 × 2 = 6 olduğu için altta 0 görüyoruz. İlk kutunun altında da 0 var. İki girdi aynı sonucu verdi.",
+      ],
+      [
+        3,
+        "Alt sırayı izle. Üçer ilerleyince iki adımda bir 6’ya ulaşıp başa dönüyoruz. Bu kez 0, 2 ve 4’ün altında sıfır var.",
+      ],
+    ],
+    terms: [
+      [
+        "mod 6",
+        "6’ya böldükten sonra kalanı yaz. 12 tam iki grup ettiği için kalan 0.",
+        "modulo six",
+      ],
+      [
+        "Sıfır bölen",
+        "Kendisi sıfır olmadığı hâlde, sıfırdan farklı başka bir sayıyla çarpılınca sıfır veren sayı. Bu hesapta 2 ile 3 gibi.",
+        "zero divisor",
+      ],
+      [
+        "Halka",
+        "Toplama, çıkarma ve çarpmayı kendi içinde yapabildiğimiz, belirli kuralları olan sayı yapısı. Burada altı farklı kalan var.",
+        "ring",
+      ],
     ],
     uses: "Üç bitlik işaretsiz bir sayaç yalnız sekiz farklı değeri saklar. Taşan kısmı atınca 2 × 4 işleminin sonucu sıfır görünür.",
     sources: [ringSource, mt("Emmy Noether", "Noether_Emmy")],
@@ -1306,7 +1865,7 @@ export const algebra: Topic[] = [
     history:
       "Dedekind 1858’deki derslerinde sayı cismi anlamına gelen Zahlenkörper terimini kullandı. Sonraki yıllarda kavram belirli sayı ailelerinin ötesine taşındı.",
     ask: "Beş konumlu bir çarkta her adımda üç yer ilerliyorsun. Tek yer ilerlemiş olmak için kaç adım atmalısın?",
-    idea: "Bir cisim, 0 ve 1’in farklı olduğu, sıfır dışındaki her öğenin çarpma tersinin bulunduğu birimli ve değişmeli halkadır. a’nın çarpma tersi a ile çarpıldığında 1 verir. a’ya bölmek bu tersle çarpmaktır.",
+    idea: "Bir cisimde toplama, çıkarma ve çarpma aynı sayı topluluğu içinde kalır. Alıştığın işlem kuralları geçerlidir. 0 ve 1 farklıdır. Sıfır dışındaki her a için a ile çarpınca 1 veren bir sayı vardır. Bu sayıya a’nın çarpma tersi deriz. a’ya bölmek bu tersle çarpmaktır.",
     worked: [
       "3 × 2 = 6 ≡ 1 (mod 5). Üçün çarpma tersi iki.",
       "3x ≡ 4 (mod 5) denkleminin iki yanını ikiyle çarp. 6x ≡ 8. Böylece x ≡ 3.",
@@ -1334,12 +1893,36 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "5’e göre 4’ün çarpma tersi kaçtır?",
-      "4",
-      "1",
-      "2",
-      "4 × 4 = 16 = 3 × 5 + 1. Bir çıkan çarpım ters çifti verir.",
+    explore: [
+      [
+        3,
+        "Alt sırada 1’in üstüne bak. Orada 2 var çünkü 3 × 2 = 6. Bir beşlik grubu ayırdığında geriye 1 kalır.",
+      ],
+      [
+        2,
+        "Şimdi 1’in üstünde 3 var. Çarpanların yerini değiştirince aynı 6’yı bulduk. Bu hesapta 2 ile 3 birbirinin çarpma tersi.",
+      ],
+      [
+        0,
+        "Üstten hangi kutuyu seçersen seç altta 0 var. Sıfırla çarpınca hiç 1 elde edemediğimiz için sıfırın çarpma tersi yok.",
+      ],
+    ],
+    terms: [
+      [
+        "mod 5",
+        "Beşerli gruplar yapıp artanları say. Örneğin 8’den bir grup yapar, 3 tane artırırsın.",
+        "modulo five",
+      ],
+      [
+        "Çarpma tersi",
+        "Seçtiğimiz sayı ile çarpınca 1 sonucunu veren sayı. Bu hesapta çarptıktan sonra 5’e bölümden kalanı alıyoruz.",
+        "multiplicative inverse",
+      ],
+      [
+        "Cisim",
+        "Dört işlemi aynı sayı topluluğu içinde yapabildiğimiz yapı. Sıfıra bölme dışarıda kalır.",
+        "field",
+      ],
     ],
     uses: "Bir iletişim sisteminde simgeleri sıfır dışındaki bir cisim öğesiyle çarparak dönüştürürsen alıcı ters öğeyle çarparak simgeleri geri bulur.",
     sources: [mt("Cisim terimi", "Miller/mathword/f"), mw("Cisim", "Field")],
@@ -1403,12 +1986,41 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bu dört öğeli cisimde (α + 1)² kaçtır?",
-      "α",
-      "α + 1",
-      "0",
-      "Kareyi açınca α² + 2α + 1 gelir. İkili toplamada 2α = 0 ve α² = α + 1. İki tane 1 silinince α kalır.",
+    explore: [
+      [
+        1,
+        "İlk sayı 1’di. α ile bir kez çarpınca α oldu. Ortadaki kartta 10 yazıyor. Soldaki 1, bir α olduğunu söylüyor.",
+      ],
+      [
+        2,
+        "Tekrar α ile çarptık. Kuralımıza göre α² = α + 1. Hem bir α hem bir tane 1 var. Sağdaki kartın iki kutusunda da 1 yazıyor.",
+      ],
+      [
+        3,
+        "Bir kez daha çarpınca α² + α elde ettik. α² yerine α + 1 koy. İki α birbirini silince geriye 1 kaldı. İlk kartın kodu 01.",
+      ],
+    ],
+    terms: [
+      [
+        "Bit",
+        "0 ya da 1 yazabileceğin tek bir kutu. İki kutuyla 00, 01, 10 ve 11 yazabilirsin.",
+        "bit",
+      ],
+      [
+        "α",
+        "“Alfa” diye okunur. Bu hesapta karesi α + 1 olan yeni bir sayı.",
+        "alpha",
+      ],
+      [
+        "α + α = 0",
+        "İki α’yı toplayınca katsayı 2 olur. Katsayının 2’ye bölümünden kalanı kullandığımız için sonuç 0.",
+        "alpha plus alpha equals zero",
+      ],
+      [
+        "01",
+        "Soldaki 0 hiç α olmadığını, sağdaki 1 ise bir tane 1 olduğunu anlatır.",
+        "two-bit code zero one",
+      ],
     ],
     uses: "Reed–Solomon hata düzeltme kodlarında simgeler sonlu bir cismin öğeleridir. Sağlam kalan simgelerden eksik verileri hesaplamak için cisim içinde bölme gerekir.",
     sources: [
@@ -1425,12 +2037,12 @@ export const algebra: Topic[] = [
     history:
       "Abel 1824’te her beşinci derece denkleme uyan bir köklü çözüm formülü olamayacağını gösterdi. Galois 1830’da hangi denklemlerin köklerle çözülebileceğini ele alan çalışmasını sundu. Liouville onun yazılarını 1846’da yayımladı.",
     ask: "x² = 2 ve x² = 4 denklemlerinin ikişer kökü var. Kesirlerin değerini sabit tutarak hangi denklemde iki kökün yerini değiştirebilirsin?",
-    idea: "İki tam sayının oranı olarak yazılabilen sayılar rasyoneldir. Payda sıfır olamaz. Kökleri de içeren en küçük cisimde rasyonel sayıları sabit tutan, toplama ve çarpmayı koruyan tersinir dönüşümler bir grup kurar. Bu, denklemin rasyoneller üzerindeki Galois grubudur.",
+    idea: "İki tam sayının oranı olarak yazılabilen sayılar rasyoneldir. Payda sıfır olamaz. Rasyonel sayılara kökleri ekle. Dört işlemle elde edebildiğin tüm sayıları ele al. Sıfıra bölme yok. Bu sayılar arasında rasyonelleri sabit tutan, toplamayı ve çarpmayı koruyan, geri alınabilir eşlemeler denklemin Galois grubunu oluşturur.",
     worked: [
       "x² = 2 için kökler √2 ve −√2. √2 rasyonel değildir. Bu köklerle oluşturduğumuz cisimde her sayı tek biçimde a + b√2 yazılır. a ve b rasyoneldir.",
       "√2 yerine −√2 koyan dönüşümü dene. Toplamda √2’li terimlerin işareti birlikte değişir.",
       "Çarpımda (a + b√2)(c + d√2) = ac + 2bd + (ad + bc)√2. Değişim yalnız son terimin işaretini çevirir. Önce değiştirip sonra çarpsan da aynı sonucu alırsın.",
-      "İki kez değiştirince başa dönersin. Kök ya yerinde kalır ya ötekine gider. Her seçim tüm sayıları belirler. Grubun iki öğesi var.",
+      "İki kez değiştirince başa dönersin. Karesi 2 olan sayı yine karesi 2 olan bir sayıya gitmeli. Kök ya yerinde kalır ya ötekine gider. Her seçim tüm sayıları belirler. Grubun iki öğesi var.",
       "x² = 4 için 2 ve −2 zaten rasyonel. Yerlerini değiştiremezsin. Yalnızca her şeyi sabit tutan dönüşüm kalır.",
     ],
     lab: {
@@ -1483,12 +2095,41 @@ export const algebra: Topic[] = [
         };
       },
     },
-    quiz: [
-      "x² = 25 denkleminin rasyoneller üzerindeki Galois grubu kaç öğeli?",
-      "1",
-      "2",
-      "5",
-      "İki kök de tam sayı. Her rasyonel sayı sabit kaldığından 5 ile −5 yer değiştiremez. Yalnızca birim dönüşüm kalır.",
+    explore: [
+      [
+        8,
+        "Çapraz çizgileri izle. √8 ve −√8 yer değiştirdi. İkisinin karesi de 8. Bu değişim, kesir olarak yazılan sayıları yerinde bırakıyor.",
+      ],
+      [
+        9,
+        "Çizgiler düz indi. Kökler 3 ile −3. Bunları 3/1 ve −3/1 olarak yazabildiğimiz için ikisi de yerinde kalmalı.",
+      ],
+      [
+        10,
+        "Çizgiler yine çapraz. 10 bir tam kare olmadığı için kökler kesirle yazılamıyor. İki yol var. Kökleri sabit tut veya değiştir.",
+      ],
+    ],
+    terms: [
+      [
+        "Kök",
+        "x yerine yazıldığında denklemi doğru yapan sayı. 3 ve −3, x² = 9’un iki köküdür.",
+        "root of an equation",
+      ],
+      [
+        "Rasyonel sayı",
+        "Bir tam sayıyı sıfırdan farklı başka bir tam sayıya bölerek yazabildiğin sayı. Tam sayılar da buna dâhil.",
+        "rational number",
+      ],
+      [
+        "Dönüşüm",
+        "Sayıları birbirine eşleyen kural. Burada eşlemeyi geri alabilmeli, toplama ve çarpmayı korumalıyız.",
+        "field automorphism",
+      ],
+      [
+        "Grup büyüklüğü",
+        "Kurallara uyan farklı dönüşümlerin sayısı. Her sayıyı olduğu gibi bırakmak da bir dönüşümdür.",
+        "order of a group",
+      ],
     ],
     uses: "Galois ölçütüne göre rasyonel katsayılı bir denklem, ancak ve ancak grubu çözülebilirse dört işlem ve kök almalarla çözülür. Burada çözülebilirlik grubun adım adım değişmeli parçalara ayrılabilmesidir. Yaklaşık sayısal kök bulmak ayrı bir iştir.",
     sources: [

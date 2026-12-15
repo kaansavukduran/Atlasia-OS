@@ -151,14 +151,43 @@ export const engineering: Topic[] = [
           label(240, 166, "En az biri mavi → " + whyBit(+(n < 5))),
       }),
     },
-    quiz: [
-      "On kuştan en az biri uçamıyor. Hangi söz kesin yanlış?",
-      "Hepsi uçabilir.",
-      "Biri uçabilir.",
-      "İkisi uçamayabilir.",
-      "Uçamayan bir kuş, bütün kuşların uçtuğu iddiasını çürütür. Kalanların ne yapabildiğini henüz bilmiyoruz.",
+    explore: [
+      [
+        0,
+        "Her topun içinde M var. Beşi de mavi olduğu için alttaki iki cümle de doğru.",
+      ],
+      [
+        1,
+        "Soldaki tek K harfi kırmızı topu gösteriyor. Artık “Her top mavi” diyemeyiz. Yanında hâlâ dört mavi top var.",
+      ],
+      [
+        5,
+        "Son M de kayboldu. Artık bir tane bile mavi top gösteremiyoruz. İkinci cümle de yanlış oldu.",
+      ],
     ],
-    uses: "Bir oyunda kapının açılması için her anahtarın bulunması gerekebilir. Eksik bir anahtar bulunca aramayı durdurabilirsin.",
+    terms: [
+      [
+        "Önerme",
+        "Doğru ya da yanlış diyebildiğimiz söz. “Top mavi” bir önermedir.",
+        "proposition",
+      ],
+      [
+        "Her",
+        "Hepsine tek tek bakarız. Sözümüzün doğru olması için hepsinin uyması gerekir.",
+        "every",
+      ],
+      [
+        "En az biri",
+        "Uyan tek bir top bulsan yeter. Daha çok top da uyabilir.",
+        "at least one",
+      ],
+      [
+        "Karşı örnek",
+        "Bir sözün her zaman doğru olmadığını gösteren örnek. Burada tek kırmızı top bile “Her top mavi” sözünü çürütür.",
+        "counterexample",
+      ],
+    ],
+    uses: "Bir oyunda kapının açılması için üç anahtar da çantanda olmalı. Oyun bir anahtarın eksik olduğunu görür görmez ötekileri saymadan kapıyı kapalı tutabilir.",
     sources: [
       [
         "Stanford · Aristoteles’in mantığı",
@@ -195,7 +224,7 @@ export const engineering: Topic[] = [
         why:
           n === 0
             ? "İki toplulukta ortak oyuncak yok. Sayıları doğrudan toplayabilirsin."
-            : "İki çemberin ortasındaki her kırmızı top iki özelliği de taşıyor. Her birinden bir fazla sayımı çıkardık.",
+            : "Ortadaki kırmızı topları iki kez saydık. Her biri için toplamdan bir çıkardık.",
         art:
           circle(184, 106, 82, "none", red, 3) +
           circle(296, 106, 82, "none", blue, 3) +
@@ -210,12 +239,41 @@ export const engineering: Topic[] = [
           dots(n, (i) => circle(240, 74 + 32 * i, 12, red)),
       }),
     },
-    quiz: [
-      "Üç kişi satranç, dört kişi basketbol oynuyor. İki kişi her iki oyunu da oynuyor. Kaç kişi var?",
-      "5",
-      "7",
-      "9",
-      "3 + 4 = 7 kayıtta aynı iki kişi ikinci kez geçer. 7 − 2 = 5 kişi kalır.",
+    explore: [
+      [
+        0,
+        "Solda üç kırmızı kare, sağda üç mavi top var. Ortada hiç oyuncak yok. Altı farklı oyuncak sayıyoruz.",
+      ],
+      [
+        1,
+        "Ortadaki kırmızı top iki çemberin de içinde. Onu bir kere sayınca iki kare, bir kırmızı top, iki mavi top var.",
+      ],
+      [
+        3,
+        "Üç topun üçü de hem kırmızı hem yuvarlak. İki çemberde de aynı oyuncaklar var. Toplam üç oyuncak görüyoruz.",
+      ],
+    ],
+    terms: [
+      [
+        "Küme",
+        "Bir kurala uyan nesnelerin grubu. Soldaki çemberde kırmızı olanların hepsi var.",
+        "set",
+      ],
+      [
+        "Eleman",
+        "Gruba giren her bir nesne. Bir kırmızı kare soldaki kümenin elemanıdır.",
+        "element",
+      ],
+      [
+        "Kesişim",
+        "İki grupta da yer alan nesneler. Burada çemberlerin ortak kısmındaki toplar.",
+        "intersection",
+      ],
+      [
+        "Birleşim",
+        "Gruplardan en az birinde bulunan tüm nesneler. Aynı oyuncağı bir kez alırız.",
+        "union",
+      ],
     ],
     uses: "Bir veri tabanında iki listeden tek bir müşteri listesi çıkarırken aynı kişinin kimliği bir kez tutulur. Aynı adı taşıyan farklı kişiler de olabilir.",
     sources: [biography("Cantor"), logic],
@@ -274,12 +332,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Düğme basılı değil. DEĞİL (düğme basılı) ne olur?",
-      "1",
-      "0",
-      "2",
-      "Düğme basılı önermesi yanlış, yani 0. DEĞİL bunu 1 yapar.",
+    explore: [
+      [
+        1,
+        "Sarı satırda A ve B sıfır. Sıra gelmedi, kaydırak da dolu. İki koşul da sağlanmayınca VE ve VEYA sıfır veriyor.",
+      ],
+      [
+        3,
+        "A şimdi 1. Sıra geldi ama kaydırak hâlâ dolu. Tek koşul gerçekleştiği için VEYA 1 oldu, VE ise 0 kaldı.",
+      ],
+      [
+        4,
+        "Kaydırak da boşaldı. İki koşul birlikte sağlandığı için VE artık 1. B doğru olduğundan DEĞİL B yanlış.",
+      ],
+    ],
+    terms: [
+      [
+        "Koşul",
+        "Bir iş için aradığımız durum. A sıranın sana gelmesini, B kaydırağın boş olmasını anlatır.",
+        "condition",
+      ],
+      [
+        "VE",
+        "İki koşul da doğruysa sonuç 1 olur. Kaydırağa binmek için bu kuralı kullanıyoruz.",
+        "AND",
+      ],
+      [
+        "VEYA",
+        "Koşullardan biri bile doğruysa sonuç 1 olur. İkisi birlikte doğru olunca da sonuç 1 kalır.",
+        "OR",
+      ],
+      [
+        "DEĞİL",
+        "Doğruyu yanlışa, yanlışı doğruya çevirir. DEĞİL B, kaydırağın dolu olması demek.",
+        "NOT",
+      ],
     ],
     uses: "Bir programda “ne yağmur ne kar var” koşulunu, “yağmur VEYA kar var” ifadesinin tersini alarak yazabilirsin. İki yazımı dört satırda karşılaştırarak eşdeğerliği kanıtlarsın.",
     sources: [biography("Boole"), nand(1)],
@@ -336,12 +423,36 @@ export const engineering: Topic[] = [
         }),
       }),
     },
-    quiz: [
-      "Beş bağımsız ışıkla kaç farklı desen kurabilirsin?",
-      "32",
-      "10",
-      "25",
-      "Dört ışıkta 16 desen vardır. Beşinci ışık bunların her birine iki seçenek getirir.",
+    explore: [
+      [
+        1,
+        "Tek ışık sönükse 0, yanıyorsa 1 diyoruz. Soldaki 0 ile “bekle”, sağdaki sarı 1 ile “gel” haberini verebilirsin.",
+      ],
+      [
+        2,
+        "Şimdi her kutuda iki ışık var. Yalnız sağdakinin yandığı 01 ile yalnız soldakinin yandığı 10 farklı haberler taşıyabilir.",
+      ],
+      [
+        3,
+        "Üst sıradaki dört desende ilk ışık sönük. Altta aynı desenlerin başında sarı bir ışık var. Böylece sekiz desen oldu.",
+      ],
+    ],
+    terms: [
+      [
+        "Bit",
+        "Yalnızca iki değerden birini tutan yer. Bir ışığı sönükse 0, yanıyorsa 1 diye okuyoruz.",
+        "bit",
+      ],
+      [
+        "Desen",
+        "Işıkların sırasıyla nasıl göründüğü. Her kutu farklı bir deseni gösterir.",
+        "bit pattern",
+      ],
+      [
+        "Bağımsız",
+        "Işıklar bağımsızsa birini yakıp söndürürken diğerlerine dokunman gerekmez.",
+        "independent",
+      ],
     ],
     uses: "Günümüzde sekiz bitlik gruba bayt denir. Bir bayt 256 farklı işaret taşıyabilir. Bir işaretin harf mi sayı mı olduğunu, okuyan programın kullandığı kural belirler.",
     sources: [
@@ -409,12 +520,36 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Kutuların altında 0101 yazıyor. Kaç elma var?",
-      "5",
-      "10",
-      "4",
-      "Dörtlük ve birlik kutu dolu. 4 + 1 = 5.",
+    explore: [
+      [
+        1,
+        "Yalnız sağdaki kutu dolu. Altındaki 1, elmanın orada olduğunu gösteriyor. Öteki kutular boş olduğu için altlarında 0 var.",
+      ],
+      [
+        7,
+        "Dolu kutulardaki kırmızı elmaları sağdan başlayarak say. Bir elmaya iki ve dört ekleyince yedi ediyor. Alttaki sıra 0111.",
+      ],
+      [
+        8,
+        "Bir elma daha geldi. Sekiz elmanın hepsi soldaki büyük kutuya sığdığı için altta yalnız en solda 1 var.",
+      ],
+    ],
+    terms: [
+      [
+        "Kapasite",
+        "Kutunun tam dolduğunda alacağı elma sayısı. Üstteki sayı bunu gösterir.",
+        "capacity",
+      ],
+      [
+        "Basamak",
+        "Yazdığın sayıda her işaretin bulunduğu yer. Burada her kutunun altında bir basamak var.",
+        "digit position",
+      ],
+      [
+        "İkilik sayı",
+        "Yalnız 0 ve 1 ile yazılan sayı. Her sola gidişte dolu kutunun değeri ikiye katlanır.",
+        "binary number",
+      ],
     ],
     uses: "Bir aygıt sekiz biti işaretsiz sayı olarak okuyorsa en küçük değer 0, en büyük değer 255 olur. Sıfır da bir desen kullanır.",
     sources: [biography("Leibniz"), nand(2)],
@@ -471,12 +606,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Eşik 4 volt olsaydı, 3 voltta lamba ne yapardı?",
-      "Sönük kalırdı.",
-      "Yanardı.",
-      "Yanıp sönerdi.",
-      "Yeni eşik 4 volt. 3 volt bu sınırın altındadır.",
+    explore: [
+      [
+        2,
+        "Mavi çubuk kırmızı çizgiye ulaşmadı. Kırmızı anahtarın ucu üstteki noktaya değmiyor. Akım geçemediği için lamba sönük.",
+      ],
+      [
+        3,
+        "Mavi çubuk 3 volt çizgisine değdi. Anahtar iki noktayı bağladı. Akımın izleyeceği yol tamamlanınca lamba yandı.",
+      ],
+      [
+        5,
+        "Mavi çubuk eşiği aştı. Model yalnız iki durum gösterdiği için 5 voltta da aynı yanan lambayı ve 1 değerini görüyorsun.",
+      ],
+    ],
+    terms: [
+      [
+        "Akım",
+        "Elektrik yüklerinin hareketi. Bu devrede lambadan akım geçebilmesi için yolun tamamlanması gerekiyor.",
+        "electric current",
+      ],
+      [
+        "Gerilim (V)",
+        "İki nokta arasındaki elektriksel fark. Volt bunun ölçü birimi, V de kısaltması.",
+        "voltage",
+      ],
+      [
+        "Kapı",
+        "Transistörün akım geçişini yönettiğimiz ucu. Mavi çubuk bu uçtaki gerilimi gösterir.",
+        "gate",
+      ],
+      [
+        "Eşik",
+        "Modelde lambanın yanmaya başladığı sınır. Her transistör için 3 volt olması gerekmez.",
+        "threshold voltage",
+      ],
     ],
     uses: "Gerçek transistör bir anda kusursuz anahtara dönüşmez. Devre tasarımcıları gerilim aralıklarını seçerken gürültüye ve ısınmaya pay bırakır.",
     sources: [
@@ -522,7 +686,7 @@ export const engineering: Topic[] = [
             (s >> 1) +
             " çift, " +
             (s % 2) +
-            " tek kaldı. Elde solda, sonuç biti sağda.",
+            " tek kaldı. Şekilde elde üstte, kalan altta. İkilik sayıyı yazarken eldeyi sola koyarız.",
           art:
             ["A", "B", "Gelen elde"]
               .map(
@@ -549,12 +713,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "A = 0, B = 1 ve gelen elde = 1. Elde ve kalan sırasıyla nedir?",
-      "1 ve 0",
-      "0 ve 1",
-      "1 ve 1",
-      "İki tane 1 bir çift oluşturur. Çift sola geçer, geride tek kalmaz.",
+    explore: [
+      [
+        4,
+        "Yalnız A girişinde 1 var. Tek bir taşla çift kuramayız. Üstteki mavi kutuda elde 0, altında tek kalan taş için 1 var.",
+      ],
+      [
+        6,
+        "B de bir taş getirdi. İki taşla bir çift kurduk. Mavi kutuda 1 çift, altta 0 tek var. İkilik düzende bunu 10 diye yazarız.",
+      ],
+      [
+        7,
+        "Gelen elde de 1 oldu. Üç taşın ikisi çift oluşturdu, biri arttı. Üstte ve altta 1 görüyoruz.",
+      ],
+    ],
+    terms: [
+      [
+        "Giriş",
+        "Devreye verdiğimiz değer. A ve B, topladığımız iki sayının aynı konumdaki bitleridir.",
+        "input",
+      ],
+      [
+        "Gelen elde",
+        "Sağ komşu basamaktaki bir çiftin burada sayılan değeri. Çift varsa 1, yoksa 0 gelir.",
+        "carry-in",
+      ],
+      [
+        "Elde",
+        "Bu basamakta bir çift kurunca soldaki basamağa aktarılan 1.",
+        "carry-out",
+      ],
+      [
+        "Kalan",
+        "Çift oluşturduktan sonra bu basamakta kalan teklerin sayısı. Ya 0 ya 1 olur.",
+        "sum bit",
+      ],
     ],
     uses: "A XOR B sonucuna D diyelim. Gelen elde C ise kalan D XOR C, yeni elde (A VE B) VEYA (D VE C) olur. Sekiz olasılığı da deneyerek iki formülü sınayabilirsin.",
     sources: [
@@ -617,12 +810,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "4 adresinden 9 okudun. Oraya 7 yazdın. Sonra 4 adresinden kaç okursun?",
-      "7",
-      "4",
-      "9",
-      "Yeni içerik öncekinin yerini alır. Adres içeriğin yerini gösterir.",
+    explore: [
+      [
+        0,
+        "İlk çekmecenin üstünde 0 yazıyor. İçinde üç taş var. Mavi kutuda gördüğümüz 3, taşların sayısı.",
+      ],
+      [
+        1,
+        "Çerçeve ikinci çekmeceye kaydı. Adresi 1, içi boş. Bu yüzden alttaki kutuda 0 yazıyor.",
+      ],
+      [
+        2,
+        "Üçüncü çekmeceye 2 adresiyle ulaştık. İçindeki beş taşı okurken ilk çekmecedeki üç taş yerinde kaldı.",
+      ],
+    ],
+    terms: [
+      [
+        "Bellek",
+        "Bir bilgiyi daha sonra bulabilmek için sakladığımız yer. Her çekmece bellekteki bir gözü gösterir.",
+        "memory",
+      ],
+      [
+        "Adres",
+        "Hangi çekmeceyi açacağını gösteren numara. Burada soldaki ilk çekmece 0 numaralı.",
+        "address",
+      ],
+      [
+        "Değer",
+        "Seçilen yerde saklanan bilgi. Bu örnekte çekmecenin içindeki taş sayısı.",
+        "value",
+      ],
+      [
+        "Okuma",
+        "Bir yerdeki değeri değiştirmeden öğrenme. Mavi kutu okuduğumuz değeri gösterir.",
+        "read operation",
+      ],
     ],
     uses: "Dört adresi 00, 01, 10, 11 olarak iki bitle seçebilirsin. Her çekmecenin kaç bit sakladığı ayrı bir karardır.",
     sources: [
@@ -686,12 +908,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Yazmaca 6 koy, bir artır, bir artır, yazdır. Ne görünür?",
-      "8",
-      "7",
-      "6",
-      "6 önce 7, ardından 8 olur. Yazdırma son değeri dışarı yollar.",
+    explore: [
+      [
+        1,
+        "Sarı kart “3 koy” diyor. İşlemcinin içindeki saklama gözüne 3 yazıldı. Ekrana henüz bir şey gönderilmedi.",
+      ],
+      [
+        2,
+        "İkinci komut 1 ekledi. Yazmaçta 4 var. Yazdırma komutu henüz çalışmadığı için Ekran kutusunda yalnız bir çizgi var.",
+      ],
+      [
+        3,
+        "Sarı kart şimdi “Yazdır” diyor. İşlemci 4 sayısını ekrana gönderdi. Yazmaçtaki 4 de yerinde kaldı.",
+      ],
+    ],
+    terms: [
+      [
+        "Komut",
+        "Makineye yapmasını söylediğimiz tek iş. Her kart bir komutu gösteriyor.",
+        "instruction",
+      ],
+      [
+        "Program",
+        "Makinenin hangi işleri hangi sırayla yapacağını anlatan komutlar.",
+        "program",
+      ],
+      [
+        "İşlemci (CPU)",
+        "Bilgisayarın komutları alıp yerine getiren parçası.",
+        "central processing unit",
+      ],
+      [
+        "Yazmaç",
+        "İşlemcinin içindeki küçük saklama yeri. Bu program 3 sayısını ve sonra yeni sonucu burada tutar.",
+        "register",
+      ],
     ],
     uses: "Atlas-8 öğretim işlemcisinde bu deney gerçekten dört komut yürütür. Gerçek işlemcilerde birkaç komutun hazırlıkları örtüşebilir. Bir komutun süresi her zaman tek saat darbesi değildir.",
     sources: [museum(1945), nand(5)],
@@ -754,12 +1005,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "MOV R0, 12 komutu Atlas-8’de hangi üç bayttır?",
-      "1 0 12",
-      "12 0 1",
-      "1 12 0",
-      "İlk bayt 1 ile işi, ikinci 0 ile ilk yazmacı, son bayt 12 ile değeri belirtir.",
+    explore: [
+      [
+        1,
+        "İş kutusunda 00000001 yazıyor. Bu makine için anlamı “koy”. Ortadaki sekiz sıfır, ilk saklama gözünü seçiyor.",
+      ],
+      [
+        5,
+        "Şimdi 5 koyuyoruz. Sağdaki 00000101, alttaki sarı 5 ile aynı sayı. Bir 4 ve bir 1 birlikte 5 eder.",
+      ],
+      [
+        6,
+        "Bu kez 4 ile 2 birleşip 6 etti. Yalnız Değer kutusu 00000110 oldu. İş de sayıyı koyduğumuz yer de aynı kaldı.",
+      ],
+    ],
+    terms: [
+      [
+        "Bayt",
+        "Yan yana sekiz bit. Burada her biri 0 ile 255 arasında bir sayı tutuyor.",
+        "byte",
+      ],
+      [
+        "MOV",
+        "Bir değeri belirtilen yere koyan komut. İlk kutudaki sayı bu işin kodu.",
+        "move instruction",
+      ],
+      [
+        "R0",
+        "İşlemcinin içindeki ilk saklama gözünün adı. Adındaki 0 hangi gözü kullanacağımızı söyler.",
+        "register zero",
+      ],
+      [
+        "Çıktı",
+        "Programın bize gösterdiği bilgi. Burada OUT komutu R0 içindeki sayıyı ekrana gönderir.",
+        "output",
+      ],
     ],
     uses: "İki işlemci aynı komutun adını tanısa bile kodlamaları farklı olabilir. Derlenmiş bir programı taşırken hedef işlemcinin komut kümesine bakarız.",
     sources: [
@@ -813,12 +1093,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "puan 6 iken puan = puan + puan çalıştı. Değer ne oldu?",
-      "12",
-      "6",
-      "18",
-      "Sağdaki iki okuma da eski değer olan 6’yı verir. 6 + 6 hesaplanır ve tek seferde yazılır.",
+    explore: [
+      [
+        0,
+        "Soldaki 4, tas adını verdiğimiz yerde duruyor. Hiç taş eklemediğimiz için sağdaki kutuda da 4 var.",
+      ],
+      [
+        1,
+        "Ortadaki +1 bir taş daha geldiğini anlatıyor. Değişkenin adı hâlâ tas, bu adla sakladığımız sayı 5 oldu.",
+      ],
+      [
+        3,
+        "Bu deneme de 4 ile başladı. Önce 4 ile 3 toplandı. Sonra tas adıyla 7 saklandı. Altta print bu yeni sayıyı gösteriyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Değişken",
+        "Bir değeri saklamak ve sonra bulmak için kullandığımız ad. Bu örnekte adı tas.",
+        "variable",
+      ],
+      [
+        "let",
+        "Atlas dilinde yeni bir değişkene ad verip ilk değerini koymak için kullandığımız sözcük.",
+        "variable declaration",
+      ],
+      [
+        "= işareti",
+        "Bu kodda “sağdakini hesapla, sonucu soldaki adla sakla” demek.",
+        "assignment operator",
+      ],
+      [
+        "print(tas)",
+        "Parantez içinde hangi bilgiyi görmek istediğimizi söylüyoruz. Bu satır tas değişkeninin değerini ekrana yazdırır.",
+        "print the stone count",
+      ],
     ],
     uses: "Aynı değişken bellekte veya işlemcinin bir yazmacında tutulabilir. Bir ad, değer değiştikçe sabit bir adresi garanti etmez.",
     sources: [
@@ -867,12 +1176,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "if b içindeki tek satır 5, dışındaki satır 9 yazdırıyor. b sıfırken ne görünür?",
-      "9",
-      "5 9",
-      "Hiçbir şey",
-      "Sıfır içteki satırı atlatır. Dıştaki satır her iki durumda da çalışır.",
+    explore: [
+      [
+        0,
+        "Mavi kutudaki 0, bilet olmadığını söylüyor. Renkli yol alttan geçiyor. Kapıyı atlayıp yalnız buluşma için 2 yazdık.",
+      ],
+      [
+        1,
+        "Bir bilet kapıyı açtı. Renkli yol yukarıdan geçiyor. Önce geçiş için 1, ardından buluşma için 2 yazdık.",
+      ],
+      [
+        3,
+        "Üç biletle de aynı yolu izledik. Program bileti bir kez kontrol ettiği için çıktıda yine tek bir 1 var.",
+      ],
+    ],
+    terms: [
+      [
+        "b",
+        "Bilet sayısına verdiğimiz kısa ad. Mavi kutu bu sayıyı gösterir.",
+        "ticket count",
+      ],
+      [
+        "if",
+        "Sıradaki işi yapıp yapmayacağımızı belirler. Bu örnekte en az bir bilet varsa kapıdan geçeriz.",
+        "if statement",
+      ],
+      [
+        "end",
+        "Burada koşula bağlı işlerin bittiği yer. Ardındaki buluşma adımı herkese açık.",
+        "end of the block",
+      ],
+      [
+        "Dallanma",
+        "Bir koşulun sonucuna göre yollardan birini seçme. Şekilde seçilen yol renkli.",
+        "branching",
+      ],
     ],
     uses: "Bir işlemci koşula göre sıradaki komutun adresini değiştirebilir. Bir kapının açılma kuralını sınarken hem geçişi hem reddi ayrı ayrı denemek gerekir.",
     sources: [algol, language("control-flow", "Koşullar")],
@@ -922,12 +1260,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "6’dan başlayıp her turda 2 çıkarırsan sıfıra kadar kaç tur çalışır?",
-      "3",
-      "4",
-      "6",
-      "6’dan 4’e, 4’ten 2’ye ve 2’den 0’a inersin. Sıfırda tur başlamaz.",
+    explore: [
+      [
+        0,
+        "Yalnızca sarı basamak var. Daha ilk adımı atmadan 0 gördüğümüz için sayı yazdırmadan durduk.",
+      ],
+      [
+        1,
+        "Bir basamak yukarıdan başladık. Önce 1 yazdık, bir basamak indik. Sarı 0’a gelince durduk.",
+      ],
+      [
+        4,
+        "Dört yeşil basamağı soldan sağa izle. Her inişten önce bulunduğumuz sayıyı yazdık. Sıra 4, 3, 2, 1 oldu.",
+      ],
+    ],
+    terms: [
+      [
+        "n",
+        "Üzerinde durduğumuz basamağın sayısı. Her inişte bir azalıyor.",
+        "current step number",
+      ],
+      [
+        "Döngü",
+        "Bir işi aynı kuralla tekrarlama. Burada sayı yazıp bir basamak iniyoruz.",
+        "loop",
+      ],
+      [
+        "Tur",
+        "Tekrar edilen işin bir kez yapılması. Dört basamak dört tur sürüyor.",
+        "iteration",
+      ],
+      [
+        "while n",
+        "Her turun başında n değerine bak. Bu dilde n sıfıra gelince döngüden çık.",
+        "while n is nonzero",
+      ],
     ],
     uses: "Bitişi kanıtlamak için her turda azalan, sıfırın altına inmeyen bir tam sayı bulabiliriz. Burada kalan basamak sayısı bu işi görür.",
     sources: [
@@ -987,12 +1354,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "fn ekle(x) = x + 3 tanımlı. ekle(ekle(1)) ne döndürür?",
-      "7",
-      "4",
-      "6",
-      "İç çağrı 1 + 3 = 4 verir. Dış çağrı bu sonucu alıp 4 + 3 = 7 hesaplar.",
+    explore: [
+      [
+        1,
+        "Bir çift eldiveni iki noktayla gösterdik. Üstteki sol el, alttaki sağ el için. Birer taneden toplam iki eldiven var.",
+      ],
+      [
+        3,
+        "Üç çift yan yana. Üst sırada üç, altta üç eldiven var. İki sırayı topladığımız için iki(3) bize 6 veriyor.",
+      ],
+      [
+        0,
+        "Hiç çift gelmeyince iki sıra da boş kaldı. Aynı toplama kuralı yine işliyor. Sıfırla sıfırı toplarsak sonuç 0.",
+      ],
+    ],
+    terms: [
+      [
+        "Fonksiyon",
+        "Bir adla tekrar kullanabileceğimiz işlem. Burada iki adlı işlem çiftlerden eldiven sayısını buluyor.",
+        "function",
+      ],
+      [
+        "x",
+        "Çift sayısının yerini tutan harf. x + x yazınca aynı sayı iki kez toplanır.",
+        "parameter",
+      ],
+      [
+        "iki(3)",
+        "Adı iki olan işlemi 3 sayısıyla çalıştır demek. İşlemi böyle başlatmaya çağrı diyoruz.",
+        "call the function with 3",
+      ],
+      [
+        "Dönüş değeri",
+        "İşlemin çağrıldığı yere verdiği yanıt. Örneğin üç çift için 6.",
+        "return value",
+      ],
     ],
     uses: "Atlas-8’de CALL geri dönüş adresini saklar. RET bu adresi kullanır. Böylece aynı fonksiyon farklı yerlerden çağrılınca her defasında doğru satıra dönülür.",
     sources: [
@@ -1055,12 +1451,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "print(25) içindeki iki rakam kaç sayı parçası oluşturur?",
-      "1",
-      "2",
-      "4",
-      "2 ile 5 bitişik yazılınca derleyici bunları tek bir 25 sayısı olarak okur.",
+    explore: [
+      [
+        9,
+        "Üstteki print(9) dört parçadan oluşuyor. Bunlar print, açılan parantez, 9 ve kapanan parantez. Mavi kutularda üç komut var.",
+      ],
+      [
+        10,
+        "10 iki rakamla yazılıyor ama tek bir sayı. Bu yüzden üstte yine dört parça, altta altı kutu var.",
+      ],
+      [
+        99,
+        "Sarı kutuda şimdi 99 var. Sayı tek bayta sığdığı için komutların yerleri değişmedi. Program yine altı bayt tutuyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Derleyici",
+        "Yazdığımız programı başka bir dile çeviren program. Burada mavi kutulardaki komutları üretir.",
+        "compiler",
+      ],
+      [
+        "Parça",
+        "Yazıyı okurken bir bütün saydığımız sayı, sözcük ya da işaret. 99 tek parçadır.",
+        "token",
+      ],
+      [
+        "Bayt",
+        "Sekiz tane 0 veya 1’den oluşan grup. Her alt kutu bir grubun sayı değerini gösterir.",
+        "byte",
+      ],
+      [
+        "MOV, OUT, HALT",
+        "Sırasıyla sayıyı sakla, ekrana yaz ve dur. Makine bu üç işi yapıyor.",
+        "move, output, halt",
+      ],
     ],
     uses: "İyi bir derleyici aynı sonucu daha az işlemle üretebilir. Örneğin 2 + 3 ifadesini çeviri sırasında 5 yaparsa işlemci her çalıştırmada toplamak zorunda kalmaz.",
     sources: [museum(1952), nand(6)],
@@ -1106,12 +1531,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir baytta n + 2 saklamak için en büyük güvenli n kaçtır?",
-      "253",
-      "254",
-      "255",
-      "253 + 2 tam 255 eder. Daha büyük bir girdide saklanacak değer en az 256 olur.",
+    explore: [
+      [
+        250,
+        "Sayaç 250 kişide. Bir kişi daha geldi. Beklediğimiz 251 ile makinenin verdiği 251 yan yana. Bu deneme doğru çıktı.",
+      ],
+      [
+        254,
+        "İki kutuda da 255 var. Bir baytla saklayabildiğimiz en büyük sayıya geldik. Henüz onu aşmadık.",
+      ],
+      [
+        255,
+        "Bir kişi daha geldiğinde 256 bekledik. Sekiz yere sığmayan soldaki 1 kayboldu. Kırmızı kutuda kalan sekiz sıfırın değeri 0.",
+      ],
+    ],
+    terms: [
+      [
+        "Test",
+        "Seçtiğimiz bir durumda programı çalıştırıp verdiği yanıtı beklediğimiz yanıtla karşılaştırma.",
+        "test",
+      ],
+      [
+        "≠",
+        "İki yanındaki değerler birbirinden farklı. Örneğin 256 ≠ 0.",
+        "not equal to",
+      ],
+      [
+        "Taşma",
+        "Sonuç ayrılan yere sığmadığında olur. Bu makinede en sağdaki sekiz bit kalır.",
+        "overflow",
+      ],
+      [
+        "Karşı örnek",
+        "Bir kuralın her zaman doğru olamayacağını gösteren tek bir durum. Burada sayaç 255 iken bir kişi daha geliyor.",
+        "counterexample",
+      ],
     ],
     uses: "Bir döngü için her tur başında doğru kalan bir özellik buluruz. Buna değişmez denir. Örneğin bir sepete tek tek taş aktarırken iki sepetin toplamı değişmez. Ayrıca işlemin bittiğini ayrı göstermeliyiz.",
     sources: [
@@ -1179,12 +1633,36 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Yığına K ve L ekle. Birini al, M ekle ve yine birini al. Hangi harf kaldı?",
-      "K",
-      "L",
-      "M",
-      "İlk alışta L gider. M onun yerine gelir ve ikinci alışta M gider. K en altta kaldı.",
+    explore: [
+      [
+        0,
+        "A ilk geldiği için solda sıranın başında. Tabakları da A’dan başlayarak dizdik. Bu yüzden A en altta, son gelen E en üstte.",
+      ],
+      [
+        1,
+        "Soluk kutular çıkanları gösteriyor. Kuyruktan ilk gelen A ayrıldı. Yığından ise üstteki E tabağını aldık.",
+      ],
+      [
+        4,
+        "Dörder öğe çıktı. Kuyrukta sona gelen E bekliyor. Yığında öteki tabakların altında kalmış olan A duruyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Öğe",
+        "Sakladığımız şeylerden biri. Burada her öğeyi bir harf gösteriyor.",
+        "item",
+      ],
+      [
+        "Kuyruk (FIFO)",
+        "Yeni gelenin en arkaya geçtiği, öndekinin ilk çıktığı sıra.",
+        "queue (first in, first out)",
+      ],
+      [
+        "Yığın (LIFO)",
+        "Üste ekleyip üstten aldığımız dizi. En son koyduğumuz tabak ilk çıkar.",
+        "stack (last in, first out)",
+      ],
     ],
     uses: "Bir yazı düzenleyicinin geri alma geçmişi yığın gibi çalışabilir. Yazıcıya gönderilen belgeler ise geliş sırasına göre işleniyorsa bir kuyruk oluşturur.",
     sources: [lisp, princeton("13stacks", "Kuyruk ve yığın")],
@@ -1249,12 +1727,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "2, 8, 4 dizisinde 4 ararken ortadaki 8’e bakıp sağ tarafı eleyebilir misin?",
-      "Hayır, dizi sıralı değil.",
-      "Evet, çünkü 4 küçük.",
-      "Evet, çünkü üç sayı var.",
-      "4 sağda duruyor. Dizi sıralı olmadığında sağdakilerin 8’den büyük olduğunu söyleyemezsin.",
+    explore: [
+      [
+        8,
+        "Önce ortadaki kapıya baktık. Numarası tam aradığımız 8. Alttaki sırada yalnızca 8 var, başka kapıya bakmadık.",
+      ],
+      [
+        12,
+        "8 küçük kaldı. Soldaki kapıların hepsi daha da küçük. Sağda kalan üç kapının ortasına bakınca 12’yi bulduk.",
+      ],
+      [
+        9,
+        "8’in sağına, sonra 12’nin soluna baktık. Geriye bir tek 10 kaldı. O da büyük geldi. 9 yazan kapı yok.",
+      ],
+    ],
+    terms: [
+      [
+        "Algoritma",
+        "Bir işi nasıl tamamlayacağımızı adım adım söyleyen tarif.",
+        "algorithm",
+      ],
+      [
+        "Sıralı dizi",
+        "Belli bir kurala göre yan yana koyduğumuz öğeler. Burada kapı numaraları sağa doğru büyüyor.",
+        "sorted array",
+      ],
+      [
+        "Eleme",
+        "Cevabın olamayacağı yerleri aramadan çıkarma. Numaralar sıralı olunca bir kerede birçok kapıyı eleyebiliriz.",
+        "elimination",
+      ],
+      [
+        "İkili arama",
+        "Ortadaki sayıyı kontrol etme ve gerekirse kalan iki taraftan yalnız birinde aramayı sürdürme.",
+        "binary search",
+      ],
     ],
     uses: "Negatif olmayan sol ve sağ konumların ortasını bulurken önce sağdan solu çıkar. Farkın yarısını aşağı yuvarla ve sola ekle. Böylece iki büyük konumu toplarken oluşabilecek taşmayı önlersin.",
     sources: [
@@ -1325,12 +1832,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Altı kişi tokalaşmışken yedinci kişi geldi. Kaç yeni tokalaşma olur?",
-      "6",
-      "7",
-      "21",
-      "Yedinci kişinin karşısında altı kişi var. 21, eskileri de içerir.",
+    explore: [
+      [
+        2,
+        "İki noktayı birleştiren tek kırmızı çizgi var. İki kişi de el uzatıyor ama birlikte yalnız bir kez tokalaşıyorlar.",
+      ],
+      [
+        4,
+        "Üç eski tokalaşmayı kahverengi çizgilerle gösterdik. Son gelen herkesle tokalaştığı için üç kırmızı çizgi daha var. Toplam 6.",
+      ],
+      [
+        8,
+        "Son gelen kişi 7 kişiyle tokalaştı. 21 eski çizgiye 7 çizgi eklendi. Kişi sayısı ikiye katlanınca tokalaşma 6’dan 28’e çıktı.",
+      ],
+    ],
+    terms: [
+      [
+        "n",
+        "Bu hesapta odadaki kişi sayısının yerini tutan harf.",
+        "input size",
+      ],
+      [
+        "T(n)",
+        "n kişi olduğunda gereken işlem sayısı. Bu örnekte bir tokalaşma bir işlem.",
+        "operation count",
+      ],
+      [
+        "O(n²)",
+        "Büyük gruplarda işlem sayısı, n × n sayısının sabit bir katını aşmaz. Burada o katı 1 seçebiliriz.",
+        "quadratic upper bound",
+      ],
+      [
+        "Θ(n²)",
+        "İşlem sayısı büyük n değerlerinde n × n sayısının iki sabit pozitif katı arasında kalır. Burada dörtte biri ile tamamı arasında.",
+        "tight quadratic bound",
+      ],
     ],
     uses: "Büyük O tek başına saniye vermez. Bir programın neyi saydığını da belirtmek gerekir. Tüm kayıt çiftlerini karşılaştırmakla her kayda bir kez bakmak, kayıtlar arttıkça farklı maliyetler doğurur.",
     sources: [
@@ -1375,7 +1911,7 @@ export const engineering: Topic[] = [
         return {
           result: n + "! = " + v,
           why: n
-            ? "Her çağrıda kitap sayısı bir azalır. Sıfıra varınca cevap döner. Son dönüşte " +
+            ? "Her adımda kalan kitap sayısı bir azalır. Sıfıra varınca cevap döner. Son dönüşte " +
               n +
               " × " +
               answers[n - 1] +
@@ -1403,12 +1939,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "4 farklı kitabın ilkini seçtik. Kalanları dizmenin kaç yolu var?",
-      "6",
-      "24",
-      "3",
-      "Kalan 3 kitabın 3! = 3 × 2 × 1 = 6 sıralanışı var. İlk seçim de değişseydi 24 olurdu.",
+    explore: [
+      [
+        0,
+        "Sarı kutuda 1 yazıyor. Hiç kitap yokken rafı boş bırakabiliriz. Bunu yapmanın tam bir yolu var. Daha küçük bir iş kalmadı.",
+      ],
+      [
+        2,
+        "İlk yere iki kitaptan birini seçebiliriz. Kalan tek kitabı dizmenin bir yolu var. Üst sırada 2 × 1 işleminin sonucu 2.",
+      ],
+      [
+        3,
+        "Üç kitaptan birini başa koyduk. Her seçimde iki kitap kalıyor. İkinci satırdaki 2 ile 3’ü çarpınca 6 farklı diziliş bulduk.",
+      ],
+    ],
+    terms: [
+      [
+        "n!",
+        "n faktöriyel diye okunur. n farklı kitabı kaç değişik sırada dizebileceğimizi gösterir.",
+        "n factorial",
+      ],
+      [
+        "Özyineleme",
+        "Aynı tarifi daha küçük bir iş için tekrar kullanma. Burada her seferinde bir kitap azalıyor.",
+        "recursion",
+      ],
+      [
+        "Çağrı ↓",
+        "Mavi kutuları yukarıdan aşağı izle. Her adımda kalan kitaplar için aynı hesabı başlatıyoruz.",
+        "recursive call",
+      ],
+      [
+        "Dönüş ↑",
+        "Önce sarı kutudaki yanıtı alırız. Sonra yukarı doğru her satırda bu yanıtı kitap sayısıyla çarparız.",
+        "return",
+      ],
     ],
     uses: "Her çağrı, dönüşte yapacağı işi genellikle bir yığında bekletir. Çok derin çağrılar yeri tüketebilir. Aynı faktöriyel hesabı, çarpanı birer artıran bir döngüyle de yapılabilir.",
     sources: [lisp, algol],
@@ -1468,12 +2033,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Yedi farklı kartta pivot hep en büyükse ilk ayırmadan sonra kaç kart birlikte kalır?",
-      "6",
-      "3",
-      "7",
-      "Diğer altı kartın tamamı pivottan küçüktür. Bir tarafta altı, diğer tarafta sıfır kart kalır.",
+    explore: [
+      [
+        1,
+        "Sarı 1 en küçük kart. Sola gidebilecek kart yok. Sağda hâlâ altı kartı kendi aralarında sıralamamız gerekiyor.",
+      ],
+      [
+        3,
+        "Sarı 3’ün solunda küçük olan 2 ve 1 var. Kendi aralarında ters duruyorlar. Sağdaki dört kartın da işi bitmedi.",
+      ],
+      [
+        4,
+        "Sarı 4’ü seçince üç küçük kart solda, üç büyük kart sağda kaldı. Aynı ayırma işini şimdi iki küçük grupta yapabiliriz.",
+      ],
+    ],
+    terms: [
+      [
+        "Pivot",
+        "Diğer kartları karşılaştırmak için seçtiğimiz kart. İki sırada da sarıyla gösterilir.",
+        "pivot",
+      ],
+      [
+        "Alt grup",
+        "Ayırdıktan sonra yeniden sıralayacağımız kartlardan oluşan grup. Mavi kartlar bir grup, yeşil kartlar diğer grup.",
+        "partition",
+      ],
+      [
+        "Hızlı sıralama",
+        "Bir kart seçip diğerlerini ona göre ayırma. Her grupta en çok bir kart kalıncaya kadar işlemi tekrarlıyoruz.",
+        "quicksort",
+      ],
+      [
+        "n log n",
+        "n kartı her turda yaklaşık eşit gruplara ayırırsak, tur sayısı kabaca log₂ n olur. Her turda en çok n karta bakarız.",
+        "n times log n",
+      ],
     ],
     uses: "Hep bir öğe elersek 6 + 5 + … + 1 gibi giderek azalan işler yaparız. Bu durumda maliyet Θ(n²) olur. Farklı değerlerde her adımda rastgele ve eş olasılıkla pivot seçilirse beklenen maliyet Θ(n log n) olur.",
     sources: [museum(1960), princeton("23quicksort", "Hızlı sıralama")],
@@ -1567,12 +2161,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Haber A’dan B’ye, B’den C’ye, A’dan da C’ye doğrudan gidebiliyor. C ilk kez kaçıncı dakikada duyar?",
-      "1",
-      "2",
-      "3",
-      "Doğrudan bir kenar yeter. B üzerinden ikinci kez ulaşılması ilk varış zamanını değiştirmez.",
+    explore: [
+      [
+        1,
+        "Haber A’dan çıktı. A’nın doğrudan bağlantısı olan B ve C ilk dakikada sarıya döndü. A ile birlikte üç kişi haberi biliyor.",
+      ],
+      [
+        2,
+        "Hem B hem C haberi D’ye iletti. İki çizgi tek kişiye varıyor. Sarı kutularda D ve E var. Yalnız iki yeni kişi ekledik.",
+      ],
+      [
+        3,
+        "Uçtaki F de haberi duydu. A’dan F’ye giden en kısa yolda üç çizgi var. Her çizgi bir dakika tuttuğu için süre üç dakika.",
+      ],
+    ],
+    terms: [
+      [
+        "Düğüm",
+        "Bağlantı kurabilen bir yer ya da kişi. Bu resimde her harf ayrı bir kişiyi gösteriyor.",
+        "vertex",
+      ],
+      [
+        "Kenar",
+        "İki düğümü doğrudan bağlayan çizgi. Burada haber bir çizgiyi bir dakikada aşıyor.",
+        "edge",
+      ],
+      [
+        "Çizge",
+        "Düğümlerle onları bağlayan kenarların bütünü. Harfler ve çizgiler birlikte kimin kime ulaşabildiğini gösterir.",
+        "graph",
+      ],
+      [
+        "Genişlik öncelikli arama",
+        "Önce bir adımda, sonra iki adımda ulaşılabilenleri bulup böyle devam etme. Yeni ulaşılanlar sarı.",
+        "breadth-first search",
+      ],
     ],
     uses: "Her düğümü kuyruğa ilk girişte işaretleyince bir daha sıraya koymayız. Bu yöntem, bütün kenarların maliyeti aynıysa en kısa yolu bulur. Farklı sürelerde en az adım, en az süre anlamına gelmeyebilir.",
     sources: [
@@ -1593,7 +2216,7 @@ export const engineering: Topic[] = [
     history:
       "Edsger Dijkstra, bir çizgede iki nokta arasındaki en kısa yolu bulma yöntemini yayımladı. Haritadaki uzunlukların toplamını küçültmek istediğimizde aynı yöntemi kullanabiliriz.",
     ask: "Doğrudan giden otobüs dokuz dakika sürüyor. Bir durak değiştirip hiç beklemeden üç ve dört dakikalık iki yolculuk yapmak daha mı hızlı?",
-    idea: "Kenara yazılan süre onun ağırlığıdır. Bir yolun maliyeti ağırlıkların toplamıdır. Dijkstra yönteminde her düğüme şimdiye kadar bulunan en ucuz ulaşımın değerini yazarız. Sürelerin hiçbiri negatif olmamalıdır.",
+    idea: "İki durağı bağlayan çizginin ağırlığı yolculuk süresidir. Dijkstra yönteminde her durağa o ana dek bulduğumuz en kısa süreyi yazarız. Henüz kesinleşmemiş en küçük süreyi seçip sabitleriz. O duraktan geçmek komşu duraklara yolculuğu kısaltıyorsa sürelerini güncelleriz. Süreler sıfır veya daha büyük olmalıdır.",
     worked: [
       "A’da başla. A için süre 0. Doğrudan B’ye 3, C’ye 9 dakika gerekir.",
       "Kesinleşmemiş en küçük değer 3. B’yi kesinleştir.",
@@ -1636,14 +2259,43 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "A’dan B’ye 4, A’dan C’ye 6, B’den C’ye 1 dakika. C’nin ilk kaydı nasıl değişir?",
-      "6’dan 5’e iner.",
-      "6 olarak kalır.",
-      "4’e iner.",
-      "B üzerinden 4 + 1 = 5 dakika sürer. Bu yüzden 6 kaydı iyileşir.",
+    explore: [
+      [
+        4,
+        "A’dan B’ye 3, oradan C’ye 4 dakika. Sarı kutuları toplayınca 7 ediyor. İki araçla gidince 9 dakikalık yoldan 2 dakika kazanıyoruz.",
+      ],
+      [
+        6,
+        "Şimdi B’den C’ye 6 dakika gerekiyor. 3 ile 6 toplamı 9. İki yolun süresi eşitlendiği için ikisi de renkli.",
+      ],
+      [
+        8,
+        "Üst yol 3 ile 8’in toplamı kadar, yani 11 dakika sürüyor. Alt yoldaki 9 daha küçük kaldı. Bu kez doğrudan gidiyoruz.",
+      ],
     ],
-    uses: "Neden en küçüğü kesinleştirebiliriz? Daha ucuz bir yol olsaydı o yolun ilk kesinleşmemiş durağına zaten en fazla o ücretle varabilirdik. Kalan masraflar negatif değilse bu, en küçüğü seçmemizle çelişir.",
+    terms: [
+      [
+        "Düğüm",
+        "Bir yolun başladığı veya bittiği nokta. Burada A, B ve C birer durak.",
+        "vertex",
+      ],
+      [
+        "Ağırlık",
+        "İki durağı bağlayan çizginin üzerindeki sayı. Burada yolun kaç dakika sürdüğünü anlatıyor.",
+        "edge weight",
+      ],
+      [
+        "Maliyet",
+        "Bir yol boyunca karşılaştığımız ağırlıkların toplamı. Burada yolculuğun tamamının kaç dakika sürdüğü.",
+        "path cost",
+      ],
+      [
+        "Kesinleştirme",
+        "Bir durağa daha kısa sürede ulaşılamayacağını belirleme. Bunu yapınca o durağın süresini artık değiştirmeyiz.",
+        "finalizing a distance",
+      ],
+    ],
+    uses: "Daha kısa bir yol olduğunu düşün. O yolun henüz kesinleşmeyen ilk durağına, seçtiğimiz süreden önce varmamız gerekirdi. Oysa bu durağa giden ilk kısmı zaten inceledik ve en küçük süreyi seçtik. Yolun kalanında süre azalmaz.",
     sources: [biography("Dijkstra"), princeton("44sp", "En kısa yollar")],
   },
   {
@@ -1701,12 +2353,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Beşinci basamağa 8, altıncıya 13 farklı yol var. Yedinciye kaç yol vardır?",
-      "21",
-      "13",
-      "104",
-      "Son adım 1 ise altıncıdan, 2 ise beşinciden gelir. İki ayrı grubu toplarız.",
+    explore: [
+      [
+        2,
+        "İkinci basamağa iki kısa adımla ya da tek uzun adımla çıkıyoruz. İki sarı sütunun üstündeki 1’leri topladık. İki yol var.",
+      ],
+      [
+        3,
+        "Son adım kısa olursa ikinci basamaktan geliriz. Oraya çıkan iki yol vardı. İlk basamaktan uzun adımla gelen bir yol daha var.",
+      ],
+      [
+        4,
+        "Sarı sütunlar artık ikinci ve üçüncü basamakları gösteriyor. Önceki cevaplar 2 ve 3 hazır. Toplayınca 5 yol bulduk.",
+      ],
+    ],
+    terms: [
+      [
+        "f(n)",
+        "n numaralı basamağa çıkan farklı yolların sayısı. Sütunun altına n, üstüne f(n) yazılır.",
+        "number of ways to reach step n",
+      ],
+      [
+        "Kısa adım",
+        "Bir basamak çıkma. Dördüncü basamağa kısa adımla gelmek için önce üçüncüye ulaşmalıyız.",
+        "single step",
+      ],
+      [
+        "Uzun adım",
+        "Bir seferde iki basamak çıkma. Dördüncü basamağa uzun adımla gelirsek ikinci basamaktan atlamışızdır.",
+        "double step",
+      ],
+      [
+        "Ara sonuç",
+        "Daha büyük hesabın içinde yeniden kullandığımız yanıt. İki sarı sütunun üstünde bu sayılar var.",
+        "intermediate result",
+      ],
     ],
     uses: "Her basamağı yalnız bir defa hesaplayınca n hedefi için n − 1 toplama yeter. Sadece son iki sonucu saklayabiliriz. Ancak sonuçlar büyüdükçe her sayıyı saklamak için gereken bit sayısı artar.",
     sources: [biography("Bellman"), mit],
@@ -1786,12 +2467,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "İkilik 101 sayısına bir ekle. Makine kaç kural uygular?",
-      "2",
-      "1",
-      "3",
-      "İlk kural sağdaki 1’i 0 yapar. İkinci kural ortadaki 0’ı 1 yapar ve durur. Sonuç 110.",
+    explore: [
+      [
+        1,
+        "En sağdaki 1’e bir ekledik. İkilikte iki, 10 diye yazılır. Sağa 0 yazdık. Şimdi sarı karedeki sayıya eldeki 1’i ekleyeceğiz.",
+      ],
+      [
+        4,
+        "Dört tane 1’in her biri 0’a döndü. Elde hâlâ 1 olduğu için başlık en soldaki boş kareye geldi. Nokta, karenin boş olduğunu söylüyor.",
+      ],
+      [
+        5,
+        "Boş kareye eldeki 1’i yazdık. Artık taşıyacak bir şey yok. İkilik yazıda 10000, dört kez ikiye katlanan 1 eder. Sonuç 16.",
+      ],
+    ],
+    terms: [
+      [
+        "Şerit",
+        "Yan yana kareler dizisi. Makine her kareye bir işaret yazabilir.",
+        "tape",
+      ],
+      [
+        "Başlık",
+        "Bir seferde yalnız bir kareyi okuyan ve oraya yazabilen parça. Baktığı kare sarı.",
+        "read/write head",
+      ],
+      [
+        "Elde",
+        "Sağdaki yere sığmayınca sol tarafa taşıdığımız miktar. Burada soldaki kareye bir eklememiz gerekiyor.",
+        "carry",
+      ],
+      [
+        "Kural",
+        "Okuduğuna göre ne yapacağını söyleyen tarif. Burada elde varken 1 görürsen 0 yazıp sola ilerlersin.",
+        "transition rule",
+      ],
     ],
     uses: "Bir fonksiyon, her geçerli girdide durup doğru çıktıyı veren böyle bir makine varsa hesaplanabilirdir. Şeritteki sayı ile eldenin o basamaktaki değeri her adımda hedefe tamamlanır. Örneğin 1110 ikilikte 14 eder. Eldenin değeri 2 olduğu için toplam 16’dır. Bu değişmez, toplama kuralımızın doğru sonucu verdiğini kanıtlar.",
     sources: [
@@ -1864,12 +2574,41 @@ export const engineering: Topic[] = [
         };
       },
     },
-    quiz: [
-      "En fazla bir hata var. 1 ve 4 numaralı gruplar tek, 2 çift. Hangi bit düzeltilir?",
-      "5",
-      "2",
-      "4",
-      "1 + 4 = 5. Beşinci bit, 1 ve 4 gruplarında var, 2 grubunda yok.",
+    explore: [
+      [
+        0,
+        "1. grup soldan 1, 3, 5 ve 7. yerlere bakıyor. Oralarda 0, 1, 0, 1 var. İki tane 1 gördüğümüz için solda Çift yazıyor.",
+      ],
+      [
+        3,
+        "Üçüncü yerde 1 yerine 0 var. O yeri okuyan 1 ve 2 grupları birer 1 kaybetti. İki kırmızı kutunun sayıları toplamı 3.",
+      ],
+      [
+        7,
+        "Yedinci yer üç grupta da var. Buradaki 1 kaybolunca üçü de kırmızı oldu. 1 + 2 + 4 toplamı, düzelteceğimiz 7. yeri veriyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Bilgi biti",
+        "Asıl mesajı taşıyan 0 ya da 1. Burada 3, 5, 6 ve 7. yerlerdeki dört işaret.",
+        "data bit",
+      ],
+      [
+        "Denetim biti",
+        "Yolda değişen bir işareti bulmak için eklenen 0 veya 1. Burada 1, 2 ve 4. yerlere koyuyoruz.",
+        "parity bit",
+      ],
+      [
+        "Çift eşlik",
+        "Her grubun içindeki 1’lerin sayısını çift tutma kuralı. İkişer eşleyince tek başına kalan 1 olmamalı.",
+        "even parity",
+      ],
+      [
+        "Ters çevirme",
+        "Bir yerdeki 0’ı 1 veya 1’i 0 yapma. Yalnız bir bit bozulmuşsa doğru yerdeki bu işlem asıl mesajı geri getirir.",
+        "bit flip",
+      ],
     ],
     uses: "Her konumun grup üyeliği kendi ikilik numarasıdır. Dolayısıyla tek hata benzersiz bir iz bırakır. İki hata başka bir konumun izini taklit edebilir. Ek bir genel eşlik bitiyle çift hatalar da ayırt edilebilir.",
     sources: [biography("Hamming"), logic],

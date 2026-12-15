@@ -6,7 +6,15 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: "mathematics", test: /[/\\]src[/\\]math[/\\](?!view)/ },
+            {
+              name: "arithmetic",
+              test: /[/\\]src[/\\]math[/\\](?:draw|foundation|origins|algebra|integers)\.ts/,
+              priority: 1,
+            },
+            {
+              name: "mathematics",
+              test: /[/\\]src[/\\]math[/\\](?!(view|vocabulary))/,
+            },
             {
               name: "scenes",
               test: /[/\\]src[/\\](?:systemActivities|mathActivities|precision|softwareActivities|play|beginnings)\.ts/,

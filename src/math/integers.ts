@@ -44,7 +44,7 @@ export const integers: Topic[] = [
     history:
       "Hindistan’da Brahmagupta, 628’de yazdığı eserinde sıfırla nasıl hesap yapılacağını anlattı. Boş basamağı gösteren işaretler daha önce de vardı. Onun sıfıra bölme önerisi bugün geçerli sayılmaz.",
     ask: "Tabakta dört erik var. Hepsini arkadaşlarına verirsen tabakta kaç erik kalır?",
-    idea: "Bir tane bile kalmadığında sıfır deriz ve 0 yazarız. Tabakta kaç erik kaldığını artık biliyoruz. Bir sayının yanına hiç erik eklemezsen sayı değişmez.",
+    idea: "Bir tane bile kalmadığında sıfır deriz ve 0 yazarız. Tabakta kaç erik kaldığını artık biliyoruz. Bir tabağa hiç erik eklemezsen tabaktaki erik sayısı değişmez.",
     worked: [
       "Dördün içinden önce üç erik al. Bir erik kaldı.",
       "Son eriği de ver. 4 − 4 = 0.",
@@ -80,12 +80,32 @@ export const integers: Topic[] = [
         ),
       }),
     },
-    quiz: [
-      "Boş bir kutuya hiç taş koymadın. İçinde kaç taş var?",
-      "0",
-      "1",
-      "Bilmiyoruz",
-      "Başta taş yoktu. Hiç eklemedin. 0 + 0 = 0.",
+    explore: [
+      [
+        0,
+        "Soldaki yeşil erikleri parmağınla göstererek say. Bir, iki, üç, dört. Sağdaki tabağa hiç erik geçmedi. Orada sıfır erik var.",
+      ],
+      [
+        3,
+        "Soldan üç erik alıp sağa koyduk. Sağda üç mavi erik, solda bir yeşil erik var. İki tabakta birlikte hâlâ dört erik var.",
+      ],
+      [
+        4,
+        "Son yeşil eriği de verdik. Sağda dört erik oldu. Soldaki tabakta bir tane bile kalmadı. Bunu 0 diye yazıyoruz.",
+      ],
+    ],
+    terms: [
+      ["0", "“Sıfır” diye okunur. Boş bir tabaktaki erik sayısı.", "zero"],
+      [
+        "−",
+        "“Eksi” diye okunur. Tabaktan kaç erik alacağını hemen sağındaki sayı söyler.",
+        "minus sign",
+      ],
+      [
+        "=",
+        "“Eşittir” diye okunur. İşaretin iki yanında aynı miktarı iki farklı şekilde anlatırız.",
+        "equals sign",
+      ],
     ],
     uses: "Bir programda 0, sayımın bittiğini ve hiç kayıt bulunmadığını anlatabilir. Henüz sayılmayan kayıtlar için ayrı bir durum tutmak iyi olur.",
     sources: [
@@ -137,12 +157,41 @@ export const integers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "√2 için çelişkiyi hangi bulgu verir?",
-      "En sade kesrin payı ve paydası çift çıktı.",
-      "Bir yaklaşımın son basamağı 4 çıktı.",
-      "Bir kesrin payı paydasından büyük çıktı.",
-      "Pay ve payda çiftse ikiye bölünebilir. Bu, seçtiğimiz kesrin en sade olmasıyla çelişir.",
+    explore: [
+      [
+        1,
+        "Birer birer ölçünce √2’ye en yakın tam sayı 1. Karesi 1 ediyor. Mavi çubuk, 2’yi gösteren yeşil çubuğun yarısı kadar.",
+      ],
+      [
+        5,
+        "Birimi beşe böldük. Yedi küçük parça 7/5 eder. Karesi 49/25. Tam 2 olması için 50/25 gerekirdi. Mavi çubuk biraz kısa.",
+      ],
+      [
+        12,
+        "Şimdi 17/12’yi deniyoruz. Üstte 289, altta 288 var. Mavi çubuk çizgiyi azıcık geçti. Kesrin karesi 2’den 1/144 fazla.",
+      ],
+    ],
+    terms: [
+      [
+        "√2",
+        "“Karekök iki” diye okunur. Kendisiyle çarpılınca 2 eden pozitif sayıdır.",
+        "square root of two",
+      ],
+      [
+        "7/5",
+        "Bir bütünü beş eş parçaya bölersen bu parçalardan yedi tanesi. Üstteki sayıya pay, alttakine payda deriz.",
+        "seven fifths",
+      ],
+      [
+        "İrrasyonel sayı",
+        "İki tam sayının bölümü olarak tam yazılamayan gerçek sayı. Kesirlerle ona çok yaklaşabilirsin.",
+        "irrational number",
+      ],
+      [
+        "Çelişki",
+        "İki sonucun aynı anda doğru olamaması. En sade kesrin hâlâ sadeleştirilebildiğini bulmak gibi.",
+        "contradiction",
+      ],
     ],
     uses: "Bir program √2’yi sonlu ondalık basamakla yaklaşık saklar. Tam karşılaştırma gereken durumlarda iki pozitif uzunluğun karelerini karşılaştırabilirsin.",
     sources: [
@@ -186,12 +235,36 @@ export const integers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "0,666… hangi kesre eşit?",
-      "2/3",
-      "66/100",
-      "6/10",
-      "1/3 = 0,333… olduğundan iki katı 0,666… olur. Diğer iki seçenek yalnızca ilk birkaç basamağı tutar.",
+    explore: [
+      [
+        1,
+        "Bir metreyi on eş parçaya ayırdık. Dokuz yeşil parça 0,9 metre ediyor. Sağdaki sarı parça 0,1 metre boşluk.",
+      ],
+      [
+        2,
+        "Alt sıra, üstteki tek sarı parçanın büyütülmüş hâli. Onun da onda dokuzunu doldurunca boşluk 0,01 metreye indi.",
+      ],
+      [
+        3,
+        "Üçüncü sırada da sarı yerin onda biri boş kaldı. Fark şimdi 0,001 metre. Her yeni 9, kalan aralığı on kat küçültüyor.",
+      ],
+    ],
+    terms: [
+      [
+        "0,9",
+        "“Sıfır virgül dokuz” diye okunur. Bir bütünün on eş parçasından dokuzu.",
+        "zero point nine",
+      ],
+      [
+        "…",
+        "Burada üç nokta, 9 yazmaya son vermediğimizi gösterir. Son bir 9 yoktur.",
+        "ellipsis",
+      ],
+      [
+        "Limit",
+        "Adım sayısını artırarak istediğin kadar yaklaşıp yakınında kalabildiğin değer. Bu örnekte 1.",
+        "limit",
+      ],
     ],
     uses: "Ekrandaki 0,999 ile sonsuz devirli 0,999… farklıdır. Yuvarlama ile sayının matematiksel değerini ayırmak, yazılımda eşitlik sınamalarını doğru kurmaya yardım eder.",
     sources: [
@@ -211,7 +284,7 @@ export const integers: Topic[] = [
     history:
       "Öklid’in Elementler’inde VII. kitabın 30. önermesi, iki sayının çarpımını bölen bir asalın bu sayılardan en az birini böldüğünü söyler. Bu sonuç, asal çarpanların neden tek türlü belirlendiğini açıklar.",
     ask: "36 bilyeyi önce dört torbaya dokuzar, sonra altı torbaya altışar koy. Grupları daha küçük eş gruplara bölersen aynı sayılara varır mısın?",
-    idea: "Birden büyük olup yalnızca 1’e ve kendisine tam bölünen sayılar asaldır. Çarpılınca ilk sayıyı veren asallara o sayının asal çarpanları deriz. Birden büyük her tam sayı, sıra dışında tek biçimde asal çarpanlarına ayrılır.",
+    idea: "Birden büyük olup yalnızca 1’e ve kendisine tam bölünen doğal sayılar asaldır. Çarpılınca ilk sayıyı veren asallara o sayının asal çarpanları deriz. Birden büyük her tam sayı, sıra dışında tek biçimde asal çarpanlarına ayrılır.",
     worked: [
       "36 = 4 × 9 yaz. 4 = 2 × 2 ve 9 = 3 × 3. Sonuç 2 × 2 × 3 × 3.",
       "Bu kez 36 = 6 × 6 ile başla. 6 = 2 × 3. Yine iki tane 2 ve iki tane 3 var.",
@@ -251,12 +324,41 @@ export const integers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "60’ın asal çarpanlarına tam ayrılmış biçimi hangisi?",
-      "2 × 2 × 3 × 5",
-      "4 × 3 × 5",
-      "2 × 3 × 5",
-      "4’ü tekrar 2 × 2 olarak açmalısın. 2 × 3 × 5 ise 30 eder.",
+    explore: [
+      [
+        6,
+        "İlk kutuda 6’yı 2’ye bölünce 3 kalıyor. İkinci kutuda 3’ü 3’e böldük ve 1’e vardık. Kutulardaki sayıları çarp. 2 × 3 = 6.",
+      ],
+      [
+        36,
+        "İki yeşil kutunun altında 18 ve 9 var. İki kez 2’ye böldük. Kalan 9’u da iki kez 3’e bölünce 1’e geldik.",
+      ],
+      [
+        37,
+        "Şimdi tek bir kutu var. 37’yi daha küçük bir asal sayıya kalansız bölemiyoruz. Bu yüzden doğrudan 37’ye böldük.",
+      ],
+    ],
+    terms: [
+      [
+        "÷",
+        "“Bölü” diye okunur. 6 ÷ 2, altı bilyeyi iki eş gruba ayırınca her gruba kaç bilye düştüğünü söyler.",
+        "division sign",
+      ],
+      [
+        "Çarpan",
+        "Bir sayıyı oluşturmak için birbiriyle çarptığımız sayılardan her biri. 2 × 3 = 6 olduğundan 2 ve 3, 6’nın çarpanıdır.",
+        "factor",
+      ],
+      [
+        "Asal",
+        "1’den büyük ve yalnız 1’e ve kendine tam bölünen doğal sayı. Örneğin 2, 3 ve 5.",
+        "prime number",
+      ],
+      [
+        "2²",
+        "2’yi kendisiyle çarp. İki tane ÷ 2 kutusu, başlangıçtaki sayıda en az iki tane 2 çarpanı olduğunu gösterir.",
+        "two squared",
+      ],
     ],
     uses: "Bir işi 36 eş parçaya bölen program 4 × 9 ya da 6 × 6 düzeni kurabilir. Asal çarpanları gruplamak bütün olası dikdörtgen düzenlerini bulmanı sağlar.",
     sources: [
@@ -314,12 +416,41 @@ export const integers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "İkiye bölünce bir, üçe bölünce iki kalan en küçük pozitif sayı ne?",
-      "5",
-      "2",
-      "3",
-      "Üçe göre kalanı iki olan 2 ile 5’i dene. 2 çift, 5 tek olduğu için yalnızca 5 uygundur.",
+    explore: [
+      [
+        0,
+        "Üst sıradaki her sayıdan üçerli gruplar yapınca iki boncuk artar. Beşerli gruplarda hiç artmayan tek aday 5. Altında 0 var.",
+      ],
+      [
+        3,
+        "Alt sırada 3’ü bul. Üstünde 8 yazıyor. Sekiz boncuktan bir beşlik grup yapınca üç, iki üçlük grup yapınca iki artar.",
+      ],
+      [
+        4,
+        "Yeşil sütun 14’e geçti. İki beşlikten sonra 4, dört üçlükten sonra 2 artar. Alttaki her sayı yalnız bir kez görünüyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Kalan",
+        "Eşit büyüklükte yapabildiğin kadar çok grup yapınca artan miktar.",
+        "remainder",
+      ],
+      [
+        "Aday",
+        "İlk koşula uyan ve ikinci koşulla da sınayacağımız sayı. Burada üçe bölünce iki artması gerekiyor.",
+        "candidate",
+      ],
+      [
+        "Aralarında asal",
+        "İki sayıyı da kalansız bölen tek pozitif sayının 1 olması. Örneğin 3 ile 5.",
+        "coprime",
+      ],
+      [
+        "15 adım",
+        "15 boncuk hem beş tane üçlü hem üç tane beşli yapar. O yüzden 15 boncuk eklediğinde iki kalan da değişmez.",
+        "fifteen steps",
+      ],
     ],
     uses: "Büyük tam sayılarla çalışırken bazı hesapları küçük ve aralarında asal modüllerde ayrı ayrı yapabilirsin. Sonucun hangi aralıkta olduğunu biliyorsan kalanlardan tek bir değer elde edebilirsin.",
     sources: [
@@ -392,12 +523,41 @@ export const integers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bu tabloda y² için gereken kalan sıfırsa sütunda kaç nokta olur?",
-      "1",
-      "2",
-      "7",
-      "Yalnız y = 0 karesi alındığında sıfır kalanını verir. Sonsuzdaki nokta hiçbir sütuna ait değildir.",
+    explore: [
+      [
+        0,
+        "İlk sütun boş. x yerine 0 yazınca sağda 3 kalıyor. Her satır numarasını kendisiyle çarp. Yediye böldüğünde hiç 3 kalmaz.",
+      ],
+      [
+        2,
+        "Bu sütunda sağ taraf 15. Yediye bölünce 1 artıyor. 1 × 1 = 1 ve 6 × 6 = 36 da aynı kalanı verir. İki kırmızı nokta var.",
+      ],
+      [
+        6,
+        "Son sütunda sağ taraf 231, yani 33 tane 7. Kalan sıfır. Satır numaralarından yalnızca 0’ın karesi bu kalanı verir.",
+      ],
+    ],
+    terms: [
+      [
+        "x ve y",
+        "x alttan okuduğun sütun numarası, y soldan okuduğun satır numarası. Her ikisi de 0’dan 6’ya kadar.",
+        "coordinates x and y",
+      ],
+      [
+        "y² ve x³",
+        "y² için satır numarasını kendisiyle çarp. x³ için üç tane sütun numarasını çarp. Örneğin 2³ = 2 × 2 × 2 = 8.",
+        "y squared and x cubed",
+      ],
+      [
+        "≡ (mod 7)",
+        "Eşleştirilen iki sayının 7’ye bölümünden kalan aynı olmalı. Örneğin 36 ile 1.",
+        "congruent modulo seven",
+      ],
+      [
+        "Sonsuzdaki nokta",
+        "Noktaları toplama kuralında sıfır gibi davranan ek nokta. Tabloda yer almaz ama toplam nokta sayısına eklenir.",
+        "point at infinity",
+      ],
     ],
     uses: "Birch ve Swinnerton-Dyer varsayımına giden adımlardan biri, aynı eğriyi birçok uygun asal için saymaktır. Burada 7 + 1 − 6 = 2, eğrinin L fonksiyonuna giren bir katsayıdır. Tek başına rasyonel noktaların yapısını belirlemez.",
     sources: [

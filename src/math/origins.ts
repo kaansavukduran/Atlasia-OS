@@ -92,12 +92,25 @@ export const origins: Topic[] = [
           label(340, 157, words[n], teal, 23),
       }),
     },
-    quiz: [
-      "Kâseye tek bir top koydun. Kaç top var?",
-      "Bir",
-      "Hiç yok",
-      "İki",
-      "Koyduğun topun yanında başka top yok. Tek bir top gördüğünde bir dersin.",
+    explore: [
+      [
+        0,
+        "Büyük yuvarlak kâseye bak. İçinde hiç top yok. Yanındaki işareti “sıfır” diye oku.",
+      ],
+      [
+        1,
+        "Kâsenin ortasında yeşil bir top belirdi. Parmağınla topu gösterip “bir” de.",
+      ],
+      [
+        0,
+        "Top gitti. Kâse hâlâ orada. Yalnız topları saydığımız için yine “sıfır” diyoruz.",
+      ],
+    ],
+    terms: [
+      ["Kâse", "İçine bir şey koyabildiğin küçük, çukur kap.", "bowl"],
+      ["Boş", "İçinde bir şey yok.", "empty"],
+      ["0", "Sıfır. Hiç top yokken böyle yazıyoruz.", "zero"],
+      ["1", "Bir. Kâsede tek bir top varken böyle yazıyoruz.", "one"],
     ],
     uses: "Bir lambanın yanıp yanmadığını ayırmak için de iki işaret yeter. Sonra bir makinede bu iki işareti kullanacağız.",
   },
@@ -138,12 +151,31 @@ export const origins: Topic[] = [
         }),
       }),
     },
-    quiz: [
-      "Bir, iki, üç dedin ve bütün toplar bitti. Arkadaşına hangi sözü söylersin?",
-      "Üç",
-      "İki",
-      "Bir",
-      "Son sözün üç. O söz bütün topları saydıktan sonra kaç tane olduğunu anlatır.",
+    explore: [
+      [
+        1,
+        "Turuncu topun altında bir yazıyor. Topu parmağınla gösterip “bir” de.",
+      ],
+      [
+        2,
+        "İlk top yeşil oldu. Yeni top turuncu. Önce yeşili, sonra turuncuyu göster. Bir, iki.",
+      ],
+      [
+        3,
+        "Yeni gelen top yine turuncu. Şimdi baştan say. Bir, iki, üç. Son sözün, bütün topların kaç tane olduğunu anlatır.",
+      ],
+    ],
+    terms: [
+      [
+        "Saymak",
+        "Her topu bir kez gösterip bir, iki, üç diye sırayla söylemek.",
+        "count",
+      ],
+      [
+        "Son",
+        "Sırada kendisinden sonra başka top olmayan. Resimde turuncu top.",
+        "last",
+      ],
     ],
     uses: "Bir bilgisayarın bir resmi kaç kere gösterdiğini bulurken de her yeni gösterim için bir adım atacağız.",
   },
@@ -185,12 +217,31 @@ export const origins: Topic[] = [
           }) + line(239, 45, 239, 155, ink, 2),
       }),
     },
-    quiz: [
-      "Beş topun yanına bir top daha koydun. Sıradaki sayı hangisi?",
-      "Altı",
-      "Dört",
-      "On",
-      "İlk sırayı doldurunca beş olur. Diğer sıranın ilk topunu koyunca altı dersin.",
+    explore: [
+      [
+        5,
+        "Yeşil topların her biri için bir parmağını aç. Bir elin doldu. Çizginin öte yanındaki boş yerleri sayma.",
+      ],
+      [
+        6,
+        "Çizginin yanında mavi bir top var. Öteki elinden bir parmak daha aç. Beşten sonra altı geliyor.",
+      ],
+      [
+        10,
+        "Mavi topları gösterirken altı, yedi, sekiz, dokuz, on de. İki elinin bütün parmaklarını açtın.",
+      ],
+    ],
+    terms: [
+      [
+        "Beş",
+        "Bir elini açınca saydığın parmakların hepsi. 5 yazılır.",
+        "five",
+      ],
+      [
+        "On",
+        "Beş parmağın yanına beş parmak daha koyunca ulaştığın sayı. 10 yazılır.",
+        "ten",
+      ],
     ],
     uses: "Her defasında bütün topları baştan saymak yerine dolu sıranın beş olduğunu hatırlayabilirsin. Birazdan bu kısaltma işimize yarayacak.",
   },
@@ -227,12 +278,28 @@ export const origins: Topic[] = [
           bead(55 + n * 46, 146, red),
       }),
     },
-    quiz: [
-      "Üç topa bir top daha eklersen kaç olur?",
-      "Dört",
-      "İki",
-      "Üç",
-      "Üçten bir adım ileri git. Sıradaki sayı dört.",
+    explore: [
+      [
+        0,
+        "Yukarıda hiç top yok. Aşağıda yalnız yeni gelen turuncu top var. Sıfıra bir ekleyince bir olur.",
+      ],
+      [
+        1,
+        "Yeşil topun altına bak. Alt sırada onun yanına bir turuncu top geldi. Bir ile bir, iki eder.",
+      ],
+      [
+        2,
+        "Yeşil topları say. Bir, iki. Alt sıradaki turuncu topa geçince üç diyorsun. İkiye bir ekledik.",
+      ],
+    ],
+    terms: [
+      ["Ekle", "Elindekilerin yanına yeni bir şey koy.", "add"],
+      ["+", "Artı. 2 + 1 yazısını “ikiye bir ekle” diye oku.", "plus sign"],
+      [
+        "=",
+        "Eşittir. İşaretin iki yanında yazanlar aynı miktarı anlatır. İkiyle bir, üç eder.",
+        "equals sign",
+      ],
     ],
     uses: "Bir sayacı her dokunuşta bir artırarak oyunda kaç kere dokunduğunu hatırlatabilirsin.",
   },
@@ -273,12 +340,24 @@ export const origins: Topic[] = [
         ),
       }),
     },
-    quiz: [
-      "Bir topun var. O topu verince kaç topun kalır?",
-      "Sıfır",
-      "Bir",
-      "İki",
-      "Tek top gitti. Elin boş. Burada sıfır, elinde hiç top kalmadığını anlatır.",
+    explore: [
+      [
+        3,
+        "Yukarıda üç top var. Alt sırada son topun yeri boş. Üçten bir geri gidince iki kalır.",
+      ],
+      [
+        2,
+        "Bu kez başta iki top vardı. Altta bir boş yuva ve bir top görüyorsun. İkiden bir çıkınca bir kalır.",
+      ],
+      [
+        1,
+        "Başta tek top vardı. Onu da verince alttaki tek yuva boş kaldı. Birden bir çıkınca sıfır kalır.",
+      ],
+    ],
+    terms: [
+      ["Çıkar", "Elindekilerden bir kısmını ya da hepsini ayır.", "subtract"],
+      ["−", "Eksi. 3 − 1 yazısını “üçten bir çıkar” diye oku.", "minus sign"],
+      ["Kalan", "Topu verdikten sonra elinde kaç top olduğu.", "amount left"],
     ],
     uses: "Bir makinenin her adımda bir azaltıp sıfırda durmasını sağlayabiliriz. Böylece daha başlamadan kaç adım atacağını biliriz.",
   },
@@ -314,12 +393,32 @@ export const origins: Topic[] = [
         ),
       }),
     },
-    quiz: [
-      "Dört sıranın her birinde iki top var. Kaç top görürsün?",
-      "Sekiz",
-      "Altı",
-      "Dört",
-      "İki, dört, altı, sekiz. Dört tane ikiyi saydın.",
+    explore: [
+      [
+        1,
+        "Parmağını soldaki toptan yanındaki topa götür. Bir sırada iki top var. Yanlarına 2 yazdık.",
+      ],
+      [
+        2,
+        "Yeni sırada iki top daha var. İlk iki toptan sonra üç, dört diye say. İki kere iki, dört eder.",
+      ],
+      [
+        3,
+        "En alttaki ikiliyle birlikte altı top oldu. Her sıranın yanındaki sayı, o sıraya kadar kaç top biriktiğini gösterir.",
+      ],
+    ],
+    terms: [
+      ["Sıra", "Burada yan yana duran toplar.", "row"],
+      [
+        "İkişer",
+        "Her sıraya aynı sayıda, tam iki top koyuyoruz.",
+        "two per row",
+      ],
+      [
+        "×",
+        "Çarpı. 3 × 2 yazısını “üç kere iki” diye oku. Her birinde iki top olan üç sırayı anlatıyor.",
+        "multiplication sign",
+      ],
     ],
     uses: "Bir resmin tüm küçük renk noktalarını sayarken de satır sayısıyla her satırdaki nokta sayısını çarparız.",
   },
@@ -356,12 +455,32 @@ export const origins: Topic[] = [
           dots(n, (i) => bead(65 + 56 * i, 135) + bead(299 + 56 * i, 135)),
       }),
     },
-    quiz: [
-      "Dört topu iki arkadaş eşit paylaştı. Her birine kaç tane düştü?",
-      "İki",
-      "Bir",
-      "Dört",
-      "Önce birer, sonra birer daha. İki arkadaşın da elinde iki top olur.",
+    explore: [
+      [
+        0,
+        "Altı turuncu top yukarıda bekliyor. Alttaki her kutu bir arkadaşın. Kutular boş, dağıtım başlamadı.",
+      ],
+      [
+        1,
+        "Bir top sol kutuya, bir top sağ kutuya gitti. Şimdi yukarıda dört top var. İki arkadaş da birer top aldı.",
+      ],
+      [
+        3,
+        "İki tur daha geçti. Yukarıda top kalmadı. Soldaki üç topu sağdaki üç topla eşle. İki arkadaş da aynı payı aldı.",
+      ],
+    ],
+    terms: [
+      [
+        "Tur",
+        "Önce bir arkadaşına, sonra ötekine bir top verdiğinde bir tur biter.",
+        "round",
+      ],
+      ["Pay", "Dağıtınca bir arkadaşa düşen toplar.", "share"],
+      [
+        "÷",
+        "Bölü. 6 ÷ 2 işlemiyle altı topu iki kişiye eşit dağıtınca birine kaç top düştüğünü bulursun.",
+        "division sign",
+      ],
     ],
     uses: "Bir işi iki kişiye bölmeyi denedik. Makinede de benzer işleri iki ayrı parçaya paylaştırabiliriz.",
   },
@@ -406,12 +525,33 @@ export const origins: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Üç sıranın her birinde üç küçük kare var. Toplam kaç küçük kare var?",
-      "Dokuz",
-      "Altı",
-      "Üç",
-      "Üçer üçer say. Üç, altı, dokuz. Üç sıra da doldu.",
+    explore: [
+      [
+        1,
+        "Sarı karenin kenarlarını parmağınla izle. Her köşede yön değiştir. Dört kenarı izleyince başladığın yere dönersin.",
+      ],
+      [
+        2,
+        "Yeşil karenin yanına ve altına birer sarı kare geldi. Sağ alttaki köşeyi de doldurunca dört küçük kare oldu.",
+      ],
+      [
+        3,
+        "Yeşil bölümde dört kare var. Sağdaki üç sarı kareyi ve alttaki iki sarı kareyi ekle. Köşeyi bir kez sayınca dokuz eder.",
+      ],
+    ],
+    terms: [
+      [
+        "Kenar",
+        "Karenin bir köşesinden hemen yanındaki köşeye uzanan düz çizgi.",
+        "side",
+      ],
+      ["Köşe", "Karenin iki kenarının buluştuğu yer.", "corner"],
+      ["Sütun", "Üst üste dizilen kareler.", "column"],
+      [
+        "Alan",
+        "Bir şeklin kapladığı yerin ölçüsü. Burada kaç küçük kareyle dolduğunu sayıyoruz.",
+        "area",
+      ],
     ],
     uses: "Ekranda gördüğün bir şekil küçük renkli karelerden oluşabilir. Bu karelerin her birine piksel denir.",
   },

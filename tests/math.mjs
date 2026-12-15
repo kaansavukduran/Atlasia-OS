@@ -27,8 +27,26 @@ const action = (a) =>
     .first()
     .click();
 const current = (id) => q('.mx[data-id="' + id + '"]').waitFor();
-const progress = async () =>
-  +(await q(".mx-progress progress").getAttribute("value"));
+const advance = async () => {
+  for (let i = 0; i < 16; i++) {
+    await p.waitForTimeout(85);
+    const more = (await ctl("next").innerText()) === "Devam et";
+    await tap("next");
+    if (!more) return;
+  }
+  assert.fail("Adım bitmedi");
+};
+const play = async (button) => {
+  await button.tap();
+  await p.waitForFunction(
+    () => window.mathAudio?.currentTime > 0 && !window.mathAudio?.paused,
+  );
+  const source = await p.evaluate(() => window.mathAudio.src);
+  assert.match(source, /^data:audio\/(?:mpeg|mp3);base64,/);
+  await button.tap();
+  assert.equal(await p.evaluate(() => window.mathAudio.paused), true);
+  return source;
+};
 const pages = async () => {
   await p.waitForTimeout(100);
   const exceeds = await p.evaluate(() =>
@@ -72,41 +90,70 @@ try {
   await action("math");
   await current("ilk-es");
   await pages();
-  await tap("speak");
-  await p.waitForFunction(
-    () => window.mathAudio?.currentTime > 0 && !window.mathAudio?.paused,
-  );
-  assert.match(
-    await p.evaluate(() => window.mathAudio.src.split(",")[0]),
-    /^data:audio\/(?:mpeg|mp3);base64$/,
-  );
-  await tap("speak");
-  assert.equal(await p.evaluate(() => window.mathAudio.paused), true);
-  await tap("next");
+  const first = await play(ctl("speak"));
+  assert.ok(await ctl("plus").isVisible());
+  await tap("words");
+  assert.match(await q("dialog .mx-terms").innerText(), /Eşleme/);
+  await q('dialog [data-m="concept-0"]').tap();
+  assert.equal(await q('dialog [lang="en"]').innerText(), "bowl");
+  assert.equal(await q("dialog .mx-concept svg.mx-drawing").count(), 1);
+  await q('dialog [data-m="words"]').tap();
+  const word = await play(q('dialog [data-m="term-1"]'));
+  assert.notEqual(first, word);
+  await action("close");
+  await advance();
   assert.equal(await ctl("stage-1").getAttribute("aria-pressed"), "true");
-  await tap("stage-2");
-  await tap("plus");
+  await advance();
+  assert.equal(await ctl("stage-2").getAttribute("aria-pressed"), "true");
+  assert.equal(await q(".mx-live strong").innerText(), "Boş kâse var");
+  const before = await play(ctl("speak"));
+  await advance();
   assert.equal(
     await q(".mx-live strong").innerText(),
     "Her kâsenin bir taşı var",
   );
-  await tap("stage-3");
-  await tap("answer-2");
-  assert.equal(await progress(), 0);
-  await tap("answer-1");
-  assert.equal(await progress(), 1);
-  await tap("again");
-  await tap("answer-1");
-  assert.equal(await progress(), 1);
-  await tap("next");
+  const middle = await play(ctl("speak"));
+  assert.notEqual(middle, before);
+  await advance();
+  assert.equal(await q(".mx-live strong").innerText(), "Taş arttı");
+  await tap("prev");
+  assert.equal(await ctl("frame-1").getAttribute("aria-pressed"), "true");
+  await tap("try-frame");
+  assert.equal(await q("#mx-range").inputValue(), "3");
+  const value = await play(ctl("value"));
+  assert.notEqual(value, middle);
+  await tap("keep");
+  assert.ok(await ctl("compare").isDisabled());
+  await tap("plus");
+  assert.equal(await q("#mx-range").inputValue(), "4");
+  await tap("compare");
+  assert.deepEqual(await q(".mx-compare strong").allTextContents(), [
+    "Her kâsenin bir taşı var",
+    "Taş arttı",
+  ]);
+  assert.equal(await q(".mx-compare svg[role=img]").count(), 2);
+  await pages();
+  await action("close");
+  await advance();
   await current("ilk-iz");
-  await tap("index");
+  await tap("saved");
+  await tap("kept-ilk-es");
+  await current("ilk-es");
+  await q(".mx-compare").waitFor();
+  await tap("restore");
+  assert.equal(await q("#mx-range").inputValue(), "3");
+  await tap("stage-2");
+  assert.equal(await ctl("frame-1").getAttribute("aria-pressed"), "true");
+  await p.keyboard.press("Control+k");
   assert.equal(await q("#mx-results a").count(), 180);
+  await q("#mx-search").fill("complex conjugate");
+  assert.ok(await q('#mx-results a[href$="cebir-karmasik"]').count());
   await q("#mx-search").fill("logaritma");
   assert.ok(await q('#mx-results a[href$="cebir-logaritma"]').count());
   await q('.mx-quick a[href$="cebir-logaritma"]').tap();
   await current("cebir-logaritma");
-  await tap("stage-2");
+  await tap("stage-3");
+  await tap("keep");
   await q("#mx-range").press("ArrowRight");
   assert.match(await q(".mx-live strong").innerText(), /9.*3,17/);
   await tap("prep");
@@ -121,7 +168,9 @@ try {
   await p.reload();
   await current("cebir-logaritma");
   assert.equal(await q("#mx-range").inputValue(), "9");
-  assert.equal(await progress(), 1);
+  await tap("saved");
+  assert.equal(await q('dialog [data-m^="kept-"]').count(), 2);
+  await action("close");
   await tap("order");
   await tap("time");
   await tap("problems");
@@ -143,7 +192,7 @@ try {
   await tap("problems");
   await q('.mx-quick a[href$="p-np"]').tap();
   await current("p-np");
-  await tap("stage-2");
+  await tap("stage-3");
   for (let i = 0; i < 3; i++) await tap("plus");
   assert.match(await q(".mx-live strong").innerText(), /13 · Evet/);
   await pages();
@@ -153,14 +202,16 @@ try {
   await p.waitForSelector('#playfield[data-picture="388-0"]');
   await action("undo-reset");
   await current("p-np");
-  assert.equal(await progress(), 1);
+  await tap("saved");
+  assert.equal(await q('dialog [data-m^="kept-"]').count(), 2);
+  await action("close");
   assert.equal(await q("#mx-range").inputValue(), "12");
   await tap("index");
   await q('.mx-quick a[href$="cs-makine-dili"]').click();
   await current("cs-makine-dili");
   await tap("plus");
   assert.equal(await q(".mx-live strong").innerText(), "MOV R0, 6 → çıktı 6");
-  await tap("stage-2");
+  await tap("stage-3");
   await q(".mx-text a.mx-link").first().click();
   await p.waitForSelector("#workspace");
   assert.ok(await q('.article a[href$="cs-makine-dili"]').count());
@@ -192,16 +243,29 @@ try {
   await action("close");
   await action("math");
   await current("ilk-es");
-  assert.equal(await progress(), 0);
-  await tap("stage-2");
+  await tap("saved");
+  assert.equal(await q('dialog [data-m^="kept-"]').count(), 2);
+  await action("close");
+  await tap("stage-3");
   assert.equal(await q("#mx-range").inputValue(), "2");
   await pages();
+  await action("settings");
+  await action("reset-training");
+  await q("#keep-work").uncheck();
+  await action("confirm-reset");
+  await q("[data-a=undo-reset]").waitFor();
+  await action("close");
+  await action("math");
+  await current("ilk-es");
+  await tap("saved");
+  assert.equal(await q('dialog [data-m^="kept-"]').count(), 0);
+  await action("close");
   assert.deepEqual(errors, []);
   console.log(
     version,
     wk ? "WebKit" : "Chromium, çevrimdışı",
     url,
-    "Matematik · ses, arama, çözümler, sıralama, ön bilgi, Atlas-8, sıfırlama ve geri alma geçti.",
+    "Matematik · ses, sözlük, adımlar, karşılaştırma, arama, sıralama, ön bilgi, Atlas-8, sıfırlama ve geri alma geçti.",
   );
 } finally {
   await browser.close();

@@ -72,6 +72,13 @@ try {
   await p.goto(url);
   await p.waitForSelector(".cells, .histWheels, .xp-fig, #playfield");
   await p.waitForFunction(() => navigator.serviceWorker.controller);
+  const oldMath = await p.locator("header [data-a=math]").count();
+  if (oldMath) {
+    await p.locator("header [data-a=math]").click();
+    await p.locator('[data-m="stage-2"]').click();
+    await p.locator('[data-m="plus"]').click();
+    assert.equal(await p.locator("#mx-range").inputValue(), "3");
+  }
   await p.evaluate(() => (location.hash = "#/ders/08/01/01"));
   await p.locator("#source").fill("print(42)");
   await p.locator("[data-a=mark]").click();
@@ -126,6 +133,24 @@ try {
     "restored offline and old cache deleted",
     await p.locator("dialog p").nth(1).innerText(),
   );
+  if (oldMath) {
+    await p.locator("[data-a=close]").click();
+    await p.locator("header [data-a=math]").click();
+    await p.locator('.mx[data-id="ilk-es"]').waitFor();
+    assert.equal(
+      await p.locator('[data-m="stage-3"]').getAttribute("aria-pressed"),
+      "true",
+    );
+    assert.equal(await p.locator("#mx-range").inputValue(), "3");
+    await p.reload();
+    await p.locator('.mx[data-id="ilk-es"]').waitFor();
+    assert.equal(
+      await p.locator('[data-m="stage-3"]').getAttribute("aria-pressed"),
+      "true",
+    );
+    assert.equal(await p.locator("#mx-range").inputValue(), "3");
+    console.log("5.0 math value and free experiment retained offline");
+  }
 } finally {
   await browser.close();
   server.close();

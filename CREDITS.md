@@ -16,7 +16,7 @@ Dersler Türkçe yazılmış özgün anlatımlar ve çalışan örnekler içerir
 
 [Matematik dizinindeki](src/math/catalog.ts) her ders kaynaklarını kendi içinde taşır. [MacTutor](https://mathshistory.st-andrews.ac.uk/) tarihleri ve biyografileri, [Clay Matematik Enstitüsü](https://www.claymath.org/millennium-problems/) Milenyum Problemlerinin durumlarını, [LMFDB](https://www.lmfdb.org/zeros/zeta/list?limit=5) Riemann deneyindeki ilk beş yüksekliği ve [First Proof](https://1stproof.org/) 2026 değerlendirmesini belgeliyor. Kaynaklar ve yayımlanan hesap sonuçları, özgün Türkçe derslerin dayanaklarıdır. Çizimler uygulamada hesaplanır.
 
-Matematik yolunun ilk on dersi için 60 kayıt Türkçe metinlerden eSpeak NG 1.52.0 ve FFmpeg ile üretildi. Bu araçlar yüklüyken `node scripts/math-voice.mjs` kayıtları yeniden üretir. Bir metni değiştirirsen yeni kayıtları dinle, ardından `tests/mathPath.test.ts` içindeki metin özetini güncelle.
+Matematik yolunun ilk on dersi için 147 kayıt Türkçe metinlerden eSpeak NG 1.52.0 ve FFmpeg ile üretildi. Bu araçlar yüklüyken `node scripts/math-voice.mjs` kayıtları yeniden üretir. Bir metni değiştirirsen yeni kayıtları dinle, ardından `tests/mathPath.test.ts` içindeki metin özetini güncelle.
 
 ## Model sınırları
 

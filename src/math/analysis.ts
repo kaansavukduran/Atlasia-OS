@@ -91,7 +91,7 @@ export const analysis: Topic[] = [
     history:
       "Öklid, Elemanlar adlı eserinde aynı düzlemde buluşan çizgilerin birbirine eğimini tarif etti. Bugün dönüş miktarını dereceyle ölçebiliriz.",
     ask: "Makasın sapını uzatırsan ağzı daha çok açılmış olur mu?",
-    idea: "Tek bir noktadan çıkan iki kolun açıklığına açı deriz. Kolların birleştiği yer köşedir. Tam turu 360 eş parçaya ayıralım. Her parça bir derece, kısaca 1° eder.",
+    idea: "Tek bir noktadan çıkan iki kolun açıklığına açı deriz. Kolların birleştiği yer köşedir. Kolların boyu değişse bile yönleri aynı kalırsa açı değişmez. Tam turu 360 eş parçaya ayıralım. Her parça bir derece, kısaca 1° eder.",
     worked: [
       "Bir kolu sağa uzat. Ötekini üstüne yatır.",
       "Hareketli kolu yukarı bakana kadar çevir. Bir turun dörtte biri kadar döndün.",
@@ -131,12 +131,33 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir turun yarısı kaç derece?",
-      "180°",
-      "90°",
-      "360°",
-      "İki yarım tur bir tam tur yapar. 360 ÷ 2 = 180.",
+    explore: [
+      [
+        0,
+        "Kırmızı ok kısa, siyah kol uzun. Yine de ikisi de sağa baktığından aralarındaki açı 0°.",
+      ],
+      [
+        90,
+        "Ok yukarı döndü. Sarı yay bir çemberin dörtte biri kadar. Bu yüzden açı 360° ÷ 4 = 90°.",
+      ],
+      [
+        180,
+        "Ok sola bakıyor. İki çeyrek tur birleşti ve sarı yay yarım çember oldu. Açı 180°.",
+      ],
+    ],
+    terms: [
+      ["Köşe", "İki kolun buluştuğu yeşil nokta.", "vertex"],
+      [
+        "Derece (°)",
+        "Bir tam turu 360 eşit adıma bölersen her adım bir derece olur.",
+        "degree (°)",
+      ],
+      [
+        "Dik açı",
+        "Bir kitabın köşesindeki açıklık kadar dönüş. Ölçüsü 90°.",
+        "right angle",
+      ],
+      ["Yay", "Dönüşü gösteren çember parçası.", "arc"],
     ],
     uses: "Bir robot beklerken yerinde dönebilir. Dönme açısı ve yürüdüğü mesafe ayrı komutlardır.",
     sources: elements("I", "defI8", "I. tanım 8"),
@@ -150,7 +171,7 @@ export const analysis: Topic[] = [
     level: 1,
     history:
       "Öklid, Elemanlar’ın I. kitabındaki 32. önermede düz bir yüzeyde üçgenin iç açılarının iki dik açı ettiğini gösterdi.",
-    ask: "Üç çubuğun uçlarını birleştir. Ortaya çıkan şeklin tepesini yana kaydırınca köşelerin açıklıkları toplamı değişir mi?",
+    ask: "Bir lastiği üç mandalın çevresine ger. Tepedeki mandalı yana kaydırınca üç köşedeki açıklıkların toplamı değişir mi?",
     idea: "Üç doğru parçasının kapattığı şekil üçgendir. Her köşenin şeklin içinde kalan açıklığı bir iç açıdır. Düz kâğıt üzerinde aynı yönde giden ve kesişmeyen iki farklı çizgiye paralel deriz.",
     worked: [
       "Alt kenara paralel bir çizgiyi tepedeki köşeden geçir.",
@@ -187,12 +208,36 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Düz bir üçgende iki açı 50° ve 60°. Üçüncüsü kaç?",
-      "70°",
-      "80°",
-      "110°",
-      "50 + 60 = 110. 180 − 110 = 70.",
+    explore: [
+      [
+        5,
+        "Kırmızı nokta alt kenarın tam ortasının üstünde. İki yan kenar aynı boyda olduğu için alttaki iki açı eşit.",
+      ],
+      [
+        10,
+        "Tepe sağa kayınca sağ kenar dikleşti. Sağ alttaki açı büyüdü, sol alttaki açı küçüldü.",
+      ],
+      [
+        0,
+        "Tepe şimdi solda. Alt açıların yerleri değişti. Üç açıyı üst çizginin altında yan yana getirince yine 180° eder.",
+      ],
+    ],
+    terms: [
+      [
+        "Üçgen",
+        "Uçlarından birleşmiş üç düz kenarın çevrelediği şekil.",
+        "triangle",
+      ],
+      [
+        "İç açı",
+        "Bir köşede iki kenar arasında, üçgenin içinde kalan açıklık.",
+        "interior angle",
+      ],
+      [
+        "Paralel",
+        "Üst çizgi ve taban gibi aynı düzlemde ne kadar uzatsan da birbirini kesmeyen doğrular.",
+        "parallel",
+      ],
     ],
     uses: "Oyunlarda üçgenlerden yüzeyler kurulur. Küreye çizilen büyük çember yaylarında bu düzlem kuralı değişebilir.",
     sources: elements("I", "propI32", "I.32"),
@@ -253,12 +298,41 @@ export const analysis: Topic[] = [
           ),
       }),
     },
-    quiz: [
-      "İki dik kenar 6 ve 8 ise uzun kenar kaçtır?",
-      "10",
-      "14",
-      "100",
-      "36 + 64 = 100. Karesi 100 olan pozitif sayı 10.",
+    explore: [
+      [
+        3,
+        "Dik kenarların boyu 3. Sağda her iki karede de üçer kutudan üç sıra var. Karşı kenarın karesi 9 + 9 = 18.",
+      ],
+      [
+        4,
+        "Yeşil karede artık 4 × 4 = 16 kutu var. Mavilerle birlikte 25 eder. 5 × 5 = 25 olduğu için kırmızı ip 5 birim.",
+      ],
+      [
+        5,
+        "Yatay kenara bir birim ekleyince yeşil kutuların sayısı 16’dan 25’e çıktı. İpin boyu karesi 34 olan pozitif sayı.",
+      ],
+    ],
+    terms: [
+      [
+        "Dik üçgen",
+        "Bir köşesinde 90° açı bulunan üçgen. Küçük siyah köşe işareti bu açıyı gösterir.",
+        "right triangle",
+      ],
+      [
+        "Hipotenüs",
+        "Dik açının karşısındaki kenar. Şekilde kırmızı ip bu kenarı izliyor.",
+        "hypotenuse",
+      ],
+      [
+        "a²",
+        "a uzunluğundaki iki kenarı çarpınca elde ettiğin sayı. a kenarlı karenin alanını verir.",
+        "a squared",
+      ],
+      [
+        "Karekök",
+        "Bir uzunluğun karesini biliyorsan uzunluğu geri bulmak için kullandığın işlem.",
+        "square root",
+      ],
     ],
     uses: "İki pikselin ekrandaki düz çizgi uzaklığını yatay ve düşey farklardan bulabilirsin.",
     sources: [
@@ -304,12 +378,32 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir çizim 3 kat büyüdü. Önce 7 cm olan kenar şimdi kaç cm?",
-      "21",
-      "10",
-      "49",
-      "Her uzunluğu aynı katsayıyla çarp. 7 × 3 = 21.",
+    explore: [
+      [
+        1,
+        "İki üçgenin de yüksekliği 1, tabanı 2. Soldakini sağa taşısan kenarlar tam üst üste gelir.",
+      ],
+      [
+        2,
+        "Sağda yükseklik 2, taban 4 oldu. İki uzunluk da iki katına çıktığı için eğik kenarın yerle yaptığı açı değişmedi.",
+      ],
+      [
+        4,
+        "Sağdaki gölge 8 birim. Yükseklik yine gölgenin yarısı, yani 4 birim. Küçük üçgendeki 1/2 oranı korundu.",
+      ],
+    ],
+    terms: [
+      ["Taban", "Bu çizimde üçgenin yere oturan alt kenarı.", "base"],
+      [
+        "Oran",
+        "İki miktarı bölerek karşılaştırdığında bulduğun değer. Burada yüksekliği tabana bölüyoruz.",
+        "ratio",
+      ],
+      [
+        "Ölçek",
+        "Yeni uzunluğun ilk uzunluğa oranı. Örneğin 2 kat büyütmede bütün kenarları 2 ile çarparız.",
+        "scale factor",
+      ],
     ],
     uses: "Bir resmi bozmadan büyütmek için genişliğe ve yüksekliğe aynı katsayı uygulanır.",
     sources: elements("VI", "propVI4", "VI.4"),
@@ -364,12 +458,41 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Çap iki katına çıkarsa çevre ne olur?",
-      "İki katına çıkar",
-      "Dört katına çıkar",
-      "Sabit kalır",
-      "Çevre çarpımındaki π aynı kalır. İki kat çap, iki kat çevre verir.",
+    explore: [
+      [
+        4,
+        "Mavi karenin köşeleri çembere değiyor. Kırmızı kare çemberi sarıyor. Çemberin çevresi bu iki karenin çevreleri arasında.",
+      ],
+      [
+        6,
+        "Mavi altıgenin her kenarı bir yarıçap kadar. Altı yarıçap üç çap ettiğinden içteki oran tam 3.",
+      ],
+      [
+        30,
+        "Kenarlar kısaldıkça düz çizgiler çemberi daha yakından izledi. İki sınır da 3,14 değerine çok yakın.",
+      ],
+    ],
+    terms: [
+      [
+        "Çap",
+        "Çemberin bir ucundan diğerine merkezden geçerek çizilen doğru parçasının uzunluğu.",
+        "diameter",
+      ],
+      [
+        "Çevre",
+        "Şeklin sınırını bir tur izlediğinde katettiğin yol.",
+        "circumference",
+      ],
+      [
+        "π",
+        "Çemberin çevresini çapına böldüğünde çıkan sayı. “Pi” diye okunur.",
+        "pi",
+      ],
+      [
+        "≈",
+        "İki değerin birbirine yakın olduğunu gösterir. π ≈ 3,14 ifadesinde son rakamları yazmadık.",
+        "approximately equal to",
+      ],
     ],
     uses: "Ekranda bir çemberi kısa çizgilerle göstermek mümkündür. Kenar arttıkça şekil düzelir ama çizim işi de artar.",
     sources: [
@@ -416,12 +539,41 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Dik üçgende karşı kenar 5, hipotenüs 13 ise sinüs kaç?",
-      "5/13",
-      "13/5",
-      "5/12",
-      "Sinüs karşı kenarın hipotenüse oranıdır.",
+    explore: [
+      [
+        30,
+        "Siyah kenar 1 birim. 30° açıda kırmızı kenar onun yarısı kadar, dolayısıyla sinüs 0,5.",
+      ],
+      [
+        45,
+        "Merdiven 45° açıyla duruyor. Mavi ve kırmızı kenarların uzunlukları eşit. Birini diğerine bölünce tanjant 1 çıkar.",
+      ],
+      [
+        60,
+        "30° ile 60° birlikte bir dik açı eder. 30°’nin karşısındaki 0,5 birimlik kenar şimdi 60°’nin yanında. Mavi taban kosinüsü veriyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Hipotenüs",
+        "Dik açının karşısındaki uzun kenar. Burada siyah merdiven.",
+        "hypotenuse",
+      ],
+      [
+        "Sinüs",
+        "Merdivenin ulaştığı yüksekliği merdivenin boyuna bölünce çıkan oran.",
+        "sine",
+      ],
+      [
+        "Kosinüs",
+        "Merdivenin ayağıyla duvar arasındaki uzaklığın merdiven boyuna oranı.",
+        "cosine",
+      ],
+      [
+        "Tanjant",
+        "Yüksekliğin yatay uzaklığa oranı. Yatayda bir birim giderken ne kadar yükseldiğini gösterir.",
+        "tangent",
+      ],
     ],
     uses: "Bir hareketin sağa ve yukarı giden kısımlarını hesaplarken oyun motorları bu oranlardan yararlanır.",
     sources: [hist("Trigonometric_functions", "Trigonometri")],
@@ -435,11 +587,11 @@ export const analysis: Topic[] = [
     level: 2,
     history:
       "Descartes, Geometri adlı çalışmasında eğrilerle cebirsel denklemler arasında bağ kurdu. Fermat da benzer bir yaklaşım geliştirdi. Bugünkü iki eksenli gösterim zamanla yerleşti.",
-    ask: "Bir tepeye giden yol yatay 4 metrede 2 metre yükseliyor. Yatay 6 metrede ne kadar yükselir?",
+    ask: "Eğimi değişmeyen bir yol yatay 4 metrede 2 metre yükseliyor. Yatay 6 metrede ne kadar yükselir?",
     idea: "Bir konumu (x, y) diye yaz. x sağa, y yukarı saydığın uzaklıktır. Başlangıçtan sola ya da aşağı gidersen eksi kullan. Bir doğrunun eğimi, düşey değişimi sıfırdan farklı yatay değişime bölerek bulunur.",
     worked: [
       "İlk nokta (0, 0), ikinci nokta (4, 2).",
-      "Eğim 2 ÷ 4 = 0,5. Aynı doğruda y = 0,5 × x.",
+      "Eğim 2 ÷ 4 = 0,5. Başlangıçtan her bir metre sağa gidince yarım metre yükselirsin. Bunu y = 0,5 × x ile yazıyoruz.",
       "x yerine 6 koy. Yükseklik 0,5 × 6 = 3 metre.",
     ],
     lab: {
@@ -468,12 +620,36 @@ export const analysis: Topic[] = [
           label(353, 107 - 25 * n, "(4, " + n + ")"),
       }),
     },
-    quiz: [
-      "(1, 3) noktasından (4, 9) noktasına eğim kaç?",
-      "2",
-      "3",
-      "6",
-      "Düşey fark 9 − 3 = 6, yatay fark 4 − 1 = 3. Eğim 6/3 = 2.",
+    explore: [
+      [
+        2,
+        "Soldaki noktadan sağa dört kare ilerle, iki kare yukarı çık. Sağ nokta (4, 2). Her yatay birime yarım birim yükseliş düşüyor.",
+      ],
+      [
+        0,
+        "İki yeşil nokta aynı hizada. Sağa dört kare gidiyorsun ama hiç yükselmiyorsun. Eğim 0 ÷ 4 = 0.",
+      ],
+      [
+        -2,
+        "Sağ nokta başlangıçtan iki kare aşağıda. İnişi eksiyle gösterdiğimiz için eğim −2 ÷ 4 = −0,5.",
+      ],
+    ],
+    terms: [
+      [
+        "(x, y)",
+        "Bir noktanın adresi. İlk sayı yatay, ikinci sayı düşey konumu gösterir.",
+        "ordered pair",
+      ],
+      [
+        "Başlangıç noktası",
+        "Her iki konumu da sıfır aldığın yer. Şekilde soldaki yeşil nokta.",
+        "origin",
+      ],
+      [
+        "Eğim",
+        "Bir doğru boyunca bir birim sağa ilerleyince yüksekliğin ne kadar değiştiği.",
+        "slope",
+      ],
     ],
     uses: "Bir çizgi çizdirirken ekranda kaç piksel sağa, kaç piksel yukarı gidileceğini eğim belirler. Bazı ekranlarda y ekseni aşağıya doğru artar.",
     sources: [bio("Descartes"), calc],
@@ -540,12 +716,36 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Boylam aralığı 60° ise iç açı toplamı kaç derece?",
-      "240°",
-      "180°",
-      "120°",
-      "Ekvator köşeleri 90° + 90° eder. Bir de 60° ekle.",
+    explore: [
+      [
+        15,
+        "Sarı dilim ince. Alt iki köşede de 90° var. Tepedeki 15° ile birlikte toplam 195° ediyor.",
+      ],
+      [
+        90,
+        "Sarı üçgenin üç köşesi de artık birer dik açı. Her biri 90° olduğu için toplam 270°.",
+      ],
+      [
+        150,
+        "Boylamlar daha çok ayrıldı. Ekvatorla buluştukları açılar yine dik. Yalnız tepe açısı büyüdüğü için toplam 330° oldu.",
+      ],
+    ],
+    terms: [
+      [
+        "Ekvator",
+        "Dünya’yı kuzey ve güney yarılarına bölen çember. Şekilde eğik bakış yüzünden oval görünüyor.",
+        "equator",
+      ],
+      [
+        "Boylam çemberi",
+        "Kutuplardan ve yüzeyde seçtiğin bir noktadan geçen büyük çember.",
+        "meridian circle",
+      ],
+      [
+        "Jeodezik",
+        "Yüzeyde çizilen ve her yeterince kısa parçası uçları arasındaki en kısa yolu veren çizgi.",
+        "geodesic",
+      ],
     ],
     uses: "Küre yaklaşımıyla iki kent arası uçuş yolunu hesaplarken haritadaki düz çizgi yanıltabilir. Gerçek Dünya kutuplarda biraz basıktır.",
     sources: [bio("Riemann"), multi],
@@ -596,12 +796,28 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "3, 4, 7, 11 dizisinde her yeni terim önceki ikisinin toplamı. Sıradaki terim kaç?",
-      "18",
-      "15",
-      "22",
-      "Son ikisi 7 ve 11. Toplam 18.",
+    explore: [
+      [
+        3,
+        "Her rakam bir hamle. 111, 12 ve 21 ile üç basamağa çıkarsın. Kırmızı çubuğun üstündeki 3 bu yolları sayıyor.",
+      ],
+      [
+        4,
+        "Son hamlen tek basamaksa 3. basamaktan, çiftse 2. basamaktan gelirsin. Mavi çubuklarda 3 ve 2 yol var. Toplam 5.",
+      ],
+      [
+        5,
+        "Az önceki kırmızı 5 şimdi mavi. Son hamleye 3. veya 4. basamaktan başlarsın. Toplam 3 + 5 = 8 yol var.",
+      ],
+    ],
+    terms: [
+      ["Dizi", "Sırayla yazılan sayılar.", "sequence"],
+      ["Terim", "Dizideki sayılardan biri.", "term"],
+      [
+        "A(n)",
+        "n basamağı kaç farklı hamle sırasıyla çıkabileceğin.",
+        "number of ways to climb n steps",
+      ],
     ],
     uses: "Bilgisayara aynı alt soruyu tekrar tekrar çözdürmek yerine son iki sonucu saklayabilirsin.",
     sources: [bio("Fibonacci")],
@@ -616,7 +832,7 @@ export const analysis: Topic[] = [
     history:
       "Arşimet, parabol denen eğriyle bir doğru arasında kalan alanı, her turda eklenen toplam alanın dörtte bire indiği üçgenlerle hesapladı. Aynı mantığı burada yarıya bölerek deniyoruz.",
     ask: "Bir ekmeğin önce yarısını, sonra kalanın yarısını al. Bu iş sürerse toplamın bir ekmeği geçer mi?",
-    idea: "Bir dizinin terimlerini art arda toplamak bir seri verir. İlk n terimin toplamı kısmi toplamdır. Her yeni parça öncekinin yarısı. Boşta kalan pay da her adımda yarıya iner.",
+    idea: "Parçaları sıraya diz. Bu sıradaki her sayıya terim, onları peş peşe toplamaya seri denir. İlk n terimin toplamı kısmi toplamdır. Her yeni parça öncekinin yarısı. Boşta kalan pay da her adımda yarıya iner.",
     worked: [
       "İlk pay 1/2. İkincisi 1/4. Toplam 3/4.",
       "Üçüncü pay 1/8. Toplam 7/8. Kalan 1/8.",
@@ -652,12 +868,37 @@ export const analysis: Topic[] = [
           label(240, 38, "Kalan 1/" + 2 ** n),
       }),
     },
-    quiz: [
-      "Her adımda kalanın yarısı alınırsa dördüncü adımın sonunda ne kalır?",
-      "1/16",
-      "1/8",
-      "15/16",
-      "1/8’in yarısı 1/16. 15/16 ise alınan toplamdır.",
+    explore: [
+      [
+        1,
+        "Ekmeği ortadan böl. Yeşil yarıyı aldın. Aynı büyüklükteki sarı yarı, yani 1/2 kaldı.",
+      ],
+      [
+        2,
+        "Sarı yarıyı yeniden ikiye ayır. Mavi parçayı da alınca dört çeyreğin üçünü almış oldun. Sarı pay şimdi 1/4.",
+      ],
+      [
+        4,
+        "İki kez daha yarıya bölünce sarı pay önce 1/8, sonra 1/16 olur. Aldığın parçaların toplamı 15/16 ile bütüne yaklaştı.",
+      ],
+    ],
+    terms: [
+      [
+        "1/4",
+        "Bir bütünü dört eş parçaya ayırınca çıkan parçalardan biri.",
+        "one quarter",
+      ],
+      ["Seri", "Bir sıradaki sayıları peş peşe toplama işlemi.", "series"],
+      [
+        "Kısmi toplam",
+        "Şu ana kadar aldığın parçaların toplamı.",
+        "partial sum",
+      ],
+      [
+        "2ⁿ",
+        "1’i n kez 2 ile çarpınca elde ettiğin sayı.",
+        "two to the power of n",
+      ],
     ],
     uses: "Yaklaşık bir hesapta henüz toplamadığın terimlerin etkisini sınırlayarak ne zaman duracağını seçersin.",
     sources: [origin, calc],
@@ -687,10 +928,10 @@ export const analysis: Topic[] = [
         result: "1/" + n + " ≈ " + fmt(1 / n, 4),
         why:
           n === 10
-            ? "Tam 0,1. Daha kısa şartı henüz sağlanmadı."
+            ? "Tam 0,1. Parça henüz 0,1 metreden kısa değil."
             : n > 10
-              ? "Eşik aşıldı. Sonraki bütün paylar da daha küçük."
-              : "Bir parçanın boyu 0,1'i aşıyor.",
+              ? "Parça 0,1 metreden kısa. Parça sayısı arttıkça boy daha da kısalır."
+              : "Bir parçanın boyu 0,1 metreyi aşıyor.",
         art:
           line(30, 174, 450, 174) +
           line(30, 144, 450, 144, red) +
@@ -708,12 +949,41 @@ export const analysis: Topic[] = [
           label(250, 39, "n = " + n),
       }),
     },
-    quiz: [
-      "1/n < 0,25 için ilk pozitif tam sayı n kaç?",
-      "5",
-      "4",
-      "3",
-      "1/4 tam 0,25. 1/5 ise 0,2.",
+    explore: [
+      [
+        5,
+        "Bir metreyi beşe bölünce her parça 0,2 metre. Sarı nokta, 0,1 metreyi gösteren kırmızı çizginin üstünde.",
+      ],
+      [
+        10,
+        "Parça sayısı iki katına çıkınca boy yarıya indi. Sarı nokta tam çizgide. 0,1 metreye eşit olmak daha kısa olma şartını sağlamaz.",
+      ],
+      [
+        11,
+        "Sarı nokta ilk kez çizginin altına geçti. Aynı metreyi daha çok parçaya bölersen boy daha da kısalır. Bundan sonra sınır aşılmaz.",
+      ],
+    ],
+    terms: [
+      [
+        "1/n",
+        "Bir metrenin n eş parçasından birinin metre cinsinden boyu.",
+        "one over n",
+      ],
+      [
+        "<",
+        "Soldaki sayı sağdakinden küçüktür. Eşitlik kabul edilmez.",
+        "less than",
+      ],
+      [
+        "ε",
+        "Epsilon diye okunur. İzin verdiğimiz farkın üst sınırı.",
+        "epsilon",
+      ],
+      [
+        "Limit",
+        "Terimlerin sonunda istediğimiz kadar yakınına gelip yakın kaldığı değer.",
+        "limit",
+      ],
     ],
     uses: "Bir hesapta ilk kez küçük bir hata görmek yanıltabilir. Sonraki adımlarda da hatanın küçük kalacağını ayrıca göstermek gerekebilir.",
     sources: [bio("Cauchy"), real],
@@ -752,9 +1022,9 @@ export const analysis: Topic[] = [
         return {
           result: fmt(a, 8) + " < √2 < " + fmt(b, 8),
           why:
-            "Kökü içeren aralık ilk genişliğin 1/" +
+            "Kökü içeren aralığın genişliği ilk genişliğin 1/" +
             2 ** n +
-            " katına indi. √2, karesi 2 olan pozitif sayı.",
+            " katı. √2, karesi 2 olan pozitif sayı.",
           art:
             line(40, 106, 440, 106) +
             box(x(a), 86, x(b) - x(a), 40, blue, 0) +
@@ -765,12 +1035,33 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir fonksiyon bir aralıkta sürekli. Uç değerler −2 ve 5. Hangisini arada mutlaka alır?",
-      "0",
-      "6",
-      "−3",
-      "Sıfır −2 ile 5 arasındadır. Diğer iki değer bu aralığın dışındadır.",
+    explore: [
+      [
+        0,
+        "1’in karesi 1, 2’nin karesi 4. Kareler arada sıçramadan büyüdüğü için karesi 2 olan kırmızı işareti mavi aralıkta arıyoruz.",
+      ],
+      [
+        1,
+        "Ortadaki 1,5’in karesi 2,25. Bu çok büyük. Kırmızı işaret solda kaldığı için mavi aralığın sağ yarısını eliyoruz.",
+      ],
+      [
+        2,
+        "Yeni orta nokta 1,25. Karesi 1,5625 ile 2’den küçük. Bu kez sağ yarıyı tutuyoruz. Arama alanı ilk genişliğinin dörtte birine indi.",
+      ],
+    ],
+    terms: [
+      ["√2", "Kendisiyle çarpınca 2 veren pozitif sayı.", "square root of two"],
+      [
+        "f(x)",
+        "Burada x’i kendisiyle çarpıp 2 çıkarınca kalan sayı.",
+        "f of x",
+      ],
+      ["Kök", "İşlemin sonucunu sıfır yapan girdi.", "root"],
+      [
+        "Süreklilik",
+        "Girdiyi yeterince az değiştirince çıktının da istediğin kadar az değişmesi.",
+        "continuity",
+      ],
     ],
     uses: "Bir simülasyonda iki an arasında işaret değiştiren sürekli bir büyüklüğün sıfırı böyle bulunabilir. Sıçrama varsa sonuç çıkmaz.",
     sources: [bio("Bolzano"), real],
@@ -829,12 +1120,33 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Yol t² metre ise t = 3 saniyede hız kaç m/s?",
-      "6",
-      "9",
-      "3",
-      "[(3 + h)² − 9]/h = 6 + h. h sıfıra yaklaşınca 6 kalır.",
+    explore: [
+      [
+        1,
+        "2. saniyeden 3. saniyeye yol 4 metreden 9 metreye çıkar. Mavi doğrunun eğimi bu bir saniyedeki 5 metrelik artışı gösterir.",
+      ],
+      [
+        2,
+        "Yarım saniyede 2,25 metre gidildi. Süreye bölünce 4,5 m/s çıkar. Mavi doğru kırmızıya yaklaştı.",
+      ],
+      [
+        20,
+        "Arada yalnızca 0,05 saniye var. İki çizgi neredeyse üst üste. 4 + 0,05 hesabında süre küçüldükçe ortalama hız 4 m/s’ye yaklaşır.",
+      ],
+    ],
+    terms: [
+      [
+        "m/s",
+        "Bir saniyede kaç metre gidildiğini anlatan hız birimi.",
+        "meters per second",
+      ],
+      ["h", "İki ölçüm arasında geçen süre.", "time interval"],
+      ["Teğet", "Eğrinin bir noktadaki yönünü gösteren doğru.", "tangent line"],
+      [
+        "Türev",
+        "Bir değerin o anda ne hızla değiştiği. Burada yolun zamana göre türevi hızdır.",
+        "derivative",
+      ],
     ],
     uses: "Bir konum sensöründe yalnız örnekleri görürsün. Aralık küçülünce ölçme hatasının h’ye bölünmesi hız hesabını bozabilir.",
     sources: [bio("Leibniz"), origin, calc],
@@ -885,12 +1197,33 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "u = 3x ve y = u². x = 2 için türev kaç?",
-      "36",
-      "12",
-      "18",
-      "u = 6 iken dış katsayı 12, iç katsayı 3. Çarpımları 36.",
+    explore: [
+      [
+        0,
+        "Girdi 0 iken kutularda önce 1, sonra 1 görürsün. Kırmızı çarpanlar 2 ve 2. Çok küçük değişimler sonuçta yaklaşık 4 kat büyür.",
+      ],
+      [
+        1,
+        "Bu kez ara sonuç 3. Kare alma adımının çarpanı 2 × 3 = 6 olur. İlk çarpanla birleşince küçük değişimler yaklaşık 12 kat büyür.",
+      ],
+      [
+        -1,
+        "Ara sonuç −1 iken girdi biraz artarsa ara sonuç sıfıra yaklaşır. Karesi küçüldüğü için son kutuda 1 yazsa da türev −4 olur.",
+      ],
+    ],
+    terms: [
+      ["x", "İlk kutuya verdiğimiz sayı.", "input"],
+      [
+        "u",
+        "x’i ikiyle çarpıp bir ekleyince çıkan ara değer.",
+        "intermediate value",
+      ],
+      ["y", "Ara değerin kendisiyle çarpımı.", "output"],
+      [
+        "Zincir kuralı",
+        "Art arda yapılan işlemlerin küçük bir değişime etkilerini çarparak bulma yolu.",
+        "chain rule",
+      ],
     ],
     uses: "Sinir ağında hata ölçüsünden geriye doğru ilerlerken her yolun yerel türevleri çarpılır. Birden çok yoldan gelen etkiler toplanır.",
     sources: [bio("De_LHopital", "L’Hôpital"), calc],
@@ -939,12 +1272,36 @@ export const analysis: Topic[] = [
           label(240, 191, "Zaman"),
       }),
     },
-    quiz: [
-      "Sabit hızla dakikada 3 litre akarsa 4 dakikada kaç litre gelir?",
-      "12",
-      "7",
-      "6",
-      "Akış değişmiyor. Grafikte bir dikdörtgen var. Alanı 3 × 4 = 12.",
+    explore: [
+      [
+        1,
+        "İki dakikanın tamamında ilk andaki akışı kullandık. Başta akış sıfır olduğundan hesap 0 litre çıktı. Üçgenin tamamı boş kaldı.",
+      ],
+      [
+        2,
+        "İkinci dakika başında akış dakikada 1 litre. Hızı sabit sayınca bir dakikada 1 litre buluruz. Yeşil dikdörtgen bu tahmini gösterir.",
+      ],
+      [
+        10,
+        "Şimdi her dilim 0,2 dakika. Başlangıç hızı kısa dilimi daha iyi temsil ediyor. Yeşil alan 1,8 litre, eksik pay yalnız 0,2 litre.",
+      ],
+    ],
+    terms: [
+      [
+        "Akış hızı",
+        "Birim zamanda geçen su miktarı. Burada dakikada kaç litre aktığı.",
+        "flow rate",
+      ],
+      [
+        "Alt toplam",
+        "Her aralıkta en düşük hızı kullanarak hesapladığımız miktar.",
+        "lower sum",
+      ],
+      [
+        "∫",
+        "İntegral işareti. Aralıkları incelttikçe toplamın yaklaştığı miktarı anlatır.",
+        "integral sign",
+      ],
     ],
     uses: "Bir aygıtın saniyelik güç ölçümlerini zamanla çarpıp toplamak harcanan enerjiyi yaklaşık verir.",
     sources: [origin, calc],
@@ -958,12 +1315,14 @@ export const analysis: Topic[] = [
     level: 3,
     history:
       "Barrow’un 1670’te basılan geometri dersleri teğet ve alan arasındaki bağı geliştirdi. Newton bu ilişkiyi daha açık bir hesap yöntemine dönüştürdü.",
-    ask: "Akışı t anında 2t litre/dakika olan bir musluk 1 ile 3. dakika arasında kaç litre verir?",
-    idea: "Biriken suyun anlık türevi akıştır. Tersine, sürekli bir akışın belirli integralini bulmak için türevi o akış olan bir fonksiyon bul. Son andaki değerinden ilk andaki değerini çıkar.",
+    ask: "Akışı t anında 2t litre/dakika olan bir musluk 1. dakikanın sonundan 3. dakikanın sonuna kadar kaç litre verir?",
+    idea: "Birikmiş suyun o anda ne hızla arttığına bak. Bu hız, yani birikimin zamana göre türevi, musluğun akış hızıdır. Akış sürekli olduğunda belirli integral bize iki an arasında eklenen suyu verir. Bu miktarı son birikimden ilkini çıkararak da bulabiliriz.",
     worked: [
-      "t² fonksiyonunun türevi 2t. Bu yüzden t² birikimi temsil edebilir.",
+      "Başta depo boş olsun. Yatayda geçen dakikayı, düşeyde akış hızını göster. Akış çizgisinin altında kalan üçgenin alanı biriken sudur.",
+      "Taban t, yükseklik 2t. Alan t × 2t ÷ 2 = t² litre. Zamanı h kadar artırınca artış (t + h)² − t² = 2th + h² olur.",
+      "Artışı h süresine böl. 2t + h bulursun. h sıfıra yaklaşınca 2t kalır. Bu, başladığımız akış hızıdır.",
       "3. dakikadaki değer 9, 1. dakikadaki değer 1. Fark 8 litre.",
-      "Başlangıçta fazladan 5 litre olsaydı 14 − 6 yine 8 ederdi. Sabit farkı etkilemez.",
+      "Başlangıçta fazladan 5 litre olsaydı 14 − 6 yine 8 ederdi. İki miktara da aynı sayıyı eklemek farkı etkilemez.",
     ],
     lab: {
       knob: "Bitiş dakikası",
@@ -990,12 +1349,33 @@ export const analysis: Topic[] = [
           label(117, 51, "Akış 2t"),
       }),
     },
-    quiz: [
-      "Akış yine 2t. 2 ile 4. dakika arasında kaç litre gelir?",
-      "12",
-      "4",
-      "16",
-      "Birikim farkı 4² − 2² = 16 − 4 = 12.",
+    explore: [
+      [
+        1,
+        "1. dakikada ölçmeye başladık ve hemen durduk. Kırmızı çizgi sıfırın üstünde olsa da hiç zaman geçmedi. Biriken su 0 litre.",
+      ],
+      [
+        2,
+        "Başta boş depoda 2. dakika sonunda 4 litre var. İlk dakikanın 1 litresini çıkar. Boyalı bölüm kalan 3 litreyi gösterir.",
+      ],
+      [
+        3,
+        "Bu kez 9 − 1 = 8 litre birikti. Eklenen son dakika 8 − 3 = 5 litre getirdi. Akış hızlandıkça aynı sürede daha çok su geliyor.",
+      ],
+    ],
+    terms: [
+      ["t", "Musluk açılalı geçen dakika sayısı.", "elapsed time"],
+      [
+        "2t",
+        "O andaki akış hızı. Geçen dakika sayısının iki katı kadar litre/dakika.",
+        "twice the elapsed time",
+      ],
+      [
+        "t²",
+        "Başta boş olan depodaki su miktarı. t ile t’yi çarparak bulunur.",
+        "t squared",
+      ],
+      ["Birikim", "Musluktan o ana kadar gelen suyun toplamı.", "accumulation"],
     ],
     uses: "Akış simülasyonunun sayısal toplamını, tam çözümü bildiğin bir örnekte bu farkla karşılaştır.",
     sources: [bio("Barrow"), origin, calc],
@@ -1056,12 +1436,41 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "İki terimli x − x³/6 yaklaşımı x = 0 için ne verir?",
-      "0",
-      "1",
-      "−1/6",
-      "Her iki terimde x çarpanı var. İkisi de sıfır olur.",
+    explore: [
+      [
+        1,
+        "Mavi doğru ortada kırmızı eğrinin yönünü tutturuyor. Sağ uçta x = 2. Tahmin 2’ye çıktı ama sinüs yaklaşık 0,91’de kaldı.",
+      ],
+      [
+        2,
+        "x³/6 çıkarınca mavi çizgi büküldü. Sağ uçta 2 − 8/6 yaklaşık 0,67 eder. Artık alttayız ama fark küçüldü.",
+      ],
+      [
+        3,
+        "Şimdi x⁵/120 ekle. Sağ uçta eklenen 32/120 tahmini yaklaşık 0,93’e taşıdı. Kırmızı ve mavi çizgiler neredeyse örtüşüyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Radyan",
+        "Açı ölçüsü. Çemberde yarıçap uzunluğundaki bir yay, merkezde 1 radyanlık açıya karşılık gelir.",
+        "radian",
+      ],
+      [
+        "x³",
+        "x sayısını üç kez çarpan olarak yazmak, yani x × x × x.",
+        "x cubed",
+      ],
+      [
+        "Taylor polinomu",
+        "Bir noktada eğrinin değerini ve seçilen sayıda türevini eşleyen kısa hesap.",
+        "Taylor polynomial",
+      ],
+      [
+        "Hata",
+        "Tahminle sinüs değeri arasındaki farkın büyüklüğü.",
+        "absolute error",
+      ],
     ],
     uses: "Sayısal yazılımlarda polinomun derecesi ve uygun girdi aralığı hata sınırıyla birlikte seçilir.",
     sources: [
@@ -1092,9 +1501,9 @@ export const analysis: Topic[] = [
       start: 3,
       try: "Başlangıcı değiştir. Grafiğin dikliği aynı anda değişti mi?",
       run: (n) => ({
-        result: "2. dakikada " + (4 + n) + " L",
+        result: "2. dakika sonunda " + (4 + n) + " L",
         why:
-          "Mavi eğri boş depoyu, kırmızı eğri " +
+          "Mavi eğri başlangıçta boş olan depoyu, kırmızı eğri " +
           n +
           " litreyle başlayan depoyu gösteriyor. Aralarındaki fark sabit.",
         art:
@@ -1114,12 +1523,37 @@ export const analysis: Topic[] = [
           label(145, 40, "y = t² + " + n),
       }),
     },
-    quiz: [
-      "y′ = 2t ve y(0) = 5 ise y(3) nedir?",
-      "14",
-      "9",
-      "11",
-      "y = t² + 5. Üçün karesine 5 ekle.",
+    explore: [
+      [
+        0,
+        "İki depo da boş başladı. Aynı hızla doldukları için mavi ve kırmızı eğriler çakışıyor. İki dakika sonunda ikisinde de 4 litre var.",
+      ],
+      [
+        3,
+        "Kırmızı eğri 3 litreden başlıyor. İki dakikada yine 4 litre eklendi. Kırmızı nokta bu kez 3 + 4 = 7 litreyi gösteriyor.",
+      ],
+      [
+        7,
+        "Başta 7 litre koyunca kırmızı eğri mavinin hep 7 litre üstünde. Aynı akış iki dakika sonra 4 ve 11 litre gibi farklı sonuçlar verir.",
+      ],
+    ],
+    terms: [
+      ["y", "Depoda o anda bulunan su miktarı.", "water volume"],
+      [
+        "y′",
+        "“y türev” diye okunur. Su miktarının o andaki değişim hızı.",
+        "first derivative of y",
+      ],
+      [
+        "y(0)",
+        "Zaman sayacı sıfırı gösterirken depodaki litre miktarı.",
+        "initial value",
+      ],
+      [
+        "C",
+        "Zaman geçse de aynı kalan sayı. Bu örnekte başlangıçtaki su miktarı.",
+        "constant of integration",
+      ],
     ],
     uses: "Aynı hareket kurallarına sahip iki simülasyon farklı başlangıç konumları verilirse farklı yollar çizer.",
     sources: [
@@ -1177,12 +1611,37 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "y = 4, hız −2 ve adım 0,5 ise yeni Euler tahmini kaç?",
-      "3",
-      "2",
-      "5",
-      "4 + (−2) × 0,5 = 3.",
+    explore: [
+      [
+        1,
+        "İlk hız sıfır. Bütün saniyeyi bu hızla hesaplarsan kırmızı çizgi yerinden yükselmez. Mavi eğri ise 1’e ulaştı.",
+      ],
+      [
+        2,
+        "Yarım saniye sonra hızı yeniden ölçünce 1 bulduk. Kalan yarım saniyede kırmızı çizgi 1 × 0,5 = 0,5 kadar yükseliyor.",
+      ],
+      [
+        4,
+        "Şimdi hızı dört kez ölçüyoruz. Kırmızı nokta 0,75’e çıktı. Hızı daha sık yenileyince hata 0,5’ten 0,25’e düştü.",
+      ],
+    ],
+    terms: [
+      ["h", "Tek bir adımın saniye cinsinden süresi.", "time step"],
+      [
+        "y′ = 2t",
+        "Hız, geçen saniye sayısının iki katı.",
+        "y prime equals twice t",
+      ],
+      [
+        "Euler adımı",
+        "Şimdiki hızı adım süresiyle çarpıp konuma eklemek.",
+        "Euler step",
+      ],
+      [
+        "Hata",
+        "Gerçek konumla yaklaşık konum arasındaki uzaklık.",
+        "absolute error",
+      ],
     ],
     uses: "Oyunlarda büyük zaman adımı hareketi bozabilir. Bu örnekte daha küçük adım yararlı. Her denklem için aynı kararlılık garantisi yoktur.",
     sources: [
@@ -1217,22 +1676,47 @@ export const analysis: Topic[] = [
       run: (n) => ({
         result: "Gradyan (" + 2 * n + ", 2)",
         why:
-          "Çemberler eş yükseklikleri gösterir. Ok çembere dik ve dışarı doğru. Yatay bileşen " +
+          "Mavi çemberin her yeri aynı yükseklikte. Ok bu çembere dik ve dışarı doğru. Yatay bileşen " +
           (n < 0 ? "sola bakıyor." : n > 0 ? "sağa bakıyor." : "sıfır."),
         art:
           dots(5, (i) => circle(240, 107, (i + 1) * 17, "none", muted, 1.5)) +
           axes(240, 107) +
+          circle(240, 107, 17 * Math.hypot(n, 1), "none", blue, 2) +
           circle(240 + 17 * n, 90, 6, blue) +
           tip(240 + 17 * n, 90, 240 + 37 * n, 70) +
           label(396, 170, "y = 1", blue),
       }),
     },
-    quiz: [
-      "x² + y² yüzeyinde (0, 3) noktasının gradyanı hangisi?",
-      "(0, 6)",
-      "(6, 0)",
-      "(0, 9)",
-      "Her koordinatın iki katını kendi sırasına yaz.",
+    explore: [
+      [
+        0,
+        "Mavi nokta merkezin tam üstünde. Yatay eğim 0, yukarı doğru eğim 2. Bu yüzden kırmızı ok doğrudan yukarı bakıyor.",
+      ],
+      [
+        2,
+        "Sağa iki birim geçtik. Yatay eğim 2 × 2 = 4 oldu. Yukarı eğim hâlâ 2. Kırmızı okun sağa uzanan kısmı yukarı uzananın iki katı.",
+      ],
+      [
+        -2,
+        "Merkezin öbür yanında yatay eğim −4. Ok sola döndü. y hâlâ 1 olduğu için yukarı eğim 2 olarak kaldı.",
+      ],
+    ],
+    terms: [
+      [
+        "x ve y",
+        "Haritada merkezden sağa ve yukarı ne kadar gittiğin. Eksi işareti ters yönü gösterir.",
+        "x and y coordinates",
+      ],
+      [
+        "Kısmi türev",
+        "Yalnız x ya da yalnız y değişirken yüksekliğin değişme hızı.",
+        "partial derivative",
+      ],
+      [
+        "Gradyan",
+        "İki eğimden kurulan ok. Burada en hızlı yükseliş yönünü gösterir.",
+        "gradient",
+      ],
     ],
     uses: "Yapay zekâ eğitiminde kaybı azaltmak için ayarlanabilir sayıları genellikle gradyanın tersi yönünde küçük adımlarla değiştiririz.",
     sources: [bio("DAlembert", "D’Alembert"), multi],
@@ -1282,12 +1766,36 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bu alanda kenarı 2 olan kare saat yönünde dolaşılırsa sonuç kaç?",
-      "−8",
-      "8",
-      "−4",
-      "Alan 4, yoğunluk 2. Ters yönde dolaşmak işareti değiştirir.",
+    explore: [
+      [
+        1,
+        "Sol alttaki küçük kare tek birimlik alan kaplıyor. Yeşil oklar akışı gösteriyor. Sağ ve üst kenar birer katkı verince dolaşım 2.",
+      ],
+      [
+        2,
+        "Kenar 2 olunca boyalı bölüm 4 küçük kareyi kapsıyor. Her biri 2 birim katkı verdiği için toplam dolaşım 8.",
+      ],
+      [
+        4,
+        "Kenarı yine ikiye katladık. Şimdi içeride 4 sıra ve her sırada 4 ok var. Alan dört katına çıktığı için dolaşım da 8’den 32’ye çıktı.",
+      ],
+    ],
+    terms: [
+      [
+        "P ve Q",
+        "Akış okunun sağa ve yukarı bileşenleri. Eksi işareti ters yönü anlatır.",
+        "vector components",
+      ],
+      [
+        "Dolaşım",
+        "Kareyi gezerken akışın sana yol boyunca verdiği net destek. Karşı akış toplamdan düşer.",
+        "circulation",
+      ],
+      [
+        "Dönme yoğunluğu",
+        "Çok küçük bir karenin dolaşımını alanına bölünce yaklaşılan değer.",
+        "scalar curl",
+      ],
     ],
     uses: "Bir akış simülasyonunda sınırdan ve içeriden hesaplanan sonuçları karşılaştırmak işaret hatalarını gösterebilir.",
     sources: [bio("Green"), multi],
@@ -1304,7 +1812,7 @@ export const analysis: Topic[] = [
     idea: "Frekans, birim zamanda kaç çevrim tamamlandığını söyler. Genlik, dalganın merkezden en uzak değerinin merkeze uzaklığıdır. Bir çevrimi 2π radyan say. Fourier serisi, tekrar eden uygun bir sinyali ana frekansın tam katlarındaki dalgalara ayırır. Her dalganın katsayısı onun katkısını belirler.",
     worked: [
       "Sinüsün kısa yazımı sin. Yarım turda bir +1 ile −1 arasında geçiş yapan kare dalga için ilk terim (4/π) sin(x).",
-      "İkincisi (4/π) sin(3x)/3. Üç kat hızlı, genliği üçte bir.",
+      "İkincisi (4/π) sin(3x)/3. Aynı sürede üç tur atıyor, genliği ilkinin üçte biri.",
       "x = π/2 iken sin(x) = 1 ve sin(3x) = −1. İlk iki terimin toplamı 8/(3π), yaklaşık 0,849.",
       "Sıçramanın tam üstünde sinüs terimleri sıfır verir. Bu değer iki yanın ortalamasıdır.",
     ],
@@ -1315,7 +1823,7 @@ export const analysis: Topic[] = [
       start: 2,
       try: "Terim ekle. Yatay bölümleri ve sıçrama yanındaki taşmayı ayrı ayrı izle.",
       run: (n) => ({
-        result: "En hızlı dalga ana hızın " + (2 * n - 1) + " katı",
+        result: "En yüksek frekans ana frekansın " + (2 * n - 1) + " katı",
         why: "Mavi toplam, kırmızı hedefe düz kısımlarda yaklaşır. Sıçrama yakınındaki taşma daralsa bile tamamen sönmez. Buna Gibbs olayı denir.",
         art:
           line(24, 100, 456, 100, muted, 2) +
@@ -1334,12 +1842,37 @@ export const analysis: Topic[] = [
           ),
       }),
     },
-    quiz: [
-      "İlk üç terimin hızları 1, 3, 5 katı. Bir sonraki terimin hızı kaç kat?",
-      "7",
-      "6",
-      "10",
-      "Bu kare dalgada tek sayılı katlar var. 5’ten sonraki tek sayı 7.",
+    explore: [
+      [
+        1,
+        "Mavi dalga bir kez yükselip alçalıyor. Kırmızı hedefin yatay kaldığı yerde mavi çizgi yuvarlak bir tepe yapıyor.",
+      ],
+      [
+        2,
+        "Aynı sürede üç tur atan bir dalga ekledik. Soldaki tepenin ortasında yeni dalga aşağı çektiği için bir çukur ve iki küçük tepe oluştu.",
+      ],
+      [
+        8,
+        "Sekizinci dalga aynı sürede 15 tur atıyor. Mavi çizgi ortada daha dik indi. Sıçramanın iki yanında kırmızı sınırı hâlâ aşıyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Çevrim",
+        "Dalganın aynı hareketi tekrarlamadan önce tamamladığı bir tur.",
+        "cycle",
+      ],
+      ["Frekans", "Aynı süreye kaç tur sığdığı.", "frequency"],
+      [
+        "Genlik",
+        "Dalganın orta çizgiden en fazla ne kadar uzaklaştığı.",
+        "amplitude",
+      ],
+      [
+        "Gibbs olayı",
+        "Keskin sıçramaların yakınındaki taşmanın çok sayıda dalga toplasak bile sürmesi.",
+        "Gibbs phenomenon",
+      ],
     ],
     uses: "Ses yazılımı örneklenmiş bir kaydı frekans bileşenlerine ayırabilir. Sonlu veri için ayrık Fourier dönüşümü kullanılır.",
     sources: [
@@ -1400,12 +1933,41 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "1, −1, 1, −1, … bir Cauchy dizisi mi?",
-      "Hayır, uzaklık 2 olabiliyor",
-      "Evet, sayılar sınırlı",
-      "Evet, her ikinci terim aynı",
-      "Hata sınırı 1 olsun. Ne kadar ilerlersen ilerle, yan yana iki terim 2 uzaklıktadır.",
+    explore: [
+      [
+        1,
+        "Kırmızı işaret 1,4 ile 1,5 arasında. İlk basamağı tutmak, bundan sonraki bütün kesilmiş değerleri 0,1 genişliğe sığdırıyor.",
+      ],
+      [
+        2,
+        "Önceki sarı kutuyu büyüttük. Uçları 1,41 ve 1,42. Ortak bir basamak daha gelince olası fark onda bire indi.",
+      ],
+      [
+        3,
+        "Şimdi solda 1,414 ve sağda 1,415 var. Sonraki her kesme bu aralıkta kalır. Hangi ikisini seçsen fark 0,001’den küçüktür.",
+      ],
+    ],
+    terms: [
+      [
+        "Kesme",
+        "Sayıyı belli bir basamaktan sonra yuvarlamadan kesip yazmak.",
+        "truncation",
+      ],
+      [
+        "10⁻³",
+        "1’i peş peşe üç kez 10’a bölünce kalan binde bir.",
+        "ten to the power of minus three",
+      ],
+      [
+        "Cauchy dizisi",
+        "Sınırı ne kadar küçük seçsek de bir yerden sonra her iki terimi bu sınırdan daha yakın olan dizi.",
+        "Cauchy sequence",
+      ],
+      [
+        "Tamlık",
+        "Böyle dizilerin yaklaştığı değerlerin de çalıştığımız sayı kümesinde bulunması.",
+        "completeness",
+      ],
     ],
     uses: "Bir sayısal çözücüde yalnız son iki tahminin yakın olması tüm kuyruğun yakın olduğunu kanıtlamaz.",
     sources: [bio("Cantor"), real],
@@ -1450,12 +2012,41 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "f(z) = z² için sıfırdaki karmaşık türev nedir?",
-      "0",
-      "1",
-      "Yöne göre değişir",
-      "h²/h = h. Adım hangi yönden gelirse gelsin h sıfıra yaklaşır.",
+    explore: [
+      [
+        0,
+        "Yatay bir adımı yatay çizgiye göre yansıtınca ok yerinde kalır. Mavi ve kırmızı oklar çakışır. Aynı sayıyı kendisine bölünce 1 çıkar.",
+      ],
+      [
+        45,
+        "Mavi adım 45° yukarı, kırmızı yansıma 45° aşağı bakıyor. Açılar arasındaki fark −45° − 45° = −90°. Bölüm aşağı yönlü −i oldu.",
+      ],
+      [
+        90,
+        "Düşey adım tersine döndü. Bölüm −1. Okları kısaltmak yönü değiştirmez. Yatayda 1, düşeyde −1 çıktığı için ortak türev yok.",
+      ],
+    ],
+    terms: [
+      [
+        "i",
+        "Karesi −1 olan ve düzlemde bir birim yukarıyı gösteren sayı.",
+        "imaginary unit",
+      ],
+      [
+        "Eşlenik",
+        "Noktayı yatay eksene göre yansıtınca elde edilen karmaşık sayı.",
+        "complex conjugate",
+      ],
+      [
+        "h",
+        "Başlangıçtan atılan adımı anlatan karmaşık sayı.",
+        "complex increment",
+      ],
+      [
+        "Bölüm",
+        "Burada yansıtılmış adımı ilk adıma bölünce çıkan sayı.",
+        "quotient",
+      ],
     ],
     uses: "Karmaşık sinyallerde eşlenik alma doğal bir işlemdir. Türev isteyen bir algoritmada bu işleme iki gerçek değişkenle de yaklaşabilirsin.",
     sources: [
@@ -1504,12 +2095,41 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "[0, 1] aralığından tüm rasyonel sayılar çıkarılırsa geriye kalan kümenin ölçüsü kaç?",
-      "1",
-      "0",
-      "1/2",
-      "Başlangıç uzunluğu 1. Çıkarılan sayılabilir kümenin ölçüsü 0.",
+    explore: [
+      [
+        1,
+        "Payda 1 olunca yalnız 0/1 ve 1/1 var. İki yeşil işaret çizginin uçlarını gösteriyor. Tek başına bir noktanın boyu yok.",
+      ],
+      [
+        2,
+        "Ortaya 1/2 eklendi. 0/2 ve 2/2 eski uçlarla çakışıyor. Üç ayrı noktanın uzunlukları toplamı 0 + 0 + 0 = 0.",
+      ],
+      [
+        4,
+        "Şimdi 1/3, 2/3, 1/4 ve 3/4 de görünüyor. 2/4 zaten 1/2 ile aynı yerde. Yedi işaret de boyu sıfır olan noktalar.",
+      ],
+    ],
+    terms: [
+      [
+        "Payda",
+        "Kesrin altındaki sayı. Bütünü kaç eş parçaya böldüğümüzü söyler.",
+        "denominator",
+      ],
+      [
+        "Ölçü",
+        "Burada işaretlenen kümenin sayı doğrusunda kapladığı uzunluk.",
+        "measure",
+      ],
+      [
+        "Sayılabilir",
+        "Elemanlarının tümünü sıraya koyup tek tek numaralandırabildiğimiz küme için kullanılır.",
+        "countable",
+      ],
+      [
+        "Sayılabilir toplamsallık",
+        "Parçaları listeleyebiliyor ve hiçbir noktayı iki kez saymıyorsak ölçülerini toplayabiliriz.",
+        "countable additivity",
+      ],
     ],
     uses: "Sürekli düzgün dağılımdan teorik seçimde rasyonel sayı gelme olasılığı sıfırdır. Bilgisayardaki sonlu ikili kesirler ise rasyoneldir.",
     sources: [
@@ -1526,7 +2146,7 @@ export const analysis: Topic[] = [
     history:
       "Stefan Banach, soyut kümeler üzerindeki işlemleri ve integral denklemlerine uygulamalarını 1922’de yayımladı. Bir denklemin çözümünü yineleme ile kurmanın genel bir yolunu verdi.",
     ask: "Bir işlemi art arda uygularsan tek bir cevaba ulaşacağını nasıl garanti edersin?",
-    idea: "T işlemi bir noktayı yerinde bırakıyorsa o nokta sabittir. Tam ve boş olmayan bir uzaklık uzayını kendisine gönderen T, her çiftin uzaklığını en fazla sabit bir q oranına indiriyor ve 0 ≤ q < 1 ise tek bir sabit noktası vardır. Her başlangıçtan yineleme oraya gider.",
+    idea: "Bir sayıyı ikiye böl ve 1 ekle. 2’ye uygularsan yine 2 bulursun. Bir T işleminin yerinde bıraktığı böyle bir değere sabit nokta denir. Tam ve boş olmayan bir uzaklık uzayını kendisine gönderen T, her çiftin uzaklığını en fazla sabit bir q oranına indiriyor ve 0 ≤ q < 1 ise tek bir sabit noktası vardır. Her başlangıçtan yineleme oraya gider.",
     worked: [
       "İlk adım uzunluğu d olsun. Sonraki adımlar en çok qd, q²d diye gider.",
       "n adım sonrasındaki toplam yol en çok d × qⁿ/(1 − q). Bu sınır sıfıra iner. Yinelemeler Cauchy dizisidir.",
@@ -1558,12 +2178,33 @@ export const analysis: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Gerçel doğruda T(x) = 2 + x/2 işleminin sabit noktası kaç?",
-      "4",
-      "2",
-      "1",
-      "x = 2 + x/2 eşitliğinden x/2 = 2, yani x = 4.",
+    explore: [
+      [
+        1,
+        "0’ı ikiye bölüp 1 ekle. Sarı nokta 1’e, yani başlangıçla kırmızı işaretin tam ortasına geldi.",
+      ],
+      [
+        2,
+        "Bu kez 1’in yarısına 1 ekle. Yeni değer 1,5. Kırmızı işarete uzaklık 1’den 0,5’e indi.",
+      ],
+      [
+        4,
+        "İki adım daha atınca 1,75 ve 1,875 elde edilir. 2’ye yalnız 0,125 kaldı. 2’nin kendisi ise 1 + 2/2 = 2 ile yerinde kalır.",
+      ],
+    ],
+    terms: [
+      [
+        "T(x)",
+        "x’i alıp ona bir işlem uygulayınca çıkan sayı. Buradaki işlem yarısını alıp 1 eklemek.",
+        "T applied to x",
+      ],
+      ["Yineleme", "Her sonuçla aynı işlemi yeniden yapmak.", "iteration"],
+      ["Sabit nokta", "İşlemden değişmeden çıkan değer.", "fixed point"],
+      [
+        "q",
+        "İki değer arasındaki uzaklığın işlemden sonra en fazla kaç kat olacağı. Burada 1/2.",
+        "contraction factor",
+      ],
     ],
     uses: "Noktalar fonksiyon da olabilir. Örneğin [0, 1] üzerindeki sürekli fonksiyonları en büyük mutlak farkla ölç. T(f) = 1 + f/2 bu tam uzayda da uzaklığı yarıya indirir.",
     sources: [

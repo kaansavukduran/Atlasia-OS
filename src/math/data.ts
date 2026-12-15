@@ -127,12 +127,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Üç çantanın her birine dört farklı rozetten biri takılacak. Bir çanta ve rozet kaç şekilde seçilir?",
-      "12",
-      "7",
-      "4",
-      "Her çantaya dört seçim düşer. 4 + 4 + 4 = 12.",
+    explore: [
+      [
+        1,
+        "Üstteki yeşil yuvarlağa, sonra altındaki yeşil kareye bak. Tek renk var ama iki farklı resim görüyorsun.",
+      ],
+      [
+        2,
+        "İkinci renk gelince yeşillerin yanına bir yuvarlak ve bir kare daha geldi. İki resme iki ekledin.",
+      ],
+      [
+        3,
+        "Sarıyı ekleyince üç yuvarlak ve üç kare oldu. Üç rengi iki şekille eşleştirince 2 × 3 = 6 resim çıkıyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Satır",
+        "Yan yana duran resimler. Üst satırda yalnız yuvarlaklar var.",
+        "row",
+      ],
+      [
+        "Sütun",
+        "Alt alta duran resimler. Burada bir sütunun iki resmi de aynı renkte.",
+        "column",
+      ],
+      [
+        "×",
+        "Çarpı diye okunur. 2 × 3, her birinde üç resim olan iki sırada toplam kaç resim olduğunu söyler.",
+        "multiplication sign",
+      ],
     ],
     uses: "Bir ekran simgesinin her dilde hem açık hem koyu görünümünü deneyeceksen, dil sayısının iki katı kadar görüntü kontrol edersin.",
     sources: [bio("Leibniz"), prob],
@@ -184,12 +208,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Dört farklı kitabı bir rafa yan yana kaç farklı sırayla koyarsın?",
-      "24",
-      "16",
-      "12",
-      "Sırayla 4, 3, 2 ve 1 seçenek kalır. Çarpımları 24 eder.",
+    explore: [
+      [
+        2,
+        "A ile B yarıştı. AB yazan yerde A birinci, B ikinci. BA yazan yerde yer değiştirdiler. İki farklı sıra var.",
+      ],
+      [
+        3,
+        "C gelince ilk satırda AB ve AC var. A birinciyse ikinci olmak için yalnız B ile C kaldı. AA yerine çarpı koyduk.",
+      ],
+      [
+        4,
+        "Her satırda üç geçerli sıra ve bir çarpı görüyorsun. Dört farklı birinci olabildiği için 4 × 3 = 12 sıra var.",
+      ],
+    ],
+    terms: [
+      [
+        "Permütasyon",
+        "Sırayı gözeten seçim. Aynı iki kişinin yarışı hangi sırada bitirdiğini ayırt ederiz.",
+        "permutation",
+      ],
+      [
+        "Faktöriyel",
+        "1’den başlayıp verilen sayıya kadar tüm sayıları çarparız. Dört kişi 4! = 1 × 2 × 3 × 4 = 24 sıraya girebilir.",
+        "factorial",
+      ],
+      [
+        "!",
+        "Sayının ardından gelince faktöriyel diye okunur. Tabloda sadece ilk ikiyi saydığımız için her zaman tüm sıralar görünmez.",
+        "factorial sign",
+      ],
     ],
     uses: "Bir program her olası iş sırasını deniyorsa beş işte 120, altı işte 720 sıra sınar. Bir iş eklemek işi altı katına çıkardı.",
     sources: [bio("II. Bhāskara", "Bhaskara_II"), prob],
@@ -248,12 +296,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Beş farklı meyveden iki farklı meyveyle kaç karışım yapılır?",
-      "10",
-      "20",
-      "25",
-      "5 × 4 sıralı seçimi ikiye böl. Armut ve elma aynı karışıma elma ve armut kadar katkı yapar.",
+    explore: [
+      [
+        2,
+        "A ile B’yi bir çizgi bağlıyor. A’dan B’ye de B’den A’ya da aynı çizgiyi izlersin. Tek takım var.",
+      ],
+      [
+        3,
+        "C, A’yla da B’yle de takım olabilir. C’den çıkan iki çizgiyi önceden var olan tek çizgiye ekle. Üç takım oldu.",
+      ],
+      [
+        4,
+        "D’den çıkan üç çizgiyi say. Yeşil çizgiler D olmadan kurulan üç takımı gösteriyor. Toplam altı takım oldu.",
+      ],
+    ],
+    terms: [
+      [
+        "Kombinasyon",
+        "Dizilişe bakmadan grup seçmek. Ada ile Can’ı seçmek ve Can ile Ada’yı seçmek tek takım verir.",
+        "combination",
+      ],
+      [
+        "C(n, 2)",
+        "n kişi arasından iki kişilik kaç ayrı takım seçebileceğini gösteren kısa yazım.",
+        "n choose two",
+      ],
+      [
+        "Sayı üçgeni",
+        "Kenarlarda 1 olan sayı düzeni. Her iç sayı üstündeki iki komşunun toplamıdır. Burada iki komşu D’li ve D’siz takım sayılarıdır.",
+        "Pascal’s triangle",
+      ],
     ],
     uses: "Bir ağda her iki bilgisayarı tek kabloyla doğrudan bağlarsak kablo sayısı C(n,2) olur.",
     sources: [bio("Yang Hui", "Yang_Hui"), prob],
@@ -301,12 +373,36 @@ export const data: Topic[] = [
           }),
       }),
     },
-    quiz: [
-      "Beş eş şanslı karttan ikisi yıldızlı. Yıldız çekme olasılığın nedir?",
-      "2/5",
-      "2/3",
-      "1/5",
-      "Beş olası kartın ikisinde yıldız var. Payda bütün kartları sayar.",
+    explore: [
+      [
+        0,
+        "İki sırada da yalnız düz taş var. Hangisini çekersen çek çizgili gelmez. Bunu %0 diye yazarız.",
+      ],
+      [
+        4,
+        "Üst sıranın tamamı çizgili. Sekiz taşın dördü çizgili olduğu için şansın yarı yarıya.",
+      ],
+      [
+        8,
+        "Alt sıra da çizgili oldu. Sekiz taştan hangisini alsan çizgili gelir. Bu kez şansın %100.",
+      ],
+    ],
+    terms: [
+      [
+        "Eş şans",
+        "Torbadaki her bir taşın çekilme olasılığının aynı olması.",
+        "equal chance",
+      ],
+      [
+        "4/8",
+        "Dört bölü sekiz diye okunur. İlk sayı çizgili taşların, ikinci sayı bütün taşların sayısıdır.",
+        "four eighths",
+      ],
+      [
+        "%",
+        "Yüzde işareti. Bütün şansı yüz eşit paya ayırdığında yarısı 50 pay eder. Kısaca %50 yazılır.",
+        "percent sign",
+      ],
     ],
     uses: "Bir uygulamanın sekiz eş şanslı başlangıç ekranından ikisi hatalıysa bir açılışta hata olasılığı dörtte birdir. Bu, her dört açılışta tam bir hata garantilemez.",
     link: 417,
@@ -353,12 +449,36 @@ export const data: Topic[] = [
           }),
       }),
     },
-    quiz: [
-      "On fotoğrafın altısı gece çekildi. Gece fotoğraflarının üçü bulanık. Seçilen fotoğraf geceyse bulanık olma olasılığı kaç?",
-      "1/2",
-      "3/10",
-      "6/10",
-      "Üç bulanık gece fotoğrafını altı gece fotoğrafına böl.",
+    explore: [
+      [
+        0,
+        "Tek yıldız mavi yuvarlakta. Kartın kare olduğunu duyunca onu elersin. Dört karede hiç yıldız yok.",
+      ],
+      [
+        1,
+        "Üst sırada da bir yıldız var. Sekizde iki ile dörtte bir aynı paydır. Kare olduğunu duymak şansını değiştirmedi.",
+      ],
+      [
+        3,
+        "Şimdi sekiz kartın dördünde yıldız var. Üst sıraya bakınca dört kartın üçünde yıldız görüyorsun. Şansın arttı.",
+      ],
+    ],
+    terms: [
+      [
+        "Koşul",
+        "Hangi kartların hâlâ seçilmiş olabileceğini belirleyen bilgi. Kart kareyse yalnız üst sıraya bak.",
+        "condition",
+      ],
+      [
+        "P(A | B)",
+        "B’yi bildiğinde A’nın gerçekleşme şansı. Burada A yıldızlı olmak, B kare olmak.",
+        "probability of A given B",
+      ],
+      [
+        "Bağımsızlık",
+        "Bir özelliği öğrenmenin diğerinin olasılığını değiştirmemesi. Karelerin ve yuvarlakların aynı payı yıldızlıysa buna örnek olur.",
+        "independence",
+      ],
     ],
     uses: "Bir programın genel hata oranı düşükken belirli bir cihazdaki hata oranı yüksek olabilir. Cihazı bilen kullanıcı için ikinci oran daha açıklayıcıdır.",
     sources: [bio("Kolmogorov"), prob],
@@ -404,12 +524,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "İşaretlenen 30 parçanın altısı sağlam. İşaret sonrası kusur olasılığı kaç?",
-      "%80",
-      "%20",
-      "%6",
-      "30 − 6 = 24 kusurlu var. 24/30 = 4/5.",
+    explore: [
+      [
+        10,
+        "Çubuk yalnız işaretlileri gösteriyor. 100 kusurlunun yanında 90 sağlam parça var. Kusurlular yarıdan biraz fazla.",
+      ],
+      [
+        1,
+        "Bin parçanın yalnız 10’u kusurlu. 990 sağlamın onda biri olan 99 parça da işaretlendi. Mavi bölüm bu yüzden çok geniş.",
+      ],
+      [
+        20,
+        "Kusurlular 200’e çıktı. Şimdi 80 sağlam yanlış işaretlendi. Yeşil pay 200/280 oldu. Tarayıcının kuralı hep aynı.",
+      ],
+    ],
+    terms: [
+      [
+        "Önsel olasılık",
+        "Tarayıcıdan bilgi almadan önce rastgele seçilen bir parçanın kusurlu olma şansı.",
+        "prior probability",
+      ],
+      [
+        "Yanlış uyarı",
+        "Sağlam bir parçanın kusurluymuş gibi işaretlenmesi. Çubuğun mavi tarafı bu parçaları sayar.",
+        "false positive",
+      ],
+      [
+        "Sonsal olasılık",
+        "İşareti gördükten sonraki kusur şansı. İşaretli kusurlu sayısını işaretli toplamına bölerek buluruz.",
+        "posterior probability",
+      ],
+      [
+        "≈",
+        "Yaklaşık olarak eşit demek. Örneğin 10/19 oranını %52,6 diye yazarken daha sonraki basamakları atıp yuvarlarız.",
+        "approximately equal to",
+      ],
     ],
     uses: "Nadir bir olayı arayan model, çoğu sağlam örneği doğru tanısa bile çok sayıda yanlış uyarı verebilir. Olayın başlangıç sıklığını da ölç.",
     sources: [
@@ -459,12 +608,32 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir işlem yarı yarıya olasılıkla 4 ya da 10 saniye sürüyor. Beklenen süre kaç?",
-      "7 saniye",
-      "6 saniye",
-      "14 saniye",
-      "4 × 1/2 + 10 × 1/2 = 7.",
+    explore: [
+      [
+        1,
+        "Her sütun bir saniye. Dört açılışın hepsi aynı sürdüğü için kırmızı ortalama çizgisi dört sütunun tepesinden geçiyor.",
+      ],
+      [
+        5,
+        "Mavi sütun dört saniye uzadı. Bu fazlalığı dört açılışa eşit paylaştır. Çizgi bir saniye yükselip 2’ye geldi.",
+      ],
+      [
+        9,
+        "Toplam 12 saniyeyi dörde bölünce çizgi 3 saniyeye ulaşıyor. Tek tek açılışların hiçbiri tam 3 saniye sürmüyor.",
+      ],
+    ],
+    terms: [
+      ["s", "Saniyenin kısa yazımı. Bir dakika 60 saniyedir.", "second"],
+      [
+        "Ağırlık",
+        "Her sürenin ortalamada ne kadar payı olduğu. Bir saniye yazan üç kartın toplam payı dörtte üçtür.",
+        "weight",
+      ],
+      [
+        "Beklenen değer",
+        "Her süreyi görülme olasılığıyla çarpıp bulduğun sonuçları topladığında elde ettiğin ortalama süre.",
+        "expected value",
+      ],
     ],
     uses: "Bir işi yeniden denemeye karar verirken beklenen zaman kazancını hesapla. En kötü bekleme süresi için ayrıca sınır koy.",
     sources: [
@@ -521,12 +690,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Dengeli parayı iki kez bağımsız atarsan tam bir yıldız şansı ne?",
-      "1/2",
-      "1/4",
-      "3/4",
-      "YD ve DY iki ayrı yol. Dört eş şanslı yoldan ikisi uygun.",
+    explore: [
+      [
+        2,
+        "Ortadaki sütun bir yıldızı gösteriyor. Yıldız ilk atışta da ikinci atışta da gelebilir. Dört sıranın ikisi böyle.",
+      ],
+      [
+        3,
+        "1 ve 2 yazan sütunlar aynı boyda. Üç atışta tek yıldızın da tek düz yüzün de gelebileceği üç yer var.",
+      ],
+      [
+        6,
+        "Tam üç yıldızı 20 farklı sırada görebilirsin. Altı yıldız içinse her atışta yıldız şart. Bu yüzden en sağdaki sütun çok kısa.",
+      ],
+    ],
+    terms: [
+      [
+        "Bağımsız atış",
+        "İlk atışın sonucunu bilmek sonraki atışta yıldız gelme şansını değiştirmez.",
+        "independent toss",
+      ],
+      [
+        "Binom dağılımı",
+        "Sabit sayıda bağımsız atışta yıldız şansı hep aynıysa kaç yıldız gelebileceğini ve her sayının şansını gösterir.",
+        "binomial distribution",
+      ],
+      [
+        "Sütun boyu",
+        "Daha uzun bir sütun, altında yazan sayıda yıldız gelme şansının daha yüksek olduğunu gösterir.",
+        "bar height",
+      ],
     ],
     uses: "Parça kusurları aynı ortam yüzünden birlikte artıyorsa bağımsızlık bozulur. Böyle bir üretim hattına binom hesabını doğrudan uygulamak yanıltabilir.",
     sources: [
@@ -587,12 +780,41 @@ export const data: Topic[] = [
           ),
       }),
     },
-    quiz: [
-      "Grubun tamamı 4 ve 10. Standart sapma kaç?",
-      "3",
-      "9",
-      "6",
-      "Ortalama 7. Her sapmanın karesi 9. Karekökü 3.",
+    explore: [
+      [
+        1,
+        "İki mavi çizgi 9 ve 11’de. İkisi de ortadaki 10’dan bir dakika uzakta. Süreler 10’un çevresinde sık toplanıyor.",
+      ],
+      [
+        2,
+        "Çizgiler şimdi 8 ve 12’de. Aynı olasılık iki kat geniş bir aralığa yayıldığı için tepe yarı yüksekliğe indi.",
+      ],
+      [
+        4,
+        "Çizgiler 6 ve 14’e açıldı. Ortalama hâlâ 10 dakika. Yayılmayı ölçen 4 dakikanın karesi 4 × 4 = 16.",
+      ],
+    ],
+    terms: [
+      [
+        "Varyans",
+        "Her süreden ortalamayı çıkar ve farkı kendisiyle çarp. Bütün grubun bu sonuçlarını toplayıp süre sayısına böl.",
+        "variance",
+      ],
+      [
+        "dk²",
+        "Dakika kare diye okunur. Dakikayla ölçtüğün iki süreyi çarptığında ortaya çıkan birim.",
+        "minutes squared",
+      ],
+      [
+        "Standart sapma",
+        "Kendisiyle çarpıldığında varyansı veren sıfır ya da pozitif sayı. Sürelerin ne kadar yayıldığını dakika cinsinden anlatır.",
+        "standard deviation",
+      ],
+      [
+        "Normal eğri",
+        "Çan biçimli, ortasına göre iki yanı birbirinin aynısı olan eğri. Bir aralığın olasılığı o aralıkta eğrinin altındaki alandır.",
+        "normal curve",
+      ],
     ],
     uses: "Sensör gürültüsünü özetlerken standart sapma kullanabilirsin. Aykırı değerleri ve çarpık dağılımı saklamamak için ham ölçüleri de çiz.",
     sources: [
@@ -619,7 +841,7 @@ export const data: Topic[] = [
       "Sadece güneş alan sıradan seçersen örnek büyüse bile bahçenin tamamını temsil etmeyebilir.",
     ],
     lab: {
-      knob: "İncelenen ağaç sayısı",
+      knob: "Gözlem sayısı",
       min: 1,
       max: 20,
       start: 8,
@@ -645,12 +867,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir uygulamayı yalnız en sık kullananlara sorarsan hangi risk var?",
-      "Seyrek kullananları kaçırırsın",
-      "Herkes temsil edilir",
-      "Hata sıfırlanır",
-      "Seçim yöntemi belirli bir grubu dışarıda bırakır. Böyle bir yanlılık daha çok benzer kişi ekleyerek giderilmez.",
+    explore: [
+      [
+        8,
+        "Sekiz dolu dairenin altısında sarı meyve var. Mavi çubuk %75’e uzandı. Ortadaki çizgi bahçenin gerçek oranı olan %50’yi gösteriyor.",
+      ],
+      [
+        14,
+        "Şimdi yedi meyveli, yedi meyvesiz gözlem var. İkisi eşit olunca mavi çubuğun ucu ortadaki çizgiye değdi.",
+      ],
+      [
+        15,
+        "Bir sarı nokta daha geldi. 15 gözlemin 8’i meyveli oldu. Yeni gözlem eklendiğinde tahmin bazen gerçek orandan uzaklaşır.",
+      ],
+    ],
+    terms: [
+      [
+        "Evren",
+        "Tanımak istediğimiz grubun tamamı. Bahçedeki kırk ağacın hepsi.",
+        "population",
+      ],
+      [
+        "Örneklem",
+        "Tahminde kullanmak üzere seçtiğimiz ağaçlar. Aynı ağaç yeniden seçilebilir.",
+        "sample",
+      ],
+      [
+        "Yüzde puanı",
+        "İki yüzde arasındaki farkı söyler. %50 ile %75 arasında 25 yüzde puanı var.",
+        "percentage point",
+      ],
     ],
     uses: "Modeli sınarken yalnız kolay örnekleri seçmek gerçek kullanım başarısını olduğundan yüksek gösterebilir.",
     sources: [bio("Jacob Bernoulli", "Bernoulli_Jacob"), prob],
@@ -666,7 +912,7 @@ export const data: Topic[] = [
     ask: "On bağımsız atışta dokuz kez yıldız geldi. Paranın yıldıza eğilimli olduğunu sınamak istiyorsun. Dengeli bir parada bu kadar çok yıldız ne sıklıkta çıkar?",
     idea: "Başlangıç varsayımına sıfır hipotezi denir. Burada yıldızın şansı 1/2. Önceden yalnız çok yıldız gelmesini araştırmayı seçtik. p değeri, hipotez doğruysa gözlediğimiz kadar veya daha uç bir sonuç alma olasılığıdır.",
     worked: [
-      "On atış için 2¹⁰ = 1024 eş şanslı sıra var.",
+      "Dengeli bir parayla on bağımsız atış için 2¹⁰ = 1024 eş şanslı sıra var.",
       "Tam dokuz yıldızda diğer yüz on yerden birindedir. On yıldız için tek sıra var.",
       "Tek yönlü p = 11/1024 ≈ 0,0107. Önceden seçilen 0,05 eşiğinin altında, bu kuralla hipotezi reddederiz.",
       "Bu hesap paranın dengeli olma olasılığını vermez.",
@@ -690,7 +936,7 @@ export const data: Topic[] = [
               520 * p,
               i >= n ? red : teal,
               0,
-            ) + label(40 + 40 * i, 181, i, ink, 17)
+            ) + label(40 + 40 * i, 181, i, i >= n ? red : ink, 17)
           );
         });
         return {
@@ -704,12 +950,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Dört dengeli atışta en az üç kez yıldız gelme şansı nedir?",
-      "5/16",
-      "4/16",
-      "1/16",
-      "Tam üç için dört sıra, dört için bir sıra var. Toplam 5/16.",
+    explore: [
+      [
+        10,
+        "En sağda kırmızı 10’un üstündeki ince şeride bak. On atışın hepsinde yıldız çıkması için 1024 sıradan yalnız biri uygun.",
+      ],
+      [
+        9,
+        "9 yazan sütun da eklendi. Dokuz yıldız için 10 sıra var. On yıldızla birlikte 11 sıra eder. 11/1024, 0,05’ten küçük.",
+      ],
+      [
+        8,
+        "Sekiz yıldız veren 45 sıra da eklenince toplam 56 oldu. 56/1024 yaklaşık 0,055. Bu kez 0,05 eşiğini geçtik.",
+      ],
+    ],
+    terms: [
+      [
+        "Sıfır hipotezi",
+        "Sınamak için başta doğru saydığımız iddia. Burada her bağımsız atışta yıldız şansının yarı yarıya olması.",
+        "null hypothesis",
+      ],
+      [
+        "Tek yönlü test",
+        "Önceden yalnız bir yöne bakmayı seçmek. Burada gözlediğimiz kadar veya daha çok yıldız çıkan sıraları sayıyoruz.",
+        "one-sided test",
+      ],
+      [
+        "p değeri",
+        "Başlangıç varsayımı doğruysa gözlemimiz kadar ya da daha uç bir sonuç alma şansı.",
+        "p-value",
+      ],
+      [
+        "Eşik",
+        "Deneyden önce seçilen karar sınırı. Bu örnekte p, 0,05’ten küçükse başlangıç varsayımını reddediyoruz.",
+        "significance level",
+      ],
     ],
     uses: "İki arayüzü karşılaştırırken ölçütü testten önce seç. Etkinin büyüklüğünü de bildir. Küçük p değeri büyük kazanç anlamına gelmez.",
     sources: [bio("Fisher"), prob],
@@ -754,12 +1029,36 @@ export const data: Topic[] = [
           label(341, 106 - n * 26, "Bitiş", ink, 18, "start"),
       }),
     },
-    quiz: [
-      "(2, 3) hareketinin ardından (−1, 2) yapılırsa toplam hareket ne?",
-      "(1, 5)",
-      "(3, 5)",
-      "(1, 1)",
-      "2 − 1 = 1 sağa, 3 + 2 = 5 yukarı.",
+    explore: [
+      [
+        0,
+        "Başla noktasından sağa doğru üç kare say. Yukarı hiç adım atılmadı. Bu yüzden düz yol ile başlangıcı bitişe bağlayan ok üst üste.",
+      ],
+      [
+        2,
+        "Üç kare sağa, iki kare yukarı ilerle. Beş karelik yolun iki ucunu birleştiren yeşil ok köşeyi kestiği için daha kısa.",
+      ],
+      [
+        -2,
+        "İkinci sayı −2 olunca bitiş başlangıçtan iki kare aşağıda. Yeşil ok öncekinin ayna görüntüsü. Uzunluğu yine yaklaşık 3,606 kare.",
+      ],
+    ],
+    terms: [
+      [
+        "Vektör",
+        "Bir noktadan ötekine hangi yönde ve ne kadar gidileceğini gösteren ok.",
+        "vector",
+      ],
+      [
+        "Bileşen",
+        "Okun yatay ya da düşey yöndeki payı. (3, −2) yazarken sağa üç, aşağı iki kareyi anlatırız.",
+        "component",
+      ],
+      [
+        "√13",
+        "Karekök on üç diye okunur. Kendisiyle çarpıldığında 13 veren pozitif sayı.",
+        "square root of thirteen",
+      ],
     ],
     uses: "Bir görüntü pikselinin kırmızı, yeşil ve mavi değerlerini de üç bileşenli bir vektörde saklayabilirsin.",
     sources: [bio("Grassmann"), la],
@@ -804,12 +1103,36 @@ export const data: Topic[] = [
           label(240 + n * 40, 25, "Hareket", teal, 17),
       }),
     },
-    quiz: [
-      "(1, 2) ile (4, −2) için iç çarpım kaç?",
-      "0",
-      "8",
-      "2",
-      "1 × 4 + 2 × (−2) = 0. Vektörler dik.",
+    explore: [
+      [
+        0,
+        "Mavi ok sağa itiyor. Yeşil ok dümdüz yukarı gidiyor. İtme yönünde hiç yol alınmadığı için sonuç sıfır.",
+      ],
+      [
+        2,
+        "Yeşil okun ucu şimdi mavi okun ucunun tam üzerinde. Sağa iki birim hareket ettik. İtme de iki birim. 2 × 2 = 4.",
+      ],
+      [
+        -2,
+        "Yeşil okun ucu solda. Hareketin yatay kısmı itmeye ters yönde olduğu için 2 × (−2) = −4. Yukarıdaki üç adım hiç değişmedi.",
+      ],
+    ],
+    terms: [
+      [
+        "Kuvvet",
+        "Cismi itme ya da çekme etkisi. Bu çizimde hep sağa itiyoruz.",
+        "force",
+      ],
+      [
+        "Dik",
+        "İki okun bir kare köşesi gibi 90 derecelik açı yapması.",
+        "perpendicular",
+      ],
+      [
+        "a · b",
+        "İki okun iç çarpımı. Yatay sayıları çarp. Düşey sayıları da çarp. Bulduğun iki sonucu topla.",
+        "dot product of a and b",
+      ],
     ],
     uses: "Öneri sistemlerinde uzunluğu bire indirgenmiş vektörlerin iç çarpımı yön benzerliğini ölçer. Uzunlukları eşitlemeden büyüklük de puanı etkiler.",
     sources: [bio("Gibbs"), la],
@@ -860,12 +1183,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "(1, 1) ve (0, 1) satırları (2, 3) noktasını nereye taşır?",
-      "(5, 3)",
-      "(2, 4)",
-      "(3, 2)",
-      "İlk satır iki bileşeni toplar. İkinci satır yalnız ikinciyi alır.",
+    explore: [
+      [
+        2,
+        "Gri evin sağ üst köşesinden renkli noktaya bak. Yatay uzaklık 3’ten 6’ya çıktı. Yükseklik 4 kaldığı için mavi ev iki kat geniş.",
+      ],
+      [
+        0,
+        "Her yatay uzaklık sıfırla çarpıldı. Bütün köşeler dik çizgiye taşındı. Evin genişliği kayboldu ama çatının yüksekliği aynı.",
+      ],
+      [
+        -1,
+        "Nokta şimdi çizginin üç birim solunda. Eksi işareti sağ ile solu ters çevirdi. Çatının kısa eğimi de öbür yana geçti.",
+      ],
+    ],
+    terms: [
+      [
+        "Matris",
+        "Sayıları satır ve sütunlar hâlinde tutan tablo. Burada üst satır yeni yatay konumu, alt satır yüksekliği hesaplar.",
+        "matrix",
+      ],
+      [
+        "Çarpan",
+        "Bir konumun kaç katına çıkacağını belirleyen sayı. Negatifse yön de ters döner.",
+        "scale factor",
+      ],
+      [
+        "→",
+        "İlk noktanın işlem sonunda nereye taşındığını gösterir. Solda eski konumu, sağda yeni konumu okursun.",
+        "maps to",
+      ],
     ],
     uses: "Ekran kartında çok sayıda köşe aynı matrisle dönüşür. Dönüşümleri ardışık uygulamanın karşılığı matrisleri uygun sırada çarpmaktır.",
     sources: [mat, la],
@@ -908,12 +1255,36 @@ export const data: Topic[] = [
           arrow(180, 100, 220, 100 - 40 * n, red),
       }),
     },
-    quiz: [
-      "Satırları (3, 2) ve (6, 4) olan dönüşümün determinantı kaç?",
-      "0",
-      "12",
-      "24",
-      "3 × 4 − 2 × 6 = 0. Bir satır diğerinin iki katı.",
+    explore: [
+      [
+        2,
+        "Mavi taban iki birim. Eğik okun ucu iki birim yukarıda. Tabanla yüksekliği çarpınca boyalı alan 2 × 2 = 4 birim kare.",
+      ],
+      [
+        0,
+        "İki okun da ucu yatay çizgide. Yükseklik sıfır olunca şekil tek çizgiye sıkıştı. İçini boyayacak yer kalmadı.",
+      ],
+      [
+        -2,
+        "Eğik okun ucu tabanın iki birim altında. Alan yine 4 birim kare. Sonuçtaki eksi işareti şeklin ters döndüğünü gösteriyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Birim kare",
+        "Kenarları birer birim uzunluğunda olan kare. Bir şeklin ne kadar yer kapladığını bununla ölçüyoruz.",
+        "unit square",
+      ],
+      [
+        "Paralelkenar",
+        "Karşılıklı kenarları birbirine paralel olan dörtgen. Eğik de olsa alanını tabanla dik yüksekliği çarparak buluruz.",
+        "parallelogram",
+      ],
+      [
+        "det",
+        "Determinantın kısaltması. Birim kareye uygulanan bu işlemin sonucunda alanı ve yönün değişip değişmediğini birlikte anlatır.",
+        "determinant",
+      ],
     ],
     uses: "Bir düzlem dönüşümünün determinantı sıfırsa ters dönüşümle başlangıçtaki her noktayı tek anlamlı geri getiremezsin.",
     sources: [mat, la],
@@ -947,17 +1318,41 @@ export const data: Topic[] = [
           : "Yükseklik sıfır olduğunda onu ikiyle çarpmak da sonucu değiştirmez. Özdeğer 2.",
         art:
           line(80, 100, 398, 100, muted, 2) +
-          line(140, 16, 140, 184, muted, 2) +
-          arrow(140, 100, 332, 100 - 40 * n, teal) +
-          arrow(140, 100, 236, 100 - 40 * n, blue),
+          line(200, 16, 200, 184, muted, 2) +
+          arrow(200, 100, 280, 100 - 40 * n, teal) +
+          arrow(200, 100, 240, 100 - 40 * n, blue),
       }),
     },
-    quiz: [
-      "(2, 1) oku (−6, −3) oldu. Özdeğeri nedir?",
-      "−3",
-      "3",
-      "Özvektör olamaz",
-      "İki bileşen de −3 ile çarpıldı. Ok ters döndü ve üç katına uzadı.",
+    explore: [
+      [
+        1,
+        "Mavi ok bir sağa, bir yukarı gidiyor. Yeşil ok iki sağa, bir yukarı gidiyor. Yalnız sağa gidiş ikiye katlandığı için eğimleri farklı.",
+      ],
+      [
+        0,
+        "İki ok aynı çizgide. Mavi okun hem 1 hem 0 bileşenini ikiyle çarp. (2, 0) tam olarak yeşil ok. Çarpanımız 2.",
+      ],
+      [
+        -1,
+        "Oklar aşağı eğildi. Mavi okun iki katı (2, −2) olurdu. Yeşil okun ucu (2, −1) olduğu için bu kez ortak çarpan yok.",
+      ],
+    ],
+    terms: [
+      [
+        "Özvektör",
+        "Dönüşümün yalnızca bir sayıyla çarparak değiştirdiği sıfırdan farklı ok.",
+        "eigenvector",
+      ],
+      [
+        "λ",
+        "Lambda diye okunur. Özvektörü çarptığımız bu sayıya özdeğer denir. Eksi olursa ok tersine döner.",
+        "eigenvalue (lambda)",
+      ],
+      [
+        "Av = λv",
+        "v okuna A dönüşümünü uygulamakla aynı oku λ sayısıyla çarpmak aynı sonucu verir.",
+        "eigenvalue equation",
+      ],
     ],
     uses: "Bir makinenin doğal titreşim biçimleri bir özdeğer problemiyle bulunabilir. Tek bir biçimde parçaların hareket oranları sabit kalır.",
     sources: [mat, la],
@@ -1012,12 +1407,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Başlangıç süresi sıfır. İki dosyanın 10 dakika sürdüğünü biliyorsun. Bu tek kayda tam uyan a kaçtır?",
-      "5",
-      "10",
-      "20",
-      "2a = 10 olduğundan a = 5. Tek ölçüm başka boyutlarda da iyi tahmin yapacağını garanti etmez.",
+    explore: [
+      [
+        1,
+        "Bir dosyada mavi çizgi noktaya değiyor. Üç dosyada tahmin 3, ölçüm 7 dakika. Bu tek fark bile kareler toplamına 4 × 4 = 16 ekliyor.",
+      ],
+      [
+        2,
+        "Mavi çizgi hiçbir noktaya değmiyor. Yine de her tahmin sadece bir dakika yanılıyor. Üç küçük karenin toplamı 1 + 1 + 1 = 3.",
+      ],
+      [
+        3,
+        "Mavi çizgi bütün noktaların üstüne çıktı. Tahminler 2, 3 ve 2 dakika fazla. Kareleri topla. 4 + 9 + 4 = 17. Ortadaki ayar daha iyiydi.",
+      ],
+    ],
+    terms: [
+      [
+        "Regresyon",
+        "Ölçümlere bakarak bir sayıyı tahmin edecek kural bulmak. Burada dosya sayısından süreyi tahmin ediyoruz.",
+        "regression",
+      ],
+      [
+        "ax",
+        "a ile x’in çarpımı. Dosya başına süreyi dosya sayısıyla çarpınca toplam süre tahminini bulursun.",
+        "a times x",
+      ],
+      [
+        "Hata",
+        "Ölçülen süreden tahmin edilen süreyi çıkarınca kalan fark. Tahmin yüksekse hata eksi çıkar.",
+        "residual",
+      ],
+      [
+        "En küçük kareler",
+        "Her hatayı kendisiyle çarpıp hepsini topla. Bu toplamın en küçük olduğu kuralı seç.",
+        "least squares",
+      ],
     ],
     uses: "Başlangıçta programın açılması süre alıyorsa modele sabit bir süre ekle. Elde tutulan yeni kayıtlarda tahmin hatasını yeniden ölç.",
     link: 424,
@@ -1044,7 +1468,7 @@ export const data: Topic[] = [
       min: 0,
       max: 3,
       start: 1,
-      try: "Kırmızı çizgi, yalnız büyük değeri tutan modeli gösteriyor. Küçük değeri büyütüp kaybı incele.",
+      try: "Kırmızı çizgi, yalnız yatay çarpanı tutan modeli gösteriyor. Küçük değeri büyütüp kaybı incele.",
       run: (n) => ({
         result: "Korunan pay ≈ " + pct(9 / (9 + n * n)),
         why:
@@ -1053,7 +1477,7 @@ export const data: Topic[] = [
           ". İlk yön tek başına 9 taşıyor. " +
           (n
             ? "Dikey ayrıntılar elipsin yüksekliğini oluşturuyor."
-            : "Şekil yatay doğruya indi."),
+            : "Şekil yatay bir çizgiye dönüştü."),
         art:
           circle(85, 100, 29, "none", blue, 3) +
           arrow(145, 100, 193, 100, ink) +
@@ -1067,12 +1491,41 @@ export const data: Topic[] = [
           line(249, 100, 423, 100, red, 4),
       }),
     },
-    quiz: [
-      "Tekil değerler 4 ve 2. Yalnız 4 tutulursa kareler toplamının ne kadarı kalır?",
-      "%80",
-      "%50",
-      "Yaklaşık %67",
-      "4² ÷ (4² + 2²) = 16 ÷ 20 = 0,8.",
+    explore: [
+      [
+        0,
+        "Soldaki çember sağda yatay bir çizgiye dönüştü. Dikey çarpan sıfır. Yalnız yatay çizgiyi saklayınca hiçbir ayrıntı kaybolmuyor.",
+      ],
+      [
+        1,
+        "Çizginin üstünde ve altında yeşil kavisler belirdi. Yatay çarpan 3, dikey çarpan 1. Kareleri 9 ve 1. Yatay pay 9/10.",
+      ],
+      [
+        3,
+        "İki yönde de üç kat büyüyünce sağda büyük bir çember oluştu. Artık iki yönün katkısı eşit. Yatay çizgi toplamın yarısını koruyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Tekil değer",
+        "Bir dönüşümde özel olarak seçilen yönlerden birindeki uzunluk çarpanı. Sıfırsa o yöndeki uzunluk kaybolur.",
+        "singular value",
+      ],
+      [
+        "SVD",
+        "Tekil değer ayrışımının kısaltması. Dönüşümü uygun yönleri seçme, uzunlukları değiştirme ve yeni yönlere yerleştirme adımlarına ayırır.",
+        "singular value decomposition",
+      ],
+      [
+        "Σ",
+        "Büyük sigma harfi. Burada köşegeninde tekil değerleri taşıyan tabloyu gösterir.",
+        "singular value matrix",
+      ],
+      [
+        "Korunan pay",
+        "Sakladığımız çarpanların kareleri toplamını tüm çarpanların kareleri toplamına böleriz. Bu oran alan ölçmez.",
+        "retained fraction",
+      ],
     ],
     uses: "Görüntüleri daha az sayıyla yaklaşık saklamak için küçük tekil değerler atılabilir. Küçük bir yazı da bu sırada kaybolabilir. Sonucu gözle incele.",
     sources: [
@@ -1141,12 +1594,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "(−2, 0), (0, 0), (2, 0) için hangi eksen bütün yayılımı korur?",
-      "Yatay",
-      "Dikey",
-      "45 derecelik",
-      "Yatay ölçüler −2, 0, 2 olarak kalır. Dikey ölçülerin hepsi sıfırdır.",
+    explore: [
+      [
+        0,
+        "Üç sarı gölge yatay çizgide. Dıştaki iki mavi noktanın yüksekliğini gölgelerinden göremiyoruz. Aradaki dik çizgiler kaybı gösteriyor.",
+      ],
+      [
+        2,
+        "Çizgi 30 derece döndü. Sarı gölgeler birbirinden uzaklaştı ve mavi noktalara yaklaştı. Artık yükseklik de gölgenin yerini etkiliyor.",
+      ],
+      [
+        3,
+        "45 derecede çizgi üç mavi noktadan da geçiyor. Sarı gölgeler noktaların tam üstünde. Uzaklıklar kısalmadığı için yayılma en büyük.",
+      ],
+    ],
+    terms: [
+      [
+        "Merkezleme",
+        "Her ölçümden kendi sütununun ortalamasını çıkararak noktaları sıfırın çevresine taşıma.",
+        "centering",
+      ],
+      [
+        "Gölge",
+        "Noktadan çizgiye en kısa yoldan inince vardığın yer. Buna dik izdüşüm denir.",
+        "orthogonal projection",
+      ],
+      [
+        "Varyans",
+        "Gölgelerin ortalamadan uzaklıklarını kendileriyle çarpıp bu sonuçların ortalamasını alarak bulduğumuz yayılma ölçüsü.",
+        "variance",
+      ],
+      [
+        "PCA",
+        "Temel bileşen analizi. Çok sayıda ölçümü daha az sayıyla anlatmak için gölgelerin en fazla yayıldığı yönleri arar.",
+        "principal component analysis",
+      ],
     ],
     uses: "Bir sensör metreyle, diğeri santimetreyle ölçüyorsa birim seçimi baskın yönü değiştirebilir. Ölçekleri karşılaştırmadan değişkenleri birleştirme.",
     sources: [
@@ -1201,12 +1683,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "x = 5, türev 6 ve öğrenme hızı 0,5. Yeni x nedir?",
-      "2",
-      "8",
-      "3",
-      "5 − 0,5 × 6 = 2. Çarpım adım miktarını verir.",
+    explore: [
+      [
+        25,
+        "Soldaki başlangıçta kayıp 4. Eğim −4 olduğu için sağa git. Dördün dörtte biri kadar ilerleyince x = 1 ve kayıp 1 oluyor.",
+      ],
+      [
+        50,
+        "Aynı başlangıçtan bu kez dördün yarısı kadar ilerle. Yeşil nokta tam çukurun dibine geldi. Hedef 2’ye varınca kayıp sıfır.",
+      ],
+      [
+        100,
+        "Dört birimlik adım seni karşı yamaca taşıdı. Yeşil nokta başlangıçla aynı yükseklikte. Hedefi aştığın için kayıp yine 4.",
+      ],
+    ],
+    terms: [
+      [
+        "Kayıp",
+        "Tahminin hedeften ne kadar uzaklaştığını ölçen sayı. Burada farkın kendisiyle çarpımı.",
+        "loss",
+      ],
+      [
+        "Gradyan",
+        "Ayarlar biraz değiştiğinde kaybın nasıl değişeceğini gösterir. Tek ayarda bu, eğrinin o noktadaki eğimidir.",
+        "gradient",
+      ],
+      [
+        "Öğrenme hızı",
+        "Eğimin ne kadarını kullanarak adım atacağını belirleyen çarpan. %25 seçersen dörtte birini kullanırsın.",
+        "learning rate",
+      ],
     ],
     uses: "Sinir ağlarının kayıp yüzeyinde birçok çukur ve düz bölge olabilir. Yerel adımların her zaman en iyi çözüme ulaşacağına dair genel bir garanti yok.",
     sources: [
@@ -1253,7 +1759,7 @@ export const data: Topic[] = [
             : "Burada iki grubu tek eşikle ayırabildik. Her veri kümesinde böyle bir eşik bulunmaz.",
           art:
             box(n * 40, 20, 450 - 40 * n, 118, "#c6e6d8") +
-            ruler(40, 143, 400, 10) +
+            ruler(40, 143, 360, 9) +
             line(n * 40, 14, n * 40, 153, red, 3) +
             dots(10, (i) => label(40 * (i + 1), 180, i + 1, ink, 18)) +
             dots(6, (i) => {
@@ -1270,12 +1776,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "İki özellik 2 ve 3, ağırlıklar 1 ve 2. Eşik 8 ise karar ne?",
-      "Büyük",
-      "Küçük",
-      "Puan eksik",
-      "2 × 1 + 3 × 2 = 8. Kural eşitliği de büyük sınıfına alıyor.",
+    explore: [
+      [
+        5,
+        "Çizgideki ve sağındaki kutuları büyük sayıyoruz. 5 puanlı mavi daire küçük bir kutu. Üzerindeki halka bu yanlışı gösteriyor.",
+      ],
+      [
+        6,
+        "Çizgi şimdi ilk yeşil kareden geçiyor. 6 puanı da büyük sayınca üç kare ve üç dairenin hepsi doğru gruba girdi.",
+      ],
+      [
+        7,
+        "Çizgi sağa gidince 6 puanlı kare solda kaldı. Kutu aynı kutu. Yalnız kural değiştiği için şimdi küçük diye ayrılıyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Özellik",
+        "Bir kutudan aldığımız ölçü. Burada en ve boy iki ayrı özellik.",
+        "feature",
+      ],
+      [
+        "Ağırlık",
+        "Bir ölçünün puana katkısını belirleyen çarpan. Ağırlığı 2 olan bir ölçü bir birim artınca puan iki artar.",
+        "weight",
+      ],
+      [
+        "Eşik",
+        "Büyük kutu demek için gereken en az puan. Çizginin tam üstü de bu koşulu karşılıyor.",
+        "threshold",
+      ],
+      [
+        "Algılayıcı",
+        "Ölçüleri kendi ağırlıklarıyla çarpıp toplar. Sonra bu puanı eşikle karşılaştırarak iki gruptan birini seçer.",
+        "perceptron",
+      ],
     ],
     uses: "Tek doğruyla ayrılamayan şekilleri tanımak için ara katmanlar ve doğrusal olmayan işlemler gerekir. İki girdiden yalnız biri açıkken çalışan bir anahtar bunun basit örneğidir.",
     sources: [
@@ -1337,12 +1872,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Tek yoldaki yerel türevler 2, −3 ve 4. Toplam etki kaç?",
-      "−24",
-      "3",
-      "24",
-      "Zincir kuralıyla 2 × (−3) × 4 = −24. Eksi işareti değişimin yönünü söyler.",
+    explore: [
+      [
+        0,
+        "Üst sırada w, h ve y sıfır. Hedef 4 olduğu için kayıp 16. Altta sağdan sola −8 × 3 × 2 = −48. Eksi işareti w’yi biraz artırmayı önerir.",
+      ],
+      [
+        1,
+        "Üst sırayı izle. 1 önce 2, sonra 6 oldu. Hedefi iki aştık. Kayıp 4’e indi. Alttaki çarpım artık pozitif. w’yi biraz küçült.",
+      ],
+      [
+        2,
+        "Bu kez çıktı 12. Hedefi sekiz aştığımız için kayıp 64. Geriye doğru 16 × 3 × 2 = 96. Kayıp, w’deki küçük değişime daha duyarlı.",
+      ],
+    ],
+    terms: [
+      [
+        "w, h, y",
+        "w ayarlanan çarpan, h ilk işlemin sonucu, y son tahmin. Burada h = 2 × w ve y = 3 × h.",
+        "weight, hidden value, output",
+      ],
+      [
+        "Türev",
+        "Bir sayıyı çok az artırırsan sonucun hangi yönde ve ne hızla değişeceğini anlatır.",
+        "derivative",
+      ],
+      [
+        "Zincir kuralı",
+        "Bir işlem ötekini besliyorsa yol boyunca değişim hızlarını çarpıp ilk ayarın sonucu nasıl etkilediğini bulursun.",
+        "chain rule",
+      ],
+      [
+        "Geri yayılım",
+        "Çıktıdan geriye giderek her ayarın kayıptaki etkisini hesaplama yöntemi. Birden çok yol varsa etkilerini toplarsın.",
+        "backpropagation",
+      ],
     ],
     uses: "Geri yayılım türevleri hesaplar. Öğrenme algoritması bu türevlerden yararlanarak ağırlıkları değiştirir. Örnekte doğrusal katmanlarla başladık, aynı kural türevlenebilir eğrilere de uygulanır.",
     sources: [
@@ -1386,12 +1950,36 @@ export const data: Topic[] = [
         art: weightBar(Math.exp(n), 1, "İlk puan · " + n, "İkinci puan · 0"),
       }),
     },
-    quiz: [
-      "Üç adayın puanları −2, −2, −2. İlk adayın payı kaç?",
-      "1/3",
-      "0",
-      "1/2",
-      "Üç üstel ağırlık da aynı ve pozitif. Toplam üç eş parçaya ayrılır.",
+    explore: [
+      [
+        0,
+        "İki adayın da puanı sıfır. İkisinin ağırlığı da 1 olduğu için yeşil ve mavi bölümler çubuğu tam ortadan paylaşıyor.",
+      ],
+      [
+        1,
+        "İlk puan bir arttı. İlk ağırlık yaklaşık 2,718 oldu. Toplam 3,718’e bölünce yeşil pay yaklaşık %73’e çıktı.",
+      ],
+      [
+        -1,
+        "İlk puan şimdi diğerinden bir eksik. Yeşil bölüm yaklaşık %27’ye düştü. Puan eksi olsa da ağırlık sıfırdan büyük.",
+      ],
+    ],
+    terms: [
+      [
+        "Puan",
+        "Modelin bir aday için hesapladığı sayı. Doğrudan yüzde olarak okunmaz.",
+        "logit",
+      ],
+      [
+        "e",
+        "Yaklaşık 2,718 değerindeki sayı. e⁰ = 1 olur. e⁻¹ ise birin e’ye bölümüdür.",
+        "Euler’s number",
+      ],
+      [
+        "Softmax",
+        "Her puanı e’nin üssü yapıp bir ağırlık bul. Her ağırlığı tüm ağırlıkların toplamına böl. Böylece payların toplamı 1 olur.",
+        "softmax",
+      ],
     ],
     uses: "Çok büyük puanlar sayısal taşmaya yol açabilir. Hesaptan önce her puandan en büyüğünü çıkarmak sonucu korur. Yüksek model olasılığı tek başına doğruluk kanıtı değildir.",
     sources: [
@@ -1437,12 +2025,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Dört boyutlu bir anahtarla iç çarpım 6. Softmax öncesinde ölçeklenmiş puan kaç?",
-      "3",
-      "1,5",
-      "6",
-      "Boyutun karekökü √4 = 2. İç çarpımı bu sayıya böl. 6 ÷ 2 = 3.",
+    explore: [
+      [
+        0,
+        "İki anahtarı da sıfırla çarpınca iki puan da sıfır. Bardak ve kutu eşit yer kaplıyor. 6 ile 2’nin ortalaması 4.",
+      ],
+      [
+        1,
+        "Bardağın puanı 1, kutununki 0 oldu. Yeşil bölüm artık daha geniş. Bardaktan gelen 6 daha etkili olduğu için sonuç 4’ü geçti.",
+      ],
+      [
+        -1,
+        "Kutu 0 puanda kaldı. Bardak −1’e inince kutunun mavi payı büyüdü. Bu kez sonuç yaklaşık 3,076 ile kutunun değeri 2’ye yaklaştı.",
+      ],
+    ],
+    terms: [
+      [
+        "Sorgu",
+        "Modelin bir sözcüğü işlerken diğerlerinde ne aradığını sayılarla anlatan bilgi. Bu deneyde tek sayıyı sen değiştiriyorsun.",
+        "query",
+      ],
+      [
+        "Anahtar",
+        "Sorguyla karşılaştırılan bilgi. Burada bardak için 1, kutu için 0 seçtik.",
+        "key",
+      ],
+      [
+        "Değer",
+        "Sonuca aktarılacak bilgi. Bardak 6, kutu 2 getiriyor. Her birinden ne kadar alacağımızı dikkat payı belirliyor.",
+        "value",
+      ],
+      [
+        "Dikkat",
+        "Sorguyla anahtarların uyumuna göre bilgi paylarını hesaplayıp değerleri bu paylarla birleştiren işlem.",
+        "attention",
+      ],
     ],
     uses: "Uzun bir metinde her konumu her konumla karşılaştıran tam dikkat, uzunluk iki katına çıkınca dört kat çok puan hesaplar. Bu maliyet, uzun bağlamlı model tasarımını etkiler.",
     sources: [paper("Vaswani ve arkadaşları · Transformer", "1706.03762")],
@@ -1497,12 +2114,41 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Karışım 0,8x + 0,6z = 1. Gürültü z tam 1 ise temiz değer kaç?",
-      "0,5",
-      "0,4",
-      "1,6",
-      "Önce 0,6 çıkar. 0,8x = 0,4 kalır. 0,4 ÷ 0,8 = 0,5.",
+    explore: [
+      [
+        0,
+        "Soldaki yukarı bakan okun koyu karelerini izle. Gürültüyü sıfırla çarptığımız için sağda da aynı kareler koyu.",
+      ],
+      [
+        6,
+        "Sağda benekler belirdi. Her karede şeklin değerini 0,8 ile, gürültüyü 0,6 ile çarpıp topladık. Artık aynı renkteki kareler farklı.",
+      ],
+      [
+        10,
+        "Şeklin çarpanı sıfır oldu. Sağda yalnız gürültü var. Solda başka bir resim kullansaydık da sağdaki desen aynı kalırdı.",
+      ],
+    ],
+    terms: [
+      [
+        "Piksel",
+        "Resmi oluşturan küçük renk hücresi. Buradaki her resimde beş sırada beşer hücre var.",
+        "pixel",
+      ],
+      [
+        "Gürültü",
+        "Resme karıştırılan rastgele değerler. Değişimi karşılaştırabilmen için her adımda aynı gürültü örneğini kullanıyoruz.",
+        "noise",
+      ],
+      [
+        "Katsayı",
+        "Bir değeri toplama katmadan önce çarptığımız sayı. Örneğin gürültü ayarı 6 ise katsayısı 6/10 olur.",
+        "coefficient",
+      ],
+      [
+        "Difüzyon modeli",
+        "Resimlere farklı düzeylerde gürültü ekleyip bunu tahmin etmeyi öğrenen model. Ters adımlarla yeni resimler üretebilir.",
+        "diffusion model",
+      ],
     ],
     uses: "Üretimde rastgele gürültüden başla. Ağın öğrendiği tahminlerle birçok küçük ters adım uygula. Aynı koşullardan farklı örnekler doğabilir. İnandırıcı bir görüntü tarihsel kanıt sayılmaz.",
     sources: [paper("Ho, Jain ve Abbeel · Difüzyon modelleri", "2006.11239")],
@@ -1564,12 +2210,36 @@ export const data: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Gerçekte 10 istenmeyen mesaj var. Sekizini yakaladın, iki temiz mesajı da engelledin. Duyarlılık kaç?",
-      "%80",
-      "%20",
-      "%100",
-      "Yakalanan sekiz mesajı gerçek on mesaja böl. Yanlış işaretler doğrudan kesinliği etkiler.",
+    explore: [
+      [
+        0,
+        "Hiç halka yok. Filtre tüm mesajları geçirdi. 95 temiz mesajı doğru tanıdığı için doğruluk %95. Oysa beş istenmeyen mesajı da kaçırdı.",
+      ],
+      [
+        4,
+        "Üstteki beş mesajı da halkalar sardı. Duyarlılık %100. Altta dört temiz mesaj da işaretlendiği için dokuz işaretin yalnız beşi doğru.",
+      ],
+      [
+        5,
+        "Üstte yine beş halka var. Altta ise sayı 4’ten 12’ye çıktı. Filtre aynı beş mesajı yakalarken sekiz temiz mesaj daha engelledi.",
+      ],
+    ],
+    terms: [
+      [
+        "Doğruluk",
+        "Doğru karar sayısının bütün mesajların sayısına oranı. Burada her doğru karar yüzde bir eder.",
+        "accuracy",
+      ],
+      [
+        "Kesinlik",
+        "Halka konan mesajların ne kadarının gerçekten istenmeyen mesaj olduğu. Hiç halka yoksa bu oran hesaplanamaz.",
+        "precision",
+      ],
+      [
+        "Duyarlılık",
+        "Gerçekten istenmeyen beş mesajın ne kadarını yakaladığımız. Üstteki her halka bu oranı 20 yüzde puanı yükseltir.",
+        "recall (sensitivity)",
+      ],
     ],
     uses: "Modeli eğitim örnekleriyle kur, ayarları ayrı doğrulama verisiyle seç, son testi daha önce kullanılmamış örneklerle yap. Üretken modelde doğru yanıt, dayanak ve farklı dillerdeki hataları ayrı denetle.",
     sources: [

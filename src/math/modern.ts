@@ -119,12 +119,41 @@ export const modern: Topic[] = [
         };
       },
     },
-    quiz: [
-      "c = −1 ve başlangıç 0. İkinci turun sonucu nedir?",
-      "0",
-      "−2",
-      "1",
-      "İlk turda −1 elde edilir. Sonraki turda (−1)² − 1 = 0. Bu iki konum arasında bir döngü oluşur.",
+    explore: [
+      [
+        1,
+        "İlk turda her noktanın sıfıra uzaklığına baktık. Soldaki açık renkli köşelerde 210 nokta, 2 birimlik sınırı şimdiden aştı.",
+      ],
+      [
+        4,
+        "Hesabı dört tura uzattık. İlk turda koyu gördüğümüz yerlerin bir kısmı turuncu ve kırmızı oldu. 2.640 nokta sınırı aştı.",
+      ],
+      [
+        20,
+        "Sınırda yeşil izler belirdi. Bunlar uzaklaşması uzun süren noktalar. 3.809 nokta kaçtı. Kalanların bazıları ileride kaçabilir.",
+      ],
+    ],
+    terms: [
+      [
+        "c",
+        "Resimde seçtiğimiz noktanın sayıyla yazılışı. Hesabı tekrarlarken hep bu sayıyı ekleriz.",
+        "complex parameter",
+      ],
+      [
+        "z",
+        "Her turda yenilediğimiz sayı. Başlangıçta 0. Her adımda önce kendisiyle çarpıp sonra c ekliyoruz.",
+        "current iterate",
+      ],
+      [
+        "Kaçış",
+        "Burada z’nin sıfıra uzaklığının 2’yi aşması. O andan sonra uzaklığın sınırsız büyüyeceğini biliyoruz.",
+        "escape",
+      ],
+      [
+        "Fraktal",
+        "Büyüttükçe küçük ölçekte de ayrıntılar gösteren şekil. Burada koyu kalan bölgenin kenarlarında bu ayrıntıları görüyoruz.",
+        "fractal",
+      ],
     ],
     uses: "Bir ekranda her pikseli bağımsız hesaplayabilirsin. Kaçan noktalarda döngüyü erkenden bitirmek aynı görüntü için daha az işlem gerektirir.",
     sources: [
@@ -209,12 +238,41 @@ export const modern: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Satır satır saklanan 3 × 4 matriste bir blok bir satır tutuyor. Soldan sağa satırlarla okursan kaç blok yüklersin?",
-      "3",
-      "4",
-      "12",
-      "Başlangıçta önbellek boş. Her dört komşu için bir blok yeter. Üç satır üç blok eder.",
+    explore: [
+      [
+        1,
+        "İki tabloda da sarı nokta 0’da. Bilgisayar ilk hücreyle birlikte yanındaki üç hücreyi de getiriyor. Tüm satır koyu yeşil.",
+      ],
+      [
+        4,
+        "Solda 0, 1, 2, 3 aynı satırdan okundu. Tek yükleme yetti. Sağda 0, 4, 8, 12 ayrı satırlarda olduğu için dört yükleme gerekti.",
+      ],
+      [
+        16,
+        "İki sarı nokta da son hücre olan 15’te. Solda her satırı bir kez yükledik. Sağda her okumada satır değişti. Sonuç 4 ve 16 yükleme.",
+      ],
+    ],
+    terms: [
+      [
+        "Matris",
+        "Satır ve sütunlardan oluşan sayı tablosu. Yatay sıra satır, dikey sıra sütundur.",
+        "matrix",
+      ],
+      [
+        "Önbellek",
+        "İşlemcinin bilgiyi çabuk bulduğu küçük yer. Bu örnekte yalnız bir satır sığıyor.",
+        "cache",
+      ],
+      [
+        "Blok",
+        "Birlikte getirilen hücreler. Koyu yeşil dört kutu eldeki bloğu gösteriyor.",
+        "cache block",
+      ],
+      [
+        "Yerellik",
+        "Birbirine yakın saklanmış bilgileri peş peşe kullanma. Burada bir satırdan daha çok yararlanmayı sağlıyor.",
+        "spatial locality",
+      ],
     ],
     uses: "Birden çok bloğu tutabilen gerçek işlemcide sonuç değişebilir. Matris çarparken küçük alt matrisler üzerinde çalışıp aynı verileri yeniden kullan. Süreyi hedef makinede ölç.",
     sources: [
@@ -283,12 +341,41 @@ export const modern: Topic[] = [
         };
       },
     },
-    quiz: [
-      "2⁵³ değerine 5 eklendi. En yakına ve eşitlikte son biti sıfıra yuvarlanırsa hangi ek saklanır?",
-      "+4",
-      "+5",
-      "+6",
-      "4 ve 6 eşit uzaklıkta. Artış adımı 2. 4 ÷ 2 = 2 çift, 6 ÷ 2 = 3 tek. Bu yüzden +4 seçilir.",
+    explore: [
+      [
+        2,
+        "+2’nin üstündeki kırmızı nokta ile altındaki yeşil nokta hizalı. Bu büyüklükte bilgisayar ikişer ilerliyor. +2 tam denk geldi.",
+      ],
+      [
+        1,
+        "Üstteki +1, alttaki +0 ile +2’ye eşit uzaklıkta. Son anlamlı biti 0 olan +0 konumu seçildi. Bir eklesek de saklanan sayı aynı.",
+      ],
+      [
+        3,
+        "Bu kez +3 tam ortada. Son anlamlı biti 0 olan komşu sağda kaldı. Bu yüzden yeşil nokta +4’te. Eşitlikte yukarı da yuvarlayabiliriz.",
+      ],
+    ],
+    terms: [
+      [
+        "2⁵³",
+        "1 sayısını 53 kez ikiye katlayınca ulaştığımız sayı. İki çizgide de +0 ile gösterilen başlangıç noktası.",
+        "two to the 53rd power",
+      ],
+      [
+        "İkili64",
+        "Bir sayıyı işareti ve ölçeğiyle birlikte 64 bite yerleştiren yazım. Alt çizgideki noktalar saklanabilen sayıları gösteriyor.",
+        "binary64",
+      ],
+      [
+        "Yuvarlama",
+        "Tam değer için yer yoksa ona en yakın saklanabilir değeri seçme.",
+        "rounding",
+      ],
+      [
+        "Son anlamlı bit",
+        "Saklanan ikili basamakların en sağındaki. Alt çizgide +0, +4, +8 konumlarında 0, +2 ve +6 konumlarında 1 olur.",
+        "least significant bit",
+      ],
     ],
     uses: "Ondalık 0,1 de ikilikte sonsuz tekrar eder. Python’da 0.1 + 0.2 sonucunu yazdırıp incele. Kuruşla tutulan sabit fiyatları tam sayıyla saklamak bu yuvarlama sorununu önler.",
     sources: [
@@ -358,12 +445,41 @@ export const modern: Topic[] = [
         };
       },
     },
-    quiz: [
-      "On çarpımı dörder iş parçacıklı bloklara paylaştırıyorsun. Her parçacık en fazla bir çarpım alırsa en az kaç blok gerekir?",
-      "3",
-      "2",
-      "4",
-      "İki blok yalnızca sekiz çarpım alabilir. Son iki çarpım üçüncü bloğa gider.",
+    explore: [
+      [
+        1,
+        "İlk yardımcı 1 ile 8’i çarptı. İkincisi 2 ile 7’yi çarptı. Üstteki 8 ve 14 böyle oluştu. Her kutuda tek çarpım var.",
+      ],
+      [
+        3,
+        "İlk kutudaki 8, 14 ve 18 toplamı 40. İkinci kutu 58 ediyor. Sonda yalnız 14 ve 8 kaldı. Son kutu bu yüzden 22.",
+      ],
+      [
+        4,
+        "Şimdi iki kutuda da dörder çarpım var. Aynı sayılar ters sırayla toplandığı için iki kutu da 60 veriyor. Toplam yine 120.",
+      ],
+    ],
+    terms: [
+      [
+        "GPU",
+        "Grafik işlemci. Birçok küçük hesabı aynı anda yapabilen bilgisayar parçası.",
+        "graphics processing unit",
+      ],
+      [
+        "İş parçacığı",
+        "Programdaki bir işi yürüten yardımcı gibi düşünebilirsin. Burada her biri aynı konumdaki iki sayıyı çarpıyor.",
+        "thread",
+      ],
+      [
+        "Blok",
+        "Birlikte çalışan yardımcıların grubu. Her renkli kutu bir grubun çarpımlarını gösterir.",
+        "thread block",
+      ],
+      [
+        "İç çarpım",
+        "İki sayı sırasını aynı yerden eşleştirip her çifti çarparız. Çarpımların toplamına iç çarpım deriz.",
+        "dot product",
+      ],
     ],
     uses: "Son blokta dizi sınırını aşan konumlara sıfır katkı ver. Blok içindeki bekleme noktasına tüm parçacıklar katılmalı. Kayan noktalı toplamada farklı gruplamalar son basamakları değiştirebilir.",
     sources: [
@@ -428,12 +544,41 @@ export const modern: Topic[] = [
         };
       },
     },
-    quiz: [
-      "x = 3, x’in türevi 1. y = x × x + 2 için (değer, türev) çifti nedir?",
-      "(11, 6)",
-      "(11, 8)",
-      "(9, 6)",
-      "3 × 3 + 2 = 11. Hız 1 × 3 + 3 × 1 + 0 = 6. Sabit 2’nin türevi sıfırdır.",
+    explore: [
+      [
+        0,
+        "Mavi sütundaki tüm sonuçlar 0. Yeşil sütunda küpün hızı 0 olsa da son adımda x eklendiği için toplamın hızı 1.",
+      ],
+      [
+        2,
+        "Şimdi x’in küpü 8, hızı 12. Son satırda değerlere bakınca 8 ile 2 toplamı 10. Hızlara bakınca 12 ile 1 toplamı 13.",
+      ],
+      [
+        -2,
+        "Küp bu kez −8. Hızı 3 × (−2)² yine 12. Son satırda değer −10 iken hız 13. Girdi biraz artınca sonuç da artar.",
+      ],
+    ],
+    terms: [
+      [
+        "x² ve x³",
+        "Kare için x’i kendisiyle çarparız. Küp için bu sonucu bir kez daha x ile çarparız.",
+        "x squared and x cubed",
+      ],
+      [
+        "Türev",
+        "Girdiyi çok az artırdığımızda sonucun ne hızla değiştiği. Yeşil sütunda her satırın hızını görüyoruz.",
+        "derivative",
+      ],
+      [
+        "İleri kip",
+        "Yukarıdan aşağıya her satırda hem yeni değeri hem de onun girdiye göre değişim hızını bulma.",
+        "forward mode",
+      ],
+      [
+        "Geri kip",
+        "Önce sonucu hesaplama, ardından her ara işlemin sonuca katkısını son satırdan başa doğru izleme.",
+        "reverse mode",
+      ],
     ],
     uses: "Tek giriş ve çok çıktı için ileri kip tek geçişte birçok türev verir. Çok ağırlık ve tek kayıp için geri kip daha uygundur. Sinir ağı eğitimindeki geri yayılım bu ikinci yolu kullanır.",
     sources: [
@@ -456,7 +601,7 @@ export const modern: Topic[] = [
     history:
       "Hu ve ekibi, büyük dil modellerini yeni görevlere uyarlamak için LoRA yöntemini 2021’de ön baskı olarak yayımladı. Eğitilmiş ağırlıkları sabit tutup bazı katmanlara öğrenilebilir iki küçük matris eklediler.",
     ask: "Bir modelin binlerce satırlı ağırlık tablosunu bir göreve uyarlayacaksın. Her hücreyi ayrı ayrı değiştirmeden ortak bir düzeltme öğrenebilir misin?",
-    idea: "Bir matrisin sütunlarından, hiçbiri diğerlerinin katlarını toplayarak elde edilemeyecek şekilde en fazla kaç tane seçebilirsin? Bu sayıya rank denir. W asıl ağırlık tablosu olsun. LoRA’da düzeltmeyi B × A biçiminde kurarız. A girdiyi r sayıya indirir. B bunları çıkış boyutuna taşır. Düzeltmenin rankı en fazla r olur.",
+    idea: "Tabloda bir sütunu seçtiğin diğer sütunları sayılarla çarpıp toplayarak elde edebiliyorsan o sütun yeni bir yön katmaz. Bağımsız yönlerin sayısına rank denir. W asıl ağırlık tablosu olsun. LoRA’da düzeltmeyi B × A biçiminde kurarız. A girdiyi r sayıya indirir. B bunları çıkış boyutuna taşır. Düzeltmenin rankı en fazla r olur.",
     worked: [
       "W dört satır ve dört sütun içeriyor. Tam güncellemede 16 sayı değişebilir. Burada ölçek çarpanımız 1 olsun.",
       "r = 1 seç. A tek satır (1, 0, 1, 0), B yukarıdan aşağıya 2, 1, 0, −1 yazan tek sütun olsun. Toplam 4 + 4 = 8 sayı.",
@@ -510,12 +655,41 @@ export const modern: Topic[] = [
         };
       },
     },
-    quiz: [
-      "10 satır ve 6 sütun için r = 2. B ve A birlikte kaç öğrenilebilir sayı içerir?",
-      "32",
-      "60",
-      "16",
-      "B için 10 × 2 = 20 ve A için 2 × 6 = 12 sayı gerekir. Toplam 32.",
+    explore: [
+      [
+        1,
+        "Yeşil tabloda tek sütun, mavide tek satır var. Her birinde 8 sayı öğrenince sağdaki 64 kutuyu bu 16 sayıdan hesaplayabiliriz.",
+      ],
+      [
+        4,
+        "Yeşilde dört sütun, mavide dört satır var. İki tabloda da 32 sayı öğreniyoruz. Toplam 64 olunca tasarruf kalmadı.",
+      ],
+      [
+        8,
+        "Soldaki tabloların her biri sağdaki kadar büyüdü. Artık 64 yerine 128 sayı öğrenmek gerekiyor. Küçük ara boyutun yararı kayboldu.",
+      ],
+    ],
+    terms: [
+      [
+        "Ağırlık",
+        "Modelin bir girdiyi çarptığı sayı. Bu sayıyı değiştirmek girdinin sonuca katkısını değiştirir.",
+        "weight",
+      ],
+      [
+        "LoRA",
+        "Yeni bir görev için modelin bazı hesaplarına iki küçük tabloyla bir düzeltme ekleme yöntemi.",
+        "low-rank adaptation",
+      ],
+      [
+        "r",
+        "Yeşil tablonun sütun sayısı ve mavi tablonun satır sayısı. Bu iki sayı eşit olduğunda tabloları bu sırada çarpabiliriz.",
+        "intermediate dimension",
+      ],
+      [
+        "Rank",
+        "Tablodaki bağımsız yönlerin sayısı. Bu çarpımda her sütun, yeşil sütunların katlarından oluşur. Bu yüzden en çok r yön var.",
+        "matrix rank",
+      ],
     ],
     uses: "Öğrenilen küçük tabloları her görev için ayrı saklayabilirsin. Kullanımda temel modele de ihtiyaç var. Küçük r daha az sayı gerektirir ama her düzeltmeyi temsil edemez. Doğrulama verisiyle dene.",
     sources: [

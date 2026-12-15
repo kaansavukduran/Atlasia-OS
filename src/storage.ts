@@ -268,6 +268,7 @@ export function resetTraining(keepWork: boolean) {
   next.guide.quiet = state.guide.quiet;
   if (keepWork) {
     next.guide.program = state.guide.program;
+    next.math.kept = state.math.kept;
     const { bookmarks, notes, drafts, disk, variants } = state;
     Object.assign(next, { bookmarks, notes, drafts, disk, variants });
     // The manually kept experiment is separate from the current attempt.

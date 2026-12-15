@@ -20,17 +20,15 @@ const server = await createServer({
 const temp = mkdtempSync(join(tmpdir(), "atlasia-math-"));
 try {
   const { byTime } = await server.ssrLoadModule("/src/math/catalog.ts");
-  const { mathClip, narration } =
+  const { mathClip, narration, voiceParts } =
     await server.ssrLoadModule("/src/math/audio.ts");
   const record = {};
   mkdirSync("public/sayma", { recursive: true });
   for (const t of byTime) {
-    for (let take = 0; take < 6; take++) {
-      const stage = Math.min(take, 3),
-        answer = take - stage;
-      const name = mathClip(t, stage, answer)?.split("/").at(-1);
+    for (const [stage, frame] of voiceParts(t)) {
+      const name = mathClip(t, stage, frame)?.split("/").at(-1);
       if (!name) continue;
-      const text = narration(t, stage, answer);
+      const text = narration(t, stage, frame);
       record[name] = text;
       const spoken = text
         .replace(/ *\([+0-9−]+\)/g, "")

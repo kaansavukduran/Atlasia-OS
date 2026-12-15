@@ -147,12 +147,32 @@ export const foundation: Topic[] = [
           row(n, 74, 48, 83, (x, y) => bead(x, y, teal, 21)),
       }),
     },
-    quiz: [
-      "Bütün taşları birer kâseyle eşledin. Bir kâse boş kaldı. Ne yaparsın?",
-      "Bir taş getiririm.",
-      "Bir taşı atarım.",
-      "Kâseleri aralarım.",
-      "Bir taş daha getirirsen boşta kalan kâseye de bir eş bulursun.",
+    explore: [
+      [
+        2,
+        "Parmağınla yeşil taştan aşağıdaki kâseye giden çizgiyi izle. Halkayla çevrili kâseye giden çizgi yok. O boş kaldı.",
+      ],
+      [
+        3,
+        "Yeni taşın altında da bir çizgi var. Boş kâseye kadar uzanıyor. Şimdi her kâsenin bir taşı var.",
+      ],
+      [
+        4,
+        "En sondaki taşın altına bak. Onu koyacak bir kâse kalmadı. Bu kez bir taş arttı.",
+      ],
+    ],
+    terms: [
+      ["Kâse", "İçine taş koyabileceğin küçük kap.", "bowl"],
+      [
+        "Eşleme",
+        "Bir taşı bir kâseyle buluşturma. Çizgi, hangi taşın hangi kâseye gideceğini gösterir.",
+        "one-to-one matching",
+      ],
+      [
+        "Artan",
+        "Her kâseye bir taş verdikten sonra dışarıda kalan taş.",
+        "leftover stone",
+      ],
     ],
     uses: "Her yolcuya ayrı koltuk veren bir program da aynı koltuğu iki yolcuya vermemek için eşleri saklar.",
     sources: [smith],
@@ -199,12 +219,36 @@ export const foundation: Topic[] = [
           row(n, 59, 140, 73, (x, y) => bead(x, y, teal, 19)),
       }),
     },
-    quiz: [
-      "Bir taşın yanına dalgınlıkla iki çizgi koydun. Ne olur?",
-      "Kayıt fazla gösterir.",
-      "Kayıt eksik gösterir.",
-      "Kayıt aynı kalır.",
-      "Aynı taşı iki kez işaretlediğinde son çizginin karşısına koyacak taş bulamazsın.",
+    explore: [
+      [
+        0,
+        "Taşlar gitti. Onlar buradayken her biri için bir çizgi çizmiştik. Çizgiler hâlâ gözümüzün önünde.",
+      ],
+      [
+        4,
+        "Her çizgiden aşağıya doğru bak. Sondaki çizginin altında boş bir yuva var. Bir taş eksik.",
+      ],
+      [
+        5,
+        "Son yuva da doldu. Her çizginin altında bir taş var. Başta kaç taş olduğunu aklında tutmadan hepsinin geldiğini gördün.",
+      ],
+    ],
+    terms: [
+      [
+        "İz",
+        "Taş gittikten sonra onu hatırlatsın diye bıraktığımız işaret.",
+        "mark",
+      ],
+      [
+        "Çetele",
+        "Burada her taş için ayrı bir çizgi çizerek yaptığımız kayıt.",
+        "tally",
+      ],
+      [
+        "Eksik",
+        "Bir çizgi var ama o çizginin taşı yok. Bir taş daha gerekiyor.",
+        "missing",
+      ],
     ],
     uses: "Ekrana her dokunuşta tek bir iz tutulmalı. Bir dokunuşu iki kere kaydetmek sonucu şişirir.",
     sources: [smith],
@@ -248,12 +292,31 @@ export const foundation: Topic[] = [
           label(355, 163, names[n], blue, 28),
       }),
     },
-    quiz: [
-      "Bir, iki, üç, dört diye her taşı bir kez saydın. Hangi rakamı yazarsın?",
-      "4",
-      "3",
-      "5",
-      "Son söylediğin ad dört. Dördü 4 işaretiyle gösterirsin.",
+    explore: [
+      [
+        0,
+        "Tepsi boş. Hiç taş olmadığını söylemek için sıfır diyoruz. Yanındaki kapalı çizgi, sıfırın işareti.",
+      ],
+      [
+        3,
+        "Üst sıradaki taşları birer kez göster. Bir, iki, üç. Bu üç taşı anlatmak için tek bir işaret çizdik. Adı üç.",
+      ],
+      [
+        4,
+        "İlk sıra dolu. Alt sıraya gelen taşı gösterip üçten sonra dört de. 4 rakamı, iki sıradaki taşların hepsini anlatıyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Sayı",
+        "Kaç tane olduğunu anlatır. Üç taşı sayınca bulduğun sayı üçtür.",
+        "number",
+      ],
+      [
+        "Rakam",
+        "Sayı yazmak için kullandığın işaret. Üçü 3 ile, dördü 4 ile yazarsın.",
+        "digit",
+      ],
     ],
     uses: "Bir bilgisayar ekranına aynı sayıyı taş resimleriyle, bir rakamla ya da bir sözcükle çizebiliriz.",
     sources: [numbers, history("Zero", "Sıfırın gelişimi")],
@@ -303,12 +366,36 @@ export const foundation: Topic[] = [
           label(35, 164, n, ink, 28),
       }),
     },
-    quiz: [
-      "Üç sepeti azdan çoğa sırala. İçlerinde 5, 2 ve 7 erik var.",
-      "2, 5, 7",
-      "7, 5, 2",
-      "5, 2, 7",
-      "İki en az. Sonra beş geliyor. Yedi en çok.",
+    explore: [
+      [
+        3,
+        "Üst sıradaki son mavi eriğin altında eş yok. Dört, üçten büyük. İşaretin geniş tarafı dörde bakıyor.",
+      ],
+      [
+        4,
+        "Yeni erik üsttekinin eşi oldu. Her erikten ötekine bir çizgi var. Dörtle dört eşit.",
+      ],
+      [
+        5,
+        "Şimdi alt sıradaki son yeşil erik eşsiz kaldı. Dört, beşten küçük. İşaretin geniş tarafı artık beşe bakıyor.",
+      ],
+    ],
+    terms: [
+      [
+        ">",
+        "Büyüktür. 4 > 3 yazısını “dört üçten büyüktür” diye oku.",
+        "greater than",
+      ],
+      [
+        "=",
+        "Eşittir. Erikleri karşılıklı eşleyince hiçbir tarafta fazladan erik kalmaz.",
+        "equals sign",
+      ],
+      [
+        "<",
+        "Küçüktür. 4 < 5 yazısını “dört beşten küçüktür” diye oku.",
+        "less than",
+      ],
     ],
     uses: "Bir listedeki en küçük sayıyı bulup başa taşıyarak sıralama yapan programlar da bu fikri kullanır.",
     sources: [met],
@@ -356,12 +443,36 @@ export const foundation: Topic[] = [
           label(425, 154, n + 2, ink, 35),
       }),
     },
-    quiz: [
-      "Üç çileğin yanına iki tane daha koydun. Kaç çileğin oldu?",
-      "5",
-      "4",
-      "6",
-      "Üçten sonra iki defa ilerle. Dört, beş. Yani 3 + 2 = 5.",
+    explore: [
+      [
+        0,
+        "Artının sağı boş. İlk avuçtaki iki yeşil boncuk tek başına alt sıraya geçti. Hiç eklemeyince sayı aynı kalır.",
+      ],
+      [
+        1,
+        "Üstte bir sarı boncuk var. Altta yeşillerin yanına bu boncuk da gelince üç oldu.",
+      ],
+      [
+        3,
+        "İki yeşilden sonra üç sarıyı tek tek göster. Üç, dört, beş. Artık iki avuçtaki boncuklar altta bir arada.",
+      ],
+    ],
+    terms: [
+      [
+        "Toplama",
+        "Ayrı duran grupları birleştirip hepsinin kaç tane olduğunu bulma.",
+        "addition",
+      ],
+      [
+        "Toplanan",
+        "Birleştirdiğin gruplardan birinin sayısı. 2 + 3 işleminde 2 ve 3 toplananlardır.",
+        "addend",
+      ],
+      [
+        "Toplam",
+        "Bütün boncukları birleştirince bulduğun sayı. 2 + 3 işleminde toplam 5 olur.",
+        "sum",
+      ],
     ],
     uses: "Bir kasada satılan biletleri toplarken dünkü sayıya bugün satılanları ekleyebilirsin.",
     sources: [history("Egyptian_numerals", "Mısır sayı işaretleri"), babylon],
@@ -409,12 +520,36 @@ export const foundation: Topic[] = [
           }),
       }),
     },
-    quiz: [
-      "Yedi bilyeden üçünü verdin. Kaç bilyen kaldı?",
-      "4",
-      "3",
-      "5",
-      "Yediden geriye üç adım at. Altı, beş, dört. Dörtle üçü toplayınca yediyi bulursun.",
+    explore: [
+      [
+        0,
+        "Altı yuvanın hepsi dolu. Hiç yumurta almadığımız için altı yumurtanın hepsi yerinde duruyor.",
+      ],
+      [
+        2,
+        "Sağdaki iki yuvada yumurta yok. Altıdan iki adım geri say. Beş, dört. Dört dolu yuva kaldı.",
+      ],
+      [
+        6,
+        "Dört yumurtayı da aldık. Altı yuva boş. Altıdan altıyı çıkarınca geriye hiç yumurta kalmaz. Buna sıfır diyoruz.",
+      ],
+    ],
+    terms: [
+      [
+        "Çıkarma",
+        "Başlangıçtaki yumurtalardan aldıklarını ayırıp geriye kaç tane kaldığını bulma.",
+        "subtraction",
+      ],
+      [
+        "Fark",
+        "Çıkarma sonucunda bulduğun sayı. Altıdan iki çıkardığında fark dörttür.",
+        "difference",
+      ],
+      [
+        "Kontrol",
+        "Aldıklarını kalanlara geri ekleyince baştaki altı yumurtayı bulduğunu görme.",
+        "check",
+      ],
     ],
     uses: "Bir oyunda harcanan canları başlangıç sayısından çıkararak kalan canları gösterirsin.",
     sources: [egypt, dates],
@@ -511,12 +646,37 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Üç demette toplam otuz çubuk var. Tek kalan yok. Hangi yazım doğru?",
-      "30",
-      "3",
-      "13",
-      "Onluk yerine 3, birlik yerine 0 gelir. Yalnız 3 yazarsan üç tek çubuğu anlatırsın.",
+    explore: [
+      [
+        9,
+        "Çizginin sağında dokuz tek çubuk var. Onluk yapmak için bir çubuk daha gerekiyor. Solda henüz demet yok.",
+      ],
+      [
+        10,
+        "Bir çubuk daha geldi. On çubuğu bağlayıp sola aldık. Sağda tek çubuk kalmadı. Bir demet ve sıfır tek çubuk, on eder.",
+      ],
+      [
+        11,
+        "Yeni çubuk tek başına sağda kaldı. Soldaki 1, on çubukluk demeti gösteriyor. Sağdaki 1, tek çubuğu. Birlikte on bir.",
+      ],
+    ],
+    terms: [
+      [
+        "Birlik",
+        "Tek çubuk. Sağdaki rakam, demetlerin dışında kaç tek çubuk kaldığını söyler.",
+        "one",
+      ],
+      ["Onluk", "On çubuktan yapılan bir demet.", "ten"],
+      [
+        "Basamak",
+        "Sayıdaki bir rakamın durduğu yer. Rakamın kaç çubuğu anlattığı bu yere göre değişir.",
+        "place",
+      ],
+      [
+        "Yüzlük",
+        "On demetin bir araya gelmiş hâli. İçinde yüz çubuk var.",
+        "hundred",
+      ],
     ],
     uses: "Bilgisayarlar da bir işaretin bulunduğu yeri kullanır. İleride tek tek çubuklar yerine ikili demetler kuracağız.",
     sources: [
@@ -570,12 +730,36 @@ export const foundation: Topic[] = [
               ),
       }),
     },
-    quiz: [
-      "Dört çocuk ikişer resim yaptı. Toplam kaç resim var?",
-      "8",
-      "6",
-      "4",
-      "Dört çift resim var. 2 + 2 + 2 + 2 = 8.",
+    explore: [
+      [
+        1,
+        "Bir tabağa yukarıdan aşağıya bak. Bir, iki, üç, dört. Bir kere dört, dört kurabiye eder.",
+      ],
+      [
+        2,
+        "İkinci tabakta da dört kurabiye var. İki tabağı birlikte sayarken ilk dörde dört daha ekle. İki kere dört, sekiz.",
+      ],
+      [
+        4,
+        "Soldaki iki tabakta sekiz, sağdaki iki tabakta da sekiz kurabiye var. Tabakları iki katına çıkarınca sekiz de on altı oldu.",
+      ],
+    ],
+    terms: [
+      [
+        "Grup",
+        "Bir arada saydığımız şeyler. Burada bir tabağın içindeki kurabiyeler.",
+        "group",
+      ],
+      [
+        "×",
+        "Çarpı işareti. Burada 2 × 4, dört kurabiyeden iki grup demek.",
+        "multiplication sign",
+      ],
+      [
+        "Çarpım",
+        "Çarparak bulduğun sayı. İki tabakta dörder kurabiye varsa çarpım sekiz.",
+        "product",
+      ],
     ],
     uses: "Ekranda her sırada sekiz simge varsa beş sırada 5 × 8 = 40 simgeye yer açmak gerekir.",
     link: 402,
@@ -634,12 +818,36 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Üç arkadaş on bir bilyeyi kırmadan paylaşıyor. Her birine en çok kaç bilye düşer, kaç artar?",
-      "Üçer alır, iki artar.",
-      "İkişer alır, beş artar.",
-      "Dörder alır, hiç artmaz.",
-      "Üç kişi üçer alınca dokuz bilye gider. İki bilye kalır. Dörder almak için on iki gerekirdi.",
+    explore: [
+      [
+        3,
+        "Solda her arkadaşın bir kutusu var. Her kutuya bir boncuk koyunca üçü de payını aldı. Sağdaki kutu boş.",
+      ],
+      [
+        5,
+        "İki boncuk daha geldi. Sağda bekliyorlar. Birer tane daha dağıtsan son arkadaşın eli boş kalır.",
+      ],
+      [
+        6,
+        "Bir boncuk daha gelince bekleyenler üç oldu. Hepsini dağıttık. Soldaki kutuların her birinde artık iki boncuk var.",
+      ],
+    ],
+    terms: [
+      [
+        "÷",
+        "Bölme işareti. Burada 6 ÷ 3, altı boncuğu üç kişiye eşit dağıt demek.",
+        "division sign",
+      ],
+      [
+        "Bölüm",
+        "Eşit dağıttığında bir kişinin aldığı boncuk sayısı.",
+        "quotient",
+      ],
+      [
+        "Kalan",
+        "Herkese birer tane daha vermeye yetmediği için sağda duran boncukların sayısı.",
+        "remainder",
+      ],
     ],
     uses: "Bir kutu üç dosya alıyorsa on dosyanın dokuzu üç kutuyu doldurur. Kalan tek dosya için de bir kutu gerekir.",
     link: 402,
@@ -692,12 +900,32 @@ export const foundation: Topic[] = [
           label(240, 184, 12 / n + " adım"),
       }),
     },
-    quiz: [
-      "Bir kurdele sekiz kısa çubuk boyunda. Her uzun çubuk iki kısa çubuk kadar. Kaç uzun çubuk gerekir?",
-      "4",
-      "8",
-      "16",
-      "Dört uzun çubuk, 4 × 2 = 8 kısa çubuk kadar yer tutar.",
+    explore: [
+      [
+        1,
+        "Üstteki her küçük kutunun altında bir renkli adım var. Bir uçtan ötekine gitmek on iki adım sürüyor.",
+      ],
+      [
+        2,
+        "Artık bir renkli adım üstteki iki kutu kadar uzun. İkişer kutu sayınca yolun sonuna altı adımda varıyorsun.",
+      ],
+      [
+        4,
+        "Alttaki üç adımın her biri dört küçük kutu kadar. Yine on iki kutuluk aynı yolu gittin. Uzayan, adımın.",
+      ],
+    ],
+    terms: [
+      ["Uzunluk", "Yolun başından sonuna kadar ölçtüğün uzaklık.", "length"],
+      [
+        "Birim",
+        "Ölçerken tekrar tekrar kullandığın aynı boydaki parça.",
+        "unit",
+      ],
+      [
+        "Aralık",
+        "İki komşu çizginin arasındaki boşluk. Üst sırada her kutu bir küçük aralık.",
+        "interval",
+      ],
     ],
     uses: "Harita programında bir çizginin ekrandaki uzunluğunu yol uzunluğuna dönüştürmek için her aralığın kaç metre ettiğini bilmek gerekir.",
     sources: [history("Measurement", "Uzunluk ölçüleri")],
@@ -758,12 +986,37 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Kenarları ikişer birim olan kare bir bahçenin alanı ve çevresi kaçtır?",
-      "4 birim kare ve 8 birim",
-      "8 birim kare ve 4 birim",
-      "4 birim kare ve 4 birim",
-      "İki sıra ikişer kare dört birim kare yer kaplar. Dışarıda dört kenarın her biri iki birim.",
+    explore: [
+      [
+        1,
+        "Üst üste üç kare var. Kırmızı çizgiyi izle. İki yanda üçer, altta ve üstte birer kenar sayınca çevre sekiz birim.",
+      ],
+      [
+        2,
+        "Yanına üç kare daha geldi. İki sütunun arasındaki çizgi artık bahçenin içinde. Çit yalnız altta ve üstte birer birim uzadı.",
+      ],
+      [
+        3,
+        "Şimdi her sırada üç kare var. İçeride dokuz kare sayıyorsun. Dışarıda ise dört kenarın her biri üç birim. Çevre on iki.",
+      ],
+    ],
+    terms: [
+      ["Sütun", "Yukarıdan aşağıya dizilmiş kareler.", "column"],
+      [
+        "Birim kare",
+        "Kenarlarının her biri bir birim uzunluğunda olan küçük kare.",
+        "unit square",
+      ],
+      [
+        "Alan",
+        "Bahçenin içinde çimle kapladığın yerin ölçüsü. Burada küçük kareleri sayıyoruz.",
+        "area",
+      ],
+      [
+        "Çevre",
+        "Kırmızı çitin toplam uzunluğu. Yalnız dıştaki kenarları topla.",
+        "perimeter",
+      ],
     ],
     uses: "Bir resmin her satırında kaç renk noktası olduğunu satır sayısıyla çarparak resimdeki toplam nokta sayısını bulursun.",
     link: 402,
@@ -820,12 +1073,28 @@ export const foundation: Topic[] = [
           ),
       }),
     },
-    quiz: [
-      "Bir kutuda her katta dört küp, toplam iki kat var. Kaç küp bulunur?",
-      "8",
-      "6",
-      "4",
-      "Dört küpün üstüne dört küp daha koydun. İki kat birlikte sekiz küp.",
+    explore: [
+      [
+        1,
+        "Sağdaki çizim kutuyu tepeden gösteriyor. Önde üç, arkada üç yer var. Her yere bir küp koyunca ilk kata altı küp sığdı.",
+      ],
+      [
+        2,
+        "Solda iki kat üst üste duruyor. Tepeden bakınca yine altı kare görürsün. Her birinin altında bir küp daha var. Toplam on iki.",
+      ],
+      [
+        3,
+        "Üçüncü kat da altı küp aldı. Tepeden bakınca en üstteki altı küp, alttaki on iki küpü gizliyor. Kutuda on sekiz küp var.",
+      ],
+    ],
+    terms: [
+      ["Küp", "Her yüzü aynı büyüklükte bir kare olan kutu.", "cube"],
+      ["Kat", "Aynı yükseklikte yan yana duran küplerin hepsi.", "layer"],
+      [
+        "Hacim",
+        "Bir şeyin kapladığı yerin ölçüsü. Burada kutunun içine boşluksuz sığan küçük küpleri sayıyoruz.",
+        "volume",
+      ],
     ],
     uses: "Üç boyutlu bir oyunda üstten baktığında yalnızca en üst katı görürsün. Program alttaki katlarda hangi taşların olduğunu da saklar.",
     sources: [dates, egypt],
@@ -889,12 +1158,36 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir oyun bir saat on dakika sürdü. Bu toplam kaç dakika?",
-      "70",
-      "110",
-      "50",
-      "Bir saat altmış dakika eder. On dakika daha ekle. 60 + 10 = 70.",
+    explore: [
+      [
+        15,
+        "Kırmızı kol en tepeden sağa geldi. Turun dört eş parçasından ilki bitti. Sağdaki şeridin de dörtte biri doldu.",
+      ],
+      [
+        30,
+        "Kol şimdi aşağıyı gösteriyor. On beş dakika daha geçti. Otuz dakika bir turun yarısı olduğu için şeridin yarısı dolu.",
+      ],
+      [
+        60,
+        "Kol yukarıya döndü. Şerit artık dolu, çünkü altmış küçük aralığın hepsini geçti. Bir saat tamamlandı.",
+      ],
+    ],
+    terms: [
+      [
+        "Yelkovan",
+        "Saatte dakikaları gösteren kol. Burada kırmızı.",
+        "minute hand",
+      ],
+      [
+        "Dakika",
+        "Kırmızı kolun bir küçük çizgiden bir sonrakine gittiği süre.",
+        "minute",
+      ],
+      [
+        "Tur",
+        "Kolun çemberi dolaşıp başladığı yere dönmesi. Yelkovanın bir turu bir saat sürer.",
+        "full turn",
+      ],
     ],
     uses: "Bir yazılımdaki zamanlayıcı saniye sayıyorsa iki dakikalık beklemeyi 2 × 60 = 120 saniye olarak ayarlarsın.",
     sources: [bio("Huygens")],
@@ -951,12 +1244,37 @@ export const foundation: Topic[] = [
           ) + label(240, 170, n + " dilim", ink, 26),
       }),
     },
-    quiz: [
-      "Bir portakalı üç eş dilime böldün. İkisini yedin. Ne kadarını yedin?",
-      "2/3",
-      "1/3",
-      "3/2",
-      "Üç eş parçadan ikisini yedin. Önce yediğin iki parçayı, çizgiden sonra toplam üç parçayı yazarsın.",
+    explore: [
+      [
+        1,
+        "Dört dilim de aynı boyda. Yalnız soldaki sarı dilimi aldın. Dört eş dilimden birini aldığın için buna dörtte bir diyoruz.",
+      ],
+      [
+        2,
+        "İki dilim sarı oldu. Aldığın iki dilimle geriye kalan iki dilim aynı büyüklükte. Demek ki ekmeğin yarısını aldın.",
+      ],
+      [
+        4,
+        "Son iki dilimi de alınca dördü de sarı oldu. Hiç dilim kalmadı. Dört çeyreği yan yana getirince bir tam ekmek eder.",
+      ],
+    ],
+    terms: [
+      ["Bütün", "Ekmek dilimlenmeden önceki tam somun.", "whole"],
+      [
+        "Payda",
+        "1/4 yazısında çizgiden sonraki 4. Ekmeğin kaç eş dilime ayrıldığını söyler.",
+        "denominator",
+      ],
+      [
+        "Pay",
+        "1/4 yazısında çizgiden önceki 1. Aldığın dilimlerin sayısını gösterir.",
+        "numerator",
+      ],
+      [
+        "Çeyrek",
+        "Bir bütünü dört eş parçaya böldüğünde çıkan parçalardan biri.",
+        "one quarter",
+      ],
     ],
     uses: "Bir dosyanın dört eş bölümünden üçü yüklenince ilerleme göstergesinin 3/4’ü dolabilir.",
     link: 402,
@@ -999,12 +1317,29 @@ export const foundation: Topic[] = [
           label(49, 154, n + "/4", blue, 25),
       }),
     },
-    quiz: [
-      "Aynı boy iki ekmekten hangisinde daha büyük bir pay alırsın?",
-      "Üçte ikisini aldığımda",
-      "Altıda üçünü aldığımda",
-      "İkisi de eşit",
-      "Üçte iki, altıda dört eder. Dört eş parça üç eş parçadan daha çoktur.",
+    explore: [
+      [
+        1,
+        "Kırmızı çizgi iki çikolatanın da ortasını gösteriyor. Alt sıradaki tek mavi parça çizgiye varmıyor. Bir çeyrek yarımdan az.",
+      ],
+      [
+        2,
+        "İkinci mavi parça kırmızı çizgiye kadar uzanıyor. Altta iki küçük parça, üstte bir büyük parça aynı yeri kaplıyor.",
+      ],
+      [
+        3,
+        "Üçüncü mavi parça çizginin ötesinde. Alttaki boyalı kısım üstteki yarımdan bir çeyrek fazla.",
+      ],
+    ],
+    terms: [
+      [
+        "Denk kesirler",
+        "Yazılışları farklı olsa da aynı miktarı gösteren kesirler. Bir yarımla iki çeyrek gibi.",
+        "equivalent fractions",
+      ],
+      ["<", "Küçüktür. Soldaki miktar sağdakinden az.", "less than"],
+      ["=", "Eşittir. İki boyalı kısmın uzunluğu aynı.", "equals sign"],
+      [">", "Büyüktür. Soldaki miktar sağdakinden çok.", "greater than"],
     ],
     uses: "Ekrandaki bir göstergenin yarısını boyamak için iki parçalı bir çizimde bir, sekiz parçalı çizimde dört parça boyarsın.",
     link: 402,
@@ -1057,12 +1392,36 @@ export const foundation: Topic[] = [
           label(342, 177, "+ " + n + "/6", blue, 23),
       }),
     },
-    quiz: [
-      "Bir pastanın 3/4’ü kaldı. Tüm pastanın 1/2’si kadarını verdin. Geriye ne kaldı?",
-      "1/4",
-      "2/4",
-      "2/2",
-      "Yarım pasta iki çeyrek eder. Üç çeyrekten iki çeyrek gidince bir çeyrek kalır.",
+    explore: [
+      [
+        0,
+        "Şişenin yarısı dolu. Yeşil kısmı say. Altı eş bölmenin üçü yeşil. Böylece yarımı üç tane altıda bir olarak yazabiliyoruz.",
+      ],
+      [
+        2,
+        "İki mavi bölme eklendi. Bu, şişenin üçte biri kadar su. Yeşillerle birlikte beş bölme doldu. Sağda bir bölme boş.",
+      ],
+      [
+        3,
+        "Son mavi bölmeyle altı bölme de doldu. Yeşil yarımı çıkarırsan geriye üç mavi bölme, yani yine yarım şişe su kalır.",
+      ],
+    ],
+    terms: [
+      [
+        "Altıda bir",
+        "Şişe doluyken içindeki suyu altı eş bardağa paylaştırırsan bir bardaktaki su.",
+        "one sixth",
+      ],
+      [
+        "Ortak payda",
+        "İki kesri de aynı boy parçalarla yazmaya yarayan sayı. Burada her parçayı altıda bir aldık.",
+        "common denominator",
+      ],
+      [
+        "Boş pay",
+        "Şişenin dolması için ekleyebileceğin suyun bütün şişeye göre miktarı.",
+        "unfilled fraction",
+      ],
     ],
     uses: "Bir ses kaydının yarım ve üçte bir saniyelik parçalarını birleştirirken altıda bir saniyelik adımlarla süreyi toplayabilirsin.",
   },
@@ -1113,12 +1472,41 @@ export const foundation: Topic[] = [
           label(240, 181, "Üst yarıda " + n + " boyalı parça", teal),
       }),
     },
-    quiz: [
-      "Yarım somunun içine kaç tane çeyrek somun sığar?",
-      "2",
-      "1/8",
-      "4",
-      "Yarım somun iki çeyrektir. 1/2 ÷ 1/4 = 2.",
+    explore: [
+      [
+        1,
+        "Solda bir çeyrek boyalı. Onu ortadan ayıran çizgiye bak. Üstteki yeşil parça, bütün kâğıttaki sekiz küçük parçadan biri.",
+      ],
+      [
+        2,
+        "İki çeyrek boyalı. Yalnız üst yarılarını alırsan iki yeşil parça eder. Bunları üst üste koyunca bir çeyrek oluşur.",
+      ],
+      [
+        3,
+        "Üç çeyreğin her birinden bir yeşil parça aldın. Böylece üçünün yarısı üç tane sekizde bir oldu.",
+      ],
+    ],
+    terms: [
+      [
+        "Çeyrek",
+        "Burada üstte ve altta birer küçük parçası olan tek sütun.",
+        "one quarter",
+      ],
+      [
+        "Sekizde bir",
+        "Bütün kâğıdı sekiz eş parçaya ayırınca elde ettiğin tek küçük parça.",
+        "one eighth",
+      ],
+      [
+        "× 1/2",
+        "Önündeki miktarın yarısını al demek. Burada boyalı kısmın yalnız üst sırasını alıyoruz.",
+        "multiply by one half",
+      ],
+      [
+        "÷ 1/4",
+        "Elindeki miktara kaç çeyrek sığdığını bul demek. Burada boyalı sütunları sayıyoruz.",
+        "divide by one quarter",
+      ],
     ],
     uses: "Bir görüntünün seçtiğin bölümünü yeniden ikiye ayırdığında yeni parçanın tüm görüntü içindeki payını çarpma ile bulursun.",
   },
@@ -1170,12 +1558,36 @@ export const foundation: Topic[] = [
         ),
       }),
     },
-    quiz: [
-      "Hangisi yarım metredir?",
-      "0,50 metre",
-      "0,05 metre",
-      "0,15 metre",
-      "Elli santimetre bir metrenin yarısıdır. 50/100 = 5/10 = 0,50.",
+    explore: [
+      [
+        5,
+        "Üst sırada beş küçük bölme boyalı. Henüz dolu bir sıra yok. Bu yüzden 0,05 yazarken virgülden hemen sonra sıfır gelir.",
+      ],
+      [
+        50,
+        "Bu kez beş sıranın tamamı boyalı. Bir sırada on bölme var. Elli bölme, beş dolu sıra ettiği için 5 virgülün hemen sağına geçti.",
+      ],
+      [
+        100,
+        "On sıra da dolunca yüz santimetre bir tam metre etti. Artan parça yok. Bu yüzden 1,00 yazısında virgülden sonra iki sıfır var.",
+      ],
+    ],
+    terms: [
+      [
+        "Virgül",
+        "Soldaki tam metreleri sağdaki küçük parçalardan ayıran işaret.",
+        "decimal comma",
+      ],
+      [
+        "Onda bir",
+        "Bir metrenin on eş parçasından biri. Burada bir tam sıra.",
+        "one tenth",
+      ],
+      [
+        "Santimetre",
+        "Bir metrenin yüz eş parçasından biri. Burada tek küçük bölme.",
+        "centimeter",
+      ],
     ],
     uses: "Bir uygulamada 35 kuruşu tam sayı 35 olarak saklayıp ekranda 0,35 lira gösterebilirsin. Böylece kuruşları toplarken tam sayılarla çalışırsın.",
     sources: [bio("Stevin")],
@@ -1229,12 +1641,36 @@ export const foundation: Topic[] = [
         ),
       }),
     },
-    quiz: [
-      "Aynı tarifte dört bardak meyve suyuna kaç bardak su eklenir?",
-      "8",
-      "6",
-      "2",
-      "Dört grubun her birinde iki bardak su bulunur. 4 × 2 = 8.",
+    explore: [
+      [
+        1,
+        "Bir çerçevede iki mavi, bir sarı bardak var. Maviler su, sarı olan meyve suyu. Her sarıya iki mavi düşüyor.",
+      ],
+      [
+        2,
+        "Aynı tariften bir tane daha yaptık. Dört mavi ve iki sarı bardak var. Her sarıya yine iki mavi düştüğü için tat aynı.",
+      ],
+      [
+        3,
+        "Altı mavi bardağı ikişer ikişer say. Üç grup oldu. Her gruba bir sarı eklediğimiz için üç bardak meyve suyu gerekiyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Tarif",
+        "Aynı tadı elde etmek için hangi içecekten kaç bardak koyacağını söyleyen yol.",
+        "recipe",
+      ],
+      [
+        "Oran",
+        "Burada bir bardak meyve suyuna kaç bardak su düştüğünü gösteren sayı.",
+        "ratio",
+      ],
+      [
+        "Orantı",
+        "İki oranın eşit olması. Dört maviye iki sarı ile iki maviye bir sarı aynı tarife uyar.",
+        "proportion",
+      ],
     ],
     uses: "Bir resmi büyütürken enini ve boyunu aynı katla çarparsan resimdeki daireler yuvarlak kalır.",
     link: 411,
@@ -1286,12 +1722,36 @@ export const foundation: Topic[] = [
           label(340, 149, "Kalan %" + (100 - n), muted, 20),
       }),
     },
-    quiz: [
-      "Kırk oyuncağın yüzde onu kırık. Kaç oyuncak kırık?",
-      "4",
-      "10",
-      "36",
-      "%10 = 10/100 = 1/10. Kırkı ona bölersen dört oyuncak bulursun.",
+    explore: [
+      [
+        25,
+        "Yüz karenin yirmi beşi boyalı. Fiyatın dörtte biri silindi. Seksen liranın dörtte biri yirmi lira. Altmış lira ödersin.",
+      ],
+      [
+        50,
+        "On sıranın beşi boyalı. Fiyatın yarısı silindi, yarısı kaldı. Seksen liranın yarısı olan kırk lirayı ödersin.",
+      ],
+      [
+        100,
+        "Yüz karenin hepsi boyalı. İndirim kitabın tüm fiyatını karşıladı. Boyasız kare kalmadığı için ödenecek para da kalmadı.",
+      ],
+    ],
+    terms: [
+      [
+        "%",
+        "Yüzde diye okunur. %25 demek, yüz eş paydan yirmi beşi demek.",
+        "percent sign",
+      ],
+      [
+        "İndirim",
+        "İlk fiyattan silinen para. Burada boyalı kareler silinen kısmı gösteriyor.",
+        "discount",
+      ],
+      [
+        "Kalan",
+        "İndirimden sonra ödeyeceğin bölüm. Çizimdeki açık renkli kareler.",
+        "remaining amount",
+      ],
     ],
     uses: "Bir program yüz resmin ellisini doğru tanıdıysa doğruluk %50 olur. İki resimden birini doğru tanımak da %50 verir. Sonucu yorumlarken kaç resim denendiğini de sor.",
     link: 467,
@@ -1349,12 +1809,36 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Dört liralık borcunun iki lirasını ödedin. Kalan borcu nasıl gösterirsin?",
-      "−2",
-      "+2",
-      "−6",
-      "Ödeme borcu azalttı. −4’ten iki adım sağa gelince −2’ye varırsın.",
+    explore: [
+      [
+        4,
+        "Beş lira borcun var. Elindeki dört lirayı verince bir lira eksik kalır. Kırmızı nokta bu yüzden sıfırın bir adım solunda.",
+      ],
+      [
+        5,
+        "Bir lira daha kazandın. Artık beş liran borcu tam karşılıyor. Sarı nokta sıfırda. Borç da kalmadı, para da.",
+      ],
+      [
+        6,
+        "Altı liranın beşini verince cebinde bir lira kalır. Yeşil nokta bu kez sıfırın bir adım sağında.",
+      ],
+    ],
+    terms: [
+      [
+        "Negatif",
+        "Sıfırdan küçük. Soldaki −1 burada bir lira borç demek.",
+        "negative",
+      ],
+      [
+        "Sıfır",
+        "Borç ile artan para arasındaki sınır. Tam bu noktada ikisi de yok.",
+        "zero",
+      ],
+      [
+        "Pozitif",
+        "Sıfırdan büyük. Sağdaki 1 burada cebinde kalan bir lira demek.",
+        "positive",
+      ],
     ],
     uses: "Bir oyunda kat numarasını böyle saklayabilirsin. Giriş katına 0 dersen bir kat aşağısı −1 olur.",
     sources: [bio("Brahmagupta"), china],
@@ -1414,12 +1898,36 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Aşağıdaki sayılardan hangisi asaldır?",
-      "7",
-      "9",
-      "1",
-      "Yediyi sadece 1 ve 7 kalansız böler. Dokuzu ayrıca 3 böler. Birin yalnız bir böleni vardır.",
+    explore: [
+      [
+        1,
+        "Tek taşı ancak bir sıraya koyabilirsin. Sıradaki taş sayısı da bir. Aynı sayıyı iki kez saymıyoruz. Birin tek böleni var.",
+      ],
+      [
+        5,
+        "Beş mavi taşı iki eş sıraya ayırsan biri artar. Her sırada en az iki taş olsa üç sıra için de yetmez. Bu yüzden beş asaldır.",
+      ],
+      [
+        6,
+        "Bir taş daha gelince iki sıra da tamamlandı. İki sıra üçer taş, altı eder. Hem iki hem üç altıyı kalansız böler.",
+      ],
+    ],
+    terms: [
+      [
+        "Bölen",
+        "Taşları eşit sıralara hiç taş artırmadan dizdiğinde bir sıradaki taş sayısı.",
+        "divisor",
+      ],
+      [
+        "Asal",
+        "Yalnız iki ayrı pozitif böleni olan sayı. Beş için bunlar bir ve beş.",
+        "prime number",
+      ],
+      [
+        "Bileşik",
+        "Birden büyük olup bir ve kendisi dışında da pozitif böleni olan tam sayı. Altı gibi.",
+        "composite number",
+      ],
     ],
     uses: "Bir program 35’i 2’den başlayarak böler. 5’i denediğinde 5 × 7 = 35 olduğunu görür. Artık 35’in bileşik olduğunu bilir ve aramayı bitirir.",
     sources: [
@@ -1483,12 +1991,41 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Dört ve altı için önce EBOB’u, sonra EKOK’u bul.",
-      "2 ve 12",
-      "12 ve 2",
-      "2 ve 24",
-      "Her ikisini de bölen en büyük sayı 2. Dördün katları 4, 8, 12 diye, altının katları 6, 12 diye gider. İlk ortak kat 12.",
+    explore: [
+      [
+        6,
+        "İki ip de altı nokta uzunluğunda. Uçları zaten aynı yerde. En uzun eş parçayı almak için ipleri kesmen gerekmiyor.",
+      ],
+      [
+        9,
+        "Üçer noktalık parçalar iki ipe de tam sığıyor. Üstte iki, altta üç parça say. İpleri altışar kesersen altta üç nokta artar.",
+      ],
+      [
+        12,
+        "Alttaki ip üsttekinin iki katı. Altışar nokta tam sığıyor. İki kısa ipi uç uca koyunca uçlar ilk kez on ikide buluşur.",
+      ],
+    ],
+    terms: [
+      [
+        "Ortak bölen",
+        "Üstteki ve alttaki ipin ikisini de artıksız bölen parça uzunluğu.",
+        "common divisor",
+      ],
+      [
+        "EBOB",
+        "En büyük ortak bölen. İki ipe de kalansız sığan en uzun parçanın boyu.",
+        "greatest common divisor",
+      ],
+      [
+        "Kat",
+        "İpin boyunu bir ya da daha çok kez ölçerek ulaştığın toplam uzunluk.",
+        "multiple",
+      ],
+      [
+        "EKOK",
+        "En küçük ortak kat. İpleri kesmeden uç uca dizince iki sıranın da ulaşabildiği ilk ortak uzunluk.",
+        "least common multiple",
+      ],
     ],
     uses: "Bir program bir ışığı dört saniyede bir, diğerini altı saniyede bir yakıyor. Işıkları birlikte başlatırsan on iki saniye sonra yeniden birlikte yanarlar.",
     sources: [
@@ -1554,12 +2091,36 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir noktayla başla. Her adımda nokta sayısını üç katına çıkar. İki adım sonunda kaç nokta var?",
-      "9",
-      "6",
-      "8",
-      "İlk adımda 3, ikinci adımda 3 × 3 = 9 nokta olur. 3² = 9.",
+    explore: [
+      [
+        0,
+        "Ortada tek bir yeşil kâğıt var. Üstteki küçük sıfır, henüz kopyalama yapmadığını söylüyor. Başlangıçtaki kâğıt duruyor.",
+      ],
+      [
+        1,
+        "Yeşil kâğıdın yanına bir sarı kopya geldi. Üstteki 1, bir kez ikiye katladığını söylüyor. Artık iki kâğıt var.",
+      ],
+      [
+        2,
+        "Önceki iki kâğıt solda yeşil. Sağda her birinin birer sarı kopyası var. İki turda iki kere iki, dört kâğıt oldu.",
+      ],
+    ],
+    terms: [
+      [
+        "Taban",
+        "Her turda kâğıt sayısını kaçla çarptığını gösteren büyük sayı. Burada iki.",
+        "base",
+      ],
+      [
+        "Üs",
+        "Tabanın sağ üstündeki küçük sayı. Burada kaç tur kopya aldığını gösteriyor.",
+        "exponent",
+      ],
+      [
+        "Kuvvet",
+        "Burada ikiye katlama turlarının sonucunu anlatır. İkinin ikinci kuvveti dört.",
+        "power",
+      ],
     ],
     uses: "Bir düğme açık veya kapalı olabilir. Her yeni düğme önceki bütün ayarların sayısını iki katına çıkarır. Üç bağımsız düğmenin 2³ = 8 ayarı vardır.",
     sources: [babylon],
@@ -1636,12 +2197,36 @@ export const foundation: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Alanı 20 birim kare olan bir karenin kenar uzunluğu hangi iki sayı arasındadır?",
-      "4 ile 5",
-      "3 ile 4",
-      "5 ile 6",
-      "Dördün karesi 16, beşin karesi 25. 20 arada kaldığı için 4 < √20 < 5.",
+    explore: [
+      [
+        15,
+        "Üçerli üç yeşil sıra dokuz kare etti. Sağdaki altı sarı parçayı da eklesen dörderli dört sırayı tamamlamaya bir kare eksik.",
+      ],
+      [
+        16,
+        "Son kare gelince sağda hiç parça kalmadı. Artık dörderli dört sıra var. Şeklin bir kenarında dört kare saydığın için √16 = 4.",
+      ],
+      [
+        17,
+        "Sağda tek sarı parça arttı. Dört sıra dolu, beşerli beş sıra içinse yirmi beş kare gerek. Bu yüzden √17, dört ile beş arasında.",
+      ],
+    ],
+    terms: [
+      [
+        "√",
+        "Karekök işareti. Sağındaki sayı karenin alanıysa sonuç bir kenarın uzunluğudur.",
+        "square root sign",
+      ],
+      [
+        "Tam kare",
+        "Küçük karelerle hiç parça artırmadan bir kare kurabildiğin sayı. On altı gibi.",
+        "perfect square",
+      ],
+      [
+        "Artan",
+        "Dolu sıralardan en büyük kareyi yaptıktan sonra sağda kalan küçük kareler.",
+        "leftover squares",
+      ],
     ],
     uses: "Bir çizim programında alanı verilen kare bir resmi oluşturmak için önce kenar uzunluğunu bulursun. Alan tam kare değilse noktaları tam sayıyla yerleştirmek için bir yuvarlama kuralı gerekir.",
     sources: [

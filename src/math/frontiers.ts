@@ -68,7 +68,7 @@ export const frontiers: Topic[] = [
             n === 6
               ? "30031 = 59 × 509. Sonuç bileşik, ama iki asal bölen de listenin dışında."
               : k +
-                " sayısı asal. Her kutu bir böleni, altındaki nokta bölümden kalanı gösteriyor.",
+                " sayısı asal. Kutudaki sayıya bölünce 1 kalıyor. Sarı nokta bu kalanı gösteriyor.",
           art:
             dots(n, (i) => {
               const x = 240 + (i - (n - 1) / 2) * 73;
@@ -82,12 +82,41 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "2, 3, 5 ve 7 ile hangi sayı bölününce hep 1 kalır?",
-      "211",
-      "210",
-      "212",
-      "2 × 3 × 5 × 7 = 210 her birine tam bölünür. Bir eklemek kalanları 1 yapar.",
+    explore: [
+      [
+        1,
+        "Kutudaki tek asal 2. Bir ekleyince 3 olur. Üç taşı ikişer ayırınca artan tek taşı alttaki sarı nokta gösterir.",
+      ],
+      [
+        3,
+        "2 × 3 × 5 = 30 sayısı üç kutudaki sayılara da tam bölünür. 31’de her kutunun altında bir nokta var, çünkü 1 ekledik.",
+      ],
+      [
+        6,
+        "Bu kez 30031 = 59 × 509. Altı sarı nokta da yerinde. Listedekilerin hiçbiri 30031’i tam bölmediği için iki asal bölen de yeni.",
+      ],
+    ],
+    terms: [
+      [
+        "Asal sayı",
+        "Yalnızca 1’e ve kendisine tam bölünen, 1’den büyük pozitif tam sayı.",
+        "prime number",
+      ],
+      [
+        "Çarpım",
+        "Sayıları çarpınca çıkan sonuç. Örneğin 2 × 3 × 5 = 30.",
+        "product",
+      ],
+      [
+        "Bölen",
+        "Bir sayıyı hiç artan bırakmadan bölen sayı. 5, 30’un bir bölenidir.",
+        "divisor",
+      ],
+      [
+        "Bileşik sayı",
+        "1 ve kendisi dışında da pozitif böleni olan, 1’den büyük tam sayı.",
+        "composite number",
+      ],
     ],
     uses: "Bilgisayar çok uzun bir listeyi tarayabilir. Bu ispat ise makinenin belleğine sığmayacak listeler için de geçerlidir.",
     sources: [
@@ -142,12 +171,37 @@ export const frontiers: Topic[] = [
           .join(""),
       }),
     },
-    quiz: [
-      "Bir ayrıtın ortasına tek köşe koydun. χ nasıl değişir?",
-      "Değişmez",
-      "1 artar",
-      "1 azalır",
-      "Köşe ve ayrıt sayısı birlikte artar. Formülde biri artı, diğeri eksi işaretlidir.",
+    explore: [
+      [
+        0,
+        "Altı kareyi katlayıp küp yap. Kenarlar birleşince 8 köşe, 12 ayrıt ve 6 yüz sayarsın. 8’den 12’yi çıkarıp 6 ekleyince 2 kalır.",
+      ],
+      [
+        1,
+        "Soldaki kareye kırmızı çizgi geldi. Tek yüz iki üçgen oldu. Yeni ayrıt için 1 çıkar, yeni yüz için 1 ekle. Sonuç yine 2.",
+      ],
+      [
+        6,
+        "Her kare iki üçgene ayrıldı. 12 yüz ve 18 ayrıt var. Köşeler aynı kaldığı için 8 − 18 + 12 hesabı yine 2 verir.",
+      ],
+    ],
+    terms: [
+      [
+        "Yüz",
+        "Küpün dışındaki her parça. Bir kareyi çapraz bölersen iki üçgen yüz oluşur.",
+        "face",
+      ],
+      ["Ayrıt", "Yan yana iki yüzün buluştuğu çizgi parçası.", "edge"],
+      [
+        "Köşegen",
+        "Burada bir karenin karşılıklı iki köşesini birleştiren çizgi.",
+        "diagonal",
+      ],
+      [
+        "χ",
+        "Köşe sayısından ayrıt sayısını çıkarıp yüz sayısını ekleyince bulduğun değer. Adı Euler karakteristiği.",
+        "Euler characteristic",
+      ],
     ],
     uses: "Üç boyutlu bir yüzey ağını işlerken bu toplamı izleyebilirsin. Beklenmeyen değişim bir boşluğu veya yeni bağlantıyı araştırmak için ipucudur.",
     sources: [
@@ -210,12 +264,36 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Merkezdeki açı 9° ve kentler arası 1.000 km ise çevre tahmini nedir?",
-      "40.000 km",
-      "9.000 km",
-      "360.000 km",
-      "360 ÷ 9 = 40. Tam çemberde bin kilometrelik kırk yay var.",
+    explore: [
+      [
+        60,
+        "Merkezdeki mavi ve kırmızı çizgiler arasında 6° var. Bir tur 360° olduğu için 800 km’lik yol 60 kere sığar. Çevre 48.000 km.",
+      ],
+      [
+        72,
+        "Açı şimdi 7,2°. Aynı 800 km’lik yol bir turun daha büyük parçasını kaplar. 360 ÷ 7,2 = 50 yol, yani 40.000 km yeter.",
+      ],
+      [
+        90,
+        "Açı 9° olunca bir turda 40 yol kalır. 40 × 800 = 32.000 km. Yol aynıyken ölçtüğün açıyı büyütmek çevre tahminini küçültür.",
+      ],
+    ],
+    terms: [
+      [
+        "°",
+        "Derece işareti. Tam bir dönüşü 360 eşit parçaya ayırırsan her biri bir derecedir.",
+        "degree sign",
+      ],
+      [
+        "Yay",
+        "Çember üzerinde iki noktayı birleştiren eğri yol. Burada uzunluğu 800 kilometre.",
+        "arc",
+      ],
+      [
+        "Çevre",
+        "Çember boyunca bir kez dolaşıp başladığın yere dönene kadar gittiğin yol.",
+        "circumference",
+      ],
     ],
     uses: "Tek bir ölçümden genel bir sonuca geçerken hangi varsayımları yaptığını yaz. Elde ettiğin sonucu ne kadar hassas bildiğini de ölçümün hatası belirler.",
     sources: [
@@ -247,7 +325,7 @@ export const frontiers: Topic[] = [
       min: 2,
       max: 6,
       start: 4,
-      try: "Bir satır ekle. Turuncu bitlerin altında terslerini oku. Yeni sıra hangi satırla aynı olabilir?",
+      try: "Bir satır ekle. Sarı kutulardaki bitlerin altında terslerini oku. Yeni sıra hangi satırla aynı olabilir?",
       run: (n) => {
         const bits = (i: number, j: number) => ((i * 5 + 3) >> (j % 4)) & 1;
         return {
@@ -277,12 +355,37 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Yeni dizi 7. satırdan nerede kesinlikle ayrılır?",
-      "7. bitte",
-      "Her bitte",
-      "Yalnızca son bitte",
-      "7. satırın 7. bitini ters çevirdik. Başka yerlerde de ayrılabilirler.",
+    explore: [
+      [
+        2,
+        "İlk sarı kutuda 1, ikincide 0 var. Altlarına terslerini yazınca 01 oluşur. Bu sıra ilk satırdan daha ilk kutuda ayrılır.",
+      ],
+      [
+        3,
+        "Üçüncü satırın üçüncü kutusunda 1 var. Alta 0 ekle. Yeni 010 sırası artık üçüncü satırla da aynı olamaz.",
+      ],
+      [
+        6,
+        "Altta 010101 oluştu. Altıncı kutudaki 1, altıncı satırın 0’ından farklı. Listeyi ne kadar uzatsan da bu kuralı sürdürebilirsin.",
+      ],
+    ],
+    terms: [
+      ["Bit", "Yalnızca 0 veya 1 olabilen tek bir işaret.", "bit"],
+      [
+        "Dizi",
+        "İşaretlerin belli bir sırayla yan yana gelmesi. 01 ile 10 farklı dizilerdir.",
+        "sequence",
+      ],
+      [
+        "Köşegen",
+        "İlk satırdaki ilk kutudan başlayıp her satırda bir sağa geçerek seçtiğimiz kutular.",
+        "main diagonal",
+      ],
+      [
+        "Ters çevirmek",
+        "Burada yalnız seçilen biti değiştirmek. 0 yerine 1, 1 yerine 0 yazıyoruz.",
+        "flip a bit",
+      ],
     ],
     uses: "Her sonlu programı uzunluk ve sözlük sırasıyla listeleyebilirsin. Sonsuz ikili dizilerin tümünü hesaplayan böyle bir program listesi yoktur.",
     sources: [
@@ -315,7 +418,7 @@ export const frontiers: Topic[] = [
       min: 1,
       max: 9,
       start: 3,
-      try: "Turuncu L biçimli sırayı say. Bir sonraki kareye geçmek için kaç nokta gerekiyor?",
+      try: "Kırmızı L biçimli sırayı say. Bir sonraki kareye geçmek için kaç nokta gerekiyor?",
       run: (n) => {
         const a = 165 / (n + 1);
         return {
@@ -339,12 +442,36 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "5 × 5 kareyi 6 × 6 yapmak için kaç nokta eklenir?",
-      "11",
-      "10",
-      "12",
-      "5 + 5 + 1 = 11. Köşeyi tam bir kez saymalısın.",
+    explore: [
+      [
+        1,
+        "Bir yeşil noktanın sağına, altına ve sağ alt köşesine birer nokta ekle. 3 yeni noktayla 2 sıra ve her sırada 2 nokta oluşur.",
+      ],
+      [
+        2,
+        "Şimdi 4 yeşil nokta var. Sağa 2, alta 2 ve köşeye 1 nokta geliyor. 5 yeni nokta ile 3 × 3 = 9’a ulaştın.",
+      ],
+      [
+        3,
+        "9 noktadan 16’ya geçmek için 3 + 3 + 1 = 7 nokta ekledik. Eklenen sayılar 3, 5, 7 diye gider. İki eşit kola bir köşe eklenir.",
+      ],
+    ],
+    terms: [
+      [
+        "n²",
+        "Bir kenarında n nokta olan karenin toplam nokta sayısı. n × n diye hesaplanır.",
+        "n squared",
+      ],
+      [
+        "Tek sayı",
+        "Noktaları ikişer eşleyince bir noktanın arttığı sayı.",
+        "odd number",
+      ],
+      [
+        "Tümevarım",
+        "İlk durumun doğru olduğunu ve her doğru adımdan sonrakine geçilebildiğini gösteren kanıt yöntemi.",
+        "mathematical induction",
+      ],
     ],
     uses: "Bir döngüde başlangıç koşulu ile her adımda korunan özelliği göstermek benzer bir akıl yürütmedir. Döngünün duracağını da ayrıca göstermek gerekir.",
     sources: [
@@ -381,7 +508,7 @@ export const frontiers: Topic[] = [
       run: (n) => ({
         result: "Sokak " + (n + 3) + " · Kuş " + fmt(Math.hypot(n, 3), 2),
         why: n
-          ? "Turuncu yol iki yöndeki adımları ayrı ayrı topluyor. Mavi doğru ikisini birden aşıyor."
+          ? "Kırmızı yol iki yöndeki adımları ayrı ayrı topluyor. Mavi doğru ikisini birden aşıyor."
           : "A ve B aynı dikey çizgide. Kuşun ve yayanın yolu üst üste geldi.",
         art:
           dots(9, (i) => line(72 + i * 42, 37, 72 + i * 42, 163, pale, 2)) +
@@ -394,12 +521,41 @@ export const frontiers: Topic[] = [
           label(96 + 42 * n, 43, "B"),
       }),
     },
-    quiz: [
-      "Yatayda 6, dikeyde 8 adım var. Sokak uzaklığı kaç?",
-      "14",
-      "10",
-      "48",
-      "Sokaklarda 6 + 8 adım gerekir. Doğrudan uçuşun uzunluğu 10 birim olur.",
+    explore: [
+      [
+        0,
+        "B tam A’nın üstünde. Yatayda hiç yol yok. İki renk üst üste geldi çünkü hem yaya hem kuş yalnız 3 birim yukarı gidiyor.",
+      ],
+      [
+        4,
+        "Yaya 4 sağa, 3 yukarı yürüyüp 7 birim gider. Kuşun mavi yolu köşeyi keser. 4² + 3² = 25 olduğu için uzunluğu 5 birimdir.",
+      ],
+      [
+        8,
+        "Yatay yol 8’e çıktı. Yaya toplam 11 birim gider. Kuş için 8² + 3² = 73, yani doğrudan yol yaklaşık 8,54 birimdir.",
+      ],
+    ],
+    terms: [
+      [
+        "Birim",
+        "Izgarada yan yana iki çizginin arasındaki uzaklık.",
+        "unit of length",
+      ],
+      [
+        "Metrik",
+        "İki yer arasındaki uzaklığı ölçmek için seçilen ve belirli kurallara uyan yöntem.",
+        "metric",
+      ],
+      [
+        "Sokak uzaklığı",
+        "Yatay ve dikey adımların toplamıyla ölçülen en kısa yol.",
+        "Manhattan distance",
+      ],
+      [
+        "Öklid uzaklığı",
+        "İki noktayı birleştiren düz çizginin uzunluğu. Burada kuşun aldığı yol.",
+        "Euclidean distance",
+      ],
     ],
     uses: "Bir arama programı en yakın örneği seçerken kullandığı uzaklık tanımına göre başka bir komşu bulabilir.",
     sources: [
@@ -461,12 +617,41 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "İki kısıtı toplayınca 3x + 2y için hangi üst sınır çıkar?",
-      "14",
-      "8",
-      "6",
-      "Sağ tarafları da toplarsın. 6 + 8 = 14. Üstelik iki rafla dört kutu buna ulaşır.",
+    explore: [
+      [
+        0,
+        "Yalnız kutu yapınca 6 saat doluyor. 8 tahtadan 6’sını kullandın. Kalan 2 tahtayla devam edecek zaman yok. Gelir 12 lira.",
+      ],
+      [
+        2,
+        "2 kutu yerine 2 raf yapınca aynı sürede 2 tahta daha kullandın. Saat ve tahta çubukları doldu. Gelir 14 liraya çıktı.",
+      ],
+      [
+        3,
+        "3 raf için 6 tahta gerekiyor. Kalan 2 tahtayla yalnız 2 kutu yapılır. Bir saat boşta kaldı, gelir 13 liraya düştü.",
+      ],
+    ],
+    terms: [
+      [
+        "Kısıt",
+        "Aşamayacağın sınır. Burada en çok 6 saat ve 8 tahta kullanabilirsin.",
+        "constraint",
+      ],
+      [
+        "≤",
+        "Soldaki miktar sağdakinden küçük ya da ona eşit olabilir.",
+        "less than or equal to",
+      ],
+      [
+        "Gelir",
+        "Burada her raftan gelen 3 lira ile her kutudan gelen 2 liranın toplamı.",
+        "revenue",
+      ],
+      [
+        "En iyi plan",
+        "Sınırların içinde kalıp en çok gelir getiren raf ve kutu seçimi.",
+        "optimal plan",
+      ],
     ],
     uses: "Bir veri merkezindeki işleri bilgisayarlara dağıtırken zaman ve enerji sınırları kullanılabilir. Bölünemeyen işler için ayrıca tam sayı koşulları gerekebilir.",
     sources: [
@@ -497,7 +682,7 @@ export const frontiers: Topic[] = [
       min: 0,
       max: 100,
       start: 25,
-      try: "Önce yüzde 50, sonra yüzde 100 yap. Bir sonucun kesin olması bilgiyi nasıl etkiliyor?",
+      try: "Yüzde 100’den başla. Önce yüzde 75’e, ardından yüzde 50’ye in. Noktanın yüksekliği bilgi miktarını gösterir.",
       run: (n) => {
         const f = (p: number) => (p === 0 ? 0 : -p * Math.log2(p)),
           h = (i: number) => f(i / 100) + f(1 - i / 100);
@@ -527,12 +712,41 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Adil bir paranın bir atışındaki entropi kaç bittir?",
-      "1",
-      "0",
-      "2",
-      "İki sonuç için de −log₂(1/2) = 1 bit. Ağırlıklı ortalama da 1 bittir.",
+    explore: [
+      [
+        100,
+        "İlk işaret her seferinde geliyor. Ne geleceğini zaten bildiğin için sağ uçtaki kırmızı nokta yerde. Yeni bilgi 0 bit.",
+      ],
+      [
+        75,
+        "İlk işaretin şansı dörtte üç. Öteki işaret de gelebilir. Belirsizlik arttığı için nokta yaklaşık 0,811 bite yükseldi.",
+      ],
+      [
+        50,
+        "İki işaretin şansı eşit olunca birini ötekinden daha iyi tahmin edemezsin. Eğrinin en yüksek yerinde ortalama bilgi 1 bit.",
+      ],
+    ],
+    terms: [
+      [
+        "Olasılık",
+        "Bir sonucun gerçekleşme şansı. %50, iki eşit şanstan biri demektir.",
+        "probability",
+      ],
+      [
+        "Bit",
+        "İki eşit olasılıktan hangisinin gerçekleştiğini öğrenince aldığın bilgi miktarı.",
+        "bit",
+      ],
+      [
+        "Entropi",
+        "Sonucu öğrenince almayı beklediğin ortalama bilgi. Çizimde kırmızı noktanın yüksekliği.",
+        "entropy",
+      ],
+      [
+        "log₂",
+        "2’nin hangi kuvvetinin verilen sayıyı ürettiğini söyler. Örneğin 2³ = 8 olduğu için log₂ 8 = 3.",
+        "base-2 logarithm",
+      ],
     ],
     uses: "Bağımsız, aynı dağılımlı işaretlerde kayıpsız kodlamanın ortalama uzunluğu entropinin altına inemez. Uzun blokları birlikte kodlamak bu sınıra yaklaşmayı sağlar.",
     sources: [
@@ -564,7 +778,7 @@ export const frontiers: Topic[] = [
       min: 1,
       max: 9,
       start: 4,
-      try: "Tepeyi oynat. Turuncu doğru ile taban hep paralel. Üstteki üç açının toplamı değişir mi?",
+      try: "Tepeyi oynat. Kırmızı doğru ile taban hep paralel. Üstteki üç açının toplamı değişir mi?",
       run: (n) => {
         const x = 60 + 36 * n,
           a = (Math.atan2(118, x - 60) * 180) / Math.PI,
@@ -588,12 +802,41 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Çizilen doğrunun işe yaradığını hangi adım güvenceye alır?",
-      "Açı eşitliklerini kurallardan çıkarmak",
-      "Modelin öneriyi sık tekrarlaması",
-      "Bir üçgenin resmini ölçmek",
-      "Paralellerdeki açı eşitlikleri her uygun üçgende geçerlidir. Bir çizim ölçüm hatası içerebilir.",
+    explore: [
+      [
+        1,
+        "C solda, A’ya yakın. A’daki açı yaklaşık 73°, B’deki 20°. Üstteki çizgi tabana paralel olduğu için bu açıları C’ye taşıyabilirsin.",
+      ],
+      [
+        5,
+        "C ortada. İki yan kenar aynı uzunlukta olduğu için A ve B’deki açılar eşit, yaklaşık 33,2° oldu. Aralarında C açısı var.",
+      ],
+      [
+        9,
+        "C sağa geçince 20° ile 73° yer değiştirdi. C’de yan yana görülen üç açı yine üstteki düz çizgiyi doldurur. Toplam tam 180°.",
+      ],
+    ],
+    terms: [
+      [
+        "Açı",
+        "Aynı noktadan çıkan iki çizgi arasındaki açıklık. Tam bir dönüş 360° eder.",
+        "angle",
+      ],
+      [
+        "Paralel",
+        "Düzlemde ne kadar uzatırsan uzat birbirine kavuşmayan iki farklı doğru.",
+        "parallel lines",
+      ],
+      [
+        "Yardımcı çizgi",
+        "Sorudaki ilişkileri görmeyi kolaylaştırmak için eklediğimiz çizgi. Burada C’den geçen yatay doğru.",
+        "auxiliary line",
+      ],
+      [
+        "Doğru açı",
+        "Yarım dönüş kadar açıklık. Düz bir çizgi boyunca ölçülür ve 180° eder.",
+        "straight angle",
+      ],
     ],
     uses: "Bu deney bir yapay zekâ çalıştırmaz. Öneri üretmeyle ispat denetimini neden ayrı işler olarak ele aldığımızı gösterir.",
     sources: [
@@ -668,22 +911,58 @@ export const frontiers: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Her doğal sayı için öne sürülen bir iddiayı ne çürütür?",
-      "İddiaya uymayan tek bir doğal sayı",
-      "Kanıtın henüz bulunmaması",
-      "Programın zaman aşımına uğraması",
-      "Karşı örnek iddianın yanlışlığını gösterir. Çözüm bulamamak iddianın doğruluğunu belirlemez.",
+    explore: [
+      [
+        0,
+        "İlk nokta yeşil. n yerine 0 yazınca ilk iki terim sıfır olur. Geriye yalnız 1’e ve kendisine tam bölünen 41 kalır.",
+      ],
+      [
+        39,
+        "0’dan 39’a kadar 40 yeşil nokta var. Sonuncusu 1601’in de asal olduğunu gösterir. Henüz sağdaki iki yeri denemedik.",
+      ],
+      [
+        40,
+        "İlk çarpı belirdi. 40 × 41’e bir 41 daha ekleyince 41 × 41 = 1681 olur. Bu tek örnek, sonucun hep asal olacağı iddiasını çürütür.",
+      ],
+    ],
+    terms: [
+      [
+        "n",
+        "Formülde denemek için seçtiğin tam sayı. Saymaya burada 0’dan başlıyoruz.",
+        "input integer",
+      ],
+      [
+        "Asal sayı",
+        "1’den büyük olup yalnız 1’e ve kendisine tam bölünen pozitif tam sayı.",
+        "prime number",
+      ],
+      [
+        "Bileşik sayı",
+        "1 ve kendisi dışında da pozitif böleni olan, 1’den büyük tam sayı.",
+        "composite number",
+      ],
+      [
+        "Karşı örnek",
+        "Her durumda doğru olduğu söylenen bir kuralın işlemediği tek bir durum.",
+        "counterexample",
+      ],
     ],
     uses: "First Proof’ta uzmanların zaten bir çözümü vardı. Bu deneydeki başarı, Riemann hipotezi veya P ile NP gibi açık bir problemin çözüldüğünü göstermez.",
     events: [
       ["5 Şubat 2026", "İlk on soru araştırma ön baskısında duyuruldu."],
+      ["13 Şubat 2026", "İlk turdaki soruların çözümleri yayımlandı."],
+      ["10 Haziran 2026", "İkinci turun sonuçları açıklandı."],
       [
         "14 Ekim 2026",
-        "Üçüncü turun sonuçları açıklandı. En yüksek sonuç bu on sorunun dokuzunda başarılıydı. Bu oran yalnızca o soru kümesine aittir.",
+        "Üçüncü turda en başarılı sistem on sorudan dokuzunu çözdü. Otuz uzman çözümlerin doğruluğunu, anlatımını ve kaynak kullanımını ayrı ayrı inceledi.",
+      ],
+      [
+        "1 Aralık 2026",
+        "Dördüncü tur duyuruldu. Ekip, çözümü henüz yayımlanmamış on yeni soruyla sistemleri Ocak 2027’de sınamayı planlıyor.",
       ],
     ],
     sources: [
+      ["First Proof · Duyurular", "https://1stproof.org/"],
       ["First Proof · İlk çalışma", "https://arxiv.org/abs/2602.05192"],
       [
         "First Proof · Üçüncü turun yöntemi",
@@ -692,6 +971,10 @@ export const frontiers: Topic[] = [
       [
         "First Proof · Ekim sonuçları",
         "https://1stproof.org/third-batch-press-release.html",
+      ],
+      [
+        "First Proof · Dördüncü tur takvimi",
+        "https://1stproof.org/fourth-batch.html",
       ],
     ],
   },

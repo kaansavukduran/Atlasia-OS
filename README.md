@@ -1,4 +1,4 @@
-# Atlasia OS 5.0.0
+# Atlasia OS 5.1.0
 
 [İlk adımları aç](https://kaansavukduran.github.io/Atlasia-OS/#/birlikte/388) · [Kuşa yol göster](https://kaansavukduran.github.io/Atlasia-OS/#/birlikte/469) · [Atölyeyi aç](https://kaansavukduran.github.io/Atlasia-OS/#/ders/18/01/01)
 
@@ -12,13 +12,18 @@
 
 ## Taş Devri’nden 2026’ya matematik
 
-[Matematiği aç](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/ilk-es) veya ilk ekrandaki **Matematik** düğmesine bas. Önce kâselere bak. **Dene** bölümündeki **+** düğmesi bir taş getirir. Boş kâse kaldı mı? **−** ile bir taşı geri alıp yeniden dene. İlk on derste hoparlör düğmesiyle 60 kayıtlı Türkçe yönergeyi, açıklamayı ve soruyu dinleyebilirsin. Sonraki derslerde sesli okuma cihazda yüklü bir Türkçe ses gerektirir.
+[Matematiği aç](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/ilk-es) veya ilk ekrandaki **Matematik** düğmesine dokun. **Birlikte** sekmesini seç. Bir kâse boş kaldı. **Sonraki adım** ile bir taş daha getir. Şimdi her kâsenin bir taşı var. Bir kez daha ilerlediğinde yeni taş için kâse kalmadığını göreceksin. Çizimin altındaki açıklamayı hoparlörle dinleyebilirsin.
 
-1. **Öykü** ile sorunun nereden çıktığını öğren. **Örnek** çözümü adım adım gösterir. **Dene** ile değeri değiştir, çizimle sonucu karşılaştır. **Sen çöz** sorusunu kendin yanıtla. Doğru yanıtın gerekçesini incele. Her sorunun yalnızca ilk doğru yanıtı sayılır.
+**Kendi deneyin** için **Dene → İlk değer → Sakla** sırasını izle. **+** ile bir taş ekle. **Karşılaştır** ile iki çizime bak. **Sakladığım değere dön** ile eski çizimi geri getir. Her konuda bir değeri saklayabilirsin. Başka bir dersten dönmek için üstteki yer imi simgesini aç ve **Sakladıklarım** listesinden konuyu seç.
+
+1. **Öykü** sorunun nereden çıktığını, **Örnek** çözümün adımlarını gösterir. **Birlikte** bölümünde her deneyin üç farklı anını inceleyebilirsin. **Bu değerle dene** o andaki ayarı **Dene** bölümüne taşır. İstediğin adıma doğrudan geçebilirsin.
 2. Başlangıçta **Tarih sırası** seçilidir. Tarihler eldeki bir belgeye, bulguya, yönteme veya yayına aittir. Eski insanların nasıl düşünmüş olabileceğini bugünkü örnekler ve simgelerle canlandırıyoruz. Bilinmeyen başlangıç tarihlerini kesin bir icat yılı gibi yorumlama.
 3. **Ön bilgi** ile gerek duyduğun daha basit dersi aç. **Derse dön** ile bıraktığın adıma geç. İstersen **Tarih sırası → Temelden ileriye** seç. Bu sırada her dersten önce onun için gerekli konular gelir.
 4. **Konular** düğmesi veya **Ctrl K** ile bir konu, tarih veya kişi ara. Alan, düzey, dönem ve problem durumuyla listeyi daralt. **Kaynaklar** bölümünde tarihleri ve belgelere giden bağlantıları bulabilirsin. Atölyeye bağlanan 107 matematik dersinde ilgili deneye de geçebilirsin.
-5. Derslerde ve menülerde yazı ekrana sığmadığında **Önceki** ve **Sonraki** ile sayfa değiştir. Kaldığın konu, adım, seçtiğin sıra, deney ayarları ve çözdüğün sorular bu tarayıcıda ve dışa aktardığın yedekte tutulur.
+5. Derslerde ve menülerde yazı ekrana sığmadığında **Önceki** ve **Sonraki** ile sayfa değiştir. Kaldığın konu, adım, seçtiğin sıra, deney ayarları ve sakladığın değerler bu tarayıcıda ve dışa aktardığın yedekte tutulur.
+6. **Sözlük** ile dersin sözcüklerini ve simgelerini incele. Altı çizili sözcüğe dokununca Türkçe açıklaması, İngilizce karşılığı, deneydeki örnek ve ilişkili kavramlar açılır. **Konular** içinde İngilizce karşılığı da arayabilirsin. Örneğin `complex conjugate` yazınca eşlenik içeren dersleri bulursun.
+
+İlk on derste 147 Türkçe ses kaydı bulunur. Öykü, örnek, üç gözlem, deney yönergesi, terimler ve her olası sonuç çevrimdışı dinlenebilir. Diğer derslerde sesli okuma için cihazda Türkçe ses yüklü olmalıdır.
 
 | Alan | Ders | Örnek |
 | --- | ---: | --- |
@@ -32,7 +37,7 @@
 
 **Büyük problemler** menüsünde 2026’daki durumuyla dokuz açık ve altı çözülmüş problem var. Süreklilik hipotezinde, ZFC aksiyomlarının tutarlılığı varsayımı altında bağımsızlık ayrı gösterilir. Birkaç örnek hesap, sonsuz sayıda durumu kapsayan bir iddiayı kanıtlamaz. **First Proof** dersindeki karşı örnek alıştırması, projenin araştırma sorularından ayrı bir öğretim örneğidir.
 
-Bu 180 ders, temel matematikten araştırma konularına uzanan bir seçkidir. Özellikle ileri konulara girişte gereken kavramları, sınırlamaları ve ek okumaları sunar. İlerleme sayacı yanıtlanan soruları gösterir. Mesleki yeterliği ölçmez.
+Bu 180 ders, temel matematikten araştırma konularına uzanan bir seçkidir. Özellikle ileri konulara girişte gereken kavramları, sınırlamaları ve ek okumaları sunar. 540 gözlem adımında değişimleri izleyebilir, 642 terim açıklamasına ulaşabilirsin. Program, her matematik dalını kapsamaz ve mesleki yeterliği ölçmez.
 
 ## İlk adımlar ile atölye arasında geçiş
 
@@ -88,7 +93,7 @@ node tests/reset.mjs
 node tests/code-pages.mjs
 ```
 
-Güncelleme deneyi için `ab729c0` sürümünün ayrı bir klasörde oluşturulmuş dist dizinini göster. Test yerel, geçici bir sunucu ve temiz bir Chromium profili kullanır.
+Güncelleme deneyi için `da3b8bb` (5.0.0) sürümünün ayrı bir klasörde oluşturulmuş dist dizinini göster. Test yerel, geçici bir sunucu ve temiz bir Chromium profili kullanır.
 
 ```sh
 LEGACY_DIST=../legacy/dist CHROME=/usr/bin/chromium node tests/upgrade.mjs

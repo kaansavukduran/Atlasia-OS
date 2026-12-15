@@ -3,8 +3,9 @@ import { test, expect } from "vitest";
 import { createHash } from "node:crypto";
 import { statSync } from "node:fs";
 import { byId, byTime, byLearning, groups, prepare } from "../src/math/catalog";
-import { mathClip, narration, orderAnswers } from "../src/math/audio";
+import { mathClip, narration, voiceParts } from "../src/math/audio";
 import { readMath, defaultMath } from "../src/math/progress";
+import { explainTerms, termIndex } from "../src/math/vocabulary";
 import { lessons } from "../src/lessons";
 const topic = (id: string) => byId.get(id)!;
 test("tarih sırası eserleri, öğrenme sırası ön bilgileri izler", () => {
@@ -28,8 +29,8 @@ test("tarih sırası eserleri, öğrenme sırası ön bilgileri izler", () => {
   expect(prepare(topic("riemann"))).toContain(topic("cebir-karmasik"));
   expect(prepare(topic("p-np"))).toContain(topic("cs-karmasiklik"));
 });
-test("her konu açıklama, kaynak, örnek ve yeni bir soru içerir", () => {
-  const questions = new Set<string>();
+test("her konuda kaynak, örnek, sözlük ve deneye bağlı üç adım var", () => {
+  const notes = new Set<string>();
   for (const t of byTime) {
     expect(t.worked.length, t.id).toBeGreaterThanOrEqual(2);
     expect(t.sources.length, t.id).toBeGreaterThan(0);
@@ -47,15 +48,42 @@ test("her konu açıklama, kaynak, örnek ve yeni bir soru içerir", () => {
       t.lab.try,
       t.lab.knob,
       t.uses,
-      ...t.quiz,
+      ...t.terms.flat(),
     ])
       expect(s.trim().length, t.id).toBeGreaterThan(0);
-    expect(new Set(t.quiz.slice(1, 4)).size, t.id).toBe(3);
-    expect(orderAnswers(t).sort()).toEqual([1, 2, 3]);
-    questions.add(t.quiz[0]);
+    expect(t.terms.length, t.id).toBeGreaterThanOrEqual(2);
+    expect(t.explore.length, t.id).toBe(3);
+    for (const [i, [value, note]] of t.explore.entries()) {
+      expect(
+        Number.isSafeInteger(value) && value >= t.lab.min && value <= t.lab.max,
+        t.id,
+      ).toBe(true);
+      if (i > 0) expect(value, t.id).not.toBe(t.explore[i - 1][0]);
+      expect(note.trim().length, t.id).toBeGreaterThan(15);
+      expect(note.length, t.id).toBeLessThanOrEqual(135);
+      expect(t.lab.run(value).art, t.id).toContain("<");
+      expect(narration(t, 2, i)).toBe(note);
+      notes.add(note);
+    }
     if (t.link !== undefined) expect(lessons[t.link], t.id).toBeDefined();
   }
-  expect(questions.size).toBe(byTime.length);
+  expect(notes.size).toBe(3 * byTime.length);
+});
+test("kavram bağlantıları sözcükleri bölmez, metin içindeki işaretleri aynen gösterir", () => {
+  const mark = explainTerms(topic("ilk-es"));
+  expect(mark("Kâseler")).toBe("Kâseler");
+  expect(mark("kâse ve kâse")).toMatch(
+    /data-m="concept-0".*>kâse<\/button> ve kâse$/,
+  );
+  expect(mark("Kâse <a> & 2")).toBe("Kâse &lt;a&gt; &amp; 2");
+  expect(
+    explainTerms(topic("p-np"))("P ile NP").match(/class="term-link"/g),
+  ).toHaveLength(2);
+  expect(termIndex(topic("ilk-es"))).toContain("Kâse bowl");
+  for (const t of byTime) {
+    for (const [word, , en] of t.terms)
+      expect(en.trim(), t.id + " " + word).toBeTruthy();
+  }
 });
 test("bütün deney değerleri sayısal olarak tanımlı ve gerçek çizimi değiştiriyor", () => {
   for (const { id, lab } of byTime) {
@@ -128,18 +156,39 @@ test("eski kayıtlar ve tanımsız deney değerleri çalışmayı bozamaz", () =
   expect(p.passed).toEqual(["riemann"]);
   expect(p.stage).toBe(0);
 });
-test("ilk on konunun ses dosyaları ve okunan soru sırası metinlerle eşleşir", () => {
+test("5.0 serbest deneyi ve eski kayıtlar korunur, aynı geçiş tekrar uygulanmaz", () => {
+  const raw = {
+    id: "ilk-es",
+    active: true,
+    stage: 2,
+    values: { "ilk-es": 3 },
+    passed: ["ilk-es"],
+  };
+  const up = readMath(raw);
+  expect(up.stage).toBe(3);
+  expect(up.passed).toEqual(raw.passed);
+  expect(readMath(up)).toEqual(up);
+  expect(readMath({ ...raw, stage: 3 }).stage).toBe(2);
+  const saved = readMath({
+    ...up,
+    walks: { "ilk-es": 2, x: 1, riemann: 3 },
+    kept: { "ilk-es": 1, x: 1, riemann: 0 },
+  });
+  expect(saved.walks).toEqual({ "ilk-es": 2 });
+  expect(saved.kept).toEqual({ "ilk-es": 1 });
+  expect(saved.values).toEqual({ "ilk-es": 3 });
+  expect(readMath(saved)).toEqual(saved);
+});
+test("ilk on konunun ses dosyaları ve adımların anlatımı metinlerle eşleşir", () => {
   const text: Record<string, string> = {};
   for (const t of byTime.slice(0, 10))
-    for (let n = 0; n < 6; n++) {
-      const stage = Math.min(3, n),
-        answer = n - stage;
-      const name = mathClip(t, stage, answer)!.split("/").at(-1)!;
+    for (const [stage, frame] of voiceParts(t)) {
+      const name = mathClip(t, stage, frame)!.split("/").at(-1)!;
       expect(statSync("public/sayma/" + name).size).toBeGreaterThan(1000);
-      text[name] = narration(t, stage, answer);
+      text[name] = narration(t, stage, frame);
     }
-  expect(Object.keys(text).length).toBe(60);
+  expect(Object.keys(text).length).toBe(147);
   expect(createHash("sha256").update(JSON.stringify(text)).digest("hex")).toBe(
-    "4f92c1758d59ed690e4ef9a6f10e9f20e6644d14ca422057ead150c9899a67a1",
+    "a2d2011279c325a56f29104d52bbf5ffecada8eb90c4b6a76cfb09d8855e230c",
   );
 });

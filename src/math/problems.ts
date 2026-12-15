@@ -116,7 +116,7 @@ export const problems: Topic[] = [
             " tek derece · " +
             ["Yol yok", "B’den C’ye yol var", "Kapalı tur var"][n],
           why: [
-            "Dört ayrı uç gerekir. Tek bir yürüyüşün en çok iki ucu olabilir.",
+            "Her köprüden tam bir kez geçen bir yol için dört ayrı uç gerekir. Tek bir yürüyüşün en çok iki ucu olabilir.",
             "B → A → B → D → A → C → A → D → C bir örnektir. Aynı yerleri bağlayan çizgiler ayrı köprülerdir.",
             "Önceki yolun sonuna C → B ekle. Her köprü bir kez kullanılır.",
           ][n],
@@ -124,12 +124,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Birbirine bağlı bir çizgede yalnız iki nokta tek dereceli. Her çizgiyi bir kez kullanan yol nerede başlar ve biter?",
-      "İki tek dereceli noktada",
-      "Aynı noktada",
-      "Herhangi iki noktada",
-      "Giriş ile çıkışın eşleşemediği iki yer yolun uçlarıdır.",
+    explore: [
+      [
+        0,
+        "A’daki 5 köprüyü geliş ve gidiş diye ikişer eşle. Biri artar. Dört kıyıda da artan var ama yürüyüşün yalnız iki ucu var.",
+      ],
+      [
+        1,
+        "Yeni köprü A’daki sayıyı 6’ya, D’dekini 4’e çıkarır. Artık yalnız B ve C kırmızı. Yola B’de başlayıp C’de bitebilirsin.",
+      ],
+      [
+        2,
+        "C’den B’ye eklenen köprüyle son iki sayı da çift oldu. Bu köprüyü sona saklarsan başladığın yere dönersin.",
+      ],
+    ],
+    terms: [
+      [
+        "Çizge",
+        "Yerleri noktalarla, aralarındaki bağlantıları çizgilerle gösteren şekil.",
+        "graph",
+      ],
+      [
+        "Derece",
+        "Bir noktaya değen çizgi uçlarının sayısı.",
+        "degree of a vertex",
+      ],
+      [
+        "Tek ve çift",
+        "İkişer ayırınca bir tane artıyorsa sayı tek, hiç artmıyorsa çifttir.",
+        "odd and even",
+      ],
+      [
+        "Kapalı tur",
+        "Başladığın yere döndüğün yürüyüş. Bu deneyde her köprüyü tam bir kez geçiyorsun.",
+        "Eulerian circuit",
+      ],
     ],
     uses: "Her bağlantıyı tam bir kez işleyen bir çizim makinesinde kalemi kaldırmadan tek geçişin mümkün olup olmadığını böyle sınarsın.",
     sources: [
@@ -203,12 +232,32 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "İki bölge yalnız tek noktada birbirine değiyor. Aynı rengi paylaşabilirler mi?",
-      "Evet, bu temas engel olmaz",
-      "Hayır, her temas yasak",
-      "Yalnız dört ülke varsa",
-      "Ortak bir sınır parçası olmadan bu iki bölgeyi farklı renkte tutma zorunluluğu yok.",
+    explore: [
+      [
+        1,
+        "Ortadaki üçgenin sol kenarını izle. Kenarın iki yanında da mavi 1 var. Bu iki bölge aynı sınırı paylaşıyor.",
+      ],
+      [
+        3,
+        "Üçgen şimdi soldan farklı. Alt kenarın iki yanında da yeşil 3 var. Çakışma bu kez alta taşındı.",
+      ],
+      [
+        4,
+        "Üçgenin kenarlarının dışında 1, 2 ve 3 var. Sarı 4 hiçbirinde yok. Bu yüzden üç kenarda da renkler artık farklı.",
+      ],
+    ],
+    terms: [
+      ["Bölge", "Haritada tek renkle boyadığımız bir parça.", "region"],
+      [
+        "Komşu",
+        "Bir sınır boyunca yan yana duran iki bölgenin birbirine göre durumu. Tek noktada değmek yetmez.",
+        "adjacent",
+      ],
+      [
+        "Teorem",
+        "Doğru olduğu bir kanıtla gösterilmiş matematik cümlesi.",
+        "theorem",
+      ],
     ],
     uses: "Bilgisayar destekli kanıtta, incelenen sonlu listenin neden tüm olasılıkları kapsadığı da kanıtlanır. Çok sayıda rastgele harita boyamak bu adımın yerini tutamaz.",
     sources: [
@@ -284,12 +333,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "10 ile başlarsan iki adım sonra hangi sayıya gelirsin?",
-      "16",
-      "5",
-      "15",
-      "10 çift olduğundan 5’e inersin. 5 tek olduğundan 3 × 5 + 1 = 16.",
+    explore: [
+      [
+        6,
+        "6 çift, yarısı 3. 3 tek, üç katına 1 ekleyince 10 olur. Çizgi 16’ya kadar çıkıp 8 adımda sağdaki kırmızı noktaya iner.",
+      ],
+      [
+        7,
+        "7 tek olduğu için ilk adımda 7 × 3 + 1 = 22’ye çıkarsın. Başlangıç yalnız 1 arttı ama bu yol 16 adım sürdü.",
+      ],
+      [
+        27,
+        "27’den başlayınca tepe 9.232’ye çıkar. Çizgi yine 1’e iner ama bu kez 111 adımda. Çizimin ölçeği yeni tepeye göre değişti.",
+      ],
+    ],
+    terms: [
+      [
+        "Tek sayı",
+        "İkiye bölünce 1 artan tam sayı. Örneğin 7, üç çift ve bir artan eder.",
+        "odd number",
+      ],
+      [
+        "Çift sayı",
+        "İkiye kalansız bölünen tam sayı. Örneğin 6, üç çift eder.",
+        "even number",
+      ],
+      [
+        "Adım",
+        "O anki sayıya kuralı bir kez uygulayıp yeni sayı elde etmek.",
+        "step",
+      ],
+      [
+        "Varsayım",
+        "Burada, her pozitif tam sayıdan başlayınca sonunda 1’e varılacağına dair henüz kanıtlanmamış iddia.",
+        "conjecture",
+      ],
     ],
     uses: "Bir programın döngüden çıkıp çıkmayacağını araştırıyorsun. Genel bir çözüm için başka bir döngüye düşme ve sınırsız büyüme olasılıklarını birlikte ele almak gerekir.",
     sources: [
@@ -320,7 +398,7 @@ export const problems: Topic[] = [
       ],
       ["2026", "İki asalla ilgili güçlü biçim hâlâ açık."],
     ],
-    idea: "Asal sayı 1’den büyük bir tam sayıdır. Pozitif bölenleri yalnız 1 ve kendisidir. Aynı asalı iki kez kullanabilirsin. Her çift sayı için tek bir uygun çift bulmak yeterli.",
+    idea: "Asal sayı 1’den büyük bir tam sayıdır. Pozitif bölenleri yalnız 1 ve kendisidir. Aynı asalı iki kez kullanabilirsin. 2’den büyük her çift sayı için bir uygun asal çifti bulmak yeterli.",
     worked: [
       "12 için önce 2’yi dene. Geriye 10 kalır. 10, 2 ile 5’in çarpımı olduğu için asal olamaz.",
       "3’ü denersen kalan 9 olur. 9 da 3’e bölünür.",
@@ -361,12 +439,36 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "18 için hangi ayrılış iki asaldan oluşur?",
-      "5 + 13",
-      "9 + 9",
-      "1 + 17",
-      "5 ve 13’ün başka pozitif böleni yok. 9, 3’e bölünür. 1’in tek pozitif böleni var.",
+    explore: [
+      [
+        2,
+        "Yarıyı 2 seçince hedef 4 olur. Mavi ve yeşil parçalar eşit. Aynı asalı iki kez kullanabilirsin, 2 + 2 = 4.",
+      ],
+      [
+        5,
+        "İki çubuk da 10’a ulaşıyor. Üstte mavi 3’ü yeşil 7 tamamlıyor. Altta iki eşit parça var, 5 + 5 = 10.",
+      ],
+      [
+        6,
+        "Hedef 12’ye çıkınca yalnız 5 + 7 kalır. Örneğin 3’ü tamamlarken 9 gerekir ama 9, 3’e de bölündüğü için asal sayılmaz.",
+      ],
+    ],
+    terms: [
+      [
+        "Asal sayı",
+        "Yalnız 1’e ve kendisine kalansız bölünen, 1’den büyük pozitif tam sayı.",
+        "prime number",
+      ],
+      [
+        "Yarı",
+        "Bir bütünü iki eşit parçaya ayırdığında aldığın bir parça.",
+        "half",
+      ],
+      [
+        "Asal çifti",
+        "Toplamı hedefi veren iki asal. Bu tabloda 3 + 7 ile 7 + 3 aynı çifti gösterir.",
+        "pair of primes",
+      ],
     ],
     uses: "Bir sınırın altındaki asalları önceden işaretleyen bir programla çok sayıda çifti tarayabilirsin. Sonlu bir tablo, ondan daha büyük tüm sayıları kapsamaz.",
     sources: [
@@ -394,7 +496,7 @@ export const problems: Topic[] = [
       ["2014", "Polymath ekibi koşulsuz üst sınırı 246’ya indirdi."],
       ["2026", "Tam 2 farkı için sonsuzluk açık."],
     ],
-    idea: "3 ile 5 ve 5 ile 7 ikiz asal çiftleridir. İki asalın arasında yalnızca bir tam sayı vardır. Çok büyük bir örnek bulmakla sonsuz sayıda örnek olduğunu kanıtlamak farklı işlerdir.",
+    idea: "3 ile 5 ve 5 ile 7 ikiz asal çiftleridir. İkiz olan iki asalın arasında yalnızca bir tam sayı vardır. Çok büyük bir örnek bulmakla sonsuz sayıda örnek olduğunu kanıtlamak farklı işlerdir.",
     worked: [
       "11 ve 13 asaldır. 13 − 11 = 2, yani ikizdirler.",
       "13’ten sonraki asal 17. 17 − 13 = 4. Bu ikisi ardışık olsa da ikiz sayılmaz.",
@@ -437,12 +539,36 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Ardışık asalların farkı sonsuz kez 246 veya daha küçükse ikiz asal sorusu çözülür mü?",
-      "Hayır, 2 farkı garanti edilmez",
-      "Evet, 2 en küçük çift sayı",
-      "Evet, 246 çifttir",
-      "Örneğin 4 farkının sonsuz kez görülmesi de bu sınırı karşılar. Özellikle 2’nin sonsuz kez görülmesi gerekir.",
+    explore: [
+      [
+        1,
+        "11’den 13’e iki adım var. İki uç da mavi, yani asal. Üstlerindeki yay onları eşler. Aynı fark 17 ile 19’da da var.",
+      ],
+      [
+        2,
+        "Bu kez yalnız 23 ve 29 mavi. Aralarında 6 adım olduğu için onları birleştiren bir yay yok.",
+      ],
+      [
+        4,
+        "41 ile 43 arasında yine bir yay var. 47 de mavi ama yanına 45 ya da 49 gerekirdi. Biri 5’e, diğeri 7’ye bölünür.",
+      ],
+    ],
+    terms: [
+      [
+        "Asal",
+        "1’den büyük olup yalnız 1’e ve kendisine tam bölünen pozitif tam sayı.",
+        "prime",
+      ],
+      [
+        "Fark",
+        "Büyük sayıdan küçüğü çıkarınca kalan adım sayısı.",
+        "difference",
+      ],
+      [
+        "İkiz asallar",
+        "Aralarında tam iki adım bulunan iki asal sayı.",
+        "twin primes",
+      ],
     ],
     uses: "Eleme algoritmasıyla asalları bulup bir önceki asalla farklarını kaydedebilirsin. Bilgisayardaki sınırlı aralıkla sonsuz bir dizi arasındaki ayrım burada belirleyici.",
     sources: [
@@ -509,12 +635,37 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "1³ + 2³ neden bir pozitif tam sayının küpü olamaz?",
-      "8 ile 27 arasındadır",
-      "Tek sayıdır",
-      "Bir kareye eşittir",
-      "Toplam 9’dur. Ardışık küpler 8 ve 27’dir. 27 de tek, 64 de bir karedir.",
+    explore: [
+      [
+        2,
+        "Üstteki parçaların uzunlukları 3 × 3 = 9 ve 4 × 4 = 16. Birlikte 25 ederler, tam alttaki 5 × 5 kadar.",
+      ],
+      [
+        3,
+        "Her sayıyı bir kez daha kendisiyle çarpınca üstte 27 + 64 = 91, altta 125 var. Kırmızı çubuk 34 birim daha uzun.",
+      ],
+      [
+        4,
+        "Üstte 81 + 256 = 337, altta 625 var. Fark 288’e çıktı. Yalnız 3, 4 ve 5’i izlemek başka sayıların durumunu belirlemez.",
+      ],
+    ],
+    terms: [
+      [
+        "Üs",
+        "Üste yazılan küçük sayı. Burada aynı sayıyı kaç kez çarpan olarak kullandığını gösterir.",
+        "exponent",
+      ],
+      [
+        "Kare",
+        "Bir sayıyı kendisiyle çarptığında çıkan sonuç. 3² = 3 × 3.",
+        "square",
+      ],
+      [
+        "Küp",
+        "Aynı sayının üç kopyasını çarpınca çıkan sonuç. 3³ = 3 × 3 × 3.",
+        "cube",
+      ],
+      ["<", "Soldaki sayı sağdakinden küçüktür.", "less than"],
     ],
     uses: "Kanıtın iskeleti bir çelişkidir. Karşı örnekten kurulacak özel eliptik eğri Ribet’in sonucuna göre modüler olamazdı. Wiles’ın kanıtı bu tür her eğrinin bir modüler formla eşleştiğini gösterdi.",
     sources: [
@@ -588,12 +739,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir program bir milyon adım sonunda çalışıyor. Bu gözlem tek başına ne gösterir?",
-      "O ana dek durmadığını",
-      "Sonsuza kadar çalışacağını",
-      "Bir sonraki adımda duracağını",
-      "Örneğin tam bir milyon bir adım sonra duran bir sayaç yazılabilir.",
+    explore: [
+      [
+        0,
+        "Her satırda yalnız ilk 6 görünüyor. Başlangıçta iki programın sayacı aynı. Henüz bir komut çalışmadı.",
+      ],
+      [
+        5,
+        "Her adımda 1 çıktığı için iki sıra da 6’dan 1’e geldi. Bu beş adımda A ile B’yi ayırt edecek bir fark yok.",
+      ],
+      [
+        9,
+        "A’da 0’dan sonra boş yerler var. B’de üç yeni 0 görüyorsun. A sıfırda bitti, B ise bekleme adımını tekrarlıyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Program",
+        "Bilgisayarın hangi işlemleri hangi sırayla yapacağını söyleyen komutlar.",
+        "program",
+      ],
+      [
+        "Sayaç",
+        "Bu deneyde 6’dan başlayıp her adımda bir azalan ve sıfırın altına inmeyen sayı.",
+        "counter",
+      ],
+      [
+        "Döngü",
+        "Aynı komutlara geri dönüp onları yeniden çalıştırmak.",
+        "loop",
+      ],
+      [
+        "Durmak",
+        "Programın çalışmasını bitirmesi. Ekrandaki sayının değişmemesi tek başına bunu göstermez.",
+        "halt",
+      ],
     ],
     uses: "Bir doğrulama aracı bazı programların durduğunu gösterebilir. Her keyfî program için daima kesin bir yanıt verme şartı kaldırılırsa yararlı yöntemler vardır.",
     sources: [
@@ -641,7 +821,7 @@ export const problems: Topic[] = [
       min: 1,
       max: 25,
       start: 3,
-      try: "3, 5 ve 6’yı dene. Kalan testi ile doğrudan aramayı karşılaştır.",
+      try: "5, 3 ve 6’yı dene. Kalan testi ile doğrudan aramayı karşılaştır.",
       run: (n) => {
         const a: number[][] = [];
         const art =
@@ -679,12 +859,37 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Hangi sayının iki karenin toplamı olamayacağını 4’e bölümden hemen anlarsın?",
-      "15",
-      "10",
-      "13",
-      "15’in kalanı 3’tür. Diğerleri 1² + 3² ve 2² + 3² olarak yazılır.",
+    explore: [
+      [
+        5,
+        "Yatayda 1, dikeyde 2 olan yeşil noktayı bul. 1 × 1 + 2 × 2 = 5. Sayıları yer değiştirince ikinci yeşil noktayı bulursun.",
+      ],
+      [
+        3,
+        "Yeşil nokta yok. Bir kareyi 4’e bölersen 0 ya da 1 kalır. İki karenin kalanlarını toplasan bile 3’e ulaşamazsın.",
+      ],
+      [
+        6,
+        "6’yı 4’e bölünce 2 kalır. Bu kez kalan kuralı engel koymuyor. Tabloda yine yeşil nokta yok. Hiçbir kare çifti 6 etmiyor.",
+      ],
+    ],
+    terms: [
+      [
+        "x ve y",
+        "Bir noktayı bulmak için önce alttan okuduğun yatay sayı, sonra soldan okuduğun dikey sayı.",
+        "x and y coordinates",
+      ],
+      ["Kare", "Bir sayının kendisiyle çarpımı. Örneğin 2² = 4.", "square"],
+      [
+        "Kalan",
+        "Eşit gruplar kurunca dışarıda artan sayı. 6’dan bir tane 4’lü grup çıkarsa 2 kalır.",
+        "remainder",
+      ],
+      [
+        "Çözüm",
+        "Yerlerine yazdığında eşitliği doğru yapan x ve y sayıları.",
+        "solution",
+      ],
     ],
     uses: "Genel durumda denklemle bir programın durmasını kodlayabilirsin. Tüm denklemler için karar veren bir algoritma, durma problemini de çözerdi. Bu deneyde aramaya üst sınır koymak özel denklemin özelliği.",
     sources: [
@@ -724,7 +929,7 @@ export const problems: Topic[] = [
         "Clay’in 2000’de seçtiği yedi problemden biri. Eşitlik veya eşitsizlik için kabul edilmiş bir kanıt yok.",
       ],
     ],
-    idea: "Girdinin bit sayısına L de. Her girdide en çok C × Lᵏ adım yetiyorsa süre çokterimlidir. C ve k sabittir. P, bu sürede çözülen evet-hayır sorularıdır. NP’de her evet yanıtı, uzunluğu çokterimli bir belgeyle bu sürede doğrulanabilir. Hayır durumunda doğrulayıcı hiçbir belgeyi kabul etmez.",
+    idea: "Bilgisayara taşların ağırlıklarını ve hedefi ver. Bunları yazmak için kullandığın sıfır ve birlerin toplam adedine L de. Her girdide en çok C × Lᵏ adım yetiyorsa süre çokterimlidir. C ve k sabittir. P, bu sürede çözülen evet-hayır sorularıdır. NP’de her evet yanıtı, uzunluğu çokterimli bir belgeyle bu sürede doğrulanabilir. Hayır durumunda doğrulayıcı hiçbir belgeyi kabul etmez.",
     worked: [
       "Taşlar 2, 3, 5 ve 8 gram. Her taşı en çok bir kez kullan. Hedef 13 gram.",
       "Bir arkadaşın 5 ve 8’i işaretledi. Listedeler, farklı konumlardalar ve 5 + 8 = 13. Bu bir evet kanıtı.",
@@ -737,7 +942,7 @@ export const problems: Topic[] = [
       min: 0,
       max: 15,
       start: 9,
-      try: "Her sayı bir seçimi gösterir. 9, 12 ve 11’i karşılaştır. İki farklı seçimle 13 bulabilir misin?",
+      try: "9, 11 ve 12 numaralı seçimleri karşılaştır. Üstteki küçük sayılar seçim numarasını, kutuların içindekiler taşların ağırlığını verir.",
       run: (n) => {
         const values = [2, 3, 5, 8],
           picked = values.filter((_, i) => n & (1 << i)),
@@ -774,12 +979,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir problemin bütün adaylarını denemek çok uzun sürüyor. Bu, P ile NP’nin farklı olduğunu kanıtlar mı?",
-      "Hayır, başka bir yöntem olabilir",
-      "Evet, her yöntem hepsini dener",
-      "Evet, çok aday varsa doğrulama da yavaştır",
-      "Bir yöntemin yavaşlığından bütün yöntemler için zorunlu bir alt sınır çıkmaz. NP’de olup P’de olmayan tek bir problem bulmak yeterli olurdu.",
+    explore: [
+      [
+        9,
+        "Üstteki 1 ile 8’i topla, seçim numarası 9. Seçili kutuların içindeki 2 ile 8 ise 10 gram eder. Hedefe 3 gram eksik.",
+      ],
+      [
+        11,
+        "Üstünde +2 yazan kutu da seçildi. Bu kutu 3 gram getirdi. Artık 2 + 3 + 8 = 13, yani bu seçim hedefe ulaşıyor.",
+      ],
+      [
+        12,
+        "Bu kez yalnız 5 ve 8 seçili. İki sayıyı toplayıp 13’ü doğrulayabilirsin. Geri kalan seçimleri incelemen gerekmiyor.",
+      ],
+    ],
+    terms: [
+      [
+        "Çokterimli süre",
+        "İşlem sayısını girdi uzunluğunun sabit bir kuvvetinin sabit bir katıyla sınırlayabilmek. Örneğin L bit için en çok 3 × L² adım.",
+        "polynomial time",
+      ],
+      [
+        "Doğrulama",
+        "Verilen taşların gerçekten 13 gram ettiğini kontrol etmek.",
+        "verification",
+      ],
+      [
+        "P",
+        "Bilgisayarın evet ya da hayır yanıtını çokterimli sürede bulabildiği sorular.",
+        "deterministic polynomial time",
+      ],
+      [
+        "NP",
+        "Evet yanıtı kısa bir kanıtla gösterilebilen ve bu kanıtı çokterimli sürede denetlenebilen sorular.",
+        "nondeterministic polynomial time",
+      ],
     ],
     uses: "NP’deki her soru çokterimli sürede belirli bir NP sorusuna çevrilebiliyorsa o soruya NP-tam denir. İkili sistemde yazılmış tam sayılarla alt küme toplamı böyle bir sorudur. Buna çokterimli bir algoritma bulunursa P = NP olur.",
     sources: [
@@ -856,12 +1090,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "ZFC’nin çelişkisiz olduğunu varsay. Hipotezin ZFC’den bağımsızlığı ne demek?",
-      "Ne kendisi ne tersi bu kurallardan çıkar",
-      "Yanlış olduğu kanıtlandı",
-      "Hem kendisi hem tersi kanıtlandı",
-      "ZFC standart küme aksiyomlarının adıdır. Gödel ve Cohen, iki ayrı seçimin de bu kurallarla bağdaşabildiğini gösterdi.",
+    explore: [
+      [
+        2,
+        "Sarı kutuların ikisinde de 0 var. İkisini de 1’e çevir. Alttaki 11, ilk satırdan ilk yerde, ikinciden ikinci yerde ayrılır.",
+      ],
+      [
+        4,
+        "Dördüncü sarı kutuda 1 var. Altına 0 koyunca 1110 oluşur. Artık dördüncü satır da yeni satırla aynı olamaz.",
+      ],
+      [
+        6,
+        "Yeni satır 111001 oldu. Son iki kutu beşinci ve altıncı satırı da eler. Bu kural her satırda bir fark bulur.",
+      ],
+    ],
+    terms: [
+      [
+        "Köşegen",
+        "İlk satırın ilk, ikinci satırın ikinci kutusundan başlayıp sağa ve aşağı ilerleyen sıra.",
+        "main diagonal",
+      ],
+      [
+        "Sayılabilir sonsuzluk",
+        "Her öğeye 1’den başlayarak atlamadan, tekrar etmeden bir sıra numarası verebildiğin sonsuzluk.",
+        "countable infinity",
+      ],
+      [
+        "Süreklilik hipotezi",
+        "Sayma sayılarıyla sayı doğrusunun noktaları arasında başka bir sonsuz büyüklük bulunmadığı iddiası.",
+        "continuum hypothesis",
+      ],
+      [
+        "Bağımsız",
+        "Standart küme kuralları çelişkisizse bu kurallarla iddiayı da tersini de kanıtlayamıyoruz.",
+        "independent",
+      ],
     ],
     uses: "Programlar sonlu yazılarla kodlanıp listelenebilir. Sonsuz bit dizileri listelenemez. Dolayısıyla her sonsuz diziyi üreten bir program bulunamaz. Bu sonuç için süreklilik hipotezini seçmek gerekmez.",
     sources: [
@@ -940,12 +1203,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Yeni bir sıfır bulunduğunu düşün. Hangi doğrulanmış sonuç hipotezi tek başına çürütür?",
-      "a = 0,6 ve b = 10¹⁶",
-      "a = −4 ve b = 0",
-      "a = 0,5 ve b = 10¹⁶",
-      "a = 0,6 olan nokta şeridin içinde ve orta doğrunun dışında. Bu hayalî bir örnek. −4 bilinen negatif çift sıfırlardan biri.",
+    explore: [
+      [
+        1,
+        "Kırmızı noktanın altından ½’yi oku. Yüksekliği yaklaşık 14,13. Bu iki sayı birlikte zeta fonksiyonunun sıfır verdiği yeri gösterir.",
+      ],
+      [
+        2,
+        "Nokta 21,02 yüksekliğine çıktı. Yatay konumu hâlâ ½. İki ayrı girdide de zeta aynı sonucu, sıfırı veriyor.",
+      ],
+      [
+        5,
+        "Beşinci nokta yaklaşık 32,94 yüksekliğinde ve aynı çizgide. Bu beş noktayı görmek, daha yukarıdakilerin yerini kanıtlamaz.",
+      ],
+    ],
+    terms: [
+      [
+        "ζ",
+        "Zeta diye okunur. Girdi olarak bir sayı alıp ona bir sonuç veren matematik kuralının adı.",
+        "Riemann zeta function",
+      ],
+      [
+        "Sıfır",
+        "Burada ζ’nin sonucunu 0 yapan girdi. Noktanın yüksekliği 0 olmak zorunda değil.",
+        "zero of a function",
+      ],
+      [
+        "a ve b",
+        "a soldan sağa konum, b yükseklik. a + bi bu iki bilgiyi tek bir karmaşık sayıda birleştirir.",
+        "real and imaginary parts",
+      ],
+      [
+        "≈",
+        "Yaklaşık olarak eşit. Örneğin 14,1347’yi iki ondalık basamağa yuvarlarsan 14,13 olur.",
+        "approximately equal to",
+      ],
     ],
     uses: "Asal sayıları sayan bilgisayar programlarının sonuçlarını kestirimlerle karşılaştırabiliriz. Hipotez doğruysa, sayım ile logaritmik integral denen kestirim arasındaki mutlak hata yeterince büyük x için sabit × √x × ln(x) ile sınırlıdır.",
     sources: [
@@ -984,7 +1276,7 @@ export const problems: Topic[] = [
         "Clay Enstitüsü çözümü resmen ödüllendirdi. Perelman ödülü kabul etmedi.",
       ],
     ],
-    idea: "Her küçük çevresi sıradan üç boyutlu uzay gibi görünen bir yere üç boyutlu manifold denir. Teorem, kompakt, kenarsız ve basit bağlantılı her böyle uzayın S³’e homeomorf olduğunu söyler. Basit bağlantılı olmak, tek parçada her kapalı yolu bir noktaya büzebilmektir. Homeomorf, iki yönde de sürekli bir bire bir eşleme bulunmasıdır.",
+    idea: "Her noktasının yakınında sıradan üç boyutlu uzay gibi görünen bir yere üç boyutlu manifold denir. Teorem, kompakt, kenarsız ve basit bağlantılı her böyle uzayın S³’e homeomorf olduğunu söyler. Basit bağlantılı olmak, tek parçada her kapalı yolu bir noktaya büzebilmektir. Homeomorf, iki yönde de sürekli bir bire bir eşleme bulunmasıdır.",
     worked: [
       "S², üç koordinatla x² + y² + z² = 1 diye yazılan top yüzeyidir. z yüksekliğinde halkanın yarıçapı √(1 − z²) olur.",
       "z = 0 iken yarıçap 1 olur. z = 3/5 yapınca √(16/25) = 4/5 kalır. z = 1 olunca halka bir noktaya büzülür.",
@@ -1017,12 +1309,37 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir simit yüzeyinde küçük bir halkayı büzdün. Yüzeyin basit bağlantılı olduğunu gösterdin mi?",
-      "Hayır, her halka büzülebilmeli",
-      "Evet, tek halka yeterli",
-      "Evet, yüzey tek parça",
-      "Deliğe dolanan bir halka büzülemez. Tek bir engel, her kapalı yol için söylenen iddiayı çürütür.",
+    explore: [
+      [
+        0,
+        "Solda kırmızı çizgi topun ortasından geçiyor. Sağda aynı halkayı tepeden görüyorsun. En geniş yerinde yarıçapı 1.",
+      ],
+      [
+        6,
+        "Halka 0,6 yüksekliğine gelince top daralır. Soldaki çizgi kısalır, sağdaki çemberin yarıçapı 0,8’e iner.",
+      ],
+      [
+        10,
+        "Yükseklik 1 olunca tepede tek nokta kalır. Sağdaki kırmızı nokta, halkayı yüzeyden kaldırmadan sıfıra kadar küçülttüğümüzü gösterir.",
+      ],
+    ],
+    terms: [
+      [
+        "Yüzey",
+        "Topun dışını kaplayan, üzerinde parmağını gezdirebildiğin kısım.",
+        "surface",
+      ],
+      [
+        "Yarıçap",
+        "Çemberin merkezinden üzerindeki bir noktaya kadar olan uzaklık.",
+        "radius",
+      ],
+      ["z", "Topun ortasından yukarı doğru ölçtüğümüz yükseklik.", "height"],
+      [
+        "Büzmek",
+        "Bir halkayı kesmeden ve yüzeyden ayırmadan adım adım bir noktaya küçültmek.",
+        "contract a loop",
+      ],
     ],
     uses: "Üç boyutlu taramada yüzey ağını düzleştirirken bir deliği yanlışlıkla kapatıp kapatmadığını topolojiyle denetleyebilirsin. Kompaktlık, sonsuza kaçmayı engelleyen bir koşuldur. Öklid uzayında kapalı ve sınırlı olmakla eşdeğerdir.",
     sources: [
@@ -1052,7 +1369,7 @@ export const problems: Topic[] = [
       ["1965", "İkinci makaleleri L fonksiyonuyla bağlantıyı ayrıntılandırdı."],
       ["2026", "Bazı özel durumlar çözüldü. Genel eşitlik açık."],
     ],
-    idea: "E, rasyonel sayılar üzerinde bir eliptik eğri olsun. Noktaları özel bir toplama kuralıyla birleştirebiliriz. Sonsuz mertebeli bağımsız üreteçlerin sayısına rütbe denir. Varsayıma göre E’nin rütbesi, asal sayımlarıyla kurulan L(E,s) fonksiyonunun s = 1’deki sıfır mertebesine eşittir. Bu, yerel açılımda s − 1 çarpanının kaç kez bulunduğudur.",
+    idea: "Denklemin iki tarafını aynı asala bölüp kalanların eşit olduğu noktaları say. Bu sayımların, kesirlerle yazılabilen noktalara dair ne söylediğini araştırıyoruz. E, rasyonel sayılar üzerinde bir eliptik eğri olsun. Noktaları özel bir toplama kuralıyla birleştirebiliriz. Sonsuz mertebeli bağımsız üreteçlerin sayısına rütbe denir. Varsayıma göre E’nin rütbesi, asal sayımlarıyla kurulan L(E,s) fonksiyonunun s = 1’deki sıfır mertebesine eşittir. Bu, yerel açılımda s − 1 çarpanının kaç kez bulunduğudur.",
     worked: [
       "Eğrimiz y² = x³ − x. Önce 3’e bölümden kalan 0, 1 ve 2 değerleriyle çalış.",
       "x yerine sırayla bu sayıları koy. Sağ taraf 0, 0 ve 6 çıkar. Hepsinin 3’e bölümünden kalan 0.",
@@ -1064,7 +1381,7 @@ export const problems: Topic[] = [
       min: 1,
       max: 5,
       start: 2,
-      try: "İlk iki asalı karşılaştır. Her dikey sütunda kaç uygun y değeri buldun?",
+      try: "İlk iki tek asalı karşılaştır. Her dikey sütunda kaç uygun y değeri buldun?",
       run: (n) => {
         const p = [3, 5, 7, 11, 13][n - 1],
           step = 144 / (p - 1);
@@ -1112,12 +1429,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir eğrinin L fonksiyonu 1’de iki kez sıfırlanıyor. Varsayıma göre rütbe kaç?",
-      "2",
-      "0",
-      "Sonsuz",
-      "İlk sıfır olmayan terimde (s − 1)² çarpanı var. Öngörülen bağımsız üreteç sayısı iki.",
+    explore: [
+      [
+        1,
+        "3’e bölümden kalanları karşılaştır. Altta 3 yeşil nokta var, hepsinde y = 0. Özel noktayı da sayınca toplam 4 olur.",
+      ],
+      [
+        2,
+        "5’e geçince x = 2 sütununda iki nokta var. 1² ile 4², 5’e bölününce 1 kalır. 2³ − 2 = 6 da aynı kalanı verir.",
+      ],
+      [
+        3,
+        "7’de yine 7 yeşil nokta ve 1 özel nokta var. Sayım aynı, bölen değişti. Bu yüzden katsayı artık 7 + 1 − 8 = 0.",
+      ],
+    ],
+    terms: [
+      [
+        "p",
+        "Bölme işlemi için seçtiğimiz asal sayı. Burada sırasıyla 3, 5, 7, 11 ve 13 kullanılıyor.",
+        "prime modulus",
+      ],
+      [
+        "Kalan",
+        "Bir sayıyı p’ye böldüğünde artan miktar. Örneğin 6’yı 5’e bölünce 1 kalır.",
+        "remainder",
+      ],
+      [
+        "Sonsuzdaki nokta",
+        "Bu eğrinin tablonun dışında kalan özel noktası. Eğrideki toplama işleminde sıfır gibi davranır.",
+        "point at infinity",
+      ],
+      [
+        "Katsayı",
+        "Bu deneyde p’ye 1 ekleyip özel nokta dahil tüm noktaların sayısını çıkarınca elde ettiğimiz sayı.",
+        "coefficient",
+      ],
     ],
     uses: "Bir programda x ve y için tüm kalan çiftlerini denediğinde p² sınama gerekir. Önceden karelerin kalanlarını ve tekrar sayılarını kaydedersen her x için tek bir tablo sorgusuyla sayım yapabilirsin.",
     sources: [
@@ -1155,7 +1501,7 @@ export const problems: Topic[] = [
       ],
       ["2026", "Genel üç boyutlu soru açık."],
     ],
-    idea: "u hız, p basınç, ν pozitif viskozite, f dış kuvvet olsun. ∂ₜu + (u·∇)u = −∇p + νΔu + f ve ∇·u = 0. Son koşul, hacmin korunmasıdır. Üç boyutta düzgün ve hacmi koruyan başlangıç hızı, ya uzakta hızla sıfıra yaklaşsın ya da periyodik olsun. f = 0 iken her böyle başlangıç için tüm zamanlarda düzgün çözüm var mı? Tüm uzayda enerji sınırlı, periyodik durumda hız periyodik kalmalı. Clay’in olumsuz seçeneği uygun dış kuvvetle de bozulmaya izin verir.",
+    idea: "Suyun her noktasına akış yönünü ve süratini gösteren bir ok koy. Bu hız oklarını u ile göster. p basınç, ν pozitif viskozite, f dış kuvvet olsun. ∂ₜu + (u·∇)u = −∇p + νΔu + f ve ∇·u = 0. Son koşul, hacmin korunmasıdır. Üç boyutta düzgün ve hacmi koruyan başlangıç hızı, ya uzakta hızla sıfıra yaklaşsın ya da periyodik olsun. f = 0 iken her böyle başlangıç için tüm zamanlarda düzgün çözüm var mı? Tüm uzayda enerji sınırlı, periyodik durumda hız periyodik kalmalı. Clay’in olumsuz seçeneği uygun dış kuvvetle de bozulmaya izin verir.",
     worked: [
       "Periyodik bir akış seç. Yalnız yatay hız olsun ve yüksekliğe göre sinüs gibi değişsin. Başlangıçta u = (sin y, 0, 0).",
       "Yatay yönde giderken hız değişmez. Bu yüzden akışın kendi hareketini taşıyan terim sıfırdır. Hacim de korunur.",
@@ -1167,7 +1513,7 @@ export const problems: Topic[] = [
       min: 0,
       max: 20,
       start: 5,
-      try: "Zamanı 0’dan 10’a taşı. Aynı yükseklikteki okun boyu nasıl değişiyor?",
+      try: "Ayarı 0’dan 10’a getir. Böylece bir zaman birimi geçer. Aynı yükseklikteki okun boyu nasıl değişiyor?",
       run: (n) => {
         const t = n / 10,
           a = Math.exp(-t);
@@ -1208,12 +1554,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir benzetimde her ağ hücresinde hız sonlu çıktı. Hangi sonuca varabilirsin?",
-      "Denetlenen örnekler sonlu",
-      "Tüm akışlar sonsuza dek düzgün",
-      "Her noktada hız sıfır",
-      "Sonlu ağın araları ve daha sonraki zamanlar için ek bir hata denetimi gerekir. Tek başlangıç bütün başlangıçları kapsamaz.",
+    explore: [
+      [
+        0,
+        "Başlangıçta en uzun oklar %100 sürati gösterir. Üst katmanlar sağa, alttakiler sola gidiyor. Ortadaki nokta yerinde duruyor.",
+      ],
+      [
+        10,
+        "Bir zaman birimi geçti. En uzun okun boyu ilk boyunun yaklaşık %36,8’i. Komşu katmanlar arasındaki sürtünme akışı yavaşlatıyor.",
+      ],
+      [
+        20,
+        "İkinci birim sonunda yaklaşık %13,5 kaldı. Her birimde o andaki süratin aynı oranı kalır. Oklar yön değiştirmeden kısalır.",
+      ],
+    ],
+    terms: [
+      [
+        "t",
+        "Başlangıçtan bu yana geçen zaman. Burada düğmedeki 10 adım bir zaman birimi eder.",
+        "elapsed time",
+      ],
+      [
+        "Sürat",
+        "Hareketin ne kadar hızlı olduğu. Çizimde daha uzun ok daha fazla sürat gösterir.",
+        "speed",
+      ],
+      [
+        "Viskozite",
+        "Akışkanın yan yana kayan katmanları arasındaki iç sürtünmeyi anlatan özellik.",
+        "viscosity",
+      ],
+      [
+        "%",
+        "Yüzde. %100 başlangıçtaki süratin tamamı, %50 yarısı demektir.",
+        "percent sign",
+      ],
     ],
     uses: "Akış yazılımları uzayı küçük hücrelere, zamanı küçük adımlara böler. Bilinen bu çözümü yazılıma verip adımları küçülttükçe sayısal hatanın azalıp azalmadığını ölçebilirsin.",
     sources: [
@@ -1242,7 +1617,7 @@ export const problems: Topic[] = [
       ],
       ["2026", "Dört boyuttaki genel problem için kabul edilmiş kanıt yok."],
     ],
-    idea: "Her kompakt basit ayar grubu G için dört boyutlu Öklid uzayında matematiksel koşulları sağlayan, etkileşimli bir kuantum Yang–Mills kuramı kur. Vakum enerjisini 0 seç. Mümkün enerjilerin oluşturduğu spektrumda 0 ile bir Δ > 0 arasında hiç değer olmadığını kanıtla. Bu pozitif boşluğa kütle aralığı denir.",
+    idea: "En düşük enerjiyi 0 kabul et. Enerji 0’dan büyükse en az ne kadar olması gerekir? Kütle aralığı demek, bir Δ > 0 seçip 0 ile Δ arasında hiçbir enerjiye izin verilmediğini gösterebilmek demektir. Clay’in sorusu her kompakt basit ayar grubu için dört boyutlu Öklid uzayında etkileşimli bir kuantum Yang–Mills kuramı kurmayı ve bu aralığın varlığını kanıtlamayı gerektirir.",
     worked: [
       "Basit bir modelde izin verilen enerjiler 0, 1/2, 2/2, 3/2, … olsun. İlk pozitif değer 1/2.",
       "Paydayı 4 yaparsan ilk pozitif değer 1/4 olur. 100 yaparsan 1/100 kalır.",
@@ -1280,12 +1655,41 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Hangi alt sınır n ne kadar büyürse büyüsün pozitif bir boşluğu garanti eder?",
-      "Daima en az 1/10",
-      "Her n için en az 1/n",
-      "Her n için en az 1/n²",
-      "1/n ve 1/n² sıfıra yaklaşır. 1/10, n’ye bağlı olmadığı için bütün modellerde aynı açık aralığı dışlar.",
+    explore: [
+      [
+        2,
+        "0 ile 1 arasını iki eşit adıma böldük. Alttaki koyu çizgiden kırmızı çizgiye çıkmak için 1/2 birim enerji gerekir.",
+      ],
+      [
+        4,
+        "Aynı yüksekliğe dört basamak sığdı. Kırmızı çizgi yere yaklaştı. İlk basamak yarı yarıya küçülüp 1/4 oldu.",
+      ],
+      [
+        10,
+        "İlk aralık 1/10. On basamakta hâlâ boşluk var. Daha çok eşit basamağa izin verirsek ilk aralık dilediğimiz kadar küçülebilir.",
+      ],
+    ],
+    terms: [
+      [
+        "Vakum",
+        "Bu modelde en düşük enerjili durum. Onun enerjisini 0 kabul ediyoruz.",
+        "vacuum state",
+      ],
+      [
+        "Uyarım",
+        "Sistemin en düşük durumundan daha yüksek enerjiye sahip bir duruma geçmesi.",
+        "excitation",
+      ],
+      [
+        "1/n",
+        "Bir bütünü n eşit parçaya ayırınca elde edilen parçalardan biri.",
+        "one over n",
+      ],
+      [
+        "Kütle aralığı",
+        "Vakumun hemen üzerinde hiçbir enerji düzeyinin bulunmadığı, genişliği sıfırdan büyük bir aralık.",
+        "mass gap",
+      ],
     ],
     uses: "Ayar grubu, gözlenebilir sonuçları koruyan yerel dönüşümleri anlatır. Bilgisayarlar uzayı bir ızgarayla örnekleyebilir. Izgara incelip bölge büyürken bir sınırın korunması ayrıca gösterilmelidir.",
     sources: [
@@ -1324,7 +1728,7 @@ export const problems: Topic[] = [
         "Clay, kesirli katsayılara izin veren biçimi seçti. Bu biçim hâlâ açık.",
       ],
     ],
-    idea: "Düzgün, projektif, karmaşık bir cebirsel çeşit düşün. Kohomoloji, uzayın biçimine ait ölçümleri sınıflarda toplar. Varsayıma göre (p,p) türündeki her rasyonel kohomoloji sınıfı, karmaşık boyutu uzayınkinden p eksik olan cebirsel alt çeşitlerin sınıflarının rasyonel katsayılı toplamıdır.",
+    idea: "Düzlemde kırmızı çizginin mavi çizgileri nerede kestiğine bak. Kesişim yerleri değişse bile sayıları aynı kalabilir. Kohomoloji, şeklin kalıcı özelliklerini sınıflarda toplar. Şimdi düzgün, projektif, karmaşık bir cebirsel çeşit düşün. Varsayıma göre (p,p) türündeki her rasyonel kohomoloji sınıfı, karmaşık boyutu uzayınkinden p eksik olan cebirsel alt çeşitlerin sınıflarının rasyonel katsayılı toplamıdır.",
     worked: [
       "Karmaşık projektif düzlemde bir doğrunun bıraktığı sınıfa H de. Bir başka doğru onu bir kez keser.",
       "Üç ayrı doğrunun sınıflarını topla. H + H + H = 3H. Üçünü de farklı yerlerde kesen bir test doğrusu üç kesişim verir.",
@@ -1363,12 +1767,37 @@ export const problems: Topic[] = [
         };
       },
     },
-    quiz: [
-      "Bir uzayda A ve B sınıfları cebirsel parçalardan geliyor. Hangi işlem rasyonel katsayı kullanır?",
-      "(A + B)/3",
-      "π × A",
-      "√2 × B",
-      "1/3 iki tam sayının oranıdır. π ve √2 böyle yazılamaz. İzin verilen katsayıları seçmek, bütün sınıfları üretebildiğimizi kanıtlamaz.",
+    explore: [
+      [
+        1,
+        "Kırmızı çizgiyi soldan sağa izle. Mavi doğruyu bir kez kestiği yerde sarı nokta var. Tek doğrunun izine H diyoruz.",
+      ],
+      [
+        2,
+        "İkinci mavi doğru da kırmızıyı bir kez keser. Sarı noktalar iki tane oldu. İki izi topladığımızda H + H = 2H yazarız.",
+      ],
+      [
+        3,
+        "Üç sarı nokta 3H’yi gösteriyor. Her doğruya yarım ağırlık verirsen noktalar yerinde kalır ama toplam ağırlık 3/2 olur.",
+      ],
+    ],
+    terms: [
+      ["Kesişim", "İki çizginin aynı noktadan geçtiği yer.", "intersection"],
+      [
+        "Test doğrusu",
+        "Mavi doğruların izini saymak için hepsini kesen kırmızı çizgi.",
+        "test line",
+      ],
+      [
+        "H",
+        "Bu düzlemde bir doğrunun bıraktığı izi anlatmak için seçtiğimiz harf.",
+        "class of a line",
+      ],
+      [
+        "Rasyonel katsayı",
+        "Bir ize verdiğimiz ve iki tam sayının oranı olarak yazılabilen ağırlık. Örneğin 1/2.",
+        "rational coefficient",
+      ],
     ],
     uses: "Bilgisayar cebiriyle denklemlerin kesişimlerini bulabiliriz. Projektif uzay sonsuzdaki yönleri de nokta sayar. Hodge ayrışımındaki iki sayı, karmaşık koordinatlardan ve eşleniklerinden gelen dereceleri gösterir.",
     sources: clay("hodge-conjecture", "06/hodge", "Pierre Deligne"),
