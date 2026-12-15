@@ -57,6 +57,7 @@ const fit = async () => {
 };
 try {
   await p.goto(url, { waitUntil: "domcontentloaded" });
+  await p.locator('[data-tiny="lab"]').click({ timeout: 30000 });
   await p.waitForSelector(".xp-fig", { timeout: 30000 });
   await render();
   assert.match(await p.locator(".labhead h2").innerText(), /Her kâseye/);

@@ -1,0 +1,549 @@
+/* One instruction, one illustrated play surface. No reading panel here. */
+#app .tiny-top {
+  height: clamp(54px, 8dvh, 74px);
+  padding: 0 clamp(12px, 3.5vw, 64px);
+  gap: clamp(6px, 1vw, 16px);
+  flex-wrap: nowrap;
+  background: #171a21;
+}
+#app .tiny-top button {
+  display: flex;
+  font-size: 14px;
+  font-weight: 550;
+  min-height: 44px;
+  padding: 8px 10px;
+  color: #d3d7e1;
+  gap: 8px;
+}
+#app .tiny-top .tiny-logo {
+  letter-spacing: -0.7px;
+  font-size: 21px;
+  font-weight: 740;
+  gap: 5px;
+  color: white;
+  padding-left: 0;
+}
+.tiny-logo img {
+  width: 32px;
+  margin-right: 6px;
+}
+.tiny-logo span {
+  color: var(--orange);
+}
+#app .tiny-top .tiny-index {
+  margin-left: 10px;
+  color: #ffb18f;
+}
+.tiny-lab {
+  margin-left: auto;
+}
+.tiny-top [data-tiny="quiet"] {
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+}
+.tiny {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  justify-items: center;
+  gap: clamp(12px, 2.25dvh, 30px);
+  padding: clamp(16px, 3.2dvh, 46px) 4vw max(3dvh, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 32%, #29353a, transparent 76%), #15181f;
+  --pageWidth: min(100%, calc(128 * 1dvh), 1080px);
+}
+.tiny-banner,
+.tiny-bottom,
+.tiny-instruction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pageWidth);
+}
+.tiny-banner {
+  justify-content: space-between;
+  gap: 14px;
+}
+.tiny-banner h1 {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 610;
+  letter-spacing: -0.03em;
+  line-height: 1.24;
+  margin: 0;
+  color: #f6f4f0;
+}
+.tiny-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tiny-dots i {
+  background: #616973;
+  border-radius: 99px;
+  width: 8px;
+  height: 8px;
+}
+.tiny-dots i.now {
+  background: #ff9665;
+  width: 24px;
+}
+.tiny-dots i.past {
+  background: #ffd4ae;
+}
+.tiny-canvas {
+  width: var(--pageWidth);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+#playfield {
+  position: relative;
+  width: min(100cqw, 187.5cqh);
+  aspect-ratio: 600 / 320;
+  background: #fff2d7;
+  isolation: isolate;
+  border-radius: clamp(17px, 2vw, 34px);
+  overflow: hidden;
+  box-shadow:
+    0 4px 0 #090c124f,
+    0 16px 42px #090a1036;
+  user-select: none;
+  touch-action: manipulation;
+}
+.tiny-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#playfield .picture-target {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: none;
+  border-radius: 40%;
+  background: transparent;
+  color: transparent;
+}
+#playfield .picture-target:focus-visible {
+  outline: 4px solid #183f82;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 9px white;
+}
+#playfield .picture-target:active {
+  background: #ffe5a54a;
+}
+#playfield .picture-target.try-again {
+  outline: 3px dashed #95412f;
+  outline-offset: -5px;
+  animation: tiny-nudge 0.4s ease-out;
+}
+.tap-cue {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  width: 12%;
+  aspect-ratio: 1;
+  transform: scale(var(--hx, 1), var(--hy, 1));
+  transform-origin: 0 0;
+}
+.tap-cue.flip-x {
+  --hx: -1;
+}
+.tap-cue.flip-y {
+  --hy: -1;
+}
+.tiny-hand {
+  width: 100%;
+  position: absolute;
+  left: -35%;
+  top: -9%;
+  filter: drop-shadow(1px 3px 1px #391c133d);
+  animation: tiny-tap 1.8s ease-in-out infinite;
+}
+.tap-cue::before {
+  content: "";
+  position: absolute;
+  left: -32%;
+  top: -32%;
+  width: 64%;
+  height: 64%;
+  box-shadow:
+    0 0 0 2px #52250080,
+    inset 0 0 0 2px #52250080;
+  border: 3px solid white;
+  border-radius: 100%;
+  animation: tiny-ripple 1.8s infinite ease-out;
+  box-sizing: border-box;
+}
+.tiny-instruction {
+  gap: clamp(12px, 1.75vw, 24px);
+  min-height: 3em;
+  font-size: clamp(19px, calc(var(--size) * 1.53), 36px);
+  padding: 0 1vw;
+}
+.tiny-instruction p {
+  font-weight: 550;
+  color: #fff8ec;
+  letter-spacing: -0.022em;
+  line-height: 1.4;
+  max-width: 35em;
+  text-wrap: balance;
+}
+.tiny-instruction button {
+  flex: none;
+  width: clamp(48px, 4.1vw, 62px);
+  aspect-ratio: 1;
+  color: #ffc29f;
+  background: #3c2e29;
+  border: 1.5px solid #865840;
+  border-radius: 100%;
+}
+.tiny-instruction button svg {
+  width: 59%;
+  height: 59%;
+}
+.tiny-bottom {
+  gap: 16px;
+  min-height: 48px;
+}
+.tiny-bottom button {
+  border-radius: 14px;
+  border-color: #444c58;
+  color: #e8edf1;
+  min-height: 46px;
+  font-size: 16px;
+  padding: 10px 20px;
+}
+.tiny-bottom button.primary {
+  background: #ff9862;
+  border-color: #ffb184;
+  color: #32170b;
+}
+.tiny-bottom button.primary:hover {
+  background: #ffb182;
+}
+.tiny button[hidden] {
+  display: none;
+}
+@keyframes tiny-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  33% {
+    transform: translateX(-4px);
+  }
+  66% {
+    transform: translateX(4px);
+  }
+}
+@keyframes tiny-tap {
+  0%,
+  86%,
+  100% {
+    transform: translate(10%, 22%);
+  }
+  40%,
+  54% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes tiny-ripple {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.43);
+  }
+  44% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes tiny-lift {
+  0% {
+    transform: translateY(72px);
+  }
+  70% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes tiny-drop {
+  0% {
+    transform: translateY(-78px);
+  }
+  68% {
+    transform: translateY(0);
+  }
+  83% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+#playfield .lifted {
+  animation: tiny-lift 0.52s ease-out;
+}
+#playfield:is([data-picture="388-2"], [data-picture="388-4"]) .bowl-stone,
+#playfield .new-pair .bowl-stone {
+  animation: tiny-drop 0.48s ease-in;
+}
+@media (max-width: 760px) {
+  #app .tiny-top {
+    gap: 4px;
+    padding-inline: 12px;
+  }
+  #app .tiny-top button {
+    padding: 6px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  #app .tiny-top button:not(.tiny-logo) span,
+  .tiny-index svg:last-child {
+    display: none;
+  }
+  #app .tiny-top .tiny-index {
+    margin: 0;
+  }
+  #app .tiny-top .tiny-logo {
+    font-size: 17px;
+    gap: 3px;
+  }
+  .tiny-logo img {
+    width: 25px;
+    margin-right: 3px;
+  }
+  .tiny-top svg {
+    width: 20px;
+    height: 20px;
+  }
+  .tiny-banner {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+  }
+  .tiny {
+    padding-inline: 10px;
+  }
+  .tiny-dots {
+    gap: 5px;
+  }
+  .tiny-dots i {
+    width: 7px;
+    height: 7px;
+  }
+  .tiny-instruction {
+    font-size: clamp(18px, calc(var(--size) * 1.3), 27px);
+    min-height: 4em;
+    padding-inline: 3vw;
+  }
+  .tiny-bottom {
+    gap: 10px;
+  }
+  .tiny-bottom button {
+    padding: 10px 13px;
+    font-size: 15px;
+    gap: 6px;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .tiny {
+    grid-template-rows: auto auto minmax(5em, auto) auto;
+    align-content: center;
+    gap: clamp(15px, 4.2dvh, 50px);
+  }
+  .tiny-canvas {
+    aspect-ratio: 600/320;
+    height: auto;
+    width: 100%;
+  }
+  .tiny-banner h1 {
+    font-size: clamp(20px, 5.5vw, 28px);
+  }
+  .tiny-instruction {
+    align-self: start;
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 14px;
+  }
+}
+@media (max-height: 620px) {
+  .tiny {
+    gap: 8px;
+    padding-block: 10px;
+  }
+  #app .tiny-top {
+    height: 46px;
+  }
+  .tiny-banner {
+    flex-direction: row;
+    text-align: left;
+  }
+  .tiny-banner h1 {
+    font-size: 17px;
+  }
+  .tiny-instruction {
+    min-height: 2.9em;
+    font-size: clamp(17px, calc(var(--size) * 1.12), 23px);
+    flex-direction: row;
+    padding-inline: 0;
+    text-align: left;
+  }
+  .tiny-dots i {
+    width: 5px;
+    height: 5px;
+  }
+  .tiny-dots i.now {
+    width: 13px;
+  }
+  .tiny-bottom {
+    min-height: 40px;
+    gap: 6px;
+  }
+  .tiny-bottom button {
+    min-height: 40px;
+    padding: 7px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 490px) {
+  .tiny {
+    grid-template-columns: minmax(0, 1fr) clamp(145px, 29vw, 270px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 7px 14px;
+    padding-inline: 10px;
+  }
+  .tiny-canvas {
+    grid-column: 1;
+    grid-row: 1/-1;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .tiny-instruction,
+  .tiny-banner,
+  .tiny-bottom {
+    grid-column: 2;
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+  }
+  .tiny-instruction {
+    font-size: clamp(14px, 2.35vw, 18px);
+    line-height: 1.24;
+    min-height: 0;
+  }
+  .tiny-instruction p {
+    line-height: 1.22;
+  }
+  .tiny-instruction button {
+    width: 36px;
+    padding: 2px;
+  }
+  .tiny-banner h1 {
+    font-size: 15px;
+  }
+  .tiny-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .tiny-bottom button {
+    padding: 6px;
+    font-size: 13px;
+    gap: 3px;
+  }
+  .tiny-bottom button svg {
+    width: 16px;
+  }
+  .tiny-bottom:has([data-tiny="next"]:not([hidden])) [data-tiny="back"] {
+    display: none;
+  }
+}
+@media (max-height: 490px) and (max-width: 480px) {
+  .tiny {
+    grid-template-columns: 100%;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 4px;
+    padding-block: 4px;
+  }
+  .tiny .tiny-canvas,
+  .tiny-instruction,
+  .tiny-bottom {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .tiny .tiny-banner {
+    display: none;
+  }
+  .tiny-instruction {
+    flex-direction: row;
+    min-height: 36px;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tiny *,
+  .tiny *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+#app .article .guide-link {
+  font-size: 14px;
+  color: #ffb290;
+  margin-bottom: 12px;
+  border: 1px solid #6c4937;
+  background: #30241f;
+  min-height: 42px;
+}
+
+.tiny-bottom button.primary {
+  position: relative;
+}
+.tiny-bottom .tiny-hand {
+  pointer-events: none;
+  width: 37px;
+  left: auto;
+  top: 23%;
+  right: -10px;
+}
+.tiny-bottom:has([data-tiny="back"][hidden]) {
+  visibility: hidden;
+}
+@media (max-width: 480px) {
+  .tiny-bottom .tiny-hand {
+    top: 15%;
+    right: 2px;
+    width: 30px;
+  }
+}
+
+dialog .tiny-row img {
+  background: #fff2d7;
+  border-radius: 7px;
+  flex: none;
+  object-fit: contain;
+}
+dialog .tiny-row.selected {
+  box-shadow: inset 3px 0 var(--orange);
+}
+
+dialog .tiny-row {
+  margin-bottom: 4px;
+}

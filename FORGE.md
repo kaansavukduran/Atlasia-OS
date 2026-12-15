@@ -1,4 +1,12 @@
-# Atlasia OS 3.1.0 devir notu
+# Atlasia OS 4.0.0 devir notu
+
+[Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS) deposundaki `main` dalında [3.1.0 kodu](https://github.com/kaansavukduran/Atlasia-OS/commit/198c526fe48b6de7765906f2d1b08ccd09cf2e06) ve [doğrulanan dağıtım](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49537147236) temel alındı.
+
+İlk adımlar, ilk açılışta ve eğitim sıfırlanınca devreye girer. `src/child/stories.ts` atölyedeki kalıcı ders kimliklerini kullanır. 44 bölümde 344 resimli adım, 89 ipucusuz deneme ve 499 Türkçe ses bulunur. Son bölümde çalışan üç komutlu programı `src/child/flight.ts` yürütür. İlerleme `guide` alanında, eski ders kayıtlarından ayrı tutulur. Resimlerle öğren düğmesi iki görünümü birbirine bağlar. 489 ders ve eski bağlantılar korunur.
+
+Yerel kontrollerde 175 birim testi, üretim derlemesi, 489 ders, kod sayfaları, 3.1.0'dan çevrimdışı geçiş, sıfırlama ve geri alma geçti. Chromium ve WebKit’te çocuk akışı, mobil dokunma, klavye ve ses sınandı. Resimler ve yanlış seçim yanıtları dokuz ekran ve yazı boyutu birleşiminde kontrol edildi. `tests/guide.mjs` yayın akışına eklendi. Bu kontroller çocukların kavrama düzeyini ölçmez. Özellikle elin çekildiği geçişleri çocuk ve yanında bir yetişkinle gözlemlemek, sonraki içerik düzenlemeleri için yararlı olacaktır.
+
+## 3.1.0
 
 [Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS) deposunun `main` dalındaki [3.0.1 kaydı](https://github.com/kaansavukduran/Atlasia-OS/commit/13bf143e758cea58356b514ec880971919817284) ve [Pages yayını](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49535487452) temel alındı.
 

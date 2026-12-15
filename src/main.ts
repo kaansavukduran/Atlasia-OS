@@ -7,6 +7,7 @@ import { teaching, references, guidance } from "./teaching";
 import { lexicon } from "./lexicon";
 
 import { museum, wireMuseum } from "./museum";
+import { guidedId, guidedRoute, hasGuide, openGuide } from "./child/guide";
 import { version } from "../package.json";
 import {
   dictionary,
@@ -86,7 +87,13 @@ function settings() {
   document.documentElement.style.setProperty("--size", state.size + "px");
   document.documentElement.style.setProperty("--width", state.width + "px");
 }
-function render(classic = false) {
+function goGuide(id: number, step?: number) {
+  if (step !== undefined) state.guide.step = step;
+  state.guide.id = id;
+  history.replaceState(null, "", guidedRoute(id));
+  render(false, true);
+}
+function render(classic = false, speak = false) {
   modal.close();
   disposeReading();
   disposeScene();
@@ -95,6 +102,15 @@ function render(classic = false) {
   disposeComputer = () => {};
   cleanup();
   const hash = location.hash;
+  const child = guidedId(hash);
+  if (child !== undefined) {
+    settings();
+    current = child;
+    labOnly = false;
+    disposeScene = openGuide(child, show, goGuide, speak);
+    return;
+  }
+  state.guide.active = false;
   const lab = hash.split("/")[2];
   labOnly = hash.startsWith("#/laboratuvar/") && Object.hasOwn(names, lab);
   let i = labOnly
@@ -128,7 +144,7 @@ function render(classic = false) {
  <aside id="lesson">
  <div class="chapter"><button data-a="lessons">${icon("List")}<span>${chapter}</span> ${icon("ChevronDown")}</button>
  ${btn("mark", "Bookmark", "Yer imi", false, state.bookmarks.includes(i) ? "marked" : "")}</div>
- <div class="article" tabindex="0" role="region" aria-label="Ders anlatımı"><div class="progress"><span>Ders ${pad(step)} <em>/ ${count}</em></span><span>${esc(i >= 360 ? (state.technical ? "Teknik sıra" : "Kronolojik sıra") : l.module)}</span></div>
+ <div class="article" tabindex="0" role="region" aria-label="Ders anlatımı">${hasGuide(i) && !isComputer ? btn("guide-here", "Footprints", "Resimlerle öğren", true, "guide-link") : ""}<div class="progress"><span>Ders ${pad(step)} <em>/ ${count}</em></span><span>${esc(i >= 360 ? (state.technical ? "Teknik sıra" : "Kronolojik sıra") : l.module)}</span></div>
  ${reading(i)}</div>
  <footer>${btn("prev", "ArrowLeft", "Önceki", true)}<button class="primary" data-a="next">${i === sequence().at(-1) ? "Müfredat" : "Sonraki ders"} ${icon("ArrowRight")}</button></footer><div id="resizer" tabindex="0" role="separator" aria-label="Anlatım genişliği" aria-orientation="vertical" aria-valuemin="320" aria-valuemax="640" aria-valuenow="${Math.round(state.width)}"></div>
  </aside><section id="workspace" tabindex="-1" aria-label="Etkileşimli laboratuvar"></section></main>`;
@@ -376,14 +392,18 @@ async function reportOfflineStatus(target: HTMLElement) {
   }
 }
 function openActiveLesson() {
-  window.history.replaceState(null, "", route(state.last));
+  window.history.replaceState(
+    null,
+    "",
+    state.guide.active ? guidedRoute(state.guide.id) : route(state.last),
+  );
   render();
 }
 
 function confirmTrainingReset() {
   show(
     "Eğitimi sıfırla",
-    `<p>Okuma konumların ve deney adımların sıfırlanır. Kronolojik sıranın ilk dersi <strong>“${esc(lessons[firstVisit.id].title)}”</strong> açılır.</p>
+    `<p>Okuma konumların ve deney adımların sıfırlanır. İlk adımlardaki <strong>Taş ve kâse</strong> açılır.</p>
     <label class="keep-work"><input id="keep-work" type="checkbox" checked aria-describedby="reset-scope">Çalışmalarımı koru</label>
     <p id="reset-scope" aria-live="polite"></p>
     <p class="reset-backup">${icon("History")}<span>Önce bu tarayıcıya yedek alınır. Görünüm ayarların ve eski proje sürümlerin korunur.</span></p>
@@ -420,9 +440,9 @@ async function applyTrainingReset() {
   openActiveLesson();
   show(
     "Eğitim sıfırlandı",
-    `<p>İlk derse döndün. ${keep ? "Çalışmaların korundu." : "Çalışmaların da sıfırlandı."}</p>
+    `<p>İlk adıma döndün. ${keep ? "Çalışmaların korundu." : "Çalışmaların da sıfırlandı."}</p>
     <p>Önceki kaydını daha sonra <strong>Projelerim → Proje sürümleri → Sıfırlama öncesi</strong> yolundan açabilirsin.</p>
-    <div class="reset-actions">${btn("undo-reset", "Undo2", "Geri al", true)}${btn("close", "ArrowRight", "İlk derse başla", true, "primary")}</div>`,
+    <div class="reset-actions">${btn("undo-reset", "Undo2", "Geri al", true)}${btn("close", "ArrowRight", "Başla", true, "primary")}</div>`,
   );
   q("[data-a=undo-reset]").dataset.backup = key;
 }
@@ -469,6 +489,12 @@ function command(a: string) {
       }
       command("lessons");
       break;
+    case "guide":
+      goGuide(state.guide.id);
+      break;
+    case "guide-here":
+      goGuide(current, state.guide.id === current ? state.guide.step : 0);
+      break;
     case "first":
       modal.close();
       if (location.hash === route(sequence()[0])) render();
@@ -477,7 +503,8 @@ function command(a: string) {
     case "lessons":
       show(
         "Ders planı",
-        `<div class="choices"><button data-a="historical" aria-pressed="${!state.technical}">Kronolojik</button><button data-a="technical" aria-pressed="${state.technical}">Teknik sıra</button></div><p class="path-intro">${state.technical ? "Konular teknik ön koşullara göre sıralanır." : "Tarihler eldeki belgeyi, bulguyu veya çalışmayı gösterir. Deneylerde bugünün araçlarını da kullanıyoruz."}</p><button data-a="first">İlk derse git →</button>` +
+        btn("guide", "Footprints", "İlk adımlar · Resimlerle öğren", true) +
+          `<div class="choices"><button data-a="historical" aria-pressed="${!state.technical}">Kronolojik</button><button data-a="technical" aria-pressed="${state.technical}">Teknik sıra</button></div><p class="path-intro">${state.technical ? "Konular teknik ön koşullara göre sıralanır." : "Tarihler eldeki belgeyi, bulguyu veya çalışmayı gösterir. Deneylerde bugünün araçlarını da kullanıyoruz."}</p><button data-a="first">İlk derse git →</button>` +
           (!state.technical
             ? eras
                 .map(
@@ -576,14 +603,14 @@ function command(a: string) {
     case "settings":
       show(
         "Ayarlar",
-        `<div class="row">Anlatım boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true)}${btn("reset-training", "RotateCcw", "Eğitimi sıfırla", true)}<p>Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin. Panel ayırıcısında sağ ve sol oklarla genişliği değiştir.</p><p>Atlasia OS · ${version} · Ayarlar bu cihazda saklanır.</p><p id="offline-state" role="status"></p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
+        `<div class="row">Anlatım boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${state.guide.active ? btn("lessons", "BookOpen", "Tüm dersler", true) : btn("guide", "Footprints", "İlk adımlar", true) + btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true)}${btn("reset-training", "RotateCcw", "Eğitimi sıfırla", true)}<p>${state.guide.active ? "Resimlere dokun. Sesi yeniden duymak için resmin yanındaki hoparlöre bas. Göster, nereye dokunacağını işaret eder." : "Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin. Panel ayırıcısında sağ ve sol oklarla genişliği değiştir."}</p><p>Atlasia OS · ${version} · Ayarlar bu cihazda saklanır.</p><p id="offline-state" role="status"></p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
       );
       void reportOfflineStatus(q("#offline-state"));
       break;
     case "resize":
       state.width = 448;
       settings();
-      q("#resizer").setAttribute("aria-valuenow", "448");
+      q("#resizer")?.setAttribute("aria-valuenow", "448");
       void save();
       modal.close();
       break;
@@ -693,8 +720,7 @@ function command(a: string) {
             return;
           restore(value);
           await save();
-          location.hash = route(state.last);
-          render();
+          openActiveLesson();
         } catch {
           q("#info").textContent =
             "Yedek okunamadı. Atlasia JSON dosyasını kontrol et.";

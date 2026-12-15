@@ -17,7 +17,7 @@ const click = (action) => p.locator(`[data-a="${action}"]`).first().click();
 const keep = p.locator("#keep-work");
 const savedPage = () =>
   p.evaluate(() => localStorage.getItem("atlasia-page-v1:389"));
-const start = "#/ders/18/01/01",
+const start = "#/birlikte/388",
   second = "#/ders/18/01/02";
 const selected = '.xp-choices [aria-pressed="true"]';
 async function snapshot() {
@@ -36,12 +36,16 @@ async function reset(all = false) {
   await p.waitForSelector("[data-a=undo-reset]");
   await p.waitForURL("**/" + start);
   assert.equal(await p.locator(selected).count(), 0);
-  assert.ok(await p.locator("[data-a=prev]").isDisabled());
+  assert.equal(
+    await p.locator("#playfield").getAttribute("data-picture"),
+    "388-0",
+  );
   assert.equal(await savedPage(), null);
   return p.locator("[data-a=undo-reset]").getAttribute("data-backup");
 }
 try {
   await p.goto(process.env.URL || "http://127.0.0.1:5173/Atlasia-OS/");
+  await p.locator("[data-tiny=lab]").click({ timeout: 20000 });
   await p.waitForSelector(".xp-fig", { timeout: 20000 });
   const clean = { ...(await snapshot()), size: 19, width: 492 };
   const work = {
@@ -70,7 +74,7 @@ try {
     localStorage.setItem("atlasia-os:pending:v1", JSON.stringify(s));
     localStorage.setItem("atlasia-page-v1:389", "3.0");
   }, prior);
-  await p.reload();
+  await p.goto(new URL("./", p.url()).href);
   await p.waitForSelector(selected);
   await click("projects");
   await click("versions");
@@ -117,6 +121,7 @@ try {
   assert.equal(await savedPage(), "3.0");
   await reset();
   await p.reload();
+  await p.locator("[data-tiny=lab]").click();
   await p.waitForSelector(".xp-fig");
   assert.deepEqual(await snapshot(), { ...clean, ...work });
 
@@ -126,6 +131,7 @@ try {
   const backup = await reset(true);
   assert.match(backup, /^reset:\d+$/);
   await p.reload();
+  await p.locator("[data-tiny=lab]").click();
   await p.waitForSelector(".xp-fig");
   assert.deepEqual(await snapshot(), clean);
   await click("projects");

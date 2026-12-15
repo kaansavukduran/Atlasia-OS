@@ -1,20 +1,30 @@
-# Atlasia OS 3.1.0
+# Atlasia OS 4.0.0
+
+[İlk adımları aç](https://kaansavukduran.github.io/Atlasia-OS/#/birlikte/388) · [Kuşa yol göster](https://kaansavukduran.github.io/Atlasia-OS/#/birlikte/469) · [Atölyeyi aç](https://kaansavukduran.github.io/Atlasia-OS/#/ders/18/01/01)
+
+## Okumayı ve saymayı öğrenmeden önce
+
+İlk ekranda tek bir taş var. Ekrandaki elin gösterdiği yere dokun veya fareyle tıkla. Taş kalkınca kâseyi görürsün. Kâseye dokun, taşı içine koy. Taşı geri çıkar. El kaybolduğunda boş kâseyi kendi başına bulmayı dene. **Göster** düğmesi elin nereye dokunacağını gösterir. Bir seçim işe yaramazsa resme yeniden bak ve başka bir şey dene.
+
+İlk dokunuştan sonra Türkçe sesli yönergeler başlar. Yönergeyi yeniden duymak için metnin yanındaki hoparlöre dokun. Üstteki hoparlör sesi kapatır. Kitap simgesinden resimli bölüm seçebilirsin. Turuncu ok sıradaki bölümü açar.
+
+İlk adımlar, 489 derslik atölyeden seçilen 44 konuyu tarih sırasıyla işler. 344 resimli adımda çocuk nesneleri eşler, işaretlerle hatırlar, paylaşır, ışıklarla haber verir, bir makineye iş yaptırır. 89 adımda önce el işareti olmadan dener. Son bölümde kuşun gideceği yolu üç okla kurar. Üçgeni seçince kuş okları sırayla izler. Kuş yolun dışına çıkmaya çalışırsa işaretli oku değiştirip programı tekrar çalıştırabilir.
+
+## İlk adımlar ile atölye arasında geçiş
+
+Yeni tarayıcıda İlk adımlar açılır. Önceki sürümde ilk dersten ilerlediysen kaldığın ders açılır. **Ayarlar → İlk adımlar** ile resimli anlatıma geçebilirsin. Resimli bölümdeki **Atölye** düğmesi aynı konunun daha ayrıntılı dersini açar. Bu derslerden **Resimlerle öğren** ile dönebilirsin. Resimli anlatım ve atölyedeki denemeler ayrı saklanır.
+
+İlk 12 atölye deneyinde ayrıca 75 sesli ipucu var. İnternet bağlantısını kapatmadan önce Ayarlar içinde çevrimdışı kullanımın hazır olduğu bilgisini bekle. Resimli yolun 499 kısa ses kaydı için yaklaşık 20 MB yer gerekir.
 
 Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar bilimi alanları açılır. Baris Dere’nin dizisinden işlenen 19 konu 61 derse bağlı. 12. video bir eğitim tanıtımı olduğu için bu bölümde Codd’un makalesine dayalı bir kayıt örneği var. 10 akademik başvuru ve CS2023’ün 17 alanı kaynaklarına bağlandı. Ders metinleri ve alıştırmalar çevrimdışı kullanılabilir. Dış bağlantılar internet gerektirir.
 
-[Türkçe atölyeyi aç](https://kaansavukduran.github.io/Atlasia-OS/) · [İlk derse git](https://kaansavukduran.github.io/Atlasia-OS/#/ders/18/01/01) · [Final dersini aç](https://kaansavukduran.github.io/Atlasia-OS/#/ders/15/07/04)
-
-Yeni bir tarayıcıda ilk ders Taş Devri’nde kâselere taş koyarak başlar. Eski kullanıcılar kaldıkları derse döner. **Dersler → Kronolojik → İlk derse git** ile kâselere dön. Bir kâseye dokun. Göster ile bir adımı izle, Geri al ile kaldır ve kendin tekrarla. Deney defterim içinde kendi hâlini sakla. Alternatif sıra **Dersler → Teknik sıra** menüsünde. Tarihler dönüm noktalarını gösterir. Deneylerde kullanılan Atlas komutları ve güncel öğretim modelleri o tarihlerde kullanılan donanımı birebir taklit etmez.
-
-İlk 12 derste **Dinle** o anki ipucunu Türkçe okur. 75 kısa ses dosyası kendi metinlerimizden eSpeak NG 1.52.0 ile üretildi. İlk çevrimiçi açılışta Ayarlar içindeki çevrimdışı hazır mesajını bekle.
-
 ## Eğitime nasıl baştan başlarım?
 
-**Ayarlar → Eğitimi sıfırla** ile onay ekranını aç. **Çalışmalarımı koru** seçiliyse notların, kodların, yer imlerin, projelerin, elle sakladığın deneyler ve sanal bilgisayarındaki dosyalar kalır. Bunları da sıfırlamak için işareti kaldır. **Eğitimi sıfırla** düğmesi okuma konumlarını ve etkin deney adımlarını temizler, kronolojik sıradaki “Her kâseye bir taş” dersini açar. Yazı boyutu, panel genişliği ve eski proje sürümleri korunur.
+**Ayarlar → Eğitimi sıfırla** ile onay ekranını aç. **Çalışmalarımı koru** seçiliyse notların, kodların, yer imlerin, projelerin, elle sakladığın deneyler ve sanal bilgisayarındaki dosyalar kalır. Bunları da sıfırlamak için işareti kaldır. **Eğitimi sıfırla** düğmesi okuma konumlarını ve etkin deney adımlarını temizler, “Taş ve kâse” bölümünü ilk resimden açar. Yazı boyutu, panel genişliği ve eski proje sürümleri korunur.
 
 **Geri al** ile önceki kayda dön. Pencereyi kapattıysan **Projelerim → Proje sürümleri** içinde **Sıfırlama öncesi** yazan tarihli kaydı seç. Yedek aynı tarayıcıda tutulur. Tarayıcı verilerini temizlemeden önce ayrıca **Projelerim → Dışa aktar** ile dosya indir.
 
-## Nasıl ilerlerim?
+## Atölyede nasıl ilerlerim?
 
 Ekranın bir bölümündeki **Önceki** ve **Sonraki** o bölümün sayfasını değiştirir. Klavyede bölüme odaklanıp sağ ve sol oku da kullanabilirsin. En alttaki **Sonraki ders** yeni bir deneye geçer. Telefonda **Anlatım** ile **Deney** aynı veriyi kullanır. Klavye ile Tab, Enter ve boşluk çalışır. **Ayarlar** içindeki artı düğmesiyle 16 pikselden 32 piksele kadar büyütebilirsin.
 
@@ -48,6 +58,7 @@ Node.js 24 ile `npm ci`, ardından `npm run dev`. Vite kökü `/Atlasia-OS/`. Ü
 export CHROME=/usr/bin/chromium URL=http://localhost:5173/Atlasia-OS/
 npm run e2e
 node tests/learning.mjs
+node tests/guide.mjs
 node tests/reset.mjs
 node tests/code-pages.mjs
 ```

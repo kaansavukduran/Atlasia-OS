@@ -7,6 +7,7 @@ Dersler Türkçe yazılmış özgün anlatımlar ve çalışan örnekler içerir
 - [Lucide](public/lucide-license.txt) arayüz simgelerini sağlar.
 - [CodeMirror ve yardımcı paketler](public/notices.txt) düzenleyici için kullanılır.
 
+- İlk adımlar bölümündeki özgün çizimler uygulamada SVG olarak hazırlanır. 499 sesli yönerge ve geri bildirim Türkçe metinlerimizden [eSpeak NG](https://github.com/espeak-ng/espeak-ng) 1.52.0 ile üretildi. Sesleri yenilemek için eSpeak NG ve FFmpeg kurulu ortamda `node scripts/child-voice.mjs` çalıştır. Her bölümün sesleri `public/ilk-adim` içinde tek dosyada tutulur. Çizimli etkinlikler tarihsel olgularla ilişkili öğretim örnekleridir.
 - İlk 12 etkinliğin 75 Türkçe ses kaydı, özgün metinlerden [eSpeak NG](https://github.com/espeak-ng/espeak-ng) 1.52.0 ile üretildi. Uygulama ses motoru dağıtmaz. Daha ileri deneylerde cihazda yüklü bir Türkçe ses varsa kullanılabilir.
 - Baris Dere’nin [Yazılım nasıl öğrenilir](https://www.youtube.com/playlist?list=PLZYKO7600KN-SrrzbLe4dIt1MjR-bIOAY) dizisindeki öğretici konular için özgün açıklama ve deneyler hazırlandı. 12. videonun tanıtım içeriğinin yerine Codd’un 1970 tarihli çalışması kullanıldı. Video dökümü uygulamada dağıtılmaz.
 - Başvuru kayıtları [tarih durakları](src/landmarks.json) ve [üniversite, video ve CS2023 eşlemeleri](src/study.json) içinde. Bunlar Atlasia’ya ait öğretim uyarlamalarıdır. Kaynak kurumlarla ortaklık veya akreditasyon iddiası yoktur.

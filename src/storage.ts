@@ -6,7 +6,18 @@ import { firstVisit } from "./journey";
 import { historyLabs } from "./historyLessons";
 import { structured } from "./labFields";
 import { readPositions, replacePositions, type Positions } from "./positions";
+export type Guide = {
+  active: boolean;
+  id: number;
+  step: number;
+  quiet: boolean;
+  program: number[];
+};
+function firstStep(active = true): Guide {
+  return { active, id: firstVisit.id, step: 0, quiet: false, program: [] };
+}
 export type Save = {
+  guide: Guide;
   trails: Trails;
   technical: boolean;
   drafts: Record<string, string>;
@@ -25,6 +36,7 @@ export type Save = {
 };
 function initialState(): Save {
   return {
+    guide: firstStep(),
     technical: false,
     drafts: {},
     variants: {},
@@ -93,7 +105,28 @@ function validated(s: Save): Save {
     )
   )
     throw Error("Uyumlu bir Atlasia proje dosyası seç.");
+  const g = s.guide;
+  const guide = firstStep(!s.technical && s.last === firstVisit.id);
+  if (
+    g &&
+    Number.isSafeInteger(g.id) &&
+    lessons[g.id] &&
+    Number.isSafeInteger(g.step) &&
+    g.step >= 0
+  ) {
+    guide.id = g.id;
+    guide.step = g.step;
+    guide.active = g.active === true;
+    guide.quiet = g.quiet === true;
+    if (
+      Array.isArray(g.program) &&
+      g.program.length <= 3 &&
+      g.program.every((n) => n === 0 || n === 1)
+    )
+      guide.program = g.program;
+  }
   return {
+    guide,
     technical: s.technical === true,
     drafts: s.drafts ?? {},
     variants: s.variants ?? {},
@@ -228,7 +261,9 @@ export function resetTraining(keepWork: boolean) {
   const next = initialState();
   next.size = state.size;
   next.width = state.width;
+  next.guide.quiet = state.guide.quiet;
   if (keepWork) {
+    next.guide.program = state.guide.program;
     const { bookmarks, notes, drafts, disk, variants } = state;
     Object.assign(next, { bookmarks, notes, drafts, disk, variants });
     // The manually kept experiment is separate from the current attempt.

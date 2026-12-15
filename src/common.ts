@@ -49,6 +49,10 @@ import {
   Activity,
   Layers,
   Volume2,
+  VolumeX,
+  Hand,
+  Pointer,
+  Footprints,
 } from "lucide";
 const icons = {
   BookOpen,
@@ -100,6 +104,10 @@ const icons = {
   Activity,
   Layers,
   Volume2,
+  VolumeX,
+  Hand,
+  Pointer,
+  Footprints,
 };
 export type Icon = keyof typeof icons;
 export const icon = (name: Icon) =>

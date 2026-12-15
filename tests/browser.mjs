@@ -14,6 +14,7 @@ p.on("pageerror", (e) => {
   console.error(e);
 });
 await p.goto(process.env.URL || "http://127.0.0.1:5173/Atlasia-OS/");
+await p.locator('[data-tiny="lab"]').click({ timeout: 12000 });
 await p.waitForSelector(".xp-fig", { timeout: 12000 });
 assert.equal(await p.locator("h1").textContent(), "Her kâseye bir taş");
 assert.equal(await p.locator("[data-a=prev]").isDisabled(), true);

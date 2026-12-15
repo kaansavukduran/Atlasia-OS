@@ -221,9 +221,14 @@ function speakOnDevice(text: string, onError: () => void) {
   synth.addEventListener("voiceschanged", ready);
 }
 
-export function speak(id: number, text: string, onError: () => void): void {
+export function speak(
+  id: number,
+  text: string,
+  onError: () => void,
+  clip?: string,
+): void {
   hush();
-  const url = localClip(id, text);
+  const url = clip ?? localClip(id, text);
   if (!url || !window.Audio) return speakOnDevice(text, onError);
   const sound = new Audio();
   const cancel = () => {
