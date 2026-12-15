@@ -3,8 +3,9 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname } from "node:path";
 import assert from "node:assert/strict";
+const version = JSON.parse(await readFile("package.json", "utf8")).version;
 let root = process.env.LEGACY_DIST;
-assert.ok(root, "LEGACY_DIST must point to the built 0.5.0 dist folder");
+assert.ok(root, "LEGACY_DIST must point to an earlier dist folder");
 let holdWorker;
 const server = createServer(async (req, res) => {
   let path =
@@ -68,7 +69,7 @@ try {
   let p = await ctx.newPage();
   p.setDefaultTimeout(15000);
   await p.goto(url);
-  await p.waitForSelector(".cells");
+  await p.waitForSelector(".cells, .histWheels, .xp-fig");
   await p.waitForFunction(() => navigator.serviceWorker.controller);
   await p.evaluate(() => (location.hash = "#/ders/08/01/01"));
   await p.locator("#source").fill("print(42)");
@@ -77,7 +78,7 @@ try {
   await p.locator("dialog textarea").fill("eski sürüm • ışık");
   await p.locator("[data-a=close]").click();
   await p.waitForFunction(() => !localStorage.getItem("atlasia-os:pending:v1"));
-  console.log("0.5.0 ready", await p.evaluate(() => caches.keys()));
+  console.log("legacy ready", await p.evaluate(() => caches.keys()));
   root = "dist";
   await p.evaluate(async () => {
     const reg = await navigator.serviceWorker.ready;
@@ -119,7 +120,7 @@ try {
     ["atlasia-os-v2"],
   );
   await p.locator("header [data-a=settings]").click();
-  assert.match(await p.locator("dialog p").nth(1).innerText(), /2\.0\.0/);
+  assert.ok((await p.locator("dialog p").nth(1).innerText()).includes(version));
   console.log(
     "restored offline and old cache deleted",
     await p.locator("dialog p").nth(1).innerText(),

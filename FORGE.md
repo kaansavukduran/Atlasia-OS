@@ -1,4 +1,6 @@
-# Atlasia OS 2.0.0 devir notu
+# Atlasia OS 2.1.0 devir notu
+
+Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar bilimi alanları açılır. Baris Dere’nin dizisinden işlenen 19 konu 61 derse bağlı. 12. video bir eğitim tanıtımı olduğu için bu bölümde Codd’un makalesine dayalı bir kayıt örneği var. 10 akademik başvuru ve CS2023’ün 17 alanı kaynaklarına bağlandı. Ders metinleri ve alıştırmalar çevrimdışı kullanılabilir. Dış bağlantılar internet gerektirir.
 
 Yetkili kaynak [kaansavukduran/Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS), dal `main`. Uygulama [GitHub Pages](https://kaansavukduran.github.io/Atlasia-OS/) üzerinde, Vite kökü `/Atlasia-OS/`. Tasarım referansı Terminal Kadıköy.
 

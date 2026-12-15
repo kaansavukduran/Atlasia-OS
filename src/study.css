@@ -1,0 +1,63 @@
+.reading-links {
+  margin: 20px 0;
+  border-block: 1px solid var(--line);
+  padding: 12px 0;
+}
+.article .reading-links h3,
+.study-page strong {
+  color: #ffac86;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.reading-links .row {
+  width: 100%;
+  text-align: left;
+  border-bottom: 0;
+}
+.study-head,
+.study-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.study-head small,
+.study-nav small {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.study-page {
+  min-height: 210px;
+  padding: 8px 0 15px;
+  font-size: var(--size);
+}
+.study-page h3 {
+  margin: 4px 0 13px;
+  font-size: 1.2em;
+  color: var(--text);
+  line-height: 1.35;
+}
+.study-page p {
+  margin: 0.5em 0;
+}
+.study-nav {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.study-nav button,
+.reading-links button,
+.study-head button {
+  min-height: 44px;
+}
+.study-head button {
+  padding-left: 0;
+}
+.study-jump span {
+  text-align: left;
+}
+@media (max-width: 380px) {
+  .study-nav button {
+    font-size: 13px;
+    padding: 7px;
+  }
+}

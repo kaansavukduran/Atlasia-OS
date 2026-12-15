@@ -281,6 +281,14 @@ await click("close");
 await p.evaluate(() => (location.hash = "#/ders/01/01/01"));
 await p.waitForSelector(".switches");
 assert.equal(await p.locator(".readout b").nth(1).innerText(), "73");
+await click("library");
+await click("study:0");
+assert.equal(await p.locator("dialog .study-jump").count(), 19);
+await p.locator('dialog [data-a="study:0:0"]').click();
+assert.match(await p.locator(".study-page").innerText(), /stokAdedi/);
+for (let i = 1; i <= 4; i++) await click("study:0:0:" + i);
+assert.ok(await p.locator(".study-page a").count());
+await click("close");
 assert.equal(errors.length, 0);
 console.log(
   "Pascaline, kart, sözlük, Atlas-8/32, terminal, eski bağlantılar ve kayıt v1 denetlendi.",

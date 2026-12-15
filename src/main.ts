@@ -1,3 +1,4 @@
+import { studyBlock, collections, findStudies, showStudy } from "./study";
 import { eras, chronology } from "./chronology";
 import { checkpoint, versions, recover } from "./storage";
 import { showProjects } from "./projectView";
@@ -53,6 +54,7 @@ function reading(i: number) {
  <div class="try"><h3>Kendi denemen</h3>${fmt(l.task)}</div></section>
  ${[8, 22, 11].includes(i) ? `<p>Pascaline’de 99 + 1 iki kez elde üretti. ADD seçip 99 ve 1 gir. 01100011 + 1 işleminde iki kez elde oluşur ve 01100100 yani 100 çıkar. 255 + 1 işlemi ise sekiz basamağın hepsini aşar.</p><a class="row" href="${route(360)}">Çarklara dön ${icon("ArrowRight")}</a>` : ""}
  ${[359, 119, 22, 356].includes(i) ? btn("guides-final", "Cpu", "Taşma projesi · 255 + 1", true, "primary") : ""}
+ ${studyBlock(i)}
  <details class="depth"><summary>Mühendislik ayrıntıları</summary>${p(t?.depth)}<h3>Kaynakları incele</h3>${sourceLinks(i)}</details>
  ${[24, 32, 34, 44, 45, 48, 70, 338, 339].includes(i) || i >= 372 ? btn("machines", "MemoryStick", "Tarihsel bilgisayarları karşılaştır", true) : ""}
  ${l.stage < 15 && l.j === lessons.filter((x) => x.stage === l.stage).length - 1 ? btn("guides", "FolderOpen", "Aşama projesi", true) : ""}
@@ -227,6 +229,7 @@ async function resource(a: string, year = "") {
       a === "terms" ? "Bu ne demek?" : "Kütüphane",
       btn("map", "Layers", "Büyük resmi göster", true) +
         btn("sources", "ExternalLink", "Kaynak belgeler", true) +
+        (a === "library" ? collections() : "") +
         '<input id="lookup" placeholder="Terim ara" aria-label="Sözlükte ara"><div id="entries"></div>',
     );
     dictionary(current, a === "terms");
@@ -271,6 +274,7 @@ async function resource(a: string, year = "") {
           )
           .map((x) => link(x.id))
           .join("") +
+          findStudies(query) +
           lexicon
             .map((t, i) =>
               match(t.key + " " + t.definition)
@@ -325,6 +329,7 @@ async function reportOfflineStatus(target: HTMLElement) {
   }
 }
 function command(a: string) {
+  if (a.startsWith("study:")) return showStudy(a, show);
   if (a.startsWith("term:")) {
     const i = Number(a.slice(5));
     show(esc(lexicon[i].name), meaning(i));

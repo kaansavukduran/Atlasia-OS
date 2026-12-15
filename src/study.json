@@ -1,0 +1,1046 @@
+[
+  [
+    {
+      "title": "Bitlerden değişkenlere",
+      "ids": [
+        0,
+        6,
+        40,
+        207,
+        133
+      ],
+      "text": "Bir çekmecede duran 77 sayısı aynı zamanda bir harf kodu olabilir. Değişken o çekmeceye verdiğin anlaşılır addır. Tür ise o değerle hangi işlemleri yapabileceğini söyler. “stokAdedi” gibi bir ad seçersen bir başkası değerin neyi ölçtüğünü bilir.",
+      "task": "İki anahtarın dört durumunu kur. Sekiz anahtarla 77’yi 01001101 olarak göster. ASCII ile M, ardından UTF-8 ile Ş harfinin baytlarını karşılaştır.",
+      "note": "Bit bilgi birimidir. 8 bit 256 desen verir. Standart ASCII 7 bit ve 128 koddur. Unicode sabit 16 bit değildir. Statik tür denetimi tür çıkarımıyla da çalışır. Örtük dönüşüm ayrı bir konudur.",
+      "sources": [
+        [
+          "Baris Dere · 01:18",
+          "https://www.youtube.com/watch?v=ofomjccpX0k&t=78s"
+        ],
+        [
+          "RFC 20 · ASCII",
+          "https://www.rfc-editor.org/rfc/rfc20"
+        ],
+        [
+          "RFC 3629 · UTF-8",
+          "https://www.rfc-editor.org/rfc/rfc3629"
+        ],
+        [
+          "Rust Book · Data Types",
+          "https://doc.rust-lang.org/book/ch03-02-data-types.html"
+        ],
+        [
+          "TypeScript · Tür çıkarımı",
+          "https://www.typescriptlang.org/docs/handbook/type-inference.html"
+        ]
+      ]
+    },
+    {
+      "title": "Koşul, döngü ve fonksiyon",
+      "ids": [
+        367,
+        57,
+        58,
+        127,
+        128
+      ],
+      "text": "Bir işi tarif etmek için önce hangi durumda hangi adımın seçileceğini belirle. Döngü bir koşul değişene kadar aynı işi tekrarlar. İşlev ise bu tarife ad verir ve farklı girdilerle yeniden çağırmanı sağlar.",
+      "task": "Üç sepetteki taşları say. Sayaç sıfırken başta ve sonda denetlenen döngüleri karşılaştır. Yinelenen kuralı bir işleve çıkar. Eşik 3 iken > ve ≥ sonuçlarını gör.",
+      "note": "Döngüde koşulu başta sınarsan hiç çalışmayabilir. Sonda sınanan gövde en az bir kez çalışır. Koşulu değiştiren adımı unutursan işlem durmayabilir.",
+      "sources": [
+        [
+          "Baris Dere · 06:52",
+          "https://www.youtube.com/watch?v=Zcn_q0cG_cc&t=412s"
+        ],
+        [
+          "CS106A",
+          "https://web.stanford.edu/class/cs106a/"
+        ]
+      ]
+    },
+    {
+      "title": "Soru sorma ve ekip çalışması",
+      "ids": [
+        287,
+        315
+      ],
+      "text": "Bir hata raporunda başkasının da aynı durumu görebilmesi gerekir. Ne yapmaya çalıştığını, kullandığın küçük girdiyi, beklediğin sonucu ve gerçekte olanı ayrı ayrı göster. Öneriyi denerken önceki sürümü sakla.",
+      "task": "Bozuk bir örneği en küçük girdiye indir. Beklediğini ve gördüğünü yaz veya çiz. Bir arkadaşının önerisini dene ve değişen sonucu göster.",
+      "note": "Tek başına çalışıyorsan değişikliğe ara ver ve sonra bir başkasının kodunu okur gibi yeniden incele. Kişisel çalışma alışkanlıkları herkeste aynı olmak zorunda değil.",
+      "sources": [
+        [
+          "Baris Dere · 05:38",
+          "https://www.youtube.com/watch?v=vd3UJ3d5AHc&t=338s"
+        ],
+        [
+          "Software Engineering, SCS Concentration",
+          "https://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/scs-concentrations/software-engineering-concentration/"
+        ]
+      ]
+    },
+    {
+      "title": "Sınıf, nesne ve durum",
+      "ids": [
+        374,
+        140,
+        206
+      ],
+      "text": "Sınıf, aynı biçimde davranan sayaçlar yapmanın bir yoludur. Her yeni sayaç kendi değerini saklar. Bir sayacın üzerindeki artırma komutuna metot denir. Başlatıcı ilk durumu belirler. İki adın aynı nesneyi göstermesi, iki ayrı nesne yaratmaktan farklıdır.",
+      "task": "Aynı sayaç tasarımından iki sayaç üret. Birini artır, ötekinin değişmediğini gör. İki adı aynı sayaca bağlayınca farkı izle.",
+      "note": "Sınıfa dayanan nesne modeli birçok seçenekten biridir. Aynı işi ortak veri ve ayrı fonksiyonlarla da çözebilirsin.",
+      "sources": [
+        [
+          "Baris Dere · 01:24",
+          "https://www.youtube.com/watch?v=B8meklgA3sQ&t=84s"
+        ],
+        [
+          "Computer History Museum · Yazılım ve diller",
+          "https://www.computerhistory.org/timeline/software-languages/"
+        ]
+      ]
+    },
+    {
+      "title": "Soyutlama ve kapsülleme",
+      "ids": [
+        144,
+        145,
+        255
+      ],
+      "text": "Bir müzikçaların sesini değiştirirken iç kabloları bilmen gerekmez. Dışarıya sunulan birkaç eylem soyutlama sağlar. Sesin belirlenen aralıkta kalmasını sağlayan iç düzeni korumak kapsüllemeye örnektir.",
+      "task": "Kapasitesi üç olan bir kaba yalnız ekle ve çıkar komutları ver. İçeride taşları önce diziyle sonra listeyle tut. Dördüncü taşın neden reddedildiğini gör.",
+      "note": "Her alana okuma ve yazma metodu vermek tek başına kapsülleme sağlamaz. Korunması gereken kuralı belirt.",
+      "sources": [
+        [
+          "Baris Dere · 02:08",
+          "https://www.youtube.com/watch?v=6E_LlHrS6A8&t=128s"
+        ],
+        [
+          "Electrical Engineering and Computer Science (Course 6)",
+          "https://catalog.mit.edu/subjects/6/"
+        ]
+      ]
+    },
+    {
+      "title": "Algoritma ve veri yapısı seçimi",
+      "ids": [
+        79,
+        164,
+        165
+      ],
+      "text": "Veri yapısı bilginin nasıl tutulduğunu, algoritma hangi adımların uygulanacağını belirler. Araçla en kısa sürede gitmek ile en az aktarma yapmak için aynı harita üzerinde farklı seçimler gerekir.",
+      "task": "A ile C arasına uzunluğu 9 olan yol çiz. B üzerinden 2 + 3 uzunluğunda iki yol ekle. Durak ve mesafe hedeflerini değiştir, ziyaret edilen düğümleri say.",
+      "note": "Büyük O gerçek süreyi vermez. Eşit ağırlıklı kenarlarla çalışan genişlik öncelikli arama her ağırlıklı yol için en kısa mesafeyi bulmaz.",
+      "sources": [
+        [
+          "Baris Dere · 06:10",
+          "https://www.youtube.com/watch?v=mKPTA7hAewY&t=370s"
+        ],
+        [
+          "Princeton · Algorithms 4.1, Undirected Graphs",
+          "https://algs4.cs.princeton.edu/41graph/"
+        ],
+        [
+          "MacTutor · Dijkstra",
+          "https://mathshistory.st-andrews.ac.uk/Biographies/Dijkstra/"
+        ]
+      ]
+    },
+    {
+      "title": "Diziler ve kapasite",
+      "ids": [
+        152,
+        72,
+        138
+      ],
+      "text": "Dizi, numaralandırılmış gözlerden oluşur. Sabit genişlikte ve bitişik gözlerle çalışırken başlangıca göz numarası ile göz genişliğinin çarpımını ekleyerek adresi bulabilirsin.",
+      "task": "Başlangıç adresi 100 olan iki baytlık hücrelerde 0, 1 ve 2 indislerini seç. 104 adresindeki değeri değiştir. Kapasite dolunca hangi öğelerin kopyalandığını say.",
+      "note": "Sıfırdan başlama ve sabit uzunluk tüm dillerde ortak değildir. Dinamik dizi, büyüme için ek kapasite ayırabilir.",
+      "sources": [
+        [
+          "Baris Dere · 06:41",
+          "https://www.youtube.com/watch?v=Itj319eYDMY&t=401s"
+        ],
+        [
+          "CS107 Computer Organization & Systems",
+          "https://web.stanford.edu/class/cs107/"
+        ]
+      ]
+    },
+    {
+      "title": "Yığın ve davranışı sınama",
+      "ids": [
+        60,
+        63,
+        76
+      ],
+      "text": "Bir kitaba ayraç koyup başka bir kitaba geçtin. Son kitaptan geriye dönerken ilk açacağın yer son bıraktığın yerdir. Çağrı yığını dönüş adreslerini bu sırayla tutabilir.",
+      "task": "11 ve 42’yi yığına koy. Tepeyi oku, sonra çıkar. Boyutu karşılaştır. Boşken çıkarma durumunu yakalayan küçük yazılım kontrolü ekle.",
+      "note": "Otomatik kontrol öğrencinin kodu için çalışır. Öğrenciye sınav uygulanmaz. Boş yığındaki davranış tasarım sözleşmesine bağlıdır.",
+      "sources": [
+        [
+          "Baris Dere · 02:10",
+          "https://www.youtube.com/watch?v=0DjrW1EppYA&t=130s"
+        ],
+        [
+          "Princeton · Algorithms 1.3, Bags, Queues, and Stacks",
+          "https://algs4.cs.princeton.edu/13stacks/"
+        ]
+      ]
+    },
+    {
+      "title": "Kuyruk ve halka tamponu",
+      "ids": [
+        77,
+        155,
+        228
+      ],
+      "text": "Bankodaki görevli önce sıraya ilk gireni çağırır. Sıranın başındakini görmek başka, onu sıradan çıkarmak başka işlemdir. Sabit sayıda yer varsa sondan sonra yeniden başa dönülebilir.",
+      "task": "Üç yuvaya A, B, C koy. A’yı çıkarıp D’yi ekle. Sona gelen yazma konumunu kalan hesabıyla başa döndür. B, C, D sırasını ve doluluğu izle.",
+      "note": "Okuma ve yazma konumlarının eşitliği tek başına dolu ve boş durumlarını ayırmayabilir. Öğe sayısını ayrıca tut.",
+      "sources": [
+        [
+          "Baris Dere · 09:12",
+          "https://www.youtube.com/watch?v=SD1-s4A4YC4&t=552s"
+        ],
+        [
+          "Princeton · Algorithms 1.3, Bags, Queues, and Stacks",
+          "https://algs4.cs.princeton.edu/13stacks/"
+        ]
+      ]
+    },
+    {
+      "title": "Bağlı liste",
+      "ids": [
+        153,
+        154,
+        73
+      ],
+      "text": "Her kutunun üstünde bir sonrakinin adresi yazarsa kutuların yan yana durması gerekmez. Bir bağlantıyı değiştirirken eski adresi kaybetmemek gerekir.",
+      "task": "A → C zincirinde önce B’yi C’ye, sonra A’yı B’ye bağla. İkinci bağlantıyı önce yapınca elde başka adres yoksa kaybedilen yolu göster.",
+      "note": "Düğüm bulmanın maliyetini bağlantı değiştirmenin maliyetinden ayır. Tek yönlü ve çift yönlü listelerin yer maliyeti farklıdır.",
+      "sources": [
+        [
+          "Baris Dere · 02:50",
+          "https://www.youtube.com/watch?v=Qs4PNb9Y1ME&t=170s"
+        ],
+        [
+          "MIT 6.006 · Algoritmalara giriş",
+          "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+        ]
+      ]
+    },
+    {
+      "title": "Geliştiricinin çalışma düzeni",
+      "ids": [
+        183,
+        281,
+        282,
+        287
+      ],
+      "text": "Bir programı anlamak için önce çalıştır. Hata olan girdiyi küçült. Bir kesme noktası koyup yürütmeyi durdur. Değerin beklentinden ilk kez ayrıldığı satıra odaklan.",
+      "task": "Aynı girdiyi iki kez okuyan programı durdur. Satır ve değişkenleri yan yana izle, bir satırı düzelt, önceki girdiyi yeniden çalıştır ve nedeni kaydet.",
+      "note": "Bir aracın adını ezberlemek yerine o aracın verdiği kanıtı yorumla. Hatayı düzelttikten sonra ilk bozuk girdiyi yeniden çalıştır.",
+      "sources": [
+        [
+          "Baris Dere · 08:30",
+          "https://www.youtube.com/watch?v=eLrQLCU6oDc&t=510s"
+        ],
+        [
+          "Teach Computing · Öğretim ilkeleri",
+          "https://www.teachcomputing.org/pedagogy"
+        ]
+      ]
+    },
+    {
+      "title": "Proje kararlarını görünür kılma",
+      "ids": [
+        296,
+        298,
+        107
+      ],
+      "text": "Ödünç verilen bir kitabın bilgisini uygulama kapanınca da bulabilmelisin. Hangi alanların birlikte kaydedileceğine ve aynı kitabın ikinci kez nasıl tanınacağına karar ver.",
+      "task": "Kitap ödünç kaydını önce bellekte tut. Yeniden açınca kaybolduğunu gör. Dosya ve tabloda aynı kaydı sakla, yinelenen kimliği karşılaştır.",
+      "note": "Bellekteki bir kaydı kalıcı dosyaya yazmak tek başına eşzamanlı işlemleri güvenceye almaz. İki ödünç verme isteğinin çakışması için ayrı bir kural gerekir.",
+      "sources": [
+        [
+          "IBM Research · Codd, 1970",
+          "https://research.ibm.com/publications/a-relational-model-of-data-for-large-shared-data-banks"
+        ]
+      ]
+    },
+    {
+      "title": "Geliştirmeden yayına",
+      "ids": [
+        251,
+        315,
+        317,
+        287
+      ],
+      "text": "Bir özellik yazıldığında yayına çıkmadan önce ekibin geri kalanının yaptığı değişikliklerle birleştirilir. Tekrarlanabilir bir derleme ve davranış kontrolleri hatayı erken gösterir. Yayın sonrası izlemek de geliştirmenin bir parçasıdır.",
+      "task": "Deneme ortamında iki kez kayıt üreten sürümü çalıştır. Hata sayısı artınca önceki pakete dön. Kaydın kendisine ne olduğunu ayrıca incele.",
+      "note": "Kod kapsamı doğruluk garantisi vermez. Ortam sayısı, dal modeli ve Scrum zorunlu değildir. Sürekli teslim ile otomatik canlı dağıtımı ayır.",
+      "sources": [
+        [
+          "Baris Dere · 05:00",
+          "https://www.youtube.com/watch?v=QupPTc-_6-c&t=300s"
+        ],
+        [
+          "Software Engineering, SCS Concentration",
+          "https://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/scs-concentrations/software-engineering-concentration/"
+        ]
+      ]
+    },
+    {
+      "title": "Ağaçlar ve denge",
+      "ids": [
+        156,
+        158,
+        159,
+        301
+      ],
+      "text": "Bir klasör içindeki diğer klasörleri düşün. En üstte kök, altta çocuklar ve başka çocuğu olmayan yapraklar var. Her düğümün en çok iki çocuğu varsa ikili bir ağaç elde edersin.",
+      "task": "1’den 7’ye anahtarları önce sıralı, sonra 4, 2, 6, 1, 3, 5, 7 sırasında ekle. 7’yi bulmak için ziyaret edilen 7 ve 3 düğümü karşılaştır.",
+      "note": "İkili ağacın sıralı olma zorunluluğu yoktur. Arama ağacı dengesizleşebilir. B-ağacı ile B+ ağacında veri yerleşimi aynı olmayabilir.",
+      "sources": [
+        [
+          "Baris Dere · 05:25",
+          "https://www.youtube.com/watch?v=iCiDxXAyjOQ&t=325s"
+        ],
+        [
+          "Princeton · Algorithms 3.2, Binary Search Trees",
+          "https://algs4.cs.princeton.edu/32bst/"
+        ]
+      ]
+    },
+    {
+      "title": "Web adresinin parçaları",
+      "ids": [
+        294,
+        295
+      ],
+      "text": "Bir web adresindeki https bölümüne şema denir. Ardındaki alan adı hangi sunucuyla konuşacağımızı bulmaya yardım eder. Yol bir kaynağı, soru işaretinden sonraki alan ise sorguyu belirtir.",
+      "task": "Çevrimdışı bir örnekte /kitap?no=2#sayfa3 adresinin önce # sonrasını, sonra sorgusunu değiştir. Sunucuya giden istek satırını karşılaştır.",
+      "note": "URL yolu fiziksel klasör olmak zorunda değildir. Parça tanımlayıcısı HTTP isteğine eklenmez. Şema ve sunucu sözdizimi URL türüne bağlıdır.",
+      "sources": [
+        [
+          "Baris Dere · 00:20",
+          "https://www.youtube.com/watch?v=q9b9MNRZq88&t=20s"
+        ],
+        [
+          "RFC 3986 §3.5 · Fragment",
+          "https://www.rfc-editor.org/rfc/rfc3986"
+        ],
+        [
+          "WHATWG · URL standardı",
+          "https://url.spec.whatwg.org/"
+        ]
+      ]
+    },
+    {
+      "title": "Veri işleme ve akış",
+      "ids": [
+        371,
+        193,
+        299,
+        307
+      ],
+      "text": "Önce verinin geldiği yeri tanı. Farklı ölçü birimlerini aynı birime çevir ve bozuk satırları ayrı tut. Verinin ne zaman üretildiğini ve sisteme ne zaman geldiğini kaydet.",
+      "task": "Aynı teslim kaydını iki kez ve bir kaydı geç gönder. Ham toplamla kimliğe göre tekilleştirilmiş toplamı karşılaştır. Eksik değerleri ayrı tut.",
+      "note": "ETL’de dönüşüm yüklemeden önce, ELT’de sonra gelir. Her eksik değer sıfır sayılamaz. Gerçek kişisel veri kullanma.",
+      "sources": [
+        [
+          "Baris Dere · 08:10",
+          "https://www.youtube.com/watch?v=4OQ9hSpHa2o&t=490s"
+        ],
+        [
+          "Dean ve Ghemawat · MapReduce",
+          "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/"
+        ]
+      ]
+    },
+    {
+      "title": "Zaman, an ve yerel saat",
+      "ids": [
+        265,
+        243
+      ],
+      "text": "Bir an, iki kentte farklı saatlerde yaşanır. Bir bölgenin saat kuralı yıl içinde bile değişebilir. Bu nedenle bir randevu için yerel saati ve bölgeyi, bir olay için kesin anı saklamak farklı ihtiyaçları çözer.",
+      "task": "2024-10-27 günü 00:30 UTC ve 01:30 UTC anlarını Europe/Berlin ve Europe/Istanbul ile göster. Berlin’de iki farklı anın 02:30 olarak göründüğünü izle.",
+      "note": "1884 konferansı bütün bölgesel saatleri belirlemedi. UTC ofseti bölge kuralı değildir. Süre için monoton saat, yerel tarihler için güncel IANA kuralları kullan.",
+      "sources": [
+        [
+          "Baris Dere · 07:26",
+          "https://www.youtube.com/watch?v=vuDWHFHIdds&t=446s"
+        ],
+        [
+          "IANA · Theory and pragmatics of the tz code and data",
+          "https://data.iana.org/time-zones/theory.html"
+        ],
+        [
+          "RFC 3339 · Zaman damgaları",
+          "https://www.rfc-editor.org/rfc/rfc3339"
+        ]
+      ]
+    },
+    {
+      "title": "Git ile değişiklik geçmişi",
+      "ids": [
+        108,
+        311,
+        313,
+        316,
+        317
+      ],
+      "text": "Git dosyanın değişikliklerini seçerek bir kayıt hazırlamana izin verir. Hazırlanan anlık görüntüyü kaydettiğinde geçmişte bir düğüm oluşur. Dal, üzerinde çalıştığın düğüme işaret eder.",
+      "task": "Dosyanın A sürümünü hazırla, sonra B olarak düzenle. Yeniden hazırlamadan kayıt oluştur. Kaydın A, çalışma alanının B kaldığını gör. Uzak değişikliği alıp dalı karşılaştır.",
+      "note": "Etiketler genellikle sabit tutulur. Dallar yeni kayıtlarla ilerler. GitHub bir barındırma hizmetidir. Git geçmişini internet olmadan da inceleyebilirsin.",
+      "sources": [
+        [
+          "Baris Dere · 04:58",
+          "https://www.youtube.com/watch?v=Op6s76Jft1M&t=298s"
+        ],
+        [
+          "Git · gitignore",
+          "https://raw.githubusercontent.com/git/git/master/Documentation/gitignore.adoc"
+        ],
+        [
+          "Git · pull",
+          "https://raw.githubusercontent.com/git/git/master/Documentation/git-pull.adoc"
+        ]
+      ]
+    },
+    {
+      "title": "Bulut ve kaynak bütçesi",
+      "ids": [
+        92,
+        328,
+        329,
+        330
+      ],
+      "text": "Bir sunucu satın almadan başkasının sağladığı işlem ve depolama kapasitesini kullanabilirsin. Her ek işçi aynı anda daha çok iş bitirebilir. Bunun bir bedeli ve devreye girme süresi vardır.",
+      "task": "Saniyede 4 işi bitiren bir işçiye 8 iş gönder. İkinci işçiyi açınca kuyruğu ve harcanan işçi-saniyeyi izle. Talep düşünce boş kapasiteyi karşılaştır.",
+      "note": "Ölçeklenme süre ve kota sınırlarına bağlıdır. Bulut saklama tek başına yedekleme güvencesi vermez. Her iş paralelleşmez.",
+      "sources": [
+        [
+          "Baris Dere · 00:30",
+          "https://www.youtube.com/watch?v=N794i3NEaQA&t=30s"
+        ],
+        [
+          "NIST SP 800-145 · Bulut bilişim",
+          "https://www.nist.gov/publications/nist-definition-cloud-computing"
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "title": "MIT · Matematiği işlemcide sınamak",
+      "ids": [
+        361,
+        8,
+        22,
+        103
+      ],
+      "text": "6-3, 6-5 ve 18-C yolu. 6.1200 durum makinelerini ve değişmezi, 6.1020 sözleşmeleri ve yazılım sınamayı, 6.1910 devre ile işlemciyi, 6.1810 xv6 çekirdeğini kapsıyor. 18.03 ve 18.06 matematiksel model tarafını tamamlıyor.",
+      "task": "99 + 1 sırasında gösterge ile bekleyen eldenin toplamını sabit tut. Aynı ifadeyi dört bitlik bir toplayıcıda 256 girdi çiftine uygula. Bir elde bağlantısı kopunca ilk bozulan çifti göster. Bu, örnekten kanıta ve makine denetimine giden tek bir problem.",
+      "note": "",
+      "sources": [
+        [
+          "Computer Science and Engineering (Course 6-3)",
+          "https://catalog.mit.edu/degree-charts/computer-science-engineering-course-6-3/"
+        ],
+        [
+          "Electrical Engineering with Computing (Course 6-5)",
+          "https://catalog.mit.edu/degree-charts/electrical-engineering-computing-course-6-5/"
+        ],
+        [
+          "Electrical Engineering and Computer Science (Course 6)",
+          "https://catalog.mit.edu/subjects/6/"
+        ],
+        [
+          "MIT, Mathematics with Computer Science, 18-C",
+          "https://catalog.mit.edu/degree-charts/mathematics-computer-science-course-18-c/"
+        ],
+        [
+          "MIT, Mathematics, Course 18",
+          "https://catalog.mit.edu/subjects/18/"
+        ],
+        [
+          "MIT 6.042J · Bilgisayar bilimi için matematik",
+          "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+        ],
+        [
+          "MIT 6.006 · Algoritmalara giriş",
+          "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+        ]
+      ]
+    },
+    {
+      "title": "Stanford · Modelle, çalıştır, kullanıcıya göster",
+      "ids": [
+        364,
+        27,
+        72
+      ],
+      "text": "CS106A programı küçük parçalara ayırmayı, CS103 mantık ve ispatı, CS107 C ile bellek ilişkisini ele alıyor. CS194 bitirme seçeneklerinden birinde kullanıcı gözlemi ve hızlı prototipleme var.",
+      "task": "Jacquard kartındaki deliklerin tek mi çift mi olduğunu iki durumla izle. Her delik durumu değiştirir. Sonraki turda aynı kuralı kodla. Başka birinin kartı düzenlediği sırada nerede duraksadığını gözle ve bir kontrolü sadeleştir.",
+      "note": "",
+      "sources": [
+        [
+          "BS · Degree Requirements",
+          "https://www.cs.stanford.edu/bs-degree-requirements"
+        ],
+        [
+          "CS106A",
+          "https://web.stanford.edu/class/cs106a/"
+        ],
+        [
+          "CS103",
+          "https://web.stanford.edu/class/cs103/"
+        ],
+        [
+          "CS107 Computer Organization & Systems",
+          "https://web.stanford.edu/class/cs107/"
+        ],
+        [
+          "BS · Senior Project Requirement",
+          "https://www.cs.stanford.edu/bs-degree-requirements-senior-project"
+        ]
+      ]
+    },
+    {
+      "title": "UC Berkeley · Bir sonuca ne kadar iş harcadık?",
+      "ids": [
+        46,
+        47,
+        272,
+        333
+      ],
+      "text": "EECS içinde CS 61B veri yapıları, CS 70 ayrık matematik ve olasılık, ELENG 64 devreler ve ELENG 66 sinyallerle ilişkilidir. CS 61C işlemci mimarisi, bellek ve paralellik bağlantısını gösteriyor.",
+      "task": "Aynı 4 × 4 matrisi satır ve sütun sırasıyla topla. Tek bloklu örnek önbellek modelinde 4 ile 16 kaçırmayı gözle. Önbelleği büyüt. Farkın her makinede aynı kalmayacağını kendin göster.",
+      "note": "",
+      "sources": [
+        [
+          "EECS Major Lower Division Degree Requirements",
+          "https://eecs.berkeley.edu/resources/undergrads/eecs-2/degree-reqs-lowerdiv-2/"
+        ],
+        [
+          "Ders CS 61C",
+          "https://www2.eecs.berkeley.edu/Courses/CS61C/"
+        ],
+        [
+          "CS61C Fall 2026",
+          "https://cs61c.org/fa26/"
+        ]
+      ]
+    },
+    {
+      "title": "Carnegie Mellon · Kullanıcı bir kuralı değiştirince",
+      "ids": [
+        77,
+        155,
+        315
+      ],
+      "text": "15-122 ve 15-150 buyurgan ve işlevsel programlamayı, 15-210 sıralı ve paralel veri yapılarını ele alıyor. Yazılım mühendisliği uzmanlaşmasındaki 17-313 gereksinim, kalite ve incelemeyi, 17-413 ekip projesini kapsıyor.",
+      "task": "Bekleyen işi iptal etme isteğini al. Var olan listeyi değiştiren ve yeni liste döndüren iki çözüm kur. Eski listeye bakan başka bir ekranın ne gördüğünü gözle. Önceki kaydı aç, yeni davranışı belgeleyip kodu gözden geçir.",
+      "note": "",
+      "sources": [
+        [
+          "Computer Science, B.S.",
+          "https://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/undergraduatecomputerscience/computer-science-bs/"
+        ],
+        [
+          "Software Engineering, SCS Concentration",
+          "https://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/scs-concentrations/software-engineering-concentration/"
+        ],
+        [
+          "School of Computer Science Courses",
+          "https://coursecatalog.web.cmu.edu/schools-colleges/schoolofcomputerscience/courses/"
+        ]
+      ]
+    },
+    {
+      "title": "Oxford · Örnekten ispata",
+      "ids": [
+        3,
+        58,
+        148
+      ],
+      "text": "Mathematics and Computer Science programı ilk yıl ispat, olasılık, analiz, doğrusal cebir ve iki programlama yaklaşımını birlikte sunuyor. İkinci yıl ortak tasarım, ileride çizge ve biçimsel doğrulama seçenekleri var.",
+      "task": "İki çift taş grubunu ikişerli diz. Her iki grubun çiftlerden oluşmasının toplamı neden çift tuttuğunu göster. Ön koşulu tek taşla boz. Sonra kodun her döngü adımında koruduğu özelliği yaz ve uç durumda sınamayı öğren.",
+      "note": "",
+      "sources": [
+        [
+          "Oxford, Mathematics and Computer Science",
+          "https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics-and-computer-science"
+        ]
+      ]
+    },
+    {
+      "title": "Waterloo · Sayısal model ve güvenilir yazılım",
+      "ids": [
+        84,
+        85,
+        189,
+        356
+      ],
+      "text": "Computational Mathematics örnek programında MATH 135–138, CS 135–136 seçenekleriyle birlikte ilerliyor. Software Engineering örneklerinde ECE 124, SE 212, SE 464 ve SE 465 ile donanım, mantık, mimari ve kalite bağlanıyor.",
+      "task": "Hız 2t olduğunda aynı yolu alanla ve küçük zaman adımlarıyla hesapla. Sayısal hatayı göster. Ardından iki farklı sürüm aynı hesap arayüzünü kullandığında hata sınırını koruyor mu incele.",
+      "note": "",
+      "sources": [
+        [
+          "Waterloo, Computational Mathematics",
+          "https://uwaterloo.ca/future-students/programs/computational-mathematics"
+        ],
+        [
+          "Software Engineering degree · Undergraduate Programs",
+          "https://uwaterloo.ca/future-students/programs/software-engineering"
+        ]
+      ]
+    },
+    {
+      "title": "ETH Zürich · Yöntemin sınırını ölçmek",
+      "ids": [
+        85,
+        190,
+        335
+      ],
+      "text": "Bilgisayar biliminin ilk yılında doğrusal cebir, ayrık matematik, paralel programlama ve mimari birlikte. İkinci yılda sayısal ve biçimsel yöntemler ile işlevsel programlama var. Sonra uzmanlık alanları ve tez geliyor.",
+      "task": "Karekök için aralığı yarılarken hassasiyet sınırında aynı orta nokta tekrar çıkarsa ne olur? Sonsuza dek sürmeyi önle. Daha çok işlemciyle hesaplanan sonucun sıraya bağlı yuvarlama farklarını ayrı kaydet.",
+      "note": "",
+      "sources": [
+        [
+          "Bachelor's Programme, Department of Computer Science",
+          "https://inf.ethz.ch/studies/bachelor.html"
+        ]
+      ]
+    },
+    {
+      "title": "İTÜ · Mühendislik kararının insan tarafı",
+      "ids": [
+        229,
+        230,
+        287
+      ],
+      "text": "Matematik Mühendisliği bölümünün program tanımı temel bilimler, temel mühendislik, meslek tasarımı ile insan ve toplum bilimlerinin birlikte yer aldığını belirtiyor. Bu kaynak program düzeyinde kullanıldı.",
+      "task": "Aynı yük altında ortalama beklemeyi azaltan bir kural tek bir işi çok bekletiyorsa bunu ayrıca göster. Adalet, enerji ve gecikmeden hangisini hangi kullanıcı için öncelediğini açıkla. Bu deney Atlasia için önerildi.",
+      "note": "",
+      "sources": [
+        [
+          "İTÜ, Matematik Mühendisliği Lisans Programı, Hakkında",
+          "https://matmuh.itu.edu.tr/egitim/lisans/hakkinda"
+        ]
+      ]
+    },
+    {
+      "title": "YTÜ · Bir matematik modelini çalışan sisteme taşımak",
+      "ids": [
+        93,
+        105,
+        229
+      ],
+      "text": "Matematik Mühendisliği derslerinde MTM2521 nümerik analiz, MTM3691 doğrusal programlama ve MTM4502 optimizasyon yer alıyor. MTM3572 hata düzelten kodlar ve MTM3552 yazılım mühendisliği seçmeli örneklerdir.",
+      "task": "İki iş ve iki kısıtla en iyi dağılımı çöz, ardından beklenmedik bir kaynak kaybı ekle. İletilen dört veri bitinden birini boz. Hamming koduyla tek hatayı bul. Deneyin sınırını ve kararın gerekçesini yaz.",
+      "note": "",
+      "sources": [
+        [
+          "YTÜ, Matematik Mühendisliği Lisans Programı",
+          "https://www.bologna2024.yildiz.edu.tr/index.php?r=program/view&id=37&aid=24"
+        ],
+        [
+          "YTÜ MTM2521 Nümerik Analiz 1",
+          "https://www.bologna2024.yildiz.edu.tr/index.php?r=course/view&id=1503&aid=24"
+        ],
+        [
+          "YTÜ MTM3691 Lineer Programlama Teorisi",
+          "https://www.bologna2024.yildiz.edu.tr/index.php?r=course/view&id=1523&aid=24"
+        ],
+        [
+          "MTM4502 Optimizasyon Teknikleri",
+          "https://www.bologna2024.yildiz.edu.tr/index.php?r=course/view&id=1573&aid=24"
+        ],
+        [
+          "YTÜ MTM3572 Hata Düzelten Kodlara Giriş",
+          "https://www.bologna2024.yildiz.edu.tr/index.php?r=course/view&id=1705&aid=24"
+        ],
+        [
+          "YTÜ MTM3552 Yazılım Mühendisliği",
+          "https://www.bologna2024.yildiz.edu.tr/index.php?r=course/view&id=1715&aid=24"
+        ]
+      ]
+    },
+    {
+      "title": "Princeton · Bir veri yapısının neyi garanti ettiği",
+      "ids": [
+        76,
+        77,
+        158,
+        159,
+        164
+      ],
+      "text": "Algorithms ders kitabının açık eşlik sayfalarında kuyruk ve yığın, ikili arama ağaçları ve yönsüz çizgeler incelendi. Bu bölüm program karşılaştırmasına ek bir ders kaynağıdır.",
+      "task": "1’den 7’ye sıralı anahtarları iki farklı sırada ekle. Dengeli ve dengesiz arama ağacında 7’yi ararken 3 veya 7 düğüm görülür. Yalnızca yapının adını bilmek çalışma süresini söylemeye yetmez.",
+      "note": "",
+      "sources": [
+        [
+          "Princeton · Algorithms 3.2, Binary Search Trees",
+          "https://algs4.cs.princeton.edu/32bst/"
+        ],
+        [
+          "Princeton · Algorithms 1.3, Bags, Queues, and Stacks",
+          "https://algs4.cs.princeton.edu/13stacks/"
+        ],
+        [
+          "Princeton · Algorithms 4.1, Undirected Graphs",
+          "https://algs4.cs.princeton.edu/41graph/"
+        ]
+      ]
+    }
+  ],
+  [
+    {
+      "title": "Matematik ve istatistik",
+      "ids": [
+        85,
+        186
+      ],
+      "text": "Kutuları eşleştir, denklemi çöz, olasılık modeli kur ve hata sınırını gerekçelendir. Aynı veride iki istatistiğin neden farklı olduğunu açıkla.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Algoritma temelleri",
+      "ids": [
+        79,
+        164
+      ],
+      "text": "Aynı girdiyi iki yöntemle çöz. İşlem sayısı ve bellek büyümesini ölç, sonlanmayı kanıtla, kötü bir girdi üret.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Mimari ve organizasyon",
+      "ids": [
+        22,
+        47
+      ],
+      "text": "Toplayıcıdan küçük bir işlemci oluştur. Bir komutun sinyallerini zamanla ve yazılım modelinin iziyle karşılaştır. İleri turda donanım tanımlama diline geç.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Sistem temelleri",
+      "ids": [
+        11,
+        46
+      ],
+      "text": "Aynı sayıyı iki bit genişliğinde sakla. Taşmayı izle ve önbellek değişince hangi maliyetin etkilendiğini göster.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Yazılım geliştirmenin temelleri",
+      "ids": [
+        58,
+        127
+      ],
+      "text": "Koşul, döngü ve fonksiyonla kayıtları say. Boş girdi, bir kayıt ve tekrar eden kayıt için davranış örneği yaz.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Programlama dillerinin temelleri",
+      "ids": [
+        88,
+        206
+      ],
+      "text": "İfadeyi parçalara ayır. Ağacını, kapsamını ve türünü göster. Aynı girdiyi yorumla ve derle. Çıktılar ayrışırsa ilk farklı adımı bul.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Yazılım mühendisliği",
+      "ids": [
+        315,
+        317
+      ],
+      "text": "Gereksinimi yaz, iki çözüm tasarla, değişikliği incele. Sürüm yükselt ve eski veriyi aç. Yeni davranışın kullanıcıya etkisini kaydet.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "İşletim sistemleri",
+      "ids": [
+        103,
+        230,
+        275
+      ],
+      "text": "İki süreç için yalıtım, sayfalama, aç kalma ve kesintiden geri dönmeyi dene. Bir küçük xv6 değişikliğini bağımsız çalıştır.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Ağlar ve iletişim",
+      "ids": [
+        294,
+        295
+      ],
+      "text": "Ad çözümlemesini, kaynak isteğini ve taşınan veriyi ayır. Gecikmiş onayın çift teslimata neden olabileceği durumu düzelt.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Veri yönetimi",
+      "ids": [
+        299,
+        304,
+        307
+      ],
+      "text": "İki tabloyu birleştir, indeks maliyetini ölç. Kesintinin ortasında geri al, kopyalardaki geçici farkı raporla.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Paralel ve dağıtık hesaplama",
+      "ids": [
+        232,
+        307,
+        335
+      ],
+      "text": "Bir olayın iki kopyada farklı sırada görülmesini canlandır. Yeniden deneme, çoğunluk ve tutarlılık için açık varsayımlar kur.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Güvenlik",
+      "ids": [
+        173,
+        174,
+        255
+      ],
+      "text": "Yapay kayıtlarda yalnız gereken izinleri seç. Yanlış role ait isteği reddet, fazla kişisel bilgiyi günlükten çıkar. Yedeği geri yükle ve bütünlüğünü doğrula.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Grafik ve etkileşim teknikleri",
+      "ids": [
+        186,
+        385
+      ],
+      "text": "Koordinatı döndür, kırp ve piksel ızgarasında göster. Kare süresini ve bellek tüketimini ölç. Bu kısaltma sürüm kontrolünden ayrıdır.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "İnsan ve bilgisayar etkileşimi",
+      "ids": [
+        374,
+        386
+      ],
+      "text": "Aynı görevi dokunma, klavye ve sesli okumayla dene. Başkasının takıldığı bir adımı gözlemleyip yeniden tasarla.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Platforma özgü geliştirme",
+      "ids": [
+        327,
+        386
+      ],
+      "text": "Bir algılayıcıyı sanal aygıtta, mobil arayüzde ve çevrimdışı deneyde kullan. İzin, enerji, arka plan ve yön değişimi sınırlarını ölç.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Yapay zekâ",
+      "ids": [
+        164,
+        334
+      ],
+      "text": "Kural, arama ve öğrenmeyi aynı küçük problemde karşılaştır. Görmediği veride modeli basit bir başlangıç tahminiyle ölç. Yanlışların hangi grupta biriktiğini ara.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    },
+    {
+      "title": "Toplum, etik ve meslek",
+      "ids": [
+        230,
+        287
+      ],
+      "text": "Yazılımın kime ne maliyet getirdiğini, veri iznini, erişimi ve enerji tüketimini açıkla. Lisans, hata bildirimi ve geri alma kararlarını proje kaydına ekle.",
+      "task": "",
+      "note": "",
+      "sources": [
+        [
+          "ACM, IEEE-CS ve AAAI · CS2023 bilgi alanları",
+          "https://csed.acm.org/knowledge-areas/"
+        ],
+        [
+          "ABET · 2025–26 mühendislik ölçütleri",
+          "https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-engineering-programs-2025-2026/"
+        ]
+      ]
+    }
+  ]
+]
