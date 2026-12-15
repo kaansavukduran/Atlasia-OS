@@ -128,6 +128,7 @@ const avoid = new Set([
 function relevant(index: number, id: number, word: string) {
   const { lab } = lessons[id],
     name = lexicon[index].name;
+  if (id >= 388 && id < 400 && lexicon[index].lesson !== id) return false;
   if (name === "Paket") return lab === "network";
   if (name === "Git") return word === "Git" || lab === "git";
   if (name === "Taşıma" || name === "Elde taşıma")

@@ -1,4 +1,17 @@
-# Atlasia OS 2.2.0 devir notu
+# Atlasia OS 3.0.0 devir notu
+
+Yetkili depo [kaansavukduran/Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS), dal `main`. [2.2.0 yayını](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49532168849) d32e759 üzerinde doğrulandı. Canlı Pages üzerinde 400 adres, çevrimdışı Türkçe ses, kâse hareketlerinin geri gelmesi, Pascaline ve 0/256 karşılaştırması geçti. Bu notun bulunduğu kayıt 3.0.0 adayını ve [yayın akışını](https://github.com/kaansavukduran/Atlasia-OS/actions/workflows/pages.yml) içerir.
+
+## 3.0.0
+
+- 489 ders, 21 teknik aşama, 123 modül, 150 laboratuvar anahtarı, 624 terim ve 15 proje. 2.0.0’ın 388 adresi ve kendi aralarındaki kronolojik sıra SHA-256 testiyle korunuyor. Ek on klasik dersten yeni modele ve geriye geçiliyor.
+- 388–399 ilk keşifler, 400–437 matematik ve mantık, 438–469 sistemler, 470–488 yazılım. Tarih, kaynaklar, dönem bilgisi, örnekler ve mühendislik ayrıntıları `journey.ts` üzerinden açılıyor. `dates.ts` MÖ yıllarını negatif sıraya, bitirme çalışmasını sona yerleştiriyor.
+- `pages.ts` anlatım, deney ve pencereleri kutu ve satır ölçülerine göre sayfalıyor. Kısa telefonda yeni deneyin araçları sabit. Editör, terminal ve proje alanları kendi sayfalarını yönetiyor.
+- Yeni deneylerde v1 JSON içinde trails saklanıyor. Stock kayıtları drafts[1500], proje notları 1501–1515, geri alma 1516 anahtarında. Geçiş ve geri dönüş öncesinde Projelerim üzerinden yedek al. Eski bir uygulamayla yeni alanların üstüne kaydetme.
+- Yerel üretim derlemesi, 169 Vitest denetimi, Chromium’da tüm adresler, klavye, çevrimdışı kullanım, yeniden açma ve 500 satırlık editör ve terminal senaryosu geçti. 0.5.0, 2.0.0 ve 2.2.0 derlemelerinden yeni çalışan sürüme sekmeyi kaybetmeden geçiş denendi. Firefox ve WebKit üzerinde temel öğrenme ve proje akışı da çalıştırıldı. Fiziksel cihaz ve çocuklarla anlaşılabilirlik çalışması yapılmadı.
+- Yayın doğrulaması için yeni tarayıcıyla Ayarlar içindeki sürümü ve hazır mesajını bekle. `URL=https://kaansavukduran.github.io/Atlasia-OS/ node tests/learning.mjs` ilk deneyi ve son projeyi sınar. Önceki kullanıcılar son derslerinde kalır.
+
+## 2.2.0
 
 2.1.0 [912bfb0](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49531395819) canlıda doğrulandı. 2.2.0 ile ilk 12 ders 388–399 kimlikleriyle eklendi. Yeni kayıt ilk kâseye açılır. Deney hareketlerini v1 kaydının isteğe bağlı trails alanında saklıyoruz. Eski kullanıcı son dersinde kalır.
 

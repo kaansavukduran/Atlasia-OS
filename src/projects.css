@@ -94,11 +94,8 @@ dialog:has(.projects-book) {
   resize: vertical;
 }
 .projects-book pre {
-  overflow: auto;
-  max-height: 18em;
-}
-.projects-book [data-trace] pre {
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .project-editor small,
 .project-compare small {
@@ -145,42 +142,63 @@ dialog:has(.projects-book) {
   }
 }
 
-/* FitAddon measures its direct parent. Keep padding on the outer display. */
-#terminal-stage {
-  width: 100%;
-  height: 100%;
-}
-#workspace:has(#terminal-stage) {
-  overflow-y: auto;
-}
-#workspace #display:has(#terminal-stage) {
-  min-height: 190px;
-}
-#workspace .shortcuts button {
-  min-height: 36px;
-}
-@media (max-width: 900px) {
-  #workspace:has(#terminal-stage) {
-    height: auto;
-    padding-bottom: 8px;
-  }
-  #workspace #display:has(#terminal-stage) {
-    flex: none;
-    height: clamp(235px, 43dvh, 400px);
-    padding: 10px;
-  }
-  #workspace .shortcuts button {
-    min-height: 44px;
-  }
-  #workspace:has(#terminal-stage) .status {
-    padding: 8px 14px;
-    line-height: 1.35;
-    font-size: 14px;
-  }
-}
 .projects-book [data-addition] strong {
   color: var(--orange);
 }
 .projects-book [data-replay] {
   margin-top: 0.5em;
+}
+
+.projects-book [hidden] {
+  display: none !important;
+}
+.projects-book [data-inventory-open],
+.projects-book [data-project-trial] {
+  scroll-margin-top: 80px;
+  margin-block: 0.5em;
+}
+#inventory {
+  border-block: 1px solid var(--line);
+  padding-block: 0.5em 1em;
+  margin-block: 0.5em;
+}
+#inventory form {
+  align-items: end;
+  margin-bottom: 0.5em;
+}
+#inventory input[type="number"] {
+  max-width: 7em;
+  display: block;
+  min-height: 44px;
+}
+#inventory small {
+  color: var(--dim);
+}
+#inventory [data-stock-log] {
+  white-space: pre-wrap;
+  margin-block: 0.65em;
+  font-family: var(--mono);
+}
+#inventory [data-stock-total] {
+  color: var(--orange);
+}
+#inventory .project-bar + .project-bar {
+  margin-block: 0.7em;
+}
+.projects-book .project-editor textarea {
+  scrollbar-width: none;
+}
+.projects-book .project-editor textarea::-webkit-scrollbar {
+  display: none;
+}
+.projects-book [data-note-toggle] {
+  margin-block: 0.5em;
+}
+
+.project-editor .project-bar + .project-bar {
+  margin-top: 0.5em;
+}
+.project-instructions [data-step-back],
+.project-instructions [data-step-next] {
+  padding-inline: 0.5em;
 }

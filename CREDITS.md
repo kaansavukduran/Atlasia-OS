@@ -5,11 +5,15 @@ Dersler Türkçe yazılmış özgün anlatımlar ve çalışan örnekler içerir
 - [Terminal Kadıköy](https://github.com/kaansavukduran/terminalkadikoy) panel düzeni, ölçüler ve renkler için incelendi.
 - Inter Variable ve Ubuntu Mono lisansları sırasıyla [Inter](public/inter-license.txt) ve [Ubuntu Mono](public/ubuntu-license.txt) metinlerindedir.
 - [Lucide](public/lucide-license.txt) arayüz simgelerini sağlar.
-- [CodeMirror, xterm.js ve yardımcı paketler](public/notices.txt) düzenleyici ve terminal için kullanılır.
+- [CodeMirror ve yardımcı paketler](public/notices.txt) düzenleyici için kullanılır.
+
+- İlk 12 etkinliğin 75 Türkçe ses kaydı, özgün metinlerden [eSpeak NG](https://github.com/espeak-ng/espeak-ng) 1.52.0 ile üretildi. Uygulama ses motoru dağıtmaz. Daha ileri deneylerde cihazda yüklü bir Türkçe ses varsa kullanılabilir.
+- Baris Dere’nin [Yazılım nasıl öğrenilir](https://www.youtube.com/playlist?list=PLZYKO7600KN-SrrzbLe4dIt1MjR-bIOAY) dizisindeki öğretici konular için özgün açıklama ve deneyler hazırlandı. 12. videonun tanıtım içeriğinin yerine Codd’un 1970 tarihli çalışması kullanıldı. Video dökümü uygulamada dağıtılmaz.
+- Başvuru kayıtları [tarih durakları](src/landmarks.json) ve [üniversite, video ve CS2023 eşlemeleri](src/study.json) içinde. Bunlar Atlasia’ya ait öğretim uyarlamalarıdır. Kaynak kurumlarla ortaklık veya akreditasyon iddiası yoktur.
 
 ## Model sınırları
 
-- Devreler mantıksal seviyeleri gösterir. Gerilim, geçiş süreleri ve elektronik bileşen toleransları hesaplanmaz.
+- Klasik devreler mantıksal seviyeleri gösterir. Ek modeller gerilim eşikleri, gürültü ve zamanlamayı örnek sayılarla ele alır. Gerçek elektronik bileşen toleransları ölçülmez.
 - Çizelgelerde süreler sanal iş birimidir. Mimari karşılaştırmalar gerçek performans ölçümü değildir.
 - Ağ, Git, SQL, C, COBOL, Rust ve FORTRAN örnekleri seçili fikirleri adım adım modeller. Ana bilgisayarın dosyalarına erişmezler.
 - Programlar Atlas sanal makinelerinde yürür. QEMU, xv6 ve yerel derleyiciler için bağımsız çalışma rehberleri vardır.

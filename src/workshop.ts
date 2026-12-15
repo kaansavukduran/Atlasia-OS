@@ -1,3 +1,4 @@
+import { editorPages } from "./textPages";
 import { AtlasFS, translate } from "./kernel";
 import { btn, esc, icon, q } from "./common";
 import { experiment, experiments, type Frame } from "./experiments";
@@ -64,6 +65,7 @@ export function workshop(id: number) {
     '<div class="trail" aria-label="Adımlar"></div></div>';
   const work = q("#workspace .work"),
     area = host.querySelector<HTMLTextAreaElement>("#source")!;
+  const updatePages = editorPages(area);
   const run = q("#run"),
     result = q("#result"),
     trail = q("#workspace .trail"),
@@ -189,6 +191,7 @@ export function workshop(id: number) {
     }
   }
   function show(data: Frame[]) {
+    updatePages();
     frames = data;
     idx = 0;
     trail.innerHTML =

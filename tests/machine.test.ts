@@ -1,3 +1,4 @@
+import { period } from "../src/dates";
 import { it, expect } from "vitest";
 import { alu, assemble, CPU } from "../src/machine";
 it("her iki bayt için toplama ve taşıma", () => {
@@ -31,8 +32,8 @@ it("hatalı komutlar", () => {
     expect(() => assemble(line)).toThrow();
 });
 import { lessons } from "../src/lessons";
-it("400 dersin örnekleri", () => {
-  expect(lessons.length).toBe(400);
+it("489 dersin örnekleri", () => {
+  expect(lessons.length).toBe(489);
   for (const l of lessons) {
     expect(l.task).toBeTruthy();
     if (l.lab === "cpu") {
@@ -53,8 +54,8 @@ it("Atlas kodunu derleyip Atlas-8 üzerinde yürütür", () => {
   expect(() => execute("print(x)")).toThrow();
 });
 import { experiment, experiments } from "../src/experiments";
-it("18 aşama ve ileri deneylerin başlangıç verileri", () => {
-  expect(new Set(lessons.map((l) => l.stage)).size).toBe(18);
+it("21 aşama ve ileri deneylerin başlangıç verileri", () => {
+  expect(new Set(lessons.map((l) => l.stage)).size).toBe(21);
   expect(new Set(lessons.slice(0, 360).map((l) => l.lab)).size).toBe(24);
   for (const l of lessons)
     if (experiments[l.lab])
@@ -104,9 +105,10 @@ it("dokuz NAND ile tam toplayıcı", () => {
 import { order, stages } from "../src/lessons";
 it("Eski 90 modülün okuma sırası ve tüm ders adresleri", () => {
   const sizes = [
-    24, 24, 24, 32, 24, 20, 16, 28, 28, 20, 32, 24, 16, 20, 28, 12, 16, 12,
+    24, 24, 24, 32, 24, 20, 16, 28, 28, 20, 32, 24, 16, 20, 28, 12, 16, 12, 38,
+    32, 19,
   ];
-  expect(new Set(order).size).toBe(400);
+  expect(new Set(order).size).toBe(489);
   expect(
     new Set(lessons.slice(0, 360).map((l) => l.stage + ":" + l.module)).size,
   ).toBe(90);
@@ -149,7 +151,7 @@ it("kronolojik yol her derse bir kere uğrar", () => {
   expect([...chronology].sort((a, b) => a - b)).toEqual(
     lessons.map((_, i) => i),
   );
-  const years = eras.slice(0, -1).map((e) => parseInt(e[0]));
+  const years = eras.map((e) => period(e[0]).start);
   expect(years).toEqual([...years].sort((a, b) => a - b));
   const milestones = [
     2, 44, 84, 86, 171, 72, 96, 98, 100, 102, 108, 103, 115, 359,

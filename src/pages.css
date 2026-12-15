@@ -1,0 +1,572 @@
+/* The controls are siblings of the measured area. Resizing never recreates
+   forms, editor documents, audio players or the current experiment. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#app {
+  display: flex;
+  flex-direction: column;
+  height: var(--visible, 100dvh);
+  overflow: hidden;
+}
+#app > header {
+  flex: none;
+}
+#app > main {
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  height: auto;
+}
+main #lesson,
+.article,
+#workspace {
+  min-width: 0;
+}
+#app #workspace {
+  min-height: 0;
+  height: 100%;
+}
+#app #workspace.full {
+  height: var(--visible, 100dvh);
+}
+#app .paged,
+dialog .paged {
+  min-height: 0;
+  overflow: hidden;
+  overflow-anchor: none;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+  overscroll-behavior: none;
+}
+.paged::after {
+  content: "";
+  display: block;
+  height: var(--tail, 0px);
+  flex: none;
+  pointer-events: none;
+}
+.paged {
+  overflow-wrap: anywhere;
+}
+.paged:focus-visible {
+  outline-offset: -3px;
+}
+.paged :focus-visible {
+  scroll-margin: 0;
+}
+#app .pages,
+dialog .pages {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  gap: 8px;
+  padding: 1px 10px;
+  background: #191b22;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+#app .pages[hidden],
+dialog .pages[hidden] {
+  display: none;
+}
+.pages button {
+  height: 42px;
+  min-width: 44px;
+  gap: 4px;
+  color: var(--text);
+  font-size: 13px;
+  justify-content: center;
+}
+.pages output {
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+#workspace > .labhead {
+  flex: none;
+  min-height: 50px;
+  height: auto;
+  padding-block: 5px;
+  gap: 9px;
+}
+#workspace .labhead h2 {
+  white-space: normal;
+  min-width: 0;
+  line-height: 1.3;
+}
+#workspace .labhead [data-a="swap"] {
+  margin-left: auto;
+  font-size: 13px;
+}
+#workspace .rig,
+#workspace .paged,
+#workspace .work.paged {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.rig .canvas {
+  overflow: visible;
+  height: auto;
+  min-height: 0;
+  flex: none;
+}
+.rig .canvas:not(.cpu) {
+  min-height: min(40dvh, 390px);
+}
+#workspace .rig .canvas.cpu #editor {
+  height: clamp(260px, 46dvh, 510px);
+}
+#workspace .rig .cpu #visual {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+.rig #controls {
+  height: auto;
+  min-height: 48px;
+  flex-wrap: wrap;
+  padding-block: 7px;
+}
+.rig .journal,
+.rig #lines {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+#workspace .work #result,
+#workspace .work #result pre,
+#workspace .work .lab-compare code,
+.article pre,
+.dialogbody pre:not(.xterm) {
+  overflow: visible;
+  max-height: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#workspace .work #result {
+  white-space: normal;
+}
+#app .scene .xp-page {
+  display: block;
+  align-content: safe center;
+}
+#app .scene .xp-inner {
+  margin-inline: auto;
+}
+#workspace .work textarea,
+dialog textarea {
+  scrollbar-width: none;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: calc(var(--visible, 100dvh) - 22px);
+}
+dialog[open] .dialoghead {
+  flex: none;
+  position: static;
+}
+dialog[open] .dialogbody {
+  flex: 1 1 auto;
+}
+dialog .row,
+dialog summary,
+#app .row {
+  white-space: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+dialog[open] .dialogbody :is(button, textarea, select, input) {
+  max-width: 100%;
+}
+dialog :is(details[open], summary, article, .row) {
+  scroll-margin: 0;
+}
+dialog .dialogbody button {
+  white-space: normal;
+  line-height: 1.36;
+  overflow-wrap: anywhere;
+  height: auto;
+}
+dialog .dialoghead h2 {
+  overflow-wrap: anywhere;
+}
+dialog ::-webkit-scrollbar,
+#app ::-webkit-scrollbar {
+  display: none;
+}
+#app *,
+dialog * {
+  scrollbar-width: none;
+}
+#app .chapter,
+#app footer {
+  flex: none;
+}
+#app .article {
+  flex: 1 1 0;
+}
+#app .article pre {
+  font-size: 1em;
+}
+#app .xp-choices button {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  #app main:not(.solo) #workspace:not(.full) {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+    order: 2;
+  }
+  #app main:not(.solo):not(.reading) #lesson > :is(.article, .pages),
+  #app main.reading:not(.solo) #workspace:not(.full) {
+    display: none;
+  }
+  #app main:not(.solo).reading #lesson .article {
+    display: block;
+  }
+  #app main .mobile-switch {
+    position: static;
+    flex: none;
+  }
+  #lesson .pages {
+    order: 2;
+  }
+  #app footer {
+    position: static;
+    order: 3;
+    padding-block: 6px;
+  }
+  #app .chapter {
+    height: 42px;
+  }
+  #app .chapter button[data-a="lessons"] {
+    flex: 1;
+    justify-content: flex-start;
+    min-width: 0;
+    white-space: normal;
+  }
+  #app .chapter button[data-a="lessons"] span {
+    overflow-wrap: anywhere;
+  }
+  #app .chapter button[data-a="lessons"] svg {
+    flex: none;
+  }
+  #app #workspace > .labhead {
+    min-height: 40px;
+    padding: 2px 12px;
+  }
+  #workspace .labhead small {
+    display: none;
+  }
+  .rig .canvas.cpu {
+    display: flex;
+    flex-direction: column;
+  }
+  #workspace .rig .canvas.cpu #editor,
+  #workspace .rig .cpu #visual {
+    width: 100%;
+    flex: none;
+  }
+  #app #workspace .rig #controls {
+    padding: 6px 12px;
+  }
+  .pages button {
+    padding: 5px;
+  }
+}
+@media (max-height: 690px) and (max-width: 900px) {
+  #app .mobile-switch button {
+    min-height: 36px;
+    padding-block: 6px;
+  }
+  #app .chapter {
+    height: auto;
+    min-height: 36px;
+  }
+  #app .chapter button {
+    min-height: 36px;
+    padding-block: 4px;
+  }
+  #app main:not(.reading) .chapter {
+    display: none;
+  }
+  #app .xp-page {
+    padding: 10px;
+  }
+  #app footer {
+    min-height: 44px;
+    height: auto;
+    padding: 3px 10px;
+  }
+  #app footer button {
+    min-height: 38px;
+    padding-block: 6px;
+  }
+  #app .xp-lead {
+    margin-bottom: 0.5em;
+  }
+  #app .scene .xp-fig {
+    max-height: min(37dvh, 300px);
+  }
+  #app .xp-choices button {
+    min-height: 44px;
+  }
+  #app .xp-tools {
+    padding-top: 6px;
+  }
+}
+@media (max-height: 480px) {
+  #app header {
+    height: 44px;
+    min-height: 44px;
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 0 8px;
+    gap: 5px;
+  }
+  #app header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  #app header .brand img {
+    width: 25px;
+  }
+  #app header nav {
+    order: 0;
+    height: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  #app header :is(.tools, nav) button {
+    font-size: 0;
+    gap: 0;
+    min-width: 28px;
+    padding: 4px;
+    flex: 1;
+  }
+  #app header :is(.tools, nav) button span {
+    display: none;
+  }
+  #app .tools button {
+    min-height: 32px;
+  }
+  #app main .mobile-switch {
+    position: static;
+    min-height: 32px;
+  }
+  #app main .mobile-switch button {
+    min-height: 32px;
+    padding-block: 3px;
+  }
+  #app main #workspace > .labhead {
+    min-height: 32px;
+    font-size: 13px;
+    padding-block: 0;
+  }
+  #app main #workspace > .labhead h2 {
+    font-size: 13px;
+  }
+  #app main #workspace > .labhead button {
+    min-height: 32px;
+    padding-block: 4px;
+  }
+  #app .pages,
+  dialog .pages {
+    min-height: 34px;
+  }
+  #app .pages button,
+  dialog .pages button {
+    height: 32px;
+  }
+  #app main .chapter {
+    display: none;
+  }
+  #app main footer {
+    min-height: 36px;
+  }
+  #app main footer button {
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+  dialog[open] .dialoghead {
+    padding: 3px 10px;
+  }
+}
+@media (max-width: 360px) {
+  #app header nav button {
+    font-size: 11px;
+  }
+  #app header nav button svg {
+    width: 15px;
+  }
+  #app header nav {
+    min-width: 0;
+  }
+  #app .tools button {
+    padding: 3px;
+  }
+  #app .pages output,
+  .pages output {
+    font-size: 11px;
+  }
+  #app .pages button,
+  .pages button {
+    padding: 3px;
+  }
+  #app #workspace > .labhead {
+    gap: 5px;
+    padding-inline: 7px;
+  }
+  #app #workspace > .labhead [data-a="swap"] {
+    font-size: 11px;
+    padding: 5px;
+  }
+  .xp-tools button svg {
+    width: 16px;
+  }
+}
+@media (max-width: 480px) and (max-height: 480px) {
+  #app header nav button {
+    flex: 1;
+    min-width: 22px;
+  }
+  #app header .brand {
+    display: none;
+  }
+}
+
+#workspace > .xp-tools {
+  flex: none;
+  padding: 5px 8px;
+  gap: 4px;
+  margin: 0;
+  max-width: 100%;
+}
+#workspace > .xp-tools button {
+  font-size: 13px;
+  min-height: 44px;
+  padding: 3px 5px;
+}
+#workspace .switches {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+#workspace .switches button {
+  min-width: 0;
+  width: 100%;
+}
+#workspace .switches strong {
+  max-width: 100%;
+}
+@media (max-height: 480px) {
+  #workspace > .xp-tools button {
+    min-height: 32px;
+    flex-direction: row;
+  }
+  #app .scene .xp-fig {
+    max-height: min(33dvh, 180px);
+  }
+}
+@media (max-height: 620px) and (max-width: 365px) {
+  #app .scene .xp-fig {
+    max-height: 29dvh;
+  }
+}
+@media (max-width: 365px) {
+  .xp-stats > div {
+    flex-basis: 80px;
+  }
+  .xp-stats {
+    padding: 10px;
+  }
+  #app .xp-choices button {
+    min-width: 0;
+  }
+  #app .pages button span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px) and (max-height: 760px) {
+  #app .scene .xp-page {
+    container-type: size;
+  }
+  #app .scene .xp-fig {
+    max-height: min(42dvh, max(135px, calc(100cqh - 100px)));
+  }
+  #app .scene.early .xp-fig {
+    max-height: min(42dvh, max(125px, calc(100cqh - 84px)));
+  }
+}
+@media (max-height: 480px) {
+  #app .scene .xp-page .xp-fig {
+    max-height: min(36dvh, max(70px, calc(100cqh - 22px)));
+  }
+  #app main.reading .chapter {
+    display: flex;
+    min-height: 32px;
+  }
+  #app main.reading .chapter button {
+    padding-block: 1px;
+    min-height: 30px;
+  }
+}
+
+#workspace .work .trail {
+  max-height: none;
+  overflow: visible;
+}
+#workspace .work .trail button {
+  white-space: normal;
+  text-align: left;
+}
+#workspace .work .lab-scroll {
+  overflow: visible;
+}
+#workspace .work .lab-scroll table {
+  width: 100%;
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+#workspace .work .lab-scroll :is(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-inline: 4px;
+}
+#workspace .work .lab-scroll svg {
+  max-width: 100%;
+}
+.paged .project-bar[hidden] {
+  display: none;
+}
+.paged .project-bar:not([hidden]) {
+  flex-wrap: wrap;
+}
+.paged .project-bar [data-code-back],
+.paged .project-bar [data-code-next] {
+  min-height: 40px;
+  font-size: 13px;
+  padding: 8px;
+}
+#workspace.paged,
+#workspace:has(.rig) {
+  overflow: hidden;
+}
+@media (max-width: 440px) {
+  #workspace .work .syntax-tree ul {
+    padding-left: 10px;
+  }
+  .paged .project-bar [data-code-back],
+  .paged .project-bar [data-code-next] {
+    padding-inline: 4px;
+  }
+}

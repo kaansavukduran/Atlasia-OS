@@ -223,9 +223,10 @@ const additions: Era[] = historyLessons.map((l, i) => [
   l.problem,
   [360 + i],
 ]);
-const startYear = (era: Era) => parseInt(era[0]) || Infinity;
+import { byDate } from "./dates";
 export const eras: Era[] = [
   ...visits.map((v): Era => [v.year, v.title, v.fact, v.ids]),
-  ...[...classic, ...additions].sort((a, b) => startYear(a) - startYear(b)),
-];
+  ...classic,
+  ...additions,
+].sort((a, b) => byDate(a[0], b[0]));
 export const chronology = eras.flatMap((e) => [...e[3]]);

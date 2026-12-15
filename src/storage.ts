@@ -100,7 +100,7 @@ export function restore(s: Save) {
     values: s.values,
     last: s.last,
     trails: s.trails ?? {},
-    size: Math.min(24, Math.max(14, s.size)),
+    size: Math.min(32, Math.max(14, s.size)),
     width: Math.max(320, Math.min(640, s.width)),
   });
 }

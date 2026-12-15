@@ -136,11 +136,25 @@ export function openScene(id: number, host: HTMLElement) {
       }
     }
     draw(message);
+    if (act && ["step", "undo", "open", "reset"].includes(act))
+      body.dispatchEvent(new Event("locate-model"));
     void save();
   };
+  const tools = q(".xp-tools"),
+    body = q(".xp-page");
+  const screen = matchMedia(
+    "(max-width:900px) and (max-height:760px) and (min-height:360px)",
+  );
+  const dock = () => {
+    if (screen.matches) host.append(tools);
+    else q(".xp-more").before(tools);
+  };
+  screen.addEventListener("change", dock);
+  dock();
   host.addEventListener("click", click);
   draw();
   return () => {
+    screen.removeEventListener("change", dock);
     host.removeEventListener("click", click);
     hush();
   };

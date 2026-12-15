@@ -7,6 +7,14 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: "scenes",
+              test: /[/\\]src[/\\](?:systemActivities|mathActivities|precision|softwareActivities|play|beginnings)\.ts/,
+            },
+            {
+              name: "readings",
+              test: /[/\\]src[/\\](?:study|landmarks|mathBridges|mathDepth|softwareLinks|systemDepth|systemBridges)\.json/,
+            },
+            {
               name: "lessons",
               test: /[/\\]src[/\\](early|late|middle)(\.txt|Sources\.ts)/,
             },

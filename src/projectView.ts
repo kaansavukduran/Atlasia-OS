@@ -1,7 +1,9 @@
+import { editorPages } from "./textPages";
 import { esc, icon, pad } from "./common";
 import { bin } from "./machine";
 import { state, save } from "./storage";
-import { guides } from "./projects";
+import { bindInventory, inventoryHtml } from "./inventoryView";
+import { guides, trials } from "./projects";
 import {
   circuitSource,
   runProject,
@@ -14,6 +16,7 @@ import "./projects.css";
 type Show = (title: string, html: string) => void;
 type Guide = (typeof guides)[number];
 const localKey = (id: number) => id + "-local";
+const noteKey = (id: number) => String(1501 + id);
 const saved = (id: number) =>
   state.drafts[id] !== undefined || state.drafts[localKey(id)] !== undefined;
 
@@ -49,6 +52,7 @@ function localHtml(local: NonNullable<Guide["local"]>, id: number) {
 function boardHtml(g: Guide, id: number) {
   return `<section class="project-board">
     <p>${esc(g.problem)}</p>
+    ${id === 14 ? inventoryHtml : ""}
     <div class="project-grid">
       <div class="project-live">
         <h3>${esc(g.model)}</h3>
@@ -61,6 +65,8 @@ function boardHtml(g: Guide, id: number) {
         ${id === 14 ? "<button data-from-language>08. projedeki Atlas kodunu aç</button><p data-lang-info role=status></p>" : ""}
       </div>
       <div class="project-instructions">
+        <button data-project-trial>${icon("Play")}${esc(trials[id].title)}</button>
+        <p>${esc(trials[id].instruction)}</p>
         <h3>Birlikte deneyelim</h3>
         <ol>${g.steps.map((s) => "<li>" + esc(s) + "</li>").join("")}</ol>
         <h4>Örnekte beklenen</h4><p>${esc(g.expect)}</p>
@@ -68,6 +74,15 @@ function boardHtml(g: Guide, id: number) {
         <a href="${g.href}" class="row">${icon("BookOpen")}İlgili dersi aç ${icon("ArrowRight")}</a>
       </div>
     </div>
+    <div class="project-bar">
+      <button data-note-toggle aria-expanded="false" aria-controls="project-note-${id}">Deney defteri</button>
+    </div>
+    <section id="project-note-${id}" class="project-editor" hidden>
+      <label>Deney koşulları ve tasarım kararım
+        <textarea data-project-note maxlength="4096" rows="4" placeholder="Hangi girdiyi kullandım? Ne bekledim, ne gördüm? Hatayı üreten en kısa örnek hangisi? İkinci çözümün kazancı ve maliyeti ne oldu?"></textarea>
+      </label>
+      <div class="project-bar"><button data-project-report>Kaynağı ve raporu indir</button><small role="status" data-note-status></small></div>
+    </section>
     ${g.local ? localHtml(g.local, id) : ""}
     <p>${esc(g.next)}</p>
     <div class="project-bar"><button data-a="versions">${icon("History")}Proje sürümleri</button>
@@ -86,6 +101,37 @@ function download(file: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
 }
 
+function stepThrough(list: HTMLOListElement) {
+  const steps = Array.from(list.querySelectorAll("li"));
+  if (steps.length < 2) return;
+  let index = 0;
+  const bar = document.createElement("div");
+  bar.className = "project-bar";
+  bar.innerHTML =
+    "<button data-step-back>Önceki adım</button><small></small><button data-step-next>Sonraki adım</button>";
+  list.before(bar);
+  list.setAttribute("aria-live", "polite");
+  const [back, next] = bar.querySelectorAll("button");
+  function display() {
+    steps.forEach((step, i) => {
+      step.hidden = index !== i;
+      step.value = i + 1;
+    });
+    back.disabled = !index;
+    next.disabled = index === steps.length - 1;
+    bar.querySelector("small")!.textContent = `${index + 1} / ${steps.length}`;
+  }
+  back.onclick = () => {
+    index--;
+    display();
+  };
+  next.onclick = () => {
+    index++;
+    display();
+  };
+  display();
+}
+
 function bindEditor(
   root: HTMLElement,
   file: string,
@@ -99,12 +145,14 @@ function bindEditor(
   const status = root.querySelector<HTMLElement>("[data-saved]")!;
   const restore = root.querySelector<HTMLButtonElement>("[data-restore]")!;
   const button = root.querySelector<HTMLButtonElement>("[data-save]")!;
+  const updatePages = editorPages(code);
   const own = () => state.drafts[key];
   let revision = 0;
   const open = (value: string, label: string) => {
     revision++;
     code.value = value;
     code.scrollTop = 0;
+    updatePages();
     status.textContent = label;
     restore.disabled = own() === undefined || value === own();
     button.disabled =
@@ -194,11 +242,50 @@ function paintAddition(
   };
 }
 
+// Narrow screens show a few trace lines per page, even for long programs.
+function displayTrace(root: HTMLElement, trace: string) {
+  const lines = trace
+    .split("\n")
+    .flatMap((line) => line.match(/.{1,64}/gu) ?? [""]);
+  const size = 7;
+  const pages = Math.ceil(lines.length / size);
+  let page = 0;
+  root.innerHTML = `<h4>İşlem izi</h4>
+    <pre role="region" aria-label="İşlem izi" aria-live="polite"></pre>
+    ${pages > 1 ? '<div class="project-bar"><button data-trace-prev>Önceki adımlar</button><small></small><button data-trace-next>Sonraki adımlar</button></div>' : ""}`;
+  const prev = root.querySelector<HTMLButtonElement>("[data-trace-prev]");
+  const next = root.querySelector<HTMLButtonElement>("[data-trace-next]");
+  function show() {
+    root.querySelector("pre")!.textContent = lines
+      .slice(page * size, (page + 1) * size)
+      .join("\n");
+    if (prev && next) {
+      prev.disabled = page === 0;
+      next.disabled = page === pages - 1;
+      root.querySelector("small")!.textContent = `${page + 1} / ${pages}`;
+    }
+  }
+  if (prev && next) {
+    prev.onclick = () => {
+      page--;
+      show();
+    };
+    next.onclick = () => {
+      page++;
+      show();
+    };
+  }
+  show();
+}
+
 function mount(details: HTMLDetailsElement, id: number, preview?: string) {
   const g = guides[id];
   details.insertAdjacentHTML("beforeend", boardHtml(g, id));
   const find = <T extends HTMLElement = HTMLElement>(sel: string) =>
     details.querySelector<T>(sel)!;
+  details
+    .querySelectorAll<HTMLOListElement>(".project-board ol")
+    .forEach(stepThrough);
   const output = find("[data-output]"),
     trace = find("[data-trace]"),
     code = find<HTMLTextAreaElement>("[data-code]");
@@ -216,6 +303,27 @@ function mount(details: HTMLDetailsElement, id: number, preview?: string) {
       '<p class="error">' +
       esc((e as Error).message || "Kaynağı kontrol et.") +
       "</p>";
+    const match = (e as Error).message.match(/^Satır (\d+)/);
+    if (match && [1, 2, 3, 14].includes(id)) {
+      const i = +match[1] - 1;
+      const rows = code.value.split("\n");
+      if (rows[i] === undefined) return;
+      const button = document.createElement("button");
+      button.textContent = match[1] + ". satırı seç";
+      button.dataset.selectLine = match[1];
+      button.onclick = () => {
+        const start = rows
+          .slice(0, i)
+          .reduce((n, line) => n + line.length + 1, 0);
+        code.focus();
+        code.setSelectionRange(start, start + rows[i].length);
+        code.scrollTop = Math.max(
+          0,
+          (i - 2) * parseFloat(getComputedStyle(code).lineHeight),
+        );
+      };
+      output.append(button);
+    }
   };
   const run = () => {
     clear();
@@ -224,7 +332,7 @@ function mount(details: HTMLDetailsElement, id: number, preview?: string) {
       output.innerHTML = paint(result);
       if (result.firstAddition)
         paintAddition(find("[data-addition]"), result.firstAddition);
-      trace.innerHTML = `<h4>İşlem izi</h4><pre tabindex="0" role="region" aria-label="İşlem izi">${esc(result.trace)}</pre>`;
+      displayTrace(trace, result.trace);
       return result;
     } catch (e) {
       error(e);
@@ -240,6 +348,69 @@ function mount(details: HTMLDetailsElement, id: number, preview?: string) {
     run,
   );
   find("[data-run]").onclick = run;
+  function previewTrial(source: string, label: string) {
+    open(source, label + " Düzenleyene kadar kayıtlı kodun korunur.");
+    run();
+    code.focus();
+    code.scrollIntoView({ block: "center" });
+  }
+  find("[data-project-trial]").onclick = () =>
+    previewTrial(trials[id].source, "Deney açıldı.");
+  if (id === 14)
+    bindInventory(
+      details,
+      (source) => previewTrial(source, "Stok deneyinin Atlas kodu açıldı."),
+      download,
+    );
+  const note = find<HTMLTextAreaElement>("[data-project-note]");
+  const noteToggle = find("[data-note-toggle]");
+  const notebook = find("#project-note-" + id);
+  note.value = state.drafts[noteKey(id)] ?? "";
+  editorPages(note);
+  noteToggle.onclick = () => {
+    notebook.hidden = !notebook.hidden;
+    noteToggle.setAttribute("aria-expanded", String(!notebook.hidden));
+    if (!notebook.hidden) note.focus();
+  };
+  let edit = 0;
+  note.oninput = async () => {
+    const revision = ++edit;
+    const status = find("[data-note-status]");
+    state.drafts[noteKey(id)] = note.value;
+    status.textContent = "Kaydediliyor…";
+    await save();
+    if (edit === revision)
+      status.textContent = document.body.classList.contains("warning")
+        ? "Kayıt doğrulanamadı. Raporu indir."
+        : "Bu cihazda saklandı.";
+  };
+  find("[data-project-report]").onclick = () => {
+    const parts = [
+      g.title,
+      g.model,
+      g.file,
+      code.value,
+      "Başlangıç örneğinde beklenen",
+      g.expect,
+      "Deney notlarım",
+      note.value,
+    ];
+    try {
+      const result = runProject(id, code.value);
+      parts.push("Ölçülen çıktı", result.output);
+      for (const c of result.comparison ?? [])
+        parts.push("Atlas-" + c.bits + " · " + c.bytes + " bayt", c.text);
+      parts.push("İşlem izi", result.trace);
+    } catch (e) {
+      parts.push("Hata", (e as Error).message);
+    }
+    if (g.local)
+      parts.push(
+        "Yerel kaynak · " + g.local.file,
+        find<HTMLTextAreaElement>("[data-local-code]").value,
+      );
+    download("atlasia-deney-" + pad(id + 1) + ".txt", parts.join("\n\n"));
+  };
   if (id === 0)
     find("[data-circuit]").onclick = () => {
       try {

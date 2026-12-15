@@ -73,6 +73,7 @@ await p.locator("#recordCount").press("ArrowRight");
 assert.match(await p.locator("#capacity").innerText(), /1 sayı sığmadı/);
 await click("close");
 await click("next");
+await click("read");
 await p.waitForSelector('h1:text("Mekanik elde taşıma")');
 await p.evaluate(() => (location.hash = "#/ders/16/02/01"));
 await p.waitForSelector(".histGrid");
@@ -86,7 +87,13 @@ await p.evaluate(() => (location.hash = "#/ders/01/01/03"));
 await p.waitForSelector(".cells");
 assert.equal(await p.locator("h1").textContent(), "Turing’in kâğıt makinesi");
 await click("next");
+await click("read");
 await p.waitForSelector('h1:text("Durum ve algoritma")');
+await click("next");
+await p.waitForSelector(".xp-page");
+assert.match(p.url(), /ders\/20\/01\/02$/);
+await click("next");
+await p.waitForURL(/ders\/21\/01\/01$/);
 await click("next");
 await p.waitForSelector(".switches");
 await click("lessons");
@@ -110,6 +117,7 @@ if (process.env.URL) {
 await p.waitForSelector(".switches");
 assert.equal(await p.locator(".readout b").nth(1).innerText(), "43");
 await click("next");
+await click("read");
 await p.waitForSelector('h1:text("Bilgisayar ne hesaplar?")');
 await click("labs");
 await p.locator('[href="#/laboratuvar/cpu"]').click();
@@ -120,8 +128,8 @@ await click("lessons");
 const links = await p
   .locator("dialog a.row")
   .evaluateAll((nodes) => nodes.map((n) => n.hash));
-assert.equal(links.length, 400);
-assert.equal(new Set(links).size, 400);
+assert.equal(links.length, 489);
+assert.equal(new Set(links).size, 489);
 await click("close");
 for (const hash of links) {
   await p.evaluate((h) => {

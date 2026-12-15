@@ -1,0 +1,78 @@
+[
+  {
+    "year": 1937,
+    "context": "Claude Shannon, röleli devrelerin davranışını Boole cebiriyle nasıl açıklayabileceğimizi gösterdi. İki anahtarı sırayla açıp kapat ve kaç farklı düzen kurabildiğini say. Bugün bir değişkene değer verdiğinde bilgisayar o değeri bitlerden oluşan bir düzende tutuyor."
+  },
+  {
+    "year": 1957,
+    "context": "IBM ekibinin FORTRAN derleyicisi, matematiksel hesapları makine komutlarına çevirdi. Bir gezegenin konumunu her gün için hesaplarken aynı formülü tekrar tekrar kullanabilirsin. Hesabı bir işlev olarak yazdığını düşün ve döngünün ne zaman duracağını seç."
+  },
+  {
+    "year": 1992,
+    "context": "Andrew Tanenbaum ile Linus Torvalds, işletim sisteminin hangi işlerini çekirdeğin üstlenmesi gerektiğini tartıştı. Sen de iki tasarıma aynı dosya isteğini gönderdiğini düşün. Bir arkadaşının gözlemini tekrarlayabilmesi için hangi koşulları ve sonuçları paylaşırdın?"
+  },
+  {
+    "year": 1967,
+    "context": "Simula 67, bir benzetimde aynı türden birçok nesneyi sınıflarla tarif etmeyi sağladı. İki gişenin aynı kuralla çalıştığını ama ayrı müşteri sayaçları tuttuğunu düşün. İki gişe yanlışlıkla aynı sayaca bağlanırsa bunu nasıl fark edersin?"
+  },
+  {
+    "year": 1973,
+    "context": "UNIX çekirdeğinin büyük bölümü C ile yeniden yazıldı. Bir programın kullandığı komut aynı kalırken içerideki işlemler değişebilir. Sen de taşları tutan kabın iç düzenini değiştir ve dışarıdan verilen ekleme komutunun hâlâ aynı sonucu verdiğini sına."
+  },
+  {
+    "year": 1959,
+    "context": "Edsger Dijkstra, bir ağdaki iki nokta arasında en kısa yolu bulan yöntemini yayımladı. Tek bir yoldan gitmek mi, yoksa iki kısa yoldan geçmek mi daha iyi? Önce yol sayısını, sonra toplam uzunluğu ölç ve seçiminin nasıl değiştiğine bak."
+  },
+  {
+    "year": 1972,
+    "context": "Dennis Ritchie, C dilini geliştirirken farklı türlerdeki verilerle çalışmayı kolaylaştırdı. Bir dizide sıradaki sayının adresini bulmak için her sayının kaç bayt tuttuğunu bilmen gerekir. Hücre büyüklüğünü iki katına çıkardığında üçüncü hücrenin adresini yeniden hesapla."
+  },
+  {
+    "year": 1960,
+    "context": "ALGOL 60, bir yordamın kendi içinden yeniden çağrılmasına olanak verdi. Her çağrıda bir sonraki adımını bir kâğıda yazıp öncekinin üstüne koyduğunu düşün. En içteki iş bitince hangi kâğıdı önce alırsın?"
+  },
+  {
+    "year": 1961,
+    "context": "MIT ekibi CTSS ile birden çok kişinin aynı bilgisayarı ayrı terminallerden kullanmasını gösterdi. Makine başka bir işle meşgulken yeni istekleri nerede bekletebilirsin? Üç yuvalı bir sırada ilk isteği işleyip boşalan yeri yeni bir isteğe ver."
+  },
+  {
+    "year": 1958,
+    "context": "John McCarthy, Lisp çalışmalarında simgelerle işlem yapmak için listelerden yararlandı. Her kutunun seni bir sonraki kutuya yönlendirdiği bir liste kur. Araya yeni bir kutu eklerken sonraki kutulara ulaşmak için önce hangi bağlantıyı korumalısın?"
+  },
+  {
+    "year": 1976,
+    "context": "Stuart Feldman’ın Make aracı, bir dosya değişince hangi parçaların yeniden derleneceğini belirlemeyi kolaylaştırdı. Bir satırı düzelttikten sonra yeni programı çalıştırdığından nasıl emin olursun? Aynı girdiyi kullanarak düzeltmenin etkisini gözle."
+  },
+  {
+    "year": 1970,
+    "context": "Edgar Codd, verileri ilişkiler hâlinde düzenleyen matematiksel bir model önerdi. Kütüphanede aynı adlı iki kitabın ödünç kayıtlarını bir tabloya yaz. Her kopyayı ayırt edecek bir kimlik seç ve bu kararı ekibine açıkla."
+  },
+  {
+    "year": 2013,
+    "context": "Docker, bir uygulamayı çalışması için gereken dosyalarla birlikte paketlemeyi yaygınlaştırdı. Eski paketi yeniden çalıştırdığında yeni sürümün iki kez yazdığı kayıtlar ne olur? Uygulamanın sürümünü ve saklanan veriyi ayrı ayrı kontrol et."
+  },
+  {
+    "year": 1960,
+    "context": "McCarthy’nin Lisp üzerine yayımladığı makalede bir ifade, iki küçük ifadeyi bir araya getirerek kurulabiliyordu. Bu dallanmayı kâğıda çiz ve bir arama ağacıyla karşılaştır. Aynı sayıları farklı sırayla eklediğinde en uzun dalın boyu nasıl değişiyor?"
+  },
+  {
+    "year": 1997,
+    "context": "HTTP/1.1’in ilk tanımı, tarayıcının sunucudan bir sayfa isterken göndereceği bilgilerin biçimini açıkladı. Bir kitap adresinde sayfa içindeki hedefi gösteren # işaretinden sonrasını değiştir. Hangi bilginin tarayıcıda kaldığını istek satırından bul."
+  },
+  {
+    "year": 2004,
+    "context": "Jeffrey Dean ve Sanjay Ghemawat, MapReduce ile büyük veri kümelerini parçalara ayırıp sonuçları birleştirmeyi anlattı. Teslimatları iki grupta say ve iki gruba da giren bir kaydı ara. Aynı hesabı kayıtlar tek tek geldikçe sürdürürsen hangi bilgiyi saklaman gerekir?"
+  },
+  {
+    "year": 2002,
+    "context": "RFC 3339, internet uygulamalarında bir anı yazarken tarih ve saatin yanına UTC ile arasındaki farkın nasıl ekleneceğini tarif etti. Saatlerin geri alındığı gün Berlin’de aynı yerel saat iki kez görülebilir. İki kaydın UTC farklarına bakarak önce hangisinin gerçekleştiğini bul."
+  },
+  {
+    "year": 2005,
+    "context": "Linus Torvalds, Linux çekirdeği üzerinde çalışanların değişikliklerini birleştirmek için Git’i geliştirmeye başladı. Dosyanın bir hâlini kayda hazırla, sonra bir satır daha ekle. Yeniden hazırlamadan kaydı oluşturursan arkadaşın hangi hâlini görecek?"
+  },
+  {
+    "year": 2011,
+    "context": "ABD Ulusal Standartlar ve Teknoloji Enstitüsü, bulut bilişim tanımında kaynakların ihtiyaca göre ayrılmasını ve kullanımın ölçülmesini ele aldı. İşler çoğalınca ikinci bir işçi aç ve sıradaki beklemeyi ölç. Talep düşünce boşta kalan işçinin bütçeye etkisini hesapla."
+  }
+]

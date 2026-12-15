@@ -168,7 +168,7 @@ function renderCPU() {
        `<span class="${pc === i ? "lit" : ""}">${hex(mem[i]).slice(2)}</span>`,
    )
    .join(" ")}${program.bytes.length > 256 ? " …" : ""}</div>
- <p>${ticks} komut · ${halted ? "Durdu" : "Sıradaki satır " + ((program.lines.get(pc) ?? -1) + 1)}</p><p class="lit">Çıkış › ${esc(out.slice(-240))}</p><span class="error">${esc(error)}</span>`;
+ <p data-source-line="${halted || !ticks ? 0 : (program.lines.get(pc) ?? -1) + 1}">${ticks} komut · ${halted ? "Durdu" : "Sıradaki satır " + ((program.lines.get(pc) ?? -1) + 1)}</p><p class="lit">Çıkış › ${esc(out.slice(-240))}</p><span class="error">${esc(error)}</span>`;
 }
 function content() {
   const [a, b] = v;

@@ -1,0 +1,202 @@
+/* The assembly document stays mounted. Only its measured viewport changes. */
+#workspace .canvas.cpu #editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 125px;
+  overflow: hidden;
+}
+#editor > div.code-nav:first-child[hidden],
+#editor .code-find[hidden] {
+  display: none;
+}
+#editor > div.code-nav:first-child,
+#editor .code-find {
+  display: flex;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: #20222b;
+}
+#editor .code-nav button,
+#editor .code-find button,
+#workspace .term-pages button,
+#workspace .term-entry button {
+  padding: 4px;
+  min-width: 40px;
+  min-height: 40px;
+  border-color: var(--line);
+  color: var(--text);
+}
+#editor .code-nav select,
+#editor .code-find input,
+#workspace .term-entry select {
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px;
+  font: inherit;
+  color: var(--text);
+}
+#editor .code-nav select {
+  width: 5.6em;
+}
+#editor .code-find input,
+#editor .code-nav [data-range] {
+  flex: 1;
+  min-width: 65px;
+  overflow-wrap: anywhere;
+}
+#editor .code-nav [data-range] {
+  font: inherit;
+  border-color: transparent;
+  color: #f7c5aa;
+}
+#editor .code-notice:not(:empty) {
+  padding: 4px 8px;
+  color: #ffd6b8;
+  overflow-wrap: anywhere;
+}
+#editor .code-window {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+#editor .cm-editor {
+  font-size: var(--size, 16px);
+  line-height: calc(var(--size, 16px) + 8px);
+}
+#editor .code-window .cm-scroller {
+  overflow: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  font-family: var(--mono);
+  line-height: inherit;
+}
+#editor .code-window .cm-content {
+  padding-block: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#editor .code-window .cm-gutters {
+  border-width: 0 1px 0 0;
+}
+#editor .code-window .cm-line {
+  padding-inline: 6px;
+}
+#editor :is(.cm-editor, .cm-scroller):focus-within {
+  outline: 1px solid var(--orange);
+  outline-offset: -1px;
+}
+@container (max-width:550px) {
+  #workspace .canvas.cpu #editor {
+    height: clamp(175px, 41dvh, 380px);
+    min-height: 150px;
+    max-height: none;
+    flex: 0 0 auto;
+  }
+}
+
+/* Output and command entry are distinct siblings. The archive renderer
+   measures the remaining stage after the keyboard or toolbar changes. */
+#workspace:has(#terminal-stage) {
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+#workspace #display:has(#terminal-stage) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  height: auto;
+  padding: 6px clamp(6px, 1.5vw, 18px) 12px;
+  font: var(--size, 16px)/1.4 var(--mono);
+}
+#terminal-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+}
+#terminal-stage .xterm {
+  margin: 0;
+  font: inherit;
+  color: #e2e6ed;
+  font-variant-ligatures: none;
+  font-kerning: none;
+  letter-spacing: 0;
+  white-space: pre;
+  outline-offset: 0;
+  tab-size: 2;
+}
+#workspace .term-pages,
+#workspace .term-entry {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex: none;
+}
+#workspace .term-pages [data-at] {
+  flex: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--dim);
+}
+#workspace .term-pages [data-tail]:enabled {
+  background: #422717;
+  color: #ffb681;
+}
+#workspace .term-summary {
+  margin-left: auto;
+  color: var(--dim);
+  font: 14px var(--mono);
+}
+#workspace .term-entry label {
+  color: var(--orange);
+  font: inherit;
+}
+#workspace .term-entry input {
+  color: var(--text);
+  font: inherit;
+  min-height: 42px;
+  min-width: 0;
+  flex: 1;
+  padding: 4px 6px;
+}
+#workspace .term-entry button {
+  color: var(--orange);
+  background: #302521;
+}
+#workspace .term-entry select {
+  display: none;
+  width: 5.6em;
+  max-width: 32%;
+}
+#workspace.term-small .term-entry select {
+  display: block;
+}
+#workspace.term-small .shortcuts,
+#workspace.term-small .term-entry label span,
+#workspace.term-short:has(#terminal-stage) .labhead {
+  display: none;
+}
+#workspace.term-short #display:has(#terminal-stage) {
+  padding-block: 2px;
+  gap: 2px;
+}
+#workspace.term-short :is(.term-pages, .term-entry) {
+  line-height: 1.15;
+}
+#workspace.term-short .term-entry :is(input, select, button),
+#workspace.term-short .term-pages button {
+  min-height: 34px;
+  padding-block: 0;
+}
+@media (max-width: 900px) {
+  #workspace:has(#terminal-stage):not(.full) {
+    height: clamp(144px, calc(100dvh - 185px), 780px);
+    flex-shrink: 1;
+  }
+}

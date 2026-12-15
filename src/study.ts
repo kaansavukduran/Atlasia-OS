@@ -22,12 +22,25 @@ const jump = (g: number, n: number) =>
     "row study-jump",
   );
 export const studyBlock = (id: number) => {
-  const list = byLesson.get(id);
-  if (!list) return "";
+  const list = byLesson.get(id) ?? [];
+  const schools = data[1]
+    .map((row, i) => (row.ids.includes(id) ? jump(1, i) : ""))
+    .join("");
+  const fields = data[2]
+    .map((row, i) => (row.ids.includes(id) ? jump(2, i) : ""))
+    .join("");
   return (
-    '<section class="reading-links"><h3>Yazılım mantığı</h3>' +
-    list.map((i) => jump(0, i)).join("") +
-    "</section>"
+    (list.length
+      ? '<section class="reading-links"><h3>Yazılım mantığı</h3>' +
+        list.map((i) => jump(0, i)).join("") +
+        "</section>"
+      : "") +
+    (schools || fields
+      ? '<details class="reading-links"><summary>Üniversite ve alan bağlantıları</summary>' +
+        schools +
+        fields +
+        "</details>"
+      : "")
   );
 };
 export const collections = () =>
@@ -65,10 +78,20 @@ export function showStudy(a: string, show: Show) {
     return;
   }
   const row = rows[i];
+  const demo =
+    g === 0
+      ? '<a class="row" href="' +
+        route(470 + i) +
+        '">' +
+        icon("FlaskConical") +
+        "Deneyi aç " +
+        icon("ArrowRight") +
+        "</a>"
+      : "";
   const pages = [
-    ["Fikir", "<p>" + esc(row.text) + "</p>"],
+    ["Fikir", "<p>" + esc(row.text) + "</p>" + demo],
     ...(row.task
-      ? [["Birlikte deneyelim", "<p>" + esc(row.task) + "</p>"]]
+      ? [["Birlikte deneyelim", "<p>" + esc(row.task) + "</p>" + demo]]
       : []),
     ...(row.note ? [["Neden böyle?", "<p>" + esc(row.note) + "</p>"]] : []),
     [

@@ -1,4 +1,4 @@
-# Atlasia OS 2.2.0
+# Atlasia OS 3.0.0
 
 Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar bilimi alanları açılır. Baris Dere’nin dizisinden işlenen 19 konu 61 derse bağlı. 12. video bir eğitim tanıtımı olduğu için bu bölümde Codd’un makalesine dayalı bir kayıt örneği var. 10 akademik başvuru ve CS2023’ün 17 alanı kaynaklarına bağlandı. Ders metinleri ve alıştırmalar çevrimdışı kullanılabilir. Dış bağlantılar internet gerektirir.
 
@@ -7,6 +7,18 @@ Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar 
 Yeni bir tarayıcıda ilk ders Taş Devri’nde kâselere taş koyarak başlar. Eski kullanıcılar kaldıkları derse döner. **Dersler → Kronolojik → İlk derse git** ile kâselere dön. Bir kâseye dokun. Göster ile bir adımı izle, Geri al ile kaldır ve kendin tekrarla. Deney defterim içinde kendi hâlini sakla. Alternatif sıra **Dersler → Teknik sıra** menüsünde. Tarihler dönüm noktalarını gösterir. Deneylerde kullanılan Atlas komutları ve güncel öğretim modelleri o tarihlerde kullanılan donanımı birebir taklit etmez.
 
 İlk 12 derste **Dinle** o anki ipucunu Türkçe okur. 75 kısa ses dosyası kendi metinlerimizden eSpeak NG 1.52.0 ile üretildi. İlk çevrimiçi açılışta Ayarlar içindeki çevrimdışı hazır mesajını bekle.
+
+## Nasıl ilerlerim?
+
+Ekranın bir bölümündeki **Önceki** ve **Sonraki** o bölümün sayfasını değiştirir. Klavyede bölüme odaklanıp sağ ve sol oku da kullanabilirsin. En alttaki **Sonraki ders** yeni bir deneye geçer. Telefonda **Anlatım** ile **Deney** aynı veriyi kullanır. Klavye ile Tab, Enter ve boşluk çalışır. **Ayarlar** içindeki artı düğmesiyle 16 pikselden 32 piksele kadar büyütebilirsin.
+
+1. [Kâseler](https://kaansavukduran.github.io/Atlasia-OS/#/ders/18/01/01) ile başla. İlk on iki çalışmada bir nesneye bir işaret ver, ayır, karşılaştır ve gruplandır. Küçük çocukla birlikteyken önce bir hareket göster. Yönergeyi dinlet, sonra hareketi ona bırak.
+2. [Kil üstünde hafıza](https://kaansavukduran.github.io/Atlasia-OS/#/ders/19/01/01) ile bir kaydın ürün ve miktarını ayır. Kesir, denklem, koordinat, olasılık, türev, integral, çizge ve matris örnekleri sonraki hesaplara temel hazırlar. [Bir matrisi değiştir](https://kaansavukduran.github.io/Atlasia-OS/#/ders/19/08/04) ve iki dönüşümün sırasını değiştir.
+3. [Sistemlerde](https://kaansavukduran.github.io/Atlasia-OS/#/ders/20/01/01) aynı hesabı bit, kapı, bellek, komut ve çalışan program olarak takip et. **Kütüphane → Yazılım mantığı** üzerinden 19 uygulamadan birini seç. [Git deneyinde](https://kaansavukduran.github.io/Atlasia-OS/#/ders/21/05/02) bir değişikliğin hangi kayda girdiğine bak.
+4. [Tahıl ambarında](https://kaansavukduran.github.io/Atlasia-OS/#/ders/20/08/04) anlatımdaki **Tahıl ambarını aç** düğmesini kullan. Aynı fişi iki kez gönder, miktarı değiştir, kaydı onaydan önce kes ve yenile. **255 + 1 deneyi** ile taşmayı incele. Defter en fazla 48 hareket tutar. Derlenen Atlas kodu onaylanmış miktarları toplar. Tekrarlı fiş denetimi ve kesinti simülasyonu defterde yapılır.
+5. **Projelerim** bölümündeki 15 rehberde önce çalışan örneği dene. Girdiyi değiştirip kendi çıktılarını ve varsayımlarını yaz. Yerel derleyici gerektiren çalışmalar için rehberdeki ortamı kullan. Sonucu bir başkasına gösterip geri bildirimle iyileştir.
+
+Dersler öz çalışma içindir. Tarih öncesindeki gündelik örnekler öğretim için kurgulandı. Tarihler yaklaşık dönemleri, kayıtları, tasarımları veya yayınları belirtir. Kaynakları görmek için **Mühendislik ayrıntıları** bölümünü aç. Sözlükte 624 Türkçe ve İngilizce başlık ve karşılık bulunur. Üniversite bağlantıları ders ve program belgelerine dayanır. Bunlar diploma ya da yeterlik belgesi sağlamaz.
 
 ## İlk deneyden kendi programına
 
@@ -27,7 +39,10 @@ Notlar, yer imleri, kod, denemeler ve dosyalar bu tarayıcıda saklanır. **Proj
 Node.js 24 ile `npm ci`, ardından `npm run dev`. Vite kökü `/Atlasia-OS/`. Üretim sürümü için `npm test && npm run build`. Önizleme için `npx vite preview --port 5173`. İkinci terminalde Chromium kurulumuna uygun bir yol kullanarak tarayıcı testini çalıştır.
 
 ```sh
-CHROME=/usr/bin/chromium URL=http://localhost:5173/Atlasia-OS/ npm run e2e
+export CHROME=/usr/bin/chromium URL=http://localhost:5173/Atlasia-OS/
+npm run e2e
+node tests/learning.mjs
+node tests/code-pages.mjs
 ```
 
 Güncelleme deneyi için `d0551a2` sürümünün ayrı bir klasörde oluşturulmuş dist dizinini göster. Test yerel, geçici bir sunucu ve temiz bir Chromium profili kullanır.
@@ -42,7 +57,7 @@ Sekiz adet 8 bit yazmaç, 16 bit adresler ve 64 KiB birleşik kod/veri alanı. P
 
 ## İçerik ve kapsam
 
-Öğretim programında 18 teknik aşama, 100 modül ve 400 ders bulunuyor. 61 ayrı laboratuvar türünün 25’i tarihsel deneylerdir. Bazı dersler farklı başlangıç değerleri ve modellerle aynı laboratuvarı kullanır. Tarihsel bilgisayar karşılaştırması ve Atlas-32 terminali bu sayıya dahil edilmedi. C, FORTRAN, COBOL, Rust, Linux ve xv6 çalışmaları eğitim modelleridir. Uygulama gerçek tarihsel işletim sistemlerini ve bu dillerin tam derleyicilerini çalıştırmaz.
+Öğretim programında 21 teknik aşama, 123 modül ve 489 ders bulunuyor. 150 ayrı laboratuvar türünün 25’i tarihsel deneylerdir. Bazı dersler farklı başlangıç değerleri ve modellerle aynı laboratuvarı kullanır. Tarihsel bilgisayar karşılaştırması ve Atlas-32 terminali bu sayıya dahil edilmedi. C, FORTRAN, COBOL, Rust, Linux ve xv6 çalışmaları eğitim modelleridir. Uygulama gerçek tarihsel işletim sistemlerini ve bu dillerin tam derleyicilerini çalıştırmaz.
 
 [Bilgisayarım](https://kaansavukduran.github.io/Atlasia-OS/#/bilgisayarim) ekranında Atlas-32 eğitim çekirdeğine komut ver. 16 MiB RAM, 64 KiB süreç bölümleri, 32 bit yazmaçlar, Round Robin ve AtlasFS blok modeli kullanılır. Kaynak dosyalar IndexedDB’ye yazılır. Çalışan görevler ve yüklenmiş görüntüler oturumla sınırlıdır. Sanal makine TypeScript ile çalışır, fiziksel donanımda önyüklenmez.
 
@@ -54,7 +69,7 @@ atlasc merhaba.at
 
 Atlas dilinde let, atama, tam sayılı +, - ve *, if, while, end ve print desteklenir. Sayısal sabitler 0–255 aralığındadır. Derleyici laboratuvarı Atlas-8 üzerinde çalışır. Atlas-32’ye aktardığında aritmetik 32 bite genişler. Tek parametreli fonksiyonlar için `fn kare(x) = x * x` kullan. Çağrılacak yordam önce tanımlanmalıdır. Özyineleme desteklenmez.
 
-Kayıt biçimi v1. Eski 360 dersin kimliği ve adresi korunuyor. Yeni kimlikler 360 ile 387 arasında. Taslak ve deney sürümü alanları eski yedeklerde boş kabul edilir. IndexedDB'ye kaydedilen kodlardan işlemci baştan kurulabilir. Geri alma geçmişi ve canlı işlemci durumu oturumla sınırlıdır.
+Kayıt biçimi v1. 2.0.0’daki 388 dersin kimliği ve adresi korunuyor. Yeni kimlikler 388 ile 488 arasında. Taslak ve deney sürümü alanları eski yedeklerde boş kabul edilir. IndexedDB'ye kaydedilen kodlardan işlemci baştan kurulabilir. Klasik işlemcinin geri alma geçmişi ve canlı durumu oturumla sınırlıdır. Yeni deneylerde son hareketler ve bir deneme sürümü kaydedilir. Bir deneyde 2048 harekete ulaşınca saklayıp başa dön.
 
 ## Teşekkürler
 

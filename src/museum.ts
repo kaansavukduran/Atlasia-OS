@@ -1,3 +1,4 @@
+import { byDate } from "./dates";
 import { historyMachines } from "./historyMachines";
 import { chronology } from "./chronology";
 import { q, esc, icon } from "./common";
@@ -60,7 +61,7 @@ export const machines = [
     url: "https://www.cl.cam.ac.uk/~mr10/edsacposter.pdf",
   },
   ...historyMachines,
-].sort((a, b) => parseInt(a.year) - parseInt(b.year));
+].sort((a, b) => byDate(a.year, b.year));
 export function usage(count: number, width: number) {
   const babyWords = count * Math.ceil(width / 32),
     bytes = count * Math.ceil(width / 8);

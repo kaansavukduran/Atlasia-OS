@@ -1,3 +1,4 @@
+import { editorPages } from "./textPages";
 import { studyBlock, collections, findStudies, showStudy } from "./study";
 import { eras, chronology } from "./chronology";
 import { checkpoint, versions, recover } from "./storage";
@@ -19,10 +20,21 @@ import "./style.css";
 import { lessons, stages, order, route } from "./lessons";
 import { btn, esc, icon, q, pad } from "./common";
 import { openScene } from "./sceneView";
-import { sceneNames, scenes, firstVisit } from "./journey";
+import { precision } from "./precision";
+import { sceneNames, scenes, firstVisit, related } from "./journey";
 import { mount, action, names as oldNames, cleanup } from "./labs";
 import { load, state, save, warning, restore } from "./storage";
 import "./reading.css";
+import { pages, bindPages } from "./pages";
+let disposeReading = () => {},
+  disposeDialog = () => {};
+const setHeight = () =>
+  document.documentElement.style.setProperty(
+    "--visible",
+    (visualViewport?.height ?? innerHeight) + "px",
+  );
+window.visualViewport?.addEventListener("resize", setHeight);
+setHeight();
 const names = { ...sceneNames(), ...oldNames };
 let disposeScene = () => {};
 let disposeComputer = () => {};
@@ -40,6 +52,7 @@ const sourceLinks = (i: number) =>
     )
     .join("");
 function reading(i: number) {
+  const patch = precision[i];
   const l = lessons[i],
     t = teaching[i],
     fmt = annotation(i);
@@ -47,6 +60,7 @@ function reading(i: number) {
   const p = (s?: string) => (s ? `<p>${fmt(s)}</p>` : "");
   const next = sequence()[sequence().indexOf(i) + 1];
   return `<h1 tabindex="-1">${esc(l.title)}</h1>
+ ${patch ? `<h2>${esc(patch.title)}</h2>${p(patch.prompt)}${p(patch.why)}<div class="try">${esc(patch.tryIt)}</div>${btn("swap", "Shuffle", "Klasik deneyi aç", true)}<h2>Klasik deney</h2>` : ""}
  ${p(t?.problem)}${p(l.intro)}
  ${i === firstVisit.id ? `<details class="context"><summary>Bu izler kaç yıllık?</summary>${p(firstVisit.fact)}</details>` : ""}
  ${i < 360 ? `<details class="context" ${!state.technical && era[3][0] === i ? "open" : ""}><summary>${era[0]} · Dönemin sorusu</summary>${p(era[2])}</details>` : ""}
@@ -60,6 +74,8 @@ function reading(i: number) {
  ${[8, 22, 11].includes(i) ? `<p>Pascaline’de 99 + 1 iki kez elde üretti. ADD seçip 99 ve 1 gir. 01100011 + 1 işleminde iki kez elde oluşur ve 01100100 yani 100 çıkar. 255 + 1 işlemi ise sekiz basamağın hepsini aşar.</p><a class="row" href="${route(360)}">Çarklara dön ${icon("ArrowRight")}</a>` : ""}
  ${[359, 119, 22, 356].includes(i) ? btn("guides-final", "Cpu", "Taşma projesi · 255 + 1", true, "primary") : ""}
  ${studyBlock(i)}
+ ${i === 469 ? btn("inventory", "FolderOpen", "Tahıl ambarını aç", true, "primary") : ""}
+ ${related[i]?.length ? `<details><summary>Bağlantılı dersler</summary>${related[i].map(link).join("")}</details>` : ""}
  <details class="depth"><summary>Mühendislik ayrıntıları</summary>${p(t?.depth)}<h3>Kaynakları incele</h3>${sourceLinks(i)}</details>
  ${[24, 32, 34, 44, 45, 48, 70, 338, 339].includes(i) || (i >= 372 && i < 388) ? btn("machines", "MemoryStick", "Tarihsel bilgisayarları karşılaştır", true) : ""}
  ${l.stage < 15 && l.j === lessons.filter((x) => x.stage === l.stage).length - 1 ? btn("guides", "FolderOpen", "Aşama projesi", true) : ""}
@@ -70,8 +86,9 @@ function settings() {
   document.documentElement.style.setProperty("--size", state.size + "px");
   document.documentElement.style.setProperty("--width", state.width + "px");
 }
-function render() {
+function render(classic = false) {
   modal.close();
+  disposeReading();
   disposeScene();
   disposeScene = () => {};
   disposeComputer();
@@ -182,9 +199,21 @@ sürdür</pre><div class="try">Kaynak dosyaların saklanır. Hazır kuyruk ve de
     void import("./computer").then(({ computer }) => {
       if (host.isConnected) disposeComputer = computer(host);
     });
-  } else if (scenes[i]) {
+  } else if (scenes[i] && !classic && (!labOnly || !precision[i])) {
     disposeScene = openScene(i, q("#workspace"));
   } else mount(i);
+  if (precision[i] && !labOnly && !isComputer) {
+    q(".labhead h2").insertAdjacentHTML(
+      "afterend",
+      btn("swap", "Shuffle", classic ? "Yeni deney" : "Klasik deney", true),
+    );
+    q(".article [data-a=swap]").outerHTML = btn(
+      "swap",
+      "Shuffle",
+      classic ? "Yeni deneyi aç" : "Klasik deneyi aç",
+      true,
+    );
+  }
   if (labOnly)
     q(".labhead h2").insertAdjacentHTML(
       "afterend",
@@ -194,16 +223,25 @@ sürdür</pre><div class="try">Kaynak dosyaların saklanır. Hazır kuyruk ve de
     "aria-pressed",
     String(state.bookmarks.includes(i)),
   );
+  disposeReading = bindPages(i, isComputer);
+  if (!labOnly) switchTab(false);
   if (innerWidth <= 900) window.scrollTo(0, 0);
   if (hash.startsWith("#/ders/")) q("h1").focus({ preventScroll: true });
   if (hash.startsWith("#/tarih/")) void resource("history", hash.split("/")[2]);
 }
+function switchTab(read: boolean) {
+  q("main").classList.toggle("reading", read);
+  q("[data-a=read]")?.setAttribute("aria-pressed", String(read));
+  q("[data-a=jump]")?.setAttribute("aria-pressed", String(!read));
+}
 function show(title: string, html: string) {
+  disposeDialog();
   modal.innerHTML = `<div class="dialoghead"><h2 id="dialogtitle">${title}</h2>${btn("close", "X", "Kapat")}</div><div class="dialogbody">${html}</div>`;
   modal.setAttribute("aria-labelledby", "dialogtitle");
   if (!modal.open) modal.showModal();
   q(".dialoghead button").focus({ preventScroll: true });
   modal.scrollTop = 0;
+  disposeDialog = pages(q(".dialogbody"), "Sayfa");
 }
 async function resource(a: string, year = "") {
   const { history, sources } = await import("./resources");
@@ -355,14 +393,14 @@ function command(a: string) {
   }
   switch (a) {
     case "read":
-      q("main").classList.add("reading");
+      switchTab(true);
       q(".article").focus({ preventScroll: true });
-      q(".chapter").scrollIntoView();
+
       break;
     case "jump":
-      q("main").classList.remove("reading");
+      switchTab(false);
       q("#workspace").focus({ preventScroll: true });
-      q("#workspace").scrollIntoView();
+
       break;
     case "computer":
       modal.close();
@@ -382,12 +420,13 @@ function command(a: string) {
       break;
     case "first":
       modal.close();
-      location.hash = route(sequence()[0]);
+      if (location.hash === route(sequence()[0])) render();
+      else location.hash = route(sequence()[0]);
       break;
     case "lessons":
       show(
         "Ders planı",
-        `<div class="choices"><button data-a="historical" aria-pressed="${!state.technical}">Kronolojik</button><button data-a="technical" aria-pressed="${state.technical}">Teknik sıra</button></div><p class="path-intro">${state.technical ? "Konular teknik ön koşullara göre sıralanır." : "Tarihler dönüm noktalarını gösterir. Aynı dönemin derslerinde günümüzden örnekler de kullanılır."}</p><button data-a="first">İlk derse git →</button>` +
+        `<div class="choices"><button data-a="historical" aria-pressed="${!state.technical}">Kronolojik</button><button data-a="technical" aria-pressed="${state.technical}">Teknik sıra</button></div><p class="path-intro">${state.technical ? "Konular teknik ön koşullara göre sıralanır." : "Tarihler eldeki belgeyi, bulguyu veya çalışmayı gösterir. Deneylerde bugünün araçlarını da kullanıyoruz."}</p><button data-a="first">İlk derse git →</button>` +
           (!state.technical
             ? eras
                 .map(
@@ -465,6 +504,7 @@ function command(a: string) {
           : "Not ekle";
         void save();
       };
+      editorPages(q("dialog textarea") as HTMLTextAreaElement);
       q("dialog textarea").focus();
       break;
     case "prev":
@@ -493,11 +533,18 @@ function command(a: string) {
     case "larger":
       state.size = Math.max(
         14,
-        Math.min(24, state.size + (a === "larger" ? 1 : -1)),
+        Math.min(32, state.size + (a === "larger" ? 1 : -1)),
       );
       settings();
       void save();
       command("settings");
+      break;
+    case "swap":
+      render(!!q("#workspace.scene"));
+      break;
+    case "inventory":
+      showProjects(show, 14);
+      q("[data-inventory-open]")?.click();
       break;
     case "guides":
       showProjects(show, lessons[current].stage);
@@ -616,6 +663,6 @@ document.addEventListener("keydown", (e) => {
 load()
   .catch(warning)
   .then(() => {
-    window.onhashchange = render;
+    window.onhashchange = () => render();
     render();
   });

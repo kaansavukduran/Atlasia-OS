@@ -1324,7 +1324,7 @@ dialog pre {
 }
 .readerLabel,
 .rules,
-.reading,
+.reading:not(main),
 .rules div {
   display: flex;
   align-items: center;
@@ -1380,12 +1380,12 @@ dialog pre {
   color: #ffab74;
   box-shadow: 0 0 16px #fd6b1933;
 }
-.reading {
+.reading:not(main) {
   font: clamp(15px, 2.4cqw, 20px) var(--mono);
   margin: 28px 0;
   flex-wrap: wrap;
 }
-.reading b {
+.reading:not(main) b {
   color: var(--orange);
 }
 .rules {

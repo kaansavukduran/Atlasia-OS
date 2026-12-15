@@ -92,6 +92,7 @@ export const sources = [
   .join("");
 
 import { historyLessons } from "./historyLessons";
+import { byDate } from "./dates";
 import { visits } from "./journey";
 export const history = [
   ...visits.map((v) => [v.year, v.title, v.fact, String(v.id)]),
@@ -102,4 +103,4 @@ export const history = [
     intro,
     String(i + 360),
   ]),
-].sort((a, b) => parseInt(a[0]) - parseInt(b[0]));
+].sort((a, b) => byDate(a[0], b[0]));

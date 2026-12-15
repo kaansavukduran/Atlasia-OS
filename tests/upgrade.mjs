@@ -109,7 +109,7 @@ try {
   );
   await p.locator("[data-a=close]").click();
   await p.locator("header [data-a=lessons]").click();
-  assert.equal(await p.locator("dialog a.row").count(), 400);
+  assert.equal(await p.locator("dialog a.row").count(), 489);
   await p.locator("[data-a=first]").click();
   await p.waitForSelector(".xp-fig");
   assert.deepEqual(

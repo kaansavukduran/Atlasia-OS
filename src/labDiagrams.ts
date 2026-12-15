@@ -179,9 +179,9 @@ function gitGraph(nodes: NonNullable<Frame["git"]>) {
     )
     .join("");
   return (
-    '<figure class="git-history"><div class="lab-scroll" tabindex="0" role="region" aria-label="Kayıt ilişkileri"><svg width="' +
+    '<figure class="git-history"><div class="lab-scroll" tabindex="0" role="region" aria-label="Kayıt ilişkileri"><svg viewBox="0 0 ' +
     width +
-    '" height="125" aria-hidden="true">' +
+    ' 125" width="100%" aria-hidden="true">' +
     edges +
     circles +
     "</svg></div><figcaption>Alttaki ok ilk ebeveyne, üstteki ikinci ebeveyne gider. * Etkin dal.</figcaption></figure>"
