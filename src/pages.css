@@ -570,3 +570,12 @@ dialog * {
     padding-inline: 4px;
   }
 }
+
+.article .bridge p.upcoming {
+  margin-bottom: 0;
+}
+.article .bridge a {
+  min-height: 44px;
+  width: fit-content;
+  line-height: 1.3;
+}

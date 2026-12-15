@@ -52,7 +52,7 @@ const fit = async () => {
           (el) => el.scrollWidth <= el.clientWidth + 2 || !el.clientWidth,
         ),
     ),
-    p.url(),
+    url,
   );
 };
 try {
@@ -180,11 +180,46 @@ try {
   await p.waitForFunction(() =>
     document.querySelector(".xterm")?.textContent.includes("256"),
   );
+  await p.setViewportSize({ width: 320, height: 568 });
+  await lesson("19/08/04");
+  await nav("settings");
+  for (let i = 0; i < 16; i++) await nav("larger");
+  await nav("close");
+  await nav("read");
+  await render();
+  assert.equal(
+    await p.locator(".article").evaluate((el) => getComputedStyle(el).fontSize),
+    "32px",
+  );
+  // The next-lesson link must be reachable as a whole, even when the
+  // multi-line title above it no longer fits on that page.
+  assert.ok(
+    await p.locator(".article").evaluate((el) => {
+      const rail = el.nextElementSibling,
+        forward = rail.querySelector("[data-page='1']"),
+        link = el.querySelector(".bridge a");
+      const start = el.getBoundingClientRect().top;
+      for (let i = 0; i < 100; i++) {
+        const r = link.getBoundingClientRect();
+        const clipped = parseFloat(el.style.clipPath.split(" ")[2]) || 0;
+        if (
+          r.top >= start - 1 &&
+          r.bottom <= start + el.clientHeight - clipped + 1
+        )
+          return true;
+        if (forward.disabled) break;
+        forward.click();
+      }
+      return false;
+    }),
+  );
+  await p.locator(".article .bridge a").click();
+  await p.waitForURL(/ders\/19\/09\/01$/);
   assert.deepEqual(errors, []);
   console.log(
     version,
     engine.name(),
-    p.url(),
+    url,
     "489 adres, dar ekran, model geçişi, stok defteri ve Atlas-32 başarılı",
   );
 } catch (e) {

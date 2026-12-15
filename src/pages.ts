@@ -62,7 +62,13 @@ export function pages(box: HTMLElement, label: string, remember = "") {
         node = node.parentElement ?? undefined;
       const child = Array.from(box.children).indexOf(node as Element);
       try {
-        localStorage.setItem("atlasia-page-v1:" + remember, String(child));
+        const line = marks
+          .filter((m) => node?.contains(m.node))
+          .indexOf(origin!);
+        localStorage.setItem(
+          "atlasia-page-v1:" + remember,
+          child + "." + Math.max(0, line),
+        );
       } catch {}
     }
     draw();
@@ -114,7 +120,7 @@ export function pages(box: HTMLElement, label: string, remember = "") {
       if (!r.height || !r.width) return;
       if (
         node.matches(
-          "button, label, summary, select, textarea, input, a.row, svg, img, h1, h2, h3, #editor, #visual, .xp-cells, .xp-stats, .histFields, .histReadout, .xp-tools, .xp-lead, .xp-feedback, .walk, .labhead",
+          "button, label, summary, select, textarea, input, a, svg, img, h1, h2, h3, #editor, #visual, .xp-cells, .xp-stats, .histFields, .histReadout, .xp-tools, .xp-lead, .xp-feedback, .walk, .labhead",
         ) &&
         r.height < h - 6
       ) {
@@ -152,9 +158,15 @@ export function pages(box: HTMLElement, label: string, remember = "") {
     }
     space = Math.max(0, pos + h - total);
     if (space) box.style.setProperty("--tail", space + "px");
-    const target = first && saved ? box.children[Number(saved)] : anchor;
+    const [group, indexInGroup = 0] = saved.split(".").map(Number);
+    const target = first && saved ? box.children[group] : anchor;
+    const candidates = target
+      ? marks.filter((m) => target === m.node || target.contains(m.node))
+      : [];
     const mark =
-      target && marks.find((m) => m.node === target || target.contains(m.node));
+      first && saved
+        ? candidates[Math.min(indexInGroup, candidates.length - 1)]
+        : candidates[0];
     const guess = first && !saved ? box.scrollTop : undefined;
     const desired = mark?.y ?? guess;
     const index =

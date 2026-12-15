@@ -79,7 +79,7 @@ function reading(i: number) {
  <details class="depth"><summary>Mühendislik ayrıntıları</summary>${p(t?.depth)}<h3>Kaynakları incele</h3>${sourceLinks(i)}</details>
  ${[24, 32, 34, 44, 45, 48, 70, 338, 339].includes(i) || (i >= 372 && i < 388) ? btn("machines", "MemoryStick", "Tarihsel bilgisayarları karşılaştır", true) : ""}
  ${l.stage < 15 && l.j === lessons.filter((x) => x.stage === l.stage).length - 1 ? btn("guides", "FolderOpen", "Aşama projesi", true) : ""}
- ${t?.bridge ? `<div class="bridge">${p(t.bridge)}${next !== undefined ? `<a href="${route(next)}">Sırada · ${esc(lessons[next].title)} ${icon("ArrowRight")}</a>` : ""}</div>` : ""}
+ ${t?.bridge ? `<div class="bridge">${p(t.bridge)}${next !== undefined ? `<p class="upcoming">Sırada · ${esc(lessons[next].title)}</p><a href="${route(next)}" aria-label="Derse git · ${esc(lessons[next].title)}">Derse git ${icon("ArrowRight")}</a>` : ""}</div>` : ""}
  <div class="extra">${btn("notes", "StickyNote", state.notes[i] ? "Notlarım" : "Not ekle", true)}${btn("sources", "ExternalLink", "Kaynaklar", true)}</div>`;
 }
 function settings() {
