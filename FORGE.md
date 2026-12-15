@@ -1,4 +1,16 @@
-# Atlasia OS 5.0.0 devir notu
+# Atlasia OS 5.1.0 devir notu
+
+[Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS) deposunda `main` dalındaki [5.0.0](https://github.com/kaansavukduran/Atlasia-OS/commit/a9d0774e0f627a3c7f36b1682b175d7add401e77) temel alındı. [5.1.0 uygulama kodu](https://github.com/kaansavukduran/Atlasia-OS/commit/f1a6cf6635109d473bebd391731d0a26325cb025) 489 atölye dersini, 150 laboratuvar türünü ve 44 resimli bölümü korur.
+
+[Matematiği aç](https://kaansavukduran.github.io/Atlasia-OS/#/matematik/ilk-es). 180 konunun her birinde **Öykü → Örnek → Birlikte → Dene** sırası var. Öğrenci dilediği adıma doğrudan geçebilir. 540 gözlem ilgili deneyin hesapladığı çizim ve sonuca bağlı. Sınav, cevap sayacı ve başarı koşulu kaldırıldı. 642 terim açıklamasında İngilizce karşılık, görsel örnek ve ilgili kavramlar var. Aynı sözcük farklı derslerde yeniden açıklanabilir. İlk on konuda 147 Türkçe kayıt bulunuyor. Diğer derslerde Türkçe okuma cihazdaki sese bağlı.
+
+`src/math/progress.ts` eski Dene konumunu yeni Dene adımına, eski soru ekranını Birlikte adımına taşır. Eski `passed` kayıtları yedekte korunur, arayüz bunları kullanmaz. `walks`, `values` ve `kept` sırasıyla resim adımını, son deneyi ve elle saklanan değeri tutar. Çalışmaları koruyarak sıfırlamak `kept` alanını korur. Geri al eski oturumu açar. Eski sürümdeki puan bilgisiyle ilgili aşağıdaki 5.0.0 notu yalnızca geçmişe aittir.
+
+Yerel denetimde 184 test, üretim derlemesi, 489 atölye adresi, Atlas-8 ve Atlas-32, kod ve kayıt akışları, 5.0.0’dan çevrimdışı yükseltme, çocuk akışı, sıfırlama ve geri alma geçti. Chromium ve WebKit matematik akışını açtı. Chromium’da 180 konu, üçer gözlem, saklama, karşılaştırma ve geri dönüş sınandı. 2.864 deney değerindeki SVG yazıları ile 3.600 ders görünümündeki taşmalar denetlendi. Fiziksel telefonda ve çocuklarla kullanılabilirlik araştırması yapılmadı.
+
+[Pages iş akışı](https://github.com/kaansavukduran/Atlasia-OS/actions) sonrasında temiz bir profille `URL=https://kaansavukduran.github.io/Atlasia-OS/ node tests/math.mjs` çalıştır. 5.0.0’dan geçişi yeniden sınamak için `LEGACY_DIST=../v50/dist node tests/upgrade.mjs` kullan. Sonraki içerik denetiminde 16 büyük problemin durumunu Clay ve özgün yayınlarla, First Proof’un dördüncü turunu proje sayfasıyla karşılaştır. 1 Aralık 2026 tarihli duyuru bir plandır.
+
+## 5.0.0
 
 [Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS) deposunun `main` dalındaki [4.0.0 kodu](https://github.com/kaansavukduran/Atlasia-OS/commit/ab729c0fc3dd46541178cb3e0d366e354bae99f6) ve [doğrulanan dağıtımı](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49541066873) temel alındı.
 
