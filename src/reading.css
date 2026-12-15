@@ -462,3 +462,62 @@ dialog .row.selected {
 .word-grid i.filled {
   background: #ff935e;
 }
+
+.dialogbody > [data-a="reset-training"] {
+  color: #ffb38f;
+  border-color: #764b3c;
+  background: #342722;
+}
+.keep-work,
+.reset-backup,
+.reset-actions {
+  display: flex;
+  gap: 10px;
+}
+.keep-work {
+  min-height: 44px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+#keep-work {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+#reset-scope {
+  margin-left: 30px;
+  font-size: 14px;
+}
+.reset-alert {
+  color: #ffb38f;
+  font-weight: 600;
+}
+.reset-backup {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.reset-backup svg {
+  margin-top: 3px;
+}
+.reset-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.reset-actions button {
+  min-height: 44px;
+}
+@media (max-width: 390px) {
+  .reset-actions button {
+    padding: 9px;
+    gap: 6px;
+  }
+}

@@ -1,4 +1,12 @@
-# Atlasia OS 3.0.1 devir notu
+# Atlasia OS 3.1.0 devir notu
+
+[Atlasia-OS](https://github.com/kaansavukduran/Atlasia-OS) deposunun `main` dalındaki [3.0.1 kaydı](https://github.com/kaansavukduran/Atlasia-OS/commit/13bf143e758cea58356b514ec880971919817284) ve [Pages yayını](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49535487452) temel alındı.
+
+Ayarlar içindeki **Eğitimi sıfırla** onaydan sonra kronolojik sıranın ilk dersini açar. Elle saklanan deneyler ve diğer kişisel çalışmalar varsayılan olarak korunur. İki seçenekte de mevcut kayıt ve okuma konumları ayrı bir sürüme aktarılır. Yeni etkin kayıt aynı IndexedDB işlemi içinde yazılır. İşlem başarısız olursa etkin kayıt ve okuma konumları değişmez. Yedek aynı tarayıcıda Projelerim → Proje sürümleri altında saklanır.
+
+Yerelde 169 birim testi, üretim derlemesi, 489 ders bağlantısı, kod sayfaları ve 3.0.1’den çevrimdışı geçiş sınandı. Pages akışına eklenen `tests/reset.mjs` iptal, depolama hatası, iki sıfırlama seçeneği ve yeniden açtıktan sonra geri yüklemeyi denetler. Yayın sonrası Ayarlar içinde 3.1.0 sürümünü ve aynı testi temiz profilde doğrula.
+
+## 3.0.1
 
 [3.0.0 kod kaydı](https://github.com/kaansavukduran/Atlasia-OS/commit/5e7e35bdc04162ac3e04ab0fd3a0a61afaa6fbfa) için [Pages akışı](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49534911993) başarılı. Canlı Chromium kontrolünde 489 adres, çevrimdışı ses ve kayıt, deneyi değiştirme, stok ve Atlas-32 çıktı denetimi geçti.
 

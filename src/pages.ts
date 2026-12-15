@@ -1,3 +1,4 @@
+import { pageKey } from "./positions";
 import { icon } from "./common";
 import "./pages.css";
 
@@ -32,8 +33,7 @@ export function pages(box: HTMLElement, label: string, remember = "") {
     first = true;
   let saved = "";
   try {
-    if (remember)
-      saved = localStorage.getItem("atlasia-page-v1:" + remember) || "";
+    if (remember) saved = localStorage.getItem(pageKey(remember)) || "";
   } catch {}
   let marks: Mark[] = [];
   let origin: Mark | undefined;
@@ -66,7 +66,7 @@ export function pages(box: HTMLElement, label: string, remember = "") {
           .filter((m) => node?.contains(m.node))
           .indexOf(origin!);
         localStorage.setItem(
-          "atlasia-page-v1:" + remember,
+          pageKey(remember),
           child + "." + Math.max(0, line),
         );
       } catch {}

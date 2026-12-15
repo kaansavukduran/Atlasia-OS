@@ -1,4 +1,4 @@
-# Atlasia OS 3.0.1
+# Atlasia OS 3.1.0
 
 Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar bilimi alanları açılır. Baris Dere’nin dizisinden işlenen 19 konu 61 derse bağlı. 12. video bir eğitim tanıtımı olduğu için bu bölümde Codd’un makalesine dayalı bir kayıt örneği var. 10 akademik başvuru ve CS2023’ün 17 alanı kaynaklarına bağlandı. Ders metinleri ve alıştırmalar çevrimdışı kullanılabilir. Dış bağlantılar internet gerektirir.
 
@@ -7,6 +7,12 @@ Kütüphane içinde Yazılım mantığı, Üniversite atölyeleri ve Bilgisayar 
 Yeni bir tarayıcıda ilk ders Taş Devri’nde kâselere taş koyarak başlar. Eski kullanıcılar kaldıkları derse döner. **Dersler → Kronolojik → İlk derse git** ile kâselere dön. Bir kâseye dokun. Göster ile bir adımı izle, Geri al ile kaldır ve kendin tekrarla. Deney defterim içinde kendi hâlini sakla. Alternatif sıra **Dersler → Teknik sıra** menüsünde. Tarihler dönüm noktalarını gösterir. Deneylerde kullanılan Atlas komutları ve güncel öğretim modelleri o tarihlerde kullanılan donanımı birebir taklit etmez.
 
 İlk 12 derste **Dinle** o anki ipucunu Türkçe okur. 75 kısa ses dosyası kendi metinlerimizden eSpeak NG 1.52.0 ile üretildi. İlk çevrimiçi açılışta Ayarlar içindeki çevrimdışı hazır mesajını bekle.
+
+## Eğitime nasıl baştan başlarım?
+
+**Ayarlar → Eğitimi sıfırla** ile onay ekranını aç. **Çalışmalarımı koru** seçiliyse notların, kodların, yer imlerin, projelerin, elle sakladığın deneyler ve sanal bilgisayarındaki dosyalar kalır. Bunları da sıfırlamak için işareti kaldır. **Eğitimi sıfırla** düğmesi okuma konumlarını ve etkin deney adımlarını temizler, kronolojik sıradaki “Her kâseye bir taş” dersini açar. Yazı boyutu, panel genişliği ve eski proje sürümleri korunur.
+
+**Geri al** ile önceki kayda dön. Pencereyi kapattıysan **Projelerim → Proje sürümleri** içinde **Sıfırlama öncesi** yazan tarihli kaydı seç. Yedek aynı tarayıcıda tutulur. Tarayıcı verilerini temizlemeden önce ayrıca **Projelerim → Dışa aktar** ile dosya indir.
 
 ## Nasıl ilerlerim?
 
@@ -42,6 +48,7 @@ Node.js 24 ile `npm ci`, ardından `npm run dev`. Vite kökü `/Atlasia-OS/`. Ü
 export CHROME=/usr/bin/chromium URL=http://localhost:5173/Atlasia-OS/
 npm run e2e
 node tests/learning.mjs
+node tests/reset.mjs
 node tests/code-pages.mjs
 ```
 

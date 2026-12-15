@@ -2,6 +2,10 @@ import { checkTrails, type Trails } from "./session";
 import { validCircuit } from "./circuit";
 import { AtlasFS, seed } from "./kernel";
 import { lessons } from "./lessons";
+import { firstVisit } from "./journey";
+import { historyLabs } from "./historyLessons";
+import { structured } from "./labFields";
+import { readPositions, replacePositions, type Positions } from "./positions";
 export type Save = {
   trails: Trails;
   technical: boolean;
@@ -19,23 +23,26 @@ export type Save = {
   size: number;
   width: number;
 };
-export const state: Save = {
-  technical: false,
-  drafts: {},
-  variants: {},
-  circuit: [0, 1],
-  modes: {},
-  disk: { ...seed },
-  version: 1,
-  bookmarks: [],
-  notes: {},
-  programs: {},
-  values: {},
-  trails: {},
-  last: 388,
-  size: 16,
-  width: 448,
-};
+function initialState(): Save {
+  return {
+    technical: false,
+    drafts: {},
+    variants: {},
+    circuit: [0, 1],
+    modes: {},
+    disk: { ...seed },
+    version: 1,
+    bookmarks: [],
+    notes: {},
+    programs: {},
+    values: {},
+    trails: {},
+    last: firstVisit.id,
+    size: 16,
+    width: 448,
+  };
+}
+export const state = initialState();
 const db = new Promise<IDBDatabase>((resolve, reject) => {
   const req = indexedDB.open("atlasia-os", 1);
   req.onupgradeneeded = () => req.result.createObjectStore("projects");
@@ -53,7 +60,7 @@ function optionalTexts(value: unknown, key: RegExp) {
       ))
   );
 }
-export function restore(s: Save) {
+function validated(s: Save): Save {
   if (
     s?.version !== 1 ||
     (s.trails !== undefined && !checkTrails(s.trails)) ||
@@ -86,7 +93,7 @@ export function restore(s: Save) {
     )
   )
     throw Error("Uyumlu bir Atlasia proje dosyası seç.");
-  Object.assign(state, {
+  return {
     technical: s.technical === true,
     drafts: s.drafts ?? {},
     variants: s.variants ?? {},
@@ -102,7 +109,10 @@ export function restore(s: Save) {
     trails: s.trails ?? {},
     size: Math.min(32, Math.max(14, s.size)),
     width: Math.max(320, Math.min(640, s.width)),
-  });
+  };
+}
+export function restore(s: Save) {
+  Object.assign(state, validated(s));
 }
 // A reload can cancel an in-flight IndexedDB transaction. Hold a short-lived
 // copy until the browser confirms that the matching write has committed.
@@ -129,7 +139,9 @@ export async function load() {
   });
   if (value) restore(value);
 }
+let replacing = false;
 export async function save() {
+  if (replacing) return;
   let pending = "";
   try {
     pending = JSON.stringify(state);
@@ -174,21 +186,73 @@ export async function versions() {
       ok(
         r.result
           .map(String)
-          .filter((s) => /^v:\d+$/.test(s))
-          .sort()
-          .reverse(),
+          .filter((s) => /^(?:v|reset):\d+$/.test(s))
+          .sort((a, b) => Number(b.split(":")[1]) - Number(a.split(":")[1])),
       );
     r.onerror = () => fail(r.error);
   });
 }
+// Commit the previous version and its replacement together. A failed write
+// must leave both the open lesson and its saved reading positions intact.
+async function replaceWork(next: Save, positions?: Positions, reset = false) {
+  if (replacing) throw Error("Kayıt işlemi sürüyor.");
+  replacing = true;
+  try {
+    const d = await db;
+    const key = (reset ? "reset:" : "v:") + Date.now();
+    const backup = { ...state, positions: readPositions() };
+    const pending = localStorage.getItem(pendingKey);
+    await new Promise<void>((ok, fail) => {
+      const tx = d.transaction("projects", "readwrite");
+      const store = tx.objectStore("projects");
+      tx.oncomplete = () => ok();
+      tx.onabort = () => fail(tx.error);
+      store.add(backup, key);
+      store.put(next, "work");
+    });
+    Object.assign(state, next);
+    try {
+      if (pending && localStorage.getItem(pendingKey) === pending)
+        localStorage.removeItem(pendingKey);
+      if (positions) replacePositions(positions);
+    } catch {
+      warning();
+    }
+    return key;
+  } finally {
+    replacing = false;
+  }
+}
+
+export function resetTraining(keepWork: boolean) {
+  const next = initialState();
+  next.size = state.size;
+  next.width = state.width;
+  if (keepWork) {
+    const { bookmarks, notes, drafts, disk, variants } = state;
+    Object.assign(next, { bookmarks, notes, drafts, disk, variants });
+    // The manually kept experiment is separate from the current attempt.
+    for (const [id, { kept }] of Object.entries(state.trails)) {
+      if (kept) next.trails[+id] = { version: 1, moves: [], kept };
+    }
+    // Older labs share the programs field with saved source code.
+    for (const [id, text] of Object.entries(state.programs)) {
+      const lab = lessons[+id]?.lab;
+      if (!Object.hasOwn(historyLabs, lab) && !structured(lab))
+        next.programs[+id] = text;
+    }
+  }
+  return replaceWork(next, {}, true);
+}
+
 export async function recover(key: string) {
   const d = await db;
-  const previous = await new Promise<Save>((ok, fail) => {
-    const r = d.transaction("projects").objectStore("projects").get(key);
-    r.onsuccess = () => ok(r.result);
-    r.onerror = () => fail(r.error);
-  });
-  await checkpoint();
-  restore(previous);
-  await save();
+  const previous = await new Promise<Save & { positions?: Positions }>(
+    (ok, fail) => {
+      const r = d.transaction("projects").objectStore("projects").get(key);
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => fail(r.error);
+    },
+  );
+  await replaceWork(validated(previous), previous.positions);
 }

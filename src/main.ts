@@ -1,7 +1,7 @@
 import { editorPages } from "./textPages";
 import { studyBlock, collections, findStudies, showStudy } from "./study";
 import { eras, chronology } from "./chronology";
-import { checkpoint, versions, recover } from "./storage";
+import { checkpoint, versions, recover, resetTraining } from "./storage";
 import { showProjects } from "./projectView";
 import { teaching, references, guidance } from "./teaching";
 import { lexicon } from "./lexicon";
@@ -375,6 +375,58 @@ async function reportOfflineStatus(target: HTMLElement) {
     target.textContent = "Çevrimdışı durum okunamadı.";
   }
 }
+function openActiveLesson() {
+  window.history.replaceState(null, "", route(state.last));
+  render();
+}
+
+function confirmTrainingReset() {
+  show(
+    "Eğitimi sıfırla",
+    `<p>Okuma konumların ve deney adımların sıfırlanır. Kronolojik sıranın ilk dersi <strong>“${esc(lessons[firstVisit.id].title)}”</strong> açılır.</p>
+    <label class="keep-work"><input id="keep-work" type="checkbox" checked aria-describedby="reset-scope">Çalışmalarımı koru</label>
+    <p id="reset-scope" aria-live="polite"></p>
+    <p class="reset-backup">${icon("History")}<span>Önce bu tarayıcıya yedek alınır. Görünüm ayarların ve eski proje sürümlerin korunur.</span></p>
+    <div class="reset-actions">${btn("cancel-reset", "ArrowLeft", "Vazgeç", true)}${btn("confirm-reset", "RotateCcw", "Eğitimi sıfırla", true, "primary")}</div>`,
+  );
+  const keep = modal.querySelector<HTMLInputElement>("#keep-work")!;
+  const scope = q("#reset-scope");
+  function describe() {
+    scope.textContent = keep.checked
+      ? "Notların, yer imlerin, kodların, projelerin, sakladığın deneyler ve sanal dosyaların kalır."
+      : "Notların, yer imlerin, kodların, projelerin, sakladığın deneyler ve sanal dosyaların da sıfırlanır.";
+    scope.classList.toggle("reset-alert", !keep.checked);
+  }
+  describe();
+  keep.onchange = describe;
+}
+
+async function applyTrainingReset() {
+  const keep = modal.querySelector<HTMLInputElement>("#keep-work")!.checked;
+  const confirm = q("[data-a=confirm-reset]") as HTMLButtonElement;
+  confirm.disabled = true;
+  let key: string;
+  try {
+    key = await resetTraining(keep);
+  } catch {
+    show(
+      "Eğitim sıfırlanamadı",
+      "<p>Yedek kaydedilemedi. İlerlemen değişmedi. Tarayıcının depolama iznini ve boş alanını kontrol et.</p>" +
+        btn("export", "Download", "Yedek indir", true) +
+        btn("settings", "ArrowLeft", "Ayarlara dön", true),
+    );
+    return;
+  }
+  openActiveLesson();
+  show(
+    "Eğitim sıfırlandı",
+    `<p>İlk derse döndün. ${keep ? "Çalışmaların korundu." : "Çalışmaların da sıfırlandı."}</p>
+    <p>Önceki kaydını daha sonra <strong>Projelerim → Proje sürümleri → Sıfırlama öncesi</strong> yolundan açabilirsin.</p>
+    <div class="reset-actions">${btn("undo-reset", "Undo2", "Geri al", true)}${btn("close", "ArrowRight", "İlk derse başla", true, "primary")}</div>`,
+  );
+  q("[data-a=undo-reset]").dataset.backup = key;
+}
+
 function command(a: string) {
   if (a.startsWith("study:")) return showStudy(a, show);
   if (a.startsWith("term:")) {
@@ -382,12 +434,11 @@ function command(a: string) {
     show(esc(lexicon[i].name), meaning(i));
     return;
   }
+  if (a === "undo-reset")
+    a = "recover:" + q("[data-a=undo-reset]").dataset.backup;
   if (a.startsWith("recover:")) {
     void recover(a.slice(8))
-      .then(() => {
-        location.hash = route(state.last);
-        render();
-      })
+      .then(openActiveLesson)
       .catch(() => show("Depolama", "Kayıt geri yüklenemedi."));
     return;
   }
@@ -515,10 +566,17 @@ function command(a: string) {
           sequence()[sequence().indexOf(current) + (a === "prev" ? -1 : 1)],
         );
       break;
+    case "reset-training":
+      confirmTrainingReset();
+      break;
+    case "confirm-reset":
+      void applyTrainingReset();
+      break;
+    case "cancel-reset":
     case "settings":
       show(
         "Ayarlar",
-        `<div class="row">Anlatım boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true)}<p>Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin. Panel ayırıcısında sağ ve sol oklarla genişliği değiştir.</p><p>Atlasia OS · ${version} · Ayarlar bu cihazda saklanır.</p><p id="offline-state" role="status"></p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
+        `<div class="row">Anlatım boyutu ${btn("smaller", "Minus", "Küçült")}${state.size} px${btn("larger", "Plus", "Büyüt")}</div>${btn("resize", "PanelLeft", "Panel genişliğini sıfırla", true)}${btn("reset-training", "RotateCcw", "Eğitimi sıfırla", true)}<p>Aramak için Ctrl K, açık pencereyi kapatmak için Esc kullanabilirsin. Panel ayırıcısında sağ ve sol oklarla genişliği değiştir.</p><p>Atlasia OS · ${version} · Ayarlar bu cihazda saklanır.</p><p id="offline-state" role="status"></p>${btn("projects", "FolderOpen", "Projelerim", true)}`,
       );
       void reportOfflineStatus(q("#offline-state"));
       break;
@@ -581,7 +639,10 @@ function command(a: string) {
                   btn(
                     "recover:" + key,
                     "History",
-                    new Date(+key.slice(2)).toLocaleString("tr-TR"),
+                    (key.startsWith("reset:") ? "Sıfırlama öncesi · " : "") +
+                      new Date(Number(key.split(":")[1])).toLocaleString(
+                        "tr-TR",
+                      ),
                     true,
                   ),
                 )
