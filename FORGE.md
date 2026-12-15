@@ -10,6 +10,8 @@ Her konuya bir deney, çözümlü bir örnek ve gerekçeli bir soru eklendi. 107
 
 Yerelde 182 birim testi, üretim derlemesi, Chromium ve WebKit’te matematik ve çocuk akışları, 489 atölye adresi, Chromium’da çevrimdışı kullanım, 4.0.0’dan yükseltme, eğitim sıfırlama ve geri alma sınandı. 2.864 deney değerinde çizimler kontrol edildi. 180 konunun dört adımı 1280×768, 390×844, 320×568, 667×320 ve 320×568 büyük metin görünümünde tarandı. Fiziksel telefon ve öğrencilerle öğrenme değerlendirmesi bu kontrollerin kapsamı dışındadır.
 
+[5.0.0 uygulama kodu](https://github.com/kaansavukduran/Atlasia-OS/commit/da3b8bb57d4bf4440e639aecd6e1559e82cbc5c2) için [Pages yayını](https://github.com/kaansavukduran/Atlasia-OS/actions/runs/49577875290) tamamlandı. Canlı Chromium’da 180 konunun dört adımı sırayla açıldı. Doğru yanıt sayısı yeniden yükleyince 180 kaldı. Yerel sunucu MP3 için `audio/mpeg`, Pages ise `audio/mp3` döndürdü. Sesin başladığını ve durduğunu kontrol eden test iki etiketi de tanır. Canlı uygulama Chromium’da çevrimdışı, WebKit’te çevrimiçi denendi.
+
 GitHub Pages akışında matematik denetimi de yayın öncesi çalışır. Yayın sonrası temiz tarayıcı profiliyle `URL=https://kaansavukduran.github.io/Atlasia-OS/ node tests/math.mjs` komutunu çalıştır. Açık sekmeler eski çevrimdışı sürümü tutabilir. Onları kapatıp tekrar açınca Ayarlar içinde 5.0.0 görünmelidir. Sonraki içerik güncellemesinde problem durumlarını ve en yeni yapay zekâ çalışmalarını kaynaklarından yeniden incele.
 
 ## 4.0.0

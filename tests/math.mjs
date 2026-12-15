@@ -77,8 +77,8 @@ try {
     () => window.mathAudio?.currentTime > 0 && !window.mathAudio?.paused,
   );
   assert.match(
-    await p.evaluate(() => window.mathAudio.src),
-    /^data:audio\/mpeg/,
+    await p.evaluate(() => window.mathAudio.src.split(",")[0]),
+    /^data:audio\/(?:mpeg|mp3);base64$/,
   );
   await tap("speak");
   assert.equal(await p.evaluate(() => window.mathAudio.paused), true);
